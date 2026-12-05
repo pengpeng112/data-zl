@@ -13,6 +13,13 @@
         >
           <el-button @click="loadAll">刷新</el-button>
         </el-badge>
+        <el-button
+          v-perms="'value_domain.read'"
+          data-testid="vd-goto-cluster"
+          @click="$router.push('/asset/governance-workbench?tab=valueDomain')"
+        >
+          按字段聚类快审
+        </el-button>
         <el-button v-perms="'value_domain.read'" @click="doExport">导出 CSV</el-button>
       </template>
     </RePageHeader>

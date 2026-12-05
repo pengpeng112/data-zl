@@ -4,7 +4,10 @@
   /* DEF-06（194）：卡片列改为有界宽度，任何视口下不再被挤出屏幕 */
   grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
   gap: clamp(24px, 4vw, 64px);
-  min-height: 100vh;
+  /* 约束为整屏高，配合下方 align-content 让品牌区与登录卡片纵向居中，
+     避免内容顶到视口顶部 / 底部被裁切出现滚动条 */
+  height: 100vh;
+  align-content: center;
   padding: 48px clamp(28px, 5vw, 72px);
   overflow: hidden;
   color: var(--dark-text-primary);
@@ -14,10 +17,13 @@
     var(--gradient-hero);
 }
 
-/* DEF-06（194）：网格子项允许收缩，防止内容撑破轨道 */
+/* DEF-06（194）：网格子项允许收缩，防止内容撑破轨道；内容超出时内部滚动，
+   而不是撑开页面导致溢出视口 */
 .brand-panel,
 .login-card-wrap {
   min-width: 0;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
 }
 
 .login-bg-grid {

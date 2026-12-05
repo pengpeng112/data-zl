@@ -225,6 +225,7 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from "vue";
+import RePageHeader from "@/components/RePageHeader/index.vue";
 import { ElMessage } from "element-plus";
 import { getOpsTools, upsertOpsTool, type OpsTool } from "@/api/ops";
 

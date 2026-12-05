@@ -12,8 +12,10 @@ import { defineStore } from "pinia";
 
 export type QueryDraftHandoff = {
   handoffId: string;
-  systemCode: "DATA_CENTER";
-  sourceCode?: string;
+  /** PKG-DAY2-PRO：多系统交接，实际系统/源；旧 DATA_CENTER 交接仍兼容 */
+  systemCode: string;
+  sourceCode?: string | null;
+  dialect?: string;
   sqlText: string;
   questionSummary: string;
   selectedTables: string[];

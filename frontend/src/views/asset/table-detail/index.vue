@@ -2,10 +2,11 @@
   <div v-loading="loading" class="asset-table-detail">
     <RePageHeader
       v-if="detail"
-      :title="`${detail.schema_name}.${detail.table_name}`"
-      :subtitle="detail.comment || '资产表详情、字段结构与直接关联关系。'"
+      :title="pageTitle"
+      :subtitle="detail.business_desc_cn || detail.comment || '资产表详情、字段结构与直接关联关系。'"
     >
       <template #actions>
+        <el-button v-perms="'ai.context.read'" type="primary" plain @click="aiDrawerOpen = true">AI 寻径 / 问口径</el-button>
         <el-button @click="goBack">返回表清单</el-button>
         <el-button v-perms="'asset.annotation'" type="primary" @click="openAnnotDialog">编辑注释</el-button>
       </template>
@@ -24,11 +25,29 @@
         <el-descriptions-item label="表名">{{
           detail.table_name
         }}</el-descriptions-item>
+        <el-descriptions-item label="中文表名">{{
+          detail.table_name_cn || "-"
+        }}</el-descriptions-item>
+        <el-descriptions-item label="所属系统">{{
+          detail.system_code || "-"
+        }}</el-descriptions-item>
         <el-descriptions-item label="业务域">{{
           detail.domain || "-"
         }}</el-descriptions-item>
+        <el-descriptions-item label="字段数">{{
+          detail.column_count_actual ?? detail.column_count
+        }}</el-descriptions-item>
+        <el-descriptions-item label="业务描述" :span="2">{{
+          detail.business_desc_cn || "-"
+        }}</el-descriptions-item>
+        <el-descriptions-item label="关联关系">{{
+          detail.relation_count ?? 0
+        }}</el-descriptions-item>
         <el-descriptions-item label="注释" :span="2">{{
           detail.comment || "-"
+        }}</el-descriptions-item>
+        <el-descriptions-item label="行数">{{
+          detail.row_count_stats || "-"
         }}</el-descriptions-item>
         <el-descriptions-item label="字段数">{{
           detail.column_count_actual ?? detail.column_count
@@ -85,7 +104,7 @@
       <div class="column-filter">
         <el-input
           v-model="colFilter.keyword"
-          placeholder="搜索字段名或注释"
+          placeholder="搜索字段名/中文名/注释/业务说明"
           clearable
           class="column-keyword"
         />
@@ -104,12 +123,22 @@
         <el-table-column
           prop="column_name"
           label="字段名"
-          min-width="180"
+          min-width="160"
           show-overflow-tooltip
         />
-        <el-table-column prop="data_type" label="类型" width="120" />
-        <el-table-column prop="length" label="长度" width="80" align="center" />
-        <el-table-column prop="nullable" label="可空" width="70" align="center">
+        <el-table-column
+          prop="column_name_cn"
+          label="中文名称"
+          min-width="120"
+          show-overflow-tooltip
+        >
+          <template #default="{ row }">
+            {{ row.column_name_cn || "-" }}
+          </template>
+        </el-table-column>
+        <el-table-column prop="data_type" label="类型" width="110" />
+        <el-table-column prop="length" label="长度" width="70" align="center" />
+        <el-table-column prop="nullable" label="可空" width="64" align="center">
           <template #default="{ row }">
             <el-tag
               :type="row.nullable === 'Y' ? 'success' : 'info'"
@@ -119,12 +148,27 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column
-          prop="comment"
-          label="注释"
-          min-width="200"
-          show-overflow-tooltip
-        />
+        <el-table-column label="业务说明" min-width="220" show-overflow-tooltip>
+          <template #default="{ row }">
+            <span>{{ row.business_desc_cn || row.comment || "-" }}</span>
+            <el-tag
+              v-if="row.value_desc_cn"
+              size="small"
+              type="warning"
+              class="col-value-hint"
+            >
+              值域
+            </el-tag>
+            <el-tag
+              v-if="row.is_sensitive"
+              size="small"
+              type="danger"
+              class="col-value-hint"
+            >
+              敏感
+            </el-tag>
+          </template>
+        </el-table-column>
       </el-table>
     </el-card>
 
@@ -379,6 +423,15 @@
         </div>
       </div>
     </el-dialog>
+
+    <!-- F2（PKG-FIX-2）：表详情内嵌资产问答抽屉——以当前表为问答焦点，只读元数据寻径/问口径，永不执行 -->
+    <el-drawer v-model="aiDrawerOpen" size="46%" :with-header="true" append-to-body
+      :title="`资产问答 · ${schema}.${table}`">
+      <ReAiCopilotInline
+        :system-code="detail?.system_code || 'DATA_CENTER'"
+        :context-table="`${schema}.${table}`"
+        auto-brief-on-context />
+    </el-drawer>
   </div>
 </template>
 
@@ -404,12 +457,17 @@ import {
   type ValueDomainItem
 } from "@/api/asset";
 import { extractErrorDetail } from "@/utils/errorMessage";
+import RePageHeader from "@/components/RePageHeader/index.vue";
+import ReEmptyState from "@/components/ReEmptyState/index.vue";
+import ReAiCopilotInline from "@/views/asset/ai-sql/components/ReAiCopilotInline.vue";
 
 const route = useRoute();
 const router = useRouter();
 const schema = route.params.schema as string;
 const table = route.params.table as string;
 const loading = ref(true);
+/** F2：表详情页 AI 问答抽屉（内嵌资产问答组件，问答焦点=当前表） */
+const aiDrawerOpen = ref(false);
 
 const loadError = ref("");
 const notFound = ref(false);
@@ -497,13 +555,24 @@ const filteredColumns = computed(() => {
     list = list.filter(
       c =>
         (c.column_name || "").toLowerCase().includes(kw) ||
-        (c.comment || "").toLowerCase().includes(kw)
+        (c.column_name_cn || "").toLowerCase().includes(kw) ||
+        (c.comment || "").toLowerCase().includes(kw) ||
+        (c.business_desc_cn || "").toLowerCase().includes(kw)
     );
   }
   if (colFilter.nullable) {
     list = list.filter(c => c.nullable === colFilter.nullable);
   }
   return list;
+});
+
+/** PKG-POLISH-1：页头标题带中文表名（有治理成果才追加括号段） */
+const pageTitle = computed(() => {
+  const d = detail.value;
+  if (!d) return "";
+  return d.table_name_cn
+    ? `${d.schema_name}.${d.table_name}（${d.table_name_cn}）`
+    : `${d.schema_name}.${d.table_name}`;
 });
 
 const sourceCode = ref(String(route.query.source_code || ""));
@@ -535,11 +604,25 @@ async function loadAll() {
   }
 
   try {
-    const nRes = await getGraphNeighbors({
-      table: `${schema}.${table}`,
-      depth: 1,
-      direction: "both"
-    });
+    // PKG-POLISH-1：优先带 system/source 四元组精确定位（多系统同名表不再 409），
+    // detail 未就绪时回退旧 table 满串参数（唯一物理端点时兼容）。
+    const d = detail.value;
+    const nRes = await getGraphNeighbors(
+      d?.system_code && d?.source_code
+        ? {
+            system_code: d.system_code,
+            source_code: d.source_code,
+            schema,
+            table,
+            depth: 1,
+            direction: "both"
+          }
+        : {
+            table: `${schema}.${table}`,
+            depth: 1,
+            direction: "both"
+          }
+    );
     neighborGraph.value = nRes.data;
   } catch {
     neighborGraph.value = { nodes: [], edges: [] };
@@ -657,6 +740,10 @@ onMounted(loadAll);
 
 .vd-count {
   margin-left: 6px;
+}
+
+.col-value-hint {
+  margin-left: 4px;
 }
 
 .no-domain-hint {

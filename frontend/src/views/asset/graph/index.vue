@@ -3,7 +3,11 @@
     <RePageHeader
       title="关系图谱"
       subtitle="知识图谱：业务系统 → Schema/库 → 表 → 字段。单击节点下钻，拖拽查看关系。"
-    />
+    >
+      <template #actions>
+        <el-button v-perms="'ai.context.read'" type="primary" plain @click="goAiCopilot">AI 问口径</el-button>
+      </template>
+    </RePageHeader>
 
     <!-- 工具栏 + 图表：169 G2 错误态保留工具栏（用户可切 explore 等轻量模式自救），仅 loading 隐藏 -->
     <template v-if="state !== 'loading'">
@@ -297,6 +301,11 @@ const filters = reactive({
   layout_mode: "force" as LayoutMode,
   aggregate_groups: false
 });
+
+/** F2（PKG-FIX-2）：跨页唤起——带当前系统筛选跳资产问答助手（只读元数据问答，永不执行） */
+function goAiCopilot() {
+  router.push({ path: "/asset/ai-sql", query: { mode: "copilot", system: filters.system_code || "DATA_CENTER" } });
+}
 
 const locate = reactive({
   table: "",

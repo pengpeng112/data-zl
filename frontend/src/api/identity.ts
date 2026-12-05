@@ -1,6 +1,5 @@
 import { http } from "@/utils/http";
 
-
 export type { ApiResponse, PageData } from "./types";
 import type { ApiResponse, PageData } from "./types";
 
@@ -89,9 +88,6 @@ export function getPersonProfile(personCode: string) {
 
 export function createProfileChangeRequest(personCode: string, data: { profile_summary?: string | null; profile_tags: string[]; reason: string }) {
   return http.request<ApiResponse<Record<string, unknown>>>("post", `/api/v1/identity/persons/${personCode}/profile-change-requests`, { data });
-}
-export function getProfileChangeRequests(personCode: string) {
-  return http.request<ApiResponse<Record<string, unknown>[]>>("get", `/api/v1/identity/persons/${personCode}/profile-change-requests`);
 }
 // 账号
 export function getAccounts(params?: { system_code?: string; keyword?: string; page?: number; page_size?: number }) {
@@ -205,9 +201,6 @@ export function generateIdentityReview(params?: Record<string, unknown>) {
   return http.request<ApiResponse<Record<string, unknown>>>("post", "/api/v1/identity/review/generate", { params });
 }
 // 变更请求 (复用 asset_govern_change_requests, module='identity')
-export function createIdentityChangeRequest(data: Record<string, unknown>) {
-  return http.request<ApiResponse<Record<string, unknown>>>("post", "/api/v1/identity/change-requests", { data });
-}
 export function listIdentityChangeRequests(params?: Record<string, unknown>) {
   return http.request<ApiResponse<PageData<IdentityChangeRequest>>>("get", "/api/v1/identity/change-requests", { params });
 }

@@ -24,7 +24,24 @@ watch(
 </script>
 
 <template>
-  <span class="fullscreen-icon navbar-bg-hover" @click="toggle">
+  <!-- F06：改为原生 button，按状态提供可读名称，保留原 class/视觉 -->
+  <button
+    type="button"
+    class="fullscreen-icon navbar-bg-hover"
+    :aria-label="isFullscreen ? '退出全屏' : '进入全屏'"
+    :title="isFullscreen ? '退出全屏' : '进入全屏'"
+    @click="toggle"
+  >
     <IconifyIconOffline :icon="screenIcon" />
-  </span>
+  </button>
 </template>
+
+<style scoped>
+button.fullscreen-icon {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+</style>

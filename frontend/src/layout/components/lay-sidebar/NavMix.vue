@@ -112,13 +112,15 @@ watch(
           </el-dropdown-menu>
         </template>
       </el-dropdown>
-      <span
+      <button
+        type="button"
         class="set-icon navbar-bg-hover"
+        aria-label="打开系统配置"
         title="打开系统配置"
         @click="onPanel"
       >
         <IconifyIconOffline :icon="Setting" />
-      </span>
+      </button>
     </div>
   </div>
 </template>
@@ -126,6 +128,15 @@ watch(
 <style lang="scss" scoped>
 .logout-icon {
   margin: 5px;
+}
+
+/* F06：set-icon 改为原生 button 后的外观归零，保持与原 span 视觉一致 */
+button.set-icon {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
 
 :deep(.el-loading-mask) {

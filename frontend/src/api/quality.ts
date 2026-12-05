@@ -211,12 +211,6 @@ export function getQualityIssue(id: number) {
   return http.get<QualityIssueDetail, object>(`/api/v1/quality-issues/${id}`);
 }
 
-export function getQualityIssueSummary() {
-  return http.get<{ by_system: Record<string, Record<string, number>> }, object>(
-    "/api/v1/quality-issues/summary"
-  );
-}
-
 export function listQualityIssueEvents(id: number) {
   return http.get<{ items: QualityIssueEvent[]; total: number }, object>(
     `/api/v1/quality-issues/${id}/events`
@@ -279,6 +273,8 @@ export function markQualityIssueFalsePositive(
   );
 }
 
+// 174 S7 命令端点契约（tests/plan174QualityLedger.test.ts 以源文本锚定
+// `${id}/comment` 端点全集）；视图当前未接线，属契约保留面，不按死代码清理。
 export function commentQualityIssue(id: number, body: { reason: string }) {
   return http.post<{ ok: boolean }, object>(`/api/v1/quality-issues/${id}/comment`, {
     data: body
@@ -325,10 +321,6 @@ export function listQualityControls(
   } = {}
 ) {
   return http.get<QualityControlPage, object>("/api/v1/quality-controls", { params });
-}
-
-export function getQualityControl(id: number) {
-  return http.get<QualityControlItem, object>(`/api/v1/quality-controls/${id}`);
 }
 
 export function createQualityControl(body: Record<string, unknown>) {
@@ -637,34 +629,6 @@ export function listQualityVendors(
     "/api/v1/quality-vendors",
     { params }
   );
-}
-
-export function createQualityVendor(body: {
-  vendor_code: string;
-  vendor_name: string;
-  status?: string;
-  contact_note?: string;
-  related_system_codes?: string[];
-  remark?: string;
-}) {
-  return http.post<QualityVendorItem, object>("/api/v1/quality-vendors", { data: body });
-}
-
-export function patchQualityVendor(
-  id: number,
-  body: {
-    expected_lock_version: number;
-    vendor_name?: string;
-    status?: string;
-    contact_note?: string;
-    related_system_codes?: string[];
-    remark?: string;
-    reason?: string;
-  }
-) {
-  return http.patch<QualityVendorItem, object>(`/api/v1/quality-vendors/${id}`, {
-    data: body
-  });
 }
 
 // ─────────────────────────── 站内待办（207） ───────────────────────────

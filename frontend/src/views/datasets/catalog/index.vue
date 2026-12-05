@@ -5,6 +5,7 @@
  *        操作按钮按权限码显隐（hasPerms），错误经 extractErrorDetail 脱敏后提示。
  */
 import { computed, onMounted, reactive, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 import { QuestionFilled, Refresh } from "@element-plus/icons-vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import RePageHeader from "@/components/RePageHeader/index.vue";
@@ -22,7 +23,7 @@ import {
   downloadExport,
   generateExport,
   getDatasetBatch,
-  listClassifications,
+  listClassificationsPaged,
   listDatasets,
   listExports,
   listGrants,
@@ -32,7 +33,7 @@ import {
   revokeGrant,
   submitClassification,
   type BatchDetail,
-  type ClassificationItem,
+  type ClassificationPagedItem,
   type DatasetListItem,
   type ExportItem,
   type GrantItem,
@@ -180,27 +181,55 @@ const LABEL_SOURCE_LABEL: Record<string, string> = {
 };
 
 const classLoading = ref(false);
-const classifications = ref<ClassificationItem[]>([]);
+const classifications = ref<ClassificationPagedItem[]>([]);
 const classFilter = reactive({ object_type: "", status: "" });
+const classPage = ref(1);
+const classPageSize = ref(20);
+const classTotal = ref(0);
 
-const filteredClassifications = computed(() =>
-  classifications.value.filter(
-    item =>
-      (!classFilter.object_type || item.object_type === classFilter.object_type) &&
-      (!classFilter.status || item.status === classFilter.status)
-  )
-);
-
+/**
+ * PKG-FIX-1（P2-03）：分类列表改调分页接口（listClassificationsPaged）支持翻页，
+ * 27 万级规则命中数据不再一次性全量拉取；筛选变化回第一页并带序号守卫防晚到覆盖。
+ */
+let classLoadSeq = 0;
 async function loadClassifications() {
+  const seq = ++classLoadSeq;
   classLoading.value = true;
   try {
-    const res = await listClassifications();
-    classifications.value = res.data || [];
+    const res = await listClassificationsPaged({
+      object_type: classFilter.object_type || undefined,
+      status: classFilter.status || undefined,
+      limit: classPageSize.value,
+      offset: (classPage.value - 1) * classPageSize.value
+    });
+    if (seq !== classLoadSeq) return;
+    classifications.value = res.data.items || [];
+    classTotal.value = res.data.total ?? 0;
   } catch (e) {
+    if (seq !== classLoadSeq) return;
     ElMessage.error(errText(e, "加载分类清单失败"));
   } finally {
-    classLoading.value = false;
+    if (seq === classLoadSeq) classLoading.value = false;
   }
+}
+watch(classFilter, () => {
+  classPage.value = 1;
+  void loadClassifications();
+});
+function onClassPageChange(p: number) {
+  classPage.value = p;
+  void loadClassifications();
+}
+function onClassSizeChange(s: number) {
+  classPageSize.value = s;
+  classPage.value = 1;
+  void loadClassifications();
+}
+
+/** PKG-FIX-1（P2-03）：引导条直达治理快审工作台（消除新旧治理页孤岛） */
+const router = useRouter();
+function goWorkbench(tab: "classification" | "valueDomain" | "relation") {
+  router.push(`/asset/governance-workbench?tab=${tab}`);
 }
 
 // 分类提案折叠表单（仅 ds.classification.manage 可见）
@@ -264,7 +293,7 @@ async function submitClassForm() {
   }
 }
 
-async function reviewClassRow(row: ClassificationItem, decision: "approve" | "reject") {
+async function reviewClassRow(row: ClassificationPagedItem, decision: "approve" | "reject") {
   const approve = decision === "approve";
   let note = "";
   try {
@@ -662,6 +691,19 @@ onMounted(loadCatalog);
 
         <!-- 页签二：分类治理 -->
         <el-tab-pane label="分类治理" name="classification">
+          <div class="wb-guide" data-testid="catalog-wb-guide">
+            <span>
+              批量快审（27 万级规则命中筛选、批量转正提案与批量审批）请前往治理快审工作台；本页保留单条提案与逐条审批。
+            </span>
+            <el-button
+              size="small"
+              type="primary"
+              data-testid="catalog-goto-workbench"
+              @click="goWorkbench('classification')"
+            >
+              前往分类批量快审工作台（支持 27 万级规则命中筛选与批审）
+            </el-button>
+          </div>
           <div class="tab-toolbar">
             <el-select v-model="classFilter.object_type" placeholder="对象类型（全部）" clearable class="filter-select">
               <el-option v-for="t in OBJECT_TYPE_OPTIONS" :key="t" :label="t" :value="t" />
@@ -673,13 +715,13 @@ onMounted(loadCatalog);
           </div>
 
           <el-collapse v-if="canManageClassification" v-model="classFormOpen" class="propose-collapse">
-            <el-collapse-item name="form" title="提交分类提案（dataset_version，CAS 并发控制）">
+            <el-collapse-item name="form" title="提交分类提案（数据集版本，支持并发校验）">
               <el-form label-width="130px" class="propose-form" @submit.prevent>
                 <div class="form-grid">
-                  <el-form-item label="dataset_code">
+                  <el-form-item label="数据集编码">
                     <el-input v-model="classForm.dataset_code" placeholder="如 ds_high_quality" />
                   </el-form-item>
-                  <el-form-item label="version_id">
+                  <el-form-item label="版本 ID">
                     <el-input-number v-model="classForm.version_id" :min="1" :step="1" />
                   </el-form-item>
                   <el-form-item label="保护等级">
@@ -695,7 +737,7 @@ onMounted(loadCatalog);
                   <el-form-item label="用途码">
                     <el-input v-model="classForm.purposes" placeholder="逗号分隔，如 research,quality" />
                   </el-form-item>
-                  <el-form-item label="expected_version">
+                  <el-form-item label="期望版本号（并发校验）">
                     <el-input-number v-model="classForm.expected_version" :min="0" :step="1" />
                   </el-form-item>
                   <el-form-item label="允许导出">
@@ -707,14 +749,14 @@ onMounted(loadCatalog);
                 </div>
                 <el-form-item>
                   <el-button type="primary" :loading="classSubmitting" @click="submitClassForm">
-                    提交提案（object_ref 自动拼接）
+                    提交提案（对象键自动拼接）
                   </el-button>
                 </el-form-item>
               </el-form>
             </el-collapse-item>
           </el-collapse>
 
-          <el-table v-loading="classLoading" :data="filteredClassifications" stripe>
+          <el-table v-loading="classLoading" :data="classifications" stripe>
             <el-table-column prop="object_type" label="对象类型" width="130" />
             <el-table-column prop="object_ref" label="对象键" min-width="220" show-overflow-tooltip />
             <el-table-column width="100" align="center">
@@ -759,6 +801,17 @@ onMounted(loadCatalog);
               <el-empty :image-size="70" description="暂无分类记录" />
             </template>
           </el-table>
+          <el-pagination
+            class="pager"
+            layout="total, sizes, prev, pager, next"
+            :total="classTotal"
+            :current-page="classPage"
+            :page-size="classPageSize"
+            :page-sizes="[20, 50, 100]"
+            data-testid="catalog-class-pager"
+            @current-change="onClassPageChange"
+            @size-change="onClassSizeChange"
+          />
         </el-tab-pane>
 
         <!-- 页签三：用途授权 -->
@@ -989,6 +1042,25 @@ onMounted(loadCatalog);
   gap: 8px;
   align-items: center;
   margin-bottom: 10px;
+}
+
+/* PKG-FIX-1：治理快审工作台引导条 */
+.wb-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  background: var(--el-color-success-light-9);
+  border: 1px solid var(--el-color-success-light-7);
+  border-radius: 6px;
+}
+
+.pager {
+  justify-content: flex-end;
+  margin-top: 10px;
 }
 
 .filter-select {

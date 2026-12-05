@@ -1852,12 +1852,6 @@ onMounted(() => {
   margin: 0;
 }
 
-.system-code-inline {
-  display: block;
-  font-size: 11px;
-  color: var(--text-secondary);
-}
-
 .stat-group-title {
   margin: 0 0 10px;
   font-size: 13px;
@@ -1927,18 +1921,6 @@ onMounted(() => {
   width: 4px;
   content: "";
   background: var(--sys-tone);
-}
-
-.system-card.tone-danger {
-  --sys-tone: var(--danger);
-}
-
-.system-card.tone-warning {
-  --sys-tone: var(--warning);
-}
-
-.system-card.tone-ok {
-  --sys-tone: var(--success);
 }
 
 .system-card:hover {
@@ -2037,16 +2019,6 @@ onMounted(() => {
   }
 }
 
-.metric-accent {
-  font-weight: 700;
-  color: var(--accent-500);
-}
-
-.metric-warning {
-  font-weight: 700;
-  color: var(--warning);
-}
-
 .metric-danger {
   font-weight: 700;
   color: var(--danger);
@@ -2054,18 +2026,6 @@ onMounted(() => {
 
 .sample-panel {
   padding: 8px 20px;
-}
-
-.clickable-row {
-  cursor: pointer;
-}
-
-.ml12 {
-  margin-left: 12px;
-}
-
-.ml4 {
-  margin-left: 4px;
 }
 
 .float-right {

@@ -116,7 +116,13 @@
         <el-table :data="profile.accounts ?? []" size="small" class="profile-block">
           <el-table-column prop="system_code" label="系统" width="120" />
           <el-table-column prop="account_id" label="账号" min-width="160" show-overflow-tooltip />
-          <el-table-column prop="account_status" label="状态" width="120" />
+          <el-table-column prop="account_status" label="状态" width="120">
+            <template #default="{ row }">
+              <el-tag size="small" :type="accountStatusTagType(row.account_status)">
+                {{ accountStatusLabel(row.account_status) }}
+              </el-tag>
+            </template>
+          </el-table-column>
         </el-table>
       </template>
     </el-dialog>
@@ -130,6 +136,7 @@ import { extractErrorDetail } from "@/utils/errorMessage";
 import ReStatCard from "@/components/ReStatCard/index.vue";
 import { createProfileChangeRequest, getPersonProfile, getPersons } from "@/api/identity";
 import { classificationLabel, employmentLabel, personTypeLabel } from "@/views/identity/persons/personLabels";
+import { accountStatusLabel, accountStatusTagType } from "@/views/identity/accountStatus";
 
 const items = ref<any[]>([]);
 const total = ref(0);

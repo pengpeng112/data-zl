@@ -65,8 +65,8 @@
         </el-table-column>
         <el-table-column prop="account_status" label="账号状态" width="100">
           <template #default="{ row }">
-            <el-tag size="small" :type="row.account_status === 'active' ? 'success' : 'warning'">
-              {{ row.account_status }}
+            <el-tag size="small" :type="accountStatusTagType(row.account_status)">
+              {{ accountStatusLabel(row.account_status) }}
             </el-tag>
           </template>
         </el-table-column>
@@ -151,6 +151,7 @@ import { computed, ref, reactive, onMounted } from "vue";
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from "element-plus";
 import { extractErrorDetail } from "@/utils/errorMessage";
 import { getAccounts, bindAccount, getPersons, unbindAccount } from "@/api/identity";
+import { accountStatusLabel, accountStatusTagType } from "@/views/identity/accountStatus";
 
 const items = ref<any[]>([]);
 const loading = ref(false);

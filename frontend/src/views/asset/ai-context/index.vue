@@ -159,6 +159,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+import RePageHeader from "@/components/RePageHeader/index.vue";
 import { ElMessage } from "element-plus";
 import { extractErrorDetail } from "@/utils/errorMessage";
 import { formatNumber } from "@/utils/format";

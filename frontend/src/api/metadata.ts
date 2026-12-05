@@ -1,6 +1,5 @@
 import { http } from "@/utils/http";
 
-
 export type { ApiResponse, PageData } from "./types";
 import type { ApiResponse, PageData } from "./types";
 
@@ -20,9 +19,6 @@ export function updateMetadataChange(id: number, params: Record<string, any>) {
 }
 export function getChangesSummary() {
   return http.request<ApiResponse<any>>("get", "/api/v1/metadata-changes/summary");
-}
-export function getChangeImpact(id: number) {
-  return http.request<ApiResponse<any>>("get", `/api/v1/metadata-changes/${id}/impact`);
 }
 // diff 对比
 export interface DiffPreviewItem {
@@ -90,22 +86,6 @@ export interface MetadataSnapshotItem {
   relation_count: number | null;
   archived_at?: string | null;
   archived_by?: string | null;
-}
-
-export function getMetadataSnapshots(params?: {
-  source_code?: string;
-  include_archived?: boolean;
-  page?: number;
-  page_size?: number;
-}) {
-  return http.request<ApiResponse<PageData<MetadataSnapshotItem>>>("get", "/api/v1/metadata-snapshots", { params });
-}
-
-export function getMetadataSnapshotDetail(id: number) {
-  return http.request<ApiResponse<MetadataSnapshotItem & {
-    column_sample_truncated: boolean;
-    column_sample: Array<{ namespace_name: string | null; table_name: string; column_name: string; data_type: string | null; nullable: string | null }>;
-  }>>("get", `/api/v1/metadata-snapshots/${id}`);
 }
 
 export function archiveMetadataSnapshot(id: number) {

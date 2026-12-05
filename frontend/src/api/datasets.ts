@@ -237,3 +237,110 @@ export const downloadExport = (exportCode: string) =>
     `/api/v1/datasets/exports/${encodeURIComponent(exportCode)}/download`,
     { data: {}, responseType: "blob", timeout: 120000 }
   );
+
+/* ============================================================
+ * PKG-DAY4-PRO：分类治理快审（SQL 分页/汇总/批提案/批审）
+ * 契约：paged=true 返回 {items,total,limit,offset} 信封；
+ * status 与 label_source 是两个维度（candidate≠pending_approval）。
+ * ============================================================ */
+
+export type ClassificationMatchMode = "rule_matched" | "undecided" | "unknown";
+
+export interface ClassificationPagedItem extends ClassificationItem {
+  match_mode: ClassificationMatchMode | null;
+  proposal_hash: string | null;
+}
+
+export interface ClassificationPaged {
+  items: ClassificationPagedItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface ClassificationSummary {
+  current_effective_objects: number;
+  confirmed: number;
+  pending_approval: number;
+  rule_matched_candidates: number;
+  undecided_candidates: number;
+  unknown_candidates: number;
+  by_protection_level: Record<string, number>;
+  by_source: Record<string, number>;
+  by_match_mode: Record<string, number>;
+  dimensions_note: string;
+}
+
+export interface ClassificationPagedFilters {
+  object_type?: string;
+  include_pending?: boolean;
+  status?: string;
+  label_source?: string;
+  protection_level?: string;
+  match_mode?: ClassificationMatchMode;
+  keyword?: string;
+  limit?: number;
+  offset?: number;
+}
+
+/** 分类清单（分页信封模式；旧 list 兼容模式由 listClassifications 保留） */
+export const listClassificationsPaged = (params: ClassificationPagedFilters) =>
+  http.request<ApiResponse<ClassificationPaged>>(
+    "get",
+    "/api/v1/datasets/classifications",
+    { params: { ...params, paged: true } }
+  );
+
+/** 分类汇总（当前有效对象/confirmed/pending/规则命中三桶；与列表同一 SQL 表达式） */
+export const getClassificationSummary = () =>
+  http.request<ApiResponse<ClassificationSummary>>(
+    "get",
+    "/api/v1/datasets/classifications/summary"
+  );
+
+export interface BatchProposeItem {
+  candidate_id: number;
+  expected_active_version: number;
+  expected_candidate_version: number;
+  labels: ClassificationLabels;
+  reason: string;
+}
+
+export interface BatchProposeResult {
+  proposed: number;
+  policy: string;
+  force_review: boolean;
+  items: {
+    candidate_id: number;
+    proposal_id: number;
+    object_ref: string;
+    version: number;
+    protection_level: string;
+    proposal_hash: string;
+    status: string;
+  }[];
+}
+
+/** 候选批量转正提案（1—100；一律独立审批，不原地转正） */
+export const batchProposeClassifications = (items: BatchProposeItem[]) =>
+  http.request<ApiResponse<BatchProposeResult>>(
+    "post",
+    "/api/v1/datasets/classifications/batch-propose",
+    { data: { items } }
+  );
+
+export interface BatchReviewItem {
+  proposal_id: number;
+  expected_version: number;
+  proposal_hash: string;
+  decision: "approve" | "reject";
+  reason?: string;
+}
+
+/** 分类批量审批（全批预检+单事务；混自审 403、冲突整批 409） */
+export const batchReviewClassifications = (items: BatchReviewItem[], note?: string) =>
+  http.request<ApiResponse<{ approved: number; rejected: number; policy: string }>>(
+    "post",
+    "/api/v1/datasets/classifications/batch-review",
+    { data: { items, note } }
+  );

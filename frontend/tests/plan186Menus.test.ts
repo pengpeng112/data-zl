@@ -47,8 +47,18 @@ const modules = [
   governanceRoute
 ] as any[];
 
-const allLeaves = modules.flatMap(m => m.children ?? []);
-const visibleLeaves = allLeaves.filter(l => l.meta?.showLink !== false);
+// PKG-FIX-1：四个字典页收进「字典维护」二级子菜单（/governance-dict）——
+// 叶子收集改为递归；页面（无 children 的记录）数量与权限码全部不变。
+const collect = (routes: any[], out: any[] = []): any[] => {
+  for (const r of routes) {
+    out.push(r);
+    if (Array.isArray(r.children) && r.children.length) collect(r.children, out);
+  }
+  return out;
+};
+const allLeaves = modules.flatMap((m: any) => collect(m.children ?? []));
+const isPage = (l: any) => !Array.isArray(l.children) || l.children.length === 0;
+const visibleLeaves = allLeaves.filter(l => isPage(l) && l.meta?.showLink !== false);
 
 function seedUser(username: string, permissions: string[] = []) {
   storageLocal().setItem(userKey, {
@@ -81,25 +91,38 @@ describe("plan186 N1 七分区静态菜单", () => {
   // 数据集目录新增 /datasets（DatasetCatalog）可见叶子，资产目录 5→6，总数 40→41。
   // 186 §4.7-4 原始目标 40 早于该变更；旧 URL 与隐藏兼容入口全部保留（下方用例仍守护）。
   // 2026-10-13（215 E6）：平台运维新增 /ops/scheduler-board（调度看板）可见叶子，
-  // 平台运维 6→7，总数 41→42。
-  it("可见叶子共 42 个（4/6/7/6/3/9/7；186 目标 40 + r197 datasets + r215 调度看板）", () => {
-    expect(visibleLeaves.length).toBe(42);
+  // 平台运维 6→7，总数 41→42；PKG-DAY4-PRO 标准与关系 7→8，总数 42→43。
+  // 2026-11-18（PKG-FIX-1）：标准与关系四字典页收进「字典维护」二级子菜单，
+  // 一级导航条目 8→5；可导航页面口径（递归）仍 8，总数仍 43。
+  it("可见页面共 43 个（4/6/8/6/3/9/7；186 目标 40 + r197 datasets + r215 调度看板 + r215 day4 治理快审）", () => {
+    expect(visibleLeaves.length).toBe(43);
     const byParent: Record<string, number> = {};
     for (const m of modules) {
-      const visible = (m.children ?? []).filter(
-        (l: any) => l.meta?.showLink !== false
+      const visible = collect(m.children ?? []).filter(
+        (l: any) => isPage(l) && l.meta?.showLink !== false
       );
       if (visible.length) byParent[m.meta.title] = visible.length;
     }
     expect(byParent).toEqual({
       工作台: 4,
       资产目录: 6,
-      标准与关系: 7,
+      标准与关系: 8,
       质量治理: 6,
       查询与指标: 3,
       "人员与权限": 9,
       平台运维: 7
     });
+    // PKG-FIX-1：字典维护容器 redirect 指向首叶子；四个字典页路径不变
+    const dictGroup = (standardsRoute as any).children.find(
+      (c: any) => c.name === "GovernanceDict"
+    );
+    expect(dictGroup.redirect).toBe("/dict/medical");
+    expect(dictGroup.children.map((c: any) => c.path)).toEqual([
+      "/dict/medical",
+      "/dict/general",
+      "/dict/mappings",
+      "/dict/sync-diffs"
+    ]);
   });
 
   it("全 path/name 无重复（N1 验收）", () => {
@@ -179,7 +202,7 @@ describe("plan186 N1 七分区静态菜单", () => {
     const codes = [
       ...new Set(
         modules
-          .flatMap((m: any) => m.children ?? [])
+          .flatMap((m: any) => collect(m.children ?? []))
           .flatMap((l: any) => l.meta?.auths ?? [])
       )
     ];

@@ -1,6 +1,5 @@
 import { http } from "@/utils/http";
 
-
 export interface SummaryData {
   tables: number;
   columns: number;
@@ -52,7 +51,60 @@ export interface DashboardSummary {
     pass_rate: number;
   }[];
   activities: DashboardActivity[];
+  /** 215 Day5：AI 治理脉搏（复用 summary 一次返回，welcome 不另发请求） */
+  ai_governance_pulse?: AiGovernancePulse;
 }
+
+/** 215 Day5：AI 治理脉搏（cockpit_stats_service.ai_governance_pulse） */
+export interface AiGovernancePulse {
+  generated_at?: string;
+  sections: AiGovernancePulseSection[];
+  available_sections: number;
+  total_sections: number;
+  degraded: boolean;
+}
+
+export interface AiGovernancePulseSection {
+  section: string;
+  available: boolean;
+  error?: string;
+  [key: string]: unknown;
+}
+
+export interface AiGovernanceProgress {
+  classifications?: {
+    confirmed: number;
+    pending_approval: number;
+    rule_matched: number;
+    undecided: number;
+    unknown: number;
+    current_effective_objects: number;
+    denominator_note?: string;
+  };
+  value_domains?: {
+    confirmed: number;
+    pending: number;
+    deprecated: number;
+    conflicted: number;
+    total: number;
+    denominator_note?: string;
+  };
+  relations?: {
+    formal: number;
+    candidate: number;
+    total: number;
+    pending_reviews: number;
+    buckets?: { safe: number; caution: number; risk: number };
+    denominator_note?: string;
+  };
+}
+
+/** AI 治理脉搏独立端点（welcome 不调用它——复用 summary；供其他页面按需使用） */
+export const getDashboardAiPulse = () => {
+  return http.get<ApiResponse<AiGovernancePulse>, object>(
+    "/api/v1/dashboard/ai-pulse"
+  );
+};
 
 export type { ApiResponse, PageData } from "./types";
 import type { ApiResponse, PageData } from "./types";
@@ -69,6 +121,9 @@ export interface TableBrief {
   name_cn_status?: string | null;
   table_role?: string | null;
   comment: string | null;
+  business_desc_cn?: string | null;
+  include_status?: string | null;
+  review_status?: string | null;
   column_count: number | null;
   domain: string | null;
   source: string | null;
@@ -82,6 +137,9 @@ export interface TableDetail {
   table_name_cn?: string | null;
   table_role?: string | null;
   comment: string | null;
+  business_desc_cn?: string | null;
+  include_status?: string | null;
+  review_status?: string | null;
   column_count: number | null;
   column_count_actual: number | null;
   domain: string | null;
@@ -318,8 +376,12 @@ export const getRelationReviews = (params: { review_status?: string; page?: numb
 export const approveRelationReview = (relId: number) =>
   http.request<ApiResponse<{ action?: string }>>("post", `/api/v1/relation-reviews/${relId}/approve`, { data: {} });
 
-export const rejectRelationReview = (relId: number) =>
-  http.request<ApiResponse<Record<string, unknown>>>("post", `/api/v1/relation-reviews/${relId}/reject`, { data: {} });
+export const rejectRelationReview = (relId: number, body?: { note?: string }) =>
+  http.request<ApiResponse<Record<string, unknown>>>(
+    "post",
+    `/api/v1/relation-reviews/${relId}/reject`,
+    { data: body || {} }
+  );
 
 export const getRelationFieldMappingsFor = (relId: number) =>
   http.request<ApiResponse<unknown[] | PageData<unknown>>>("get", `/api/v1/relation-reviews/${relId}/field-mappings`);
@@ -385,20 +447,6 @@ export interface RelationHitRateData {
   items: RelationHitRateItem[];
 }
 
-export interface RelationAuthorityRule {
-  rule_code: string;
-  rule_name_cn: string;
-  authority_system_code: string;
-  mirror_system_code: string;
-  authority_source_code?: string;
-  mirror_source_code?: string;
-  enabled: boolean;
-  persisted: boolean;
-  description: string;
-  table_map: { ods_table: string; hisuser_table: string }[];
-  updated_at?: string | null;
-}
-
 export const getRelationHitRates = (params?: {
   system_code?: string;
   scene?: string;
@@ -409,10 +457,6 @@ export const getRelationHitRates = (params?: {
   page_size?: number;
 }) => {
   return http.get<ApiResponse<RelationHitRateData>, object>("/api/v1/relations/hit-rates", { params });
-};
-
-export const getRelationAuthorityRule = () => {
-  return http.get<ApiResponse<RelationAuthorityRule>, object>("/api/v1/relations/authority-rule");
 };
 
 /** AI 上下文导出 */
@@ -607,9 +651,6 @@ export const createSystemWithConnections = (data: Record<string, any>) =>
 export const listSources = (params?: { system_code?: string }) =>
   http.request<ApiResponse<AssetSourceItem[]>>("get", "/api/v1/sources", { params });
 
-export const upsertSource = (data: Record<string, any>) =>
-  http.request<ApiResponse<any>>("put", "/api/v1/sources", { data });
-
 export const addSystemConnection = (systemCode: string, data: Record<string, any>) =>
   http.request<ApiResponse<any>>("post", `/api/v1/systems/${systemCode}/connections`, { data });
 
@@ -649,13 +690,11 @@ export const listDbTypes = () =>
 export const listConnections = (params?: { include_aliases?: boolean }) =>
   http.request<ApiResponse<AssetSourceItem[]>>("get", "/api/v1/connections", { params });
 
-
 export const testConnectionDraft = (data: Record<string, any>) =>
   http.request<ApiResponse<any>>("post", "/api/v1/connections/test-draft", { data });
 
 export const testSavedConnection = (id: number) =>
   http.request<ApiResponse<any>>("post", `/api/v1/connections/${id}/test`);
-
 
 export interface GraphNode {
   id: string;
@@ -998,9 +1037,6 @@ export const getImpactAnalysis = (table: string) => {
   });
 };
 
-
-
-
 export interface QualityRuleItem {
   id: number;
   rule_code: string;
@@ -1131,10 +1167,6 @@ export interface GraphTableSearchItem {
   ambiguous?: boolean;
 }
 
-
-
-
-
 export interface ViewDependencyItem {
   id: number;
   view_name: string;
@@ -1151,7 +1183,6 @@ export interface ImpactResult {
   total_views: number;
   total_relations: number;
 }
-
 
 export interface QualityRuleItem {
   id: number;
@@ -1483,30 +1514,182 @@ export const createAiQualityJob = (data: { task_type: AiQualityPreview["task_typ
 export const getAiQualityJobs = (params?: { page?: number; page_size?: number; status?: AiQualityJobStatus }) =>
   http.get<ApiResponse<PageData<AiQualityJob>>, object>(`${AI_QUALITY_BASE}/jobs`, { params });
 export const getAiQualityJob = (jobId: number | string) => http.get<ApiResponse<AiQualityJob>, object>(`${AI_QUALITY_BASE}/jobs/${encodeURIComponent(String(jobId))}`);
-export const retryAiQualityJob = (jobId: number | string) => http.post<ApiResponse<AiQualityJob>, object>(`${AI_QUALITY_BASE}/jobs/${encodeURIComponent(String(jobId))}/retry`);
 export const reviewAiQualityResult = (resultId: number | string, data: { status: "accepted" | "rejected" | "partial"; note?: string; accepted_recommendations?: number[] }) =>
   http.patch<ApiResponse<AiQualityResultItem>, object>(`${AI_QUALITY_BASE}/results/${encodeURIComponent(String(resultId))}/review`, { data });
-export const attachAiQualityResult = (resultId: number | string, data: { recommendation_indexes: number[]; note?: string }) =>
-  http.post<ApiResponse<AiQualityResultItem>, object>(`${AI_QUALITY_BASE}/results/${encodeURIComponent(String(resultId))}/attach`, { data });
 export const getAiPatrolTargets = () => http.get<ApiResponse<{ plan: { label: string; status: string; scheduler_enabled: boolean }; targets: AiPatrolTarget[] }>, object>(`${AI_QUALITY_BASE}/patrol/targets`);
 export const getAiPatrolRuns = (params?: { page?: number; page_size?: number }) => http.get<ApiResponse<PageData<AiPatrolRun>>, object>(`${AI_QUALITY_BASE}/patrol/runs`, { params });
 export const runAiPatrol = (data: { patrol_run_id?: string } = {}) => http.post<ApiResponse<{ patrol_run_id: string; jobs: { table: string; job_id: number | string }[]; errors: { table: string; status: number }[] }>, object>(`${AI_QUALITY_BASE}/patrol/run`, { data });
 
+export type AiSqlDialect = "oracle" | "postgres" | "mysql" | "mssql";
+export interface AiSqlContextTableDetail {
+  schema_name: string;
+  table_name: string;
+  table_name_cn?: string;
+  pk?: string;
+  columns?: string[];
+  column_labels?: Record<string, string>;
+  column_count?: number;
+}
+export interface AiSqlContextRelationDetail {
+  id?: number;
+  from_table: string;
+  to_table: string;
+  from_columns: string[];
+  to_columns: string[];
+  join_condition?: string;
+  cardinality?: string;
+}
+export interface AiSqlRiskItem {
+  code: string;
+  severity: "error" | "warning" | "info";
+  title: string;
+  detail: string;
+  passed?: boolean;
+}
+/** PKG-POLISH-2：可复用标准资产匹配卡（关系配方 / 认证查询摘要） */
+export interface AiSqlRecipeCard {
+  kind: "relation_recipe" | "query_asset";
+  title: string;
+  description?: string | null;
+  domain?: string | null;
+  link: string;
+  /** relation_recipe */
+  id?: string;
+  version?: number;
+  primary_tables?: string[];
+  join_count?: number;
+  /** query_asset */
+  query_code?: string;
+  dialect?: string | null;
+  certification_status?: string | null;
+  sql_available?: string;
+  matched_by?: string;
+}
+export interface AiSqlRelatedRecipes {
+  relation_recipes: AiSqlRecipeCard[];
+  query_assets: AiSqlRecipeCard[];
+  sql_full_read?: boolean;
+  note?: string;
+}
 export interface AiSqlGenerateResult {
   sql: string;
-  risk: Record<string, unknown>;
-  dialect: "oracle";
+  risk: Record<string, unknown> & { blocked?: boolean };
+  risk_items?: AiSqlRiskItem[];
+  /** PKG-POLISH-2：生成引擎如实标注（LLM 正常=hospital_llm；降级=本地规则引擎） */
+  engine_mode?: "hospital_llm" | "deterministic_rule_fallback";
+  degrade_note?: string | null;
+  rule_engine?: {
+    join_tables?: string[];
+    projection_count?: number;
+    domain_hints?: string[];
+    big_table_bounds?: string[];
+  } | null;
+  related_recipes?: AiSqlRelatedRecipes;
+  dialect: AiSqlDialect;
+  dialect_origin?: string;
   executed: false;
+  auto_selected_tables?: string[];
+  selected_tables?: string[];
   context_digest: { tables: number; relations: number; value_domains: number; payload_bytes: number; truncated: boolean };
+  context_details?: {
+    tables_detail?: AiSqlContextTableDetail[];
+    relations_detail?: AiSqlContextRelationDetail[];
+    value_domains_detail?: Record<string, unknown>[];
+    auto_selected?: boolean;
+    selected_tables?: string[];
+  };
 }
-export interface AiSqlHistoryItem { id: number; request: { question_summary: string; selected_tables: string[]; context_digest: Record<string, number> }; response_summary: string; called_at?: string | null }
-export const generateAiSql = (data: { question: string; system_code: "DATA_CENTER"; selected_tables: string[] }) =>
+export interface AiSqlRecommendTable {
+  score: number;
+  object_key: string;
+  schema_name: string;
+  table_name: string;
+  full_name: string;
+  table_name_cn?: string;
+  domain?: string;
+  source_code?: string | null;
+  match_reasons: string[];
+  pk?: string;
+  bridge_relation_ids?: number[];
+}
+export interface AiSqlRecommendResult {
+  system_code: string;
+  source_code?: string | null;
+  dialect?: AiSqlDialect | null;
+  dialect_origin?: string;
+  recommended_tables: AiSqlRecommendTable[];
+  note?: string;
+}
+export interface AiSqlPreviewResult {
+  engine_mode: "context_preview";
+  executed: false;
+  dialect: AiSqlDialect;
+  dialect_origin?: string;
+  auto_selected_tables: string[];
+  selected_tables: string[];
+  context_digest: { tables: number; relations: number; value_domains: number; payload_bytes: number; truncated: boolean };
+  context_details?: {
+    tables_detail?: AiSqlContextTableDetail[];
+    relations_detail?: AiSqlContextRelationDetail[];
+    value_domains_detail?: Record<string, unknown>[];
+    auto_selected?: boolean;
+  };
+  sql_skeleton?: string | null;
+  missing_requirements?: string[];
+}
+export interface AiSqlHistoryItem {
+  id: number;
+  request: { question_summary: string; selected_tables: string[]; context_digest: Record<string, number>; system_code?: string; source_code?: string | null; dialect?: string; auto_selected?: boolean };
+  response_summary: string;
+  called_at?: string | null;
+}
+export const generateAiSql = (data: { question: string; system_code: string; source_code?: string | null; selected_tables: string[]; allow_rule_fallback?: boolean }) =>
   http.post<ApiResponse<AiSqlGenerateResult>, object>(
     "/api/v1/ai/ai-sql/generate",
     { data },
     { timeout: 120000 }
   );
+export const recommendAiSqlTables = (data: { question: string; system_code: string; source_code?: string | null; limit?: number }) =>
+  http.post<ApiResponse<AiSqlRecommendResult>, object>("/api/v1/ai/ai-sql/recommend-tables", { data }, { timeout: 60000 });
+export const previewAiSqlContext = (data: { question: string; system_code: string; source_code?: string | null; selected_tables: string[] }) =>
+  http.post<ApiResponse<AiSqlPreviewResult>, object>("/api/v1/ai/ai-sql/preview-context", { data }, { timeout: 60000 });
+export const scanAiSqlRisk = (data: { sql_text: string; dialect?: AiSqlDialect; system_code?: string; source_code?: string | null }) =>
+  http.post<ApiResponse<{ sql_length: number; dialect?: string; risk_flags: Record<string, unknown>; risk_items?: AiSqlRiskItem[]; safe_for_review: boolean }>, object>(
+    "/api/v1/ai/sql-risk-scan",
+    { data },
+    { timeout: 30000 }
+  );
 export const getAiSqlHistory = (params?: { page?: number; page_size?: number }) => http.get<ApiResponse<PageData<AiSqlHistoryItem>>, object>("/api/v1/ai/ai-sql/history", { params });
+
+// ===== PKG-DAY3-PRO：资产问答（查表/寻径/问口径）与只读工具分发 =====
+export interface AiAskAssetResult {
+  engine_mode: string;
+  degrade_note?: string | null;
+  executed: false;
+  data_access: "metadata_only";
+  dialect?: string;
+  answer_markdown: string;
+  matched_tables: { score: number; full_name: string; table_name_cn?: string; pk?: string; reasons?: string[] }[];
+  join_paths: { found: boolean; hops: number; layer?: string; paths: { from_table: string; to_table: string; from_columns: string[]; to_columns: string[]; join_condition?: string; cardinality?: string; relation_id?: number; edge_usable?: boolean }[][]; note?: string }[];
+  matched_columns: { table: string; column: string; column_name_cn?: string; score?: number }[];
+  value_domains: Record<string, unknown>[];
+  recipes: { query_code: string; title: string; version: number; dialect: string; sql_sha256: string }[];
+  join_sql_snippet?: string | null;
+  suggested_questions: string[];
+  /** F2：本院避坑提示（按问题关键词命中，依据可追溯） */
+  pitfalls?: { title: string; detail: string; matched_by: string[] }[];
+  /** F2：解析后的上下文表全名（SCHEMA.TABLE，问答焦点） */
+  context_table?: string | null;
+  /** F2：上下文表的直接 formal 关联表（含关联列与关系 id） */
+  context_neighbors?: { table: string; join_condition?: string | null; from_columns?: string[]; to_columns?: string[]; relation_id?: number | null }[];
+}
+export const askAsset = (data: { question: string; system_code: string; source_code?: string | null; context_table?: string; from_table?: string; to_table?: string }) =>
+  http.post<ApiResponse<AiAskAssetResult>, object>("/api/v1/ai/ask-asset", { data }, { timeout: 60000 });
+export const dispatchAiTool = (data: { tool_name: string; params?: Record<string, unknown> }) =>
+  http.post<ApiResponse<{ tool_name: string; executed: boolean; status: string; data_access?: string; result: Record<string, unknown> }>, object>(
+    "/api/v1/ai/tools/dispatch", { data }, { timeout: 60000 }
+  );
+
 
 // --- P4A AI 工具与草稿 ---
 
@@ -1520,13 +1703,6 @@ export interface AiToolsResponse {
   platform: string;
   tools: AiToolDef[];
   policy: string;
-}
-
-export interface AiSessionItem {
-  id: number;
-  session_key: string;
-  purpose: string | null;
-  created_at: string | null;
 }
 
 export interface AiToolCallItem {
@@ -1588,15 +1764,20 @@ export const reviewDraft = (
   });
 };
 
-export const getAiSessions = (params?: {
-  page?: number;
-  page_size?: number;
-}) => {
-  return http.get<ApiResponse<PageData<AiSessionItem>>, object>(
-    "/api/v1/ai/sessions",
+/** F2：把生成的 SQL 存为 AI 草稿（走人工审核通道，本动作不执行 SQL） */
+export const proposeSql = (data: { session_key?: string | null; title?: string | null; sql_text: string; purpose?: string | null }) =>
+  http.post<ApiResponse<{ draft_id: number; title: string; risk_flags: Record<string, unknown>; value_domains: Record<string, unknown>[]; warning: string }>, object>(
+    "/api/v1/ai/propose-sql",
+    { data },
+    { timeout: 30000 }
+  );
+
+/** F2：轻量查询系统/数据源方言（顶栏即时显示，消除"方言待解析"） */
+export const getSystemDialect = (params: { system_code: string; source_code?: string | null }) =>
+  http.get<ApiResponse<{ system_code: string; source_code?: string | null; dialect: string | null; dialect_origin?: string; sources: { source_code: string; db_type: string }[]; hint?: string | null }>, object>(
+    "/api/v1/ai/system-dialect",
     { params }
   );
-};
 
 /* ============================================================
  * 166 D1：值域知识库 API（149 既有端点族消费面；导出为 166 F6 新增）
@@ -1725,3 +1906,131 @@ export function exportValueDomains(params: ValueDomainListFilters & { include_co
     timeout: 120000
   });
 }
+
+/* ============================================================
+ * PKG-DAY4-PRO：值域字段聚类 + 关系风险分桶（治理快审工作台）
+ * ============================================================ */
+
+export interface ValueDomainColumnGroup {
+  system_code: string;
+  source_code: string;
+  schema_name: string;
+  table_name: string;
+  column_name: string;
+  total_codes: number;
+  status_counts: { pending: number; confirmed: number; deprecated: number };
+  conflicted: number;
+  last_updated: string | null;
+  evidence_count: number;
+  evidence_sources: {
+    source_type: string;
+    evidence_count: number;
+    sample_count_cumulative: number;
+    last_observed_at: string | null;
+  }[];
+  sample_note: string;
+}
+
+/** 值域字段聚类（主表先聚合分页，再按页键聚合证据——计数不翻倍；
+ * conflicted_only=true 仅返回含未裁决冲突的字段（PKG-FIX-1）） */
+export const listValueDomainColumnGroups = (params: {
+  sort?: "conflicted_first" | "pending_first";
+  keyword?: string;
+  system_code?: string;
+  source_code?: string;
+  table_name?: string;
+  column_name?: string;
+  conflicted_only?: boolean;
+  page?: number;
+  page_size?: number;
+}) =>
+  http.get<
+    ApiResponse<{ total: number; page: number; page_size: number; items: ValueDomainColumnGroup[] }>,
+    object
+  >("/api/v1/value-domains/column-groups", { params });
+
+/** 值域批量确认（1—200 去重；任一 conflicted 整批 409；全批单事务） */
+export const batchConfirmValueDomains = (ids: number[], reason: string) =>
+  http.post<
+    ApiResponse<{ confirmed: number[]; no_change: number[]; policy: string; note: string }>,
+    object
+  >("/api/v1/value-domains/batch-confirm", { data: { ids, reason } });
+
+export type RelationRiskBucket = "safe" | "caution" | "risk";
+
+export interface RelationRiskStats {
+  buckets: Record<RelationRiskBucket, number>;
+  total: number;
+  by_review_status: Record<string, number>;
+  priority: string;
+  note: string;
+}
+
+/** 关系风险分桶统计（与列表 bucket= 过滤共用同一 SQL 谓词） */
+export const getRelationRiskBuckets = () =>
+  http.get<ApiResponse<RelationRiskStats>, object>(
+    "/api/v1/relation-reviews/risk-buckets"
+  );
+
+/** 复核草稿列表（含 bucket 分页前过滤与行级 risk_bucket 标注） */
+export const getRelationReviewsRisk = (params: {
+  review_status?: string;
+  keyword?: string;
+  bucket?: RelationRiskBucket;
+  page?: number;
+  page_size?: number;
+}) =>
+  http.get<
+    ApiResponse<{
+      total: number;
+      page: number;
+      page_size: number;
+      items: (Record<string, unknown> & { risk_bucket: RelationRiskBucket })[];
+    }>,
+    object
+  >("/api/v1/relation-reviews", { params });
+
+export interface RelationRiskWarning {
+  code: string;
+  detail: string;
+  evidence: string;
+}
+
+/** 批准复核草稿（PKG-DAY4-PRO：带风险门禁；显式风险信号须 risk_ack+note） */
+export const approveRelationReviewRisk = (
+  relId: number,
+  body?: { note?: string; risk_ack?: { acknowledged: boolean } }
+) =>
+  http.post<
+    ApiResponse<{
+      ok?: boolean;
+      action?: string;
+      relation_layer?: string;
+      risk_bucket?: RelationRiskBucket;
+      risk_warnings?: RelationRiskWarning[];
+    }>,
+    object
+  >(`/api/v1/relation-reviews/${relId}/approve`, { data: body || {} });
+
+/** 批量批准/拒绝（逐项结果契约；硬风险/缺 risk_ack 条目失败并带 error_code） */
+export const batchReviewRelationRisk = (
+  body: {
+    review_ids: number[];
+    action: "approve" | "reject";
+    note?: string;
+    risk_ack?: { acknowledged: boolean };
+  }
+) =>
+  http.post<
+    ApiResponse<{
+      results: {
+        review_id: number;
+        ok: boolean;
+        error?: string;
+        error_code?: string;
+        risk_warnings?: RelationRiskWarning[];
+      }[];
+      count: number;
+    }>,
+    object
+  >("/api/v1/relation-reviews/batch", { data: body });

@@ -16,6 +16,7 @@ import {
   type DashboardSummary
 } from "@/api/asset";
 import { getPlatformHealth } from "@/api/ops";
+import AiGovernancePulseSection from "./components/AiGovernancePulseSection.vue";
 import DatabaseIcon from "~icons/ri/database-2-line";
 import TableIcon from "~icons/ri/table-line";
 import FieldIcon from "~icons/ri/list-check-2";
@@ -149,7 +150,7 @@ const kpis = computed<KpiItem[]>(() => {
       trendDirection: "flat" as const,
       tone: "primary" as const,
       icon: DatabaseIcon,
-      href: "/asset/sources"
+      href: "/asset/systems"
     },
     {
       label: "资产表",
@@ -314,13 +315,35 @@ const relationRankOption = computed<EChartsCoreOption>(() => {
 });
 
 const activities = computed<DashboardActivity[]>(() => {
+  // F02：四态分离——失败 / 首次加载中 / 真实关注项 / 成功但空，
+  // 避免健康检查正常且真实 0 数据时误报"等待指标加载/确认后端可用"。
+  if (loadError.value) {
+    return [
+      {
+        title: "运行指标加载失败",
+        desc: `${loadError.value}。请点击右上角刷新重试；若持续失败请联系管理员检查后端服务。`,
+        status: "异常",
+        tone: "danger"
+      }
+    ];
+  }
+  if (loading.value && !dash.value) {
+    return [
+      {
+        title: "正在加载运行指标",
+        desc: "正在从平台库获取系统/表/关系/质量指标，请稍候。",
+        status: "加载中",
+        tone: "info"
+      }
+    ];
+  }
   const list = dash.value?.activities || [];
   if (list.length) return list;
   return [
     {
-      title: "等待指标加载",
-      desc: loadError.value || "请点击右上角刷新，或确认已登录且后端可用",
-      status: loadError.value ? "异常" : "空",
+      title: "暂无关注项",
+      desc: "当前没有需要处理的运行事项。",
+      status: "正常",
       tone: "info"
     }
   ];
@@ -442,6 +465,12 @@ onMounted(loadDashboard);
         </ReKpiPanel>
       </div>
     </section>
+
+    <!-- 215 Day5：AI 治理脉搏（复用同一次 summary 返回，不发新请求；失败不遮上方 KPI） -->
+    <AiGovernancePulseSection
+      v-if="dash?.ai_governance_pulse"
+      :pulse="dash.ai_governance_pulse"
+    />
 
     <section class="dashboard-grid">
       <ReDataCard title="质量跑批趋势" subtitle="最近质量检查 run（问题数 / 通过率）" glow>

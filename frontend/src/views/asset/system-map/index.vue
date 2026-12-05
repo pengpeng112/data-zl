@@ -142,7 +142,7 @@ const steps: StepDef[] = [
     rows: () => [
       { label: "数据关系", value: fmt(summary.value.relations) },
       { label: "A 级（已复核）", value: fmt(extra.relationA) },
-      { label: "关系图谱可视化", value: "force 直观视图" }
+      { label: "关系图谱可视化", value: "力导向可视化" }
     ]
   },
   {

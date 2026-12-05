@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
+import { useRoute } from "vue-router";
+import type { DropdownInstance } from "element-plus";
 import { buildNoticesTabs, noticesData } from "./data";
 import NoticeList from "./components/NoticeList.vue";
 import { listQualityNotifications } from "@/api/quality";
@@ -9,6 +11,8 @@ import BellIcon from "~icons/ep/bell";
 const noticesNum = ref(0);
 const notices = ref(noticesData);
 const activeKey = ref(noticesData[0]?.key);
+const dropdownRef = ref<DropdownInstance>();
+const route = useRoute();
 
 async function loadNotices() {
   try {
@@ -22,6 +26,15 @@ async function loadNotices() {
 
 onMounted(loadNotices);
 
+// F07：路由切换时关闭仍打开的通知弹层，避免遮挡新页面；
+// 仅监听 fullPath 变化，通知数据刷新不触发本回调，不会误关刚打开的弹层。
+watch(
+  () => route.fullPath,
+  () => {
+    dropdownRef.value?.handleClose?.();
+  }
+);
+
 const getLabel = computed(
   () => item =>
     item.name + (item.list.length > 0 ? `(${item.list.length})` : "")
@@ -29,21 +42,29 @@ const getLabel = computed(
 </script>
 
 <template>
-  <el-dropdown trigger="click" placement="bottom-end">
-    <span
+  <el-dropdown
+    ref="dropdownRef"
+    trigger="click"
+    placement="bottom-end"
+  >
+    <!-- F06：改为原生 button，保留原 class/视觉，补可读名称与键盘能力 -->
+    <button
+      type="button"
       :class="[
         'dropdown-badge',
         'navbar-bg-hover',
         'select-none',
         Number(noticesNum) !== 0 && 'mr-[10px]'
       ]"
+      aria-label="通知中心"
+      title="通知中心"
     >
       <el-badge :value="Number(noticesNum) === 0 ? '' : noticesNum" :max="99">
         <span class="header-notice-icon">
           <IconifyIconOffline :icon="BellIcon" />
         </span>
       </el-badge>
-    </span>
+    </button>
     <template #dropdown>
       <el-dropdown-menu>
         <el-tabs
@@ -75,6 +96,14 @@ const getLabel = computed(
 </template>
 
 <style lang="scss" scoped>
+button.dropdown-badge {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
 .dropdown-badge {
   display: flex;
   align-items: center;

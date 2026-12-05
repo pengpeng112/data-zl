@@ -38,7 +38,13 @@ const pathResolve = (dir = ".", metaUrl = import.meta.url) => {
 /** 设置别名 */
 const alias: Record<string, string> = {
   "@": pathResolve("../src"),
-  "@build": pathResolve()
+  "@build": pathResolve(),
+  // PKG-DAY4-PRO CSS 预算瘦身：animate.css 全量 4.1.1 约 89KB raw/8.9KB gzip，
+  // 当前所有路由 meta 均未定义 transition，仅 layout/index.vue（保护文件）的死
+  // 分支引用 animate__animated + 运行时拼接类名。此处将包入口重定向到精简子集
+  // （基础类+常用 in/out 动画），行为对现有页面零影响；如后续路由启用
+  // transition 动画，按需在 animate-slim.css 中补对应 keyframes。
+  "animate.css": pathResolve("../src/style/animate-slim.css")
 };
 
 /** 平台的名称、版本、运行所需的`node`和`pnpm`版本、依赖、最后构建时间的类型提示 */

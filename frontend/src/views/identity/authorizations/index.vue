@@ -151,6 +151,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+import RePageHeader from "@/components/RePageHeader/index.vue";
 import { useUserStoreHook } from "@/store/modules/user";
 import { ElMessage } from "element-plus";
 import { hasPerms } from "@/utils/auth";

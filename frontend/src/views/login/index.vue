@@ -3,7 +3,7 @@ import Motion from "./utils/motion";
 import { useRouter } from "vue-router";
 import { message } from "@/utils/message";
 import { loginRules, REGEXP_PWD } from "./utils/rule";
-import { ref, reactive } from "vue";
+import { ref, reactive, nextTick } from "vue";
 import { debounce } from "@pureadmin/utils";
 import { useNav } from "@/layout/hooks/useNav";
 import { useEventListener } from "@vueuse/core";
@@ -169,8 +169,15 @@ const submitChangePassword = async () => {
       new_password: changePwdForm.new_password
     });
     message("密码已修改，请使用新密码重新登录", { type: "success" });
+    // F01：改密接口确认成功后才走关闭流程；先关弹窗并清理敏感字段，
+    // 等 DOM 应用关闭后再 await 登出，避免过渡未完成时登出导航与弹窗关闭互相竞争。
     mustChangeVisible.value = false;
-    useUserStoreHook().logOut();
+    changePwdForm.old_password = "";
+    changePwdForm.new_password = "";
+    changePwdForm.confirm_password = "";
+    ruleForm.password = "";
+    await nextTick();
+    await useUserStoreHook().logOut();
   } catch (err: any) {
     const detail =
       err?.response?.data?.detail ||
@@ -192,7 +199,9 @@ useEventListener(document, "keydown", ({ code }) => {
   if (
     ["Enter", "NumpadEnter"].includes(code) &&
     !disabled.value &&
-    !loading.value
+    !loading.value &&
+    // F01：首次改密弹窗打开期间回车只应提交改密，不得误触发登录
+    !mustChangeVisible.value
   )
     immediateDebounce(ruleFormRef.value);
 });

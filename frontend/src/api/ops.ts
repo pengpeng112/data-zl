@@ -1,6 +1,5 @@
 import { http } from "@/utils/http";
 
-
 export type { ApiResponse, PageData } from "./types";
 import type { ApiResponse, PageData } from "./types";
 
@@ -90,18 +89,6 @@ export function createSqlTemplate(data: Record<string, any>) {
   return http.request<ApiResponse<any>>("post", "/api/v1/ops/sql/templates", { data });
 }
 
-export function submitSqlTemplate(toolCode: string, data: Record<string, any> = {}) {
-  return http.request<ApiResponse<any>>("post", `/api/v1/ops/sql/templates/${toolCode}/submit`, { data });
-}
-
-export function approveSqlTemplate(toolCode: string, data: Record<string, any> = {}) {
-  return http.request<ApiResponse<any>>("post", `/api/v1/ops/sql/templates/${toolCode}/approve`, { data });
-}
-
-export function rejectSqlTemplate(toolCode: string, data: Record<string, any> = {}) {
-  return http.request<ApiResponse<any>>("post", `/api/v1/ops/sql/templates/${toolCode}/reject`, { data });
-}
-
 export function createSqlRun(data: Record<string, any>) {
   return http.request<ApiResponse<any>>("post", "/api/v1/ops/sql/runs", { data });
 }
@@ -120,14 +107,6 @@ export function getOpsConfig() {
 
 export function listConnectionTargets() {
   return http.request<ApiResponse<any[]>>("get", "/api/v1/connections-targets");
-}
-
-export function listSqlRuns(params?: Record<string, any>) {
-  return http.request<ApiResponse<PageData<any>>>("get", "/api/v1/ops/sql/runs", { params });
-}
-
-export function getSqlRun(runId: number) {
-  return http.request<ApiResponse<any>>("get", `/api/v1/ops/sql/runs/${runId}`);
 }
 
 export function listOpsEvents(params?: Record<string, any>) {

@@ -43,6 +43,11 @@
                 </el-tag>
               </template>
             </el-table-column>
+            <el-table-column label="操作" width="90" fixed="right">
+              <template #default="{ row }">
+                <el-button link type="primary" size="small" @click.stop="openDetail(row)">详情</el-button>
+              </template>
+            </el-table-column>
           </el-table>
           <el-pagination
             class="mt12"
@@ -116,6 +121,11 @@
                 <el-tag size="small">{{ queryStatusLabel(row.active_version?.status || row.status) }}</el-tag>
               </template>
             </el-table-column>
+            <el-table-column label="操作" width="90" fixed="right">
+              <template #default="{ row }">
+                <el-button link type="primary" size="small" @click.stop="openMetricDetail(row)">详情</el-button>
+              </template>
+            </el-table-column>
           </el-table>
           <el-pagination
             v-model:current-page="metricPage"
@@ -181,7 +191,7 @@
             <el-date-picker v-model="boardFrom" type="month" value-format="YYYY-MM" clearable placeholder="起始月" style="width: 150px" />
             <el-date-picker v-model="boardTo" type="month" value-format="YYYY-MM" clearable placeholder="结束月" style="width: 150px" />
             <el-button type="primary" :loading="boardLoading" @click="loadBoard">刷新看板</el-button>
-            <el-button @click="exportBoardCsv">导出 CSV（含 provenance）</el-button>
+            <el-button @click="exportBoardCsv">导出 CSV（含运行溯源）</el-button>
             <span class="muted">结果格数：{{ boardTotal }}</span>
           </div>
           <div class="board-wrap">

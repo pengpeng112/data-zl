@@ -18,16 +18,41 @@ defineOptions({ name: "OpsSchedulerBoard" });
 
 const board = ref<SchedulerOpsBoard | null>(null);
 const loading = ref(false);
+// F03：数据状态可信度——区分初次失败 / 静默刷新失败（陈旧） / 正常
+const loadError = ref("");
+const hasLoaded = ref(false);
+const lastSuccessAt = ref<Date | null>(null);
 let timer: ReturnType<typeof setInterval> | null = null;
 const AUTO_REFRESH_MS = 30_000;
+
+/** 已有成功数据后的静默刷新失败：保留旧数据但必须可见地提示"数据非最新" */
+const stale = computed(
+  () => hasLoaded.value && !!board.value && !!loadError.value
+);
+
+const lastSuccessAtText = computed(() =>
+  lastSuccessAt.value
+    ? lastSuccessAt.value.toLocaleString("zh-CN", { hour12: false })
+    : ""
+);
 
 async function fetchBoard(silent = false) {
   loading.value = true;
   try {
     const resp = await getSchedulerOpsBoard();
     board.value = resp.data;
-  } catch (err) {
-    if (!silent) ElMessage.error("看板加载失败");
+    loadError.value = "";
+    hasLoaded.value = true;
+    lastSuccessAt.value = new Date();
+  } catch (err: any) {
+    const detail =
+      err?.response?.data?.message ||
+      err?.response?.data?.detail ||
+      err?.message ||
+      "看板加载失败";
+    loadError.value = String(detail);
+    // 手动刷新失败给出 toast；30 秒静默刷新失败只置 stale 提示，不重复打扰
+    if (!silent) ElMessage.error("看板刷新失败");
   } finally {
     loading.value = false;
   }
@@ -76,7 +101,7 @@ function leaseTone(on: boolean): "success" | "danger" {
   <div class="scheduler-board">
     <RePageHeader
       title="调度与Worker心跳看板"
-      :subtitle="`只读视图（${formatTime(board?.generated_at)}）——任务启停请走既有端点，本页不做任何写操作`"
+      :subtitle="`本页仅用于查看；启停操作请使用原有管理入口（只读视图，${formatTime(board?.generated_at)}，本页不做任何写操作）`"
     >
       <template #actions>
         <el-button type="primary" :icon="RefreshIcon" :loading="loading" @click="fetchBoard()">
@@ -85,7 +110,29 @@ function leaseTone(on: boolean): "success" | "danger" {
       </template>
     </RePageHeader>
 
-    <section class="board-stats">
+    <!-- F03：初次失败——显示真实错误与重试入口，不渲染伪造的零值统计 -->
+    <el-alert
+      v-if="!hasLoaded && loadError"
+      type="error"
+      show-icon
+      :closable="false"
+      class="board-card"
+      title="看板加载失败"
+      :description="`${loadError}。请点击右上角“刷新”重试；若持续失败请联系管理员检查后端服务。`"
+    />
+
+    <!-- F03：静默刷新失败——保留最后成功数据并明示数据截止时间 -->
+    <el-alert
+      v-else-if="stale"
+      type="warning"
+      show-icon
+      :closable="false"
+      class="board-card"
+      :title="`自动刷新失败，当前展示截至 ${lastSuccessAtText} 的数据`"
+      :description="`${loadError}。可点击右上角“刷新”立即重试。`"
+    />
+
+    <section v-if="hasLoaded" class="board-stats">
       <ReStatCard label="启用调度开关" :value="`${enabledSwitchCount}/5`" tone="primary" helper="运行时配置，只读呈现">
         <template #icon><JobIcon /></template>
       </ReStatCard>
@@ -100,7 +147,7 @@ function leaseTone(on: boolean): "success" | "danger" {
       </ReStatCard>
     </section>
 
-    <el-card shadow="never" class="board-card">
+    <el-card v-if="hasLoaded" shadow="never" class="board-card">
       <template #header>
         <div class="card-head">
           <span>调度开关状态</span>
@@ -115,7 +162,7 @@ function leaseTone(on: boolean): "success" | "danger" {
       </div>
     </el-card>
 
-    <el-card shadow="never" class="board-card">
+    <el-card v-if="hasLoaded" shadow="never" class="board-card">
       <template #header>
         <div class="card-head">
           <span>常驻调度任务（最近 50 条 scheduled）</span>
@@ -145,7 +192,7 @@ function leaseTone(on: boolean): "success" | "danger" {
       </el-table>
     </el-card>
 
-    <el-card shadow="never" class="board-card">
+    <el-card v-if="hasLoaded" shadow="never" class="board-card">
       <template #header>
         <div class="card-head">
           <span>质量执行 Worker 心跳</span>
@@ -174,7 +221,7 @@ function leaseTone(on: boolean): "success" | "danger" {
       </el-table>
     </el-card>
 
-    <el-card shadow="never" class="board-card">
+    <el-card v-if="hasLoaded" shadow="never" class="board-card">
       <template #header>
         <div class="card-head">
           <span>身份夜间同步心跳</span>
@@ -201,7 +248,7 @@ function leaseTone(on: boolean): "success" | "danger" {
       </el-table>
     </el-card>
 
-    <el-card shadow="never" class="board-card">
+    <el-card v-if="hasLoaded" shadow="never" class="board-card">
       <template #header>
         <div class="card-head">
           <span>调度任务启停/创建审计（最近 20 条）</span>

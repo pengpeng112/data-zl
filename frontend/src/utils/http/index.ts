@@ -98,14 +98,17 @@ class PureHttp {
           PureHttp.initConfig.beforeRequestCallback(config);
           return config;
         }
-        /** 请求白名单：登录/刷新不带 Access Token，避免死循环 */
+        /** 请求白名单：登录/刷新不带 Access Token，避免死循环。
+         * PKG-POLISH-2：改精确路径匹配（剥 query）——旧 includes 子串把
+         * /auth/login-events 也当登录豁免，页面刷新后该面板裸发 401 且无重试。 */
         const whiteList = [
           "/api/v1/auth/login",
           "/api/v1/auth/refresh",
           "/login",
           "/refresh-token"
         ];
-        const isWhite = whiteList.some(url => (config.url || "").includes(url));
+        const requestPath = (config.url || "").split("?")[0];
+        const isWhite = whiteList.some(url => requestPath === url);
         // QA ST-030：DEV 专用注入通道——仅限本地调试；写入真实 token 会进 dev bundle
         // 且易误提交，生产构建（import.meta.env.DEV=false）恒不生效。
         const devToken = import.meta.env.DEV
@@ -194,12 +197,14 @@ class PureHttp {
         const status = $error.response?.status;
         const config = $error.config;
         // 401：单次 refresh，失败回登录
+        // PKG-POLISH-2：豁免改精确路径匹配——子串 includes 会连 /auth/login-events 一起豁免
+        const retryExemptPath = (config?.url || "").split("?")[0];
         if (
           status === 401 &&
           config &&
           !config._assetTokenRetry &&
-          !(config.url || "").includes("/api/v1/auth/login") &&
-          !(config.url || "").includes("/api/v1/auth/refresh")
+          retryExemptPath !== "/api/v1/auth/login" &&
+          retryExemptPath !== "/api/v1/auth/refresh"
         ) {
           config._assetTokenRetry = true;
           if (!PureHttp.isRefreshing) {

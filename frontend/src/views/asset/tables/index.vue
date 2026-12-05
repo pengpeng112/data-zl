@@ -6,6 +6,7 @@
     >
       <template #icon><TableIcon /></template>
       <template #actions>
+        <el-button v-perms="'ai.context.read'" type="primary" plain @click="goAiCopilot">AI 问口径</el-button>
         <el-button :icon="RefreshIcon" :loading="treeLoading || loading" @click="reloadAll">刷新目录</el-button>
       </template>
     </RePageHeader>
@@ -262,6 +263,11 @@ const selectedTable = ref<
 /** plan 90: filter by first-level system_code, not legacy category */
 const systemFilter = ref("");
 const systemNameMap = ref<Record<string, string>>({});
+
+/** F2（PKG-FIX-2）：跨页唤起——带当前系统筛选跳资产问答助手（只读元数据问答，永不执行） */
+function goAiCopilot() {
+  router.push({ path: "/asset/ai-sql", query: { mode: "copilot", system: systemFilter.value || "DATA_CENTER" } });
+}
 
 const scope = reactive({
   system_category: "",

@@ -161,9 +161,6 @@ export function exportMedicalMappingRows(params?: Record<string, unknown>) {
     timeout: 120000
   });
 }
-export function upsertMedicalMapping(data: Record<string, unknown>) {
-  return http.request<ApiResponse<unknown>>("put", "/api/v1/dict-medical/mappings", { data });
-}
 // 同步差异
 export function getMedicalSyncDiffs(params?: Record<string, unknown>) {
   return http.request<ApiResponse<PageData<unknown>>>("get", "/api/v1/dict-medical/sync-diffs", { params });
@@ -190,10 +187,6 @@ export function applyMedicalPushOne(data: Record<string, unknown>) {
 }
 export function stopMedicalPushOne(data: Record<string, unknown>) {
   return http.request<ApiResponse<Record<string, unknown>>>("post", "/api/v1/dict-medical/push/stop-one", { data });
-}
-// 版本
-export function getDictVersions(params?: Record<string, unknown>) {
-  return http.request<ApiResponse<unknown[]>>("get", "/api/v1/dict-medical/versions", { params });
 }
 
 // ===== 101号：诊断映射导入审核 API =====

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from "vue";
+import RePageHeader from "@/components/RePageHeader/index.vue";
 import { ElMessage } from "element-plus";
 import { hasPerms } from "@/utils/auth";
 import {

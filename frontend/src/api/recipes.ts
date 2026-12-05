@@ -94,10 +94,6 @@ export function listRecipes(params?: RecipeListParams) {
   return http.request<ApiResponse<{ total: number; page: number; page_size: number; items: RecipeItem[] }>>("get", "/api/v1/recipes", { params });
 }
 
-export function getRecipe(recipeId: string) {
-  return http.request<ApiResponse<RecipeItem>>("get", `/api/v1/recipes/${encodeURIComponent(recipeId)}`);
-}
-
 export function listRecipeVersions(recipeId: string) {
   return http.request<ApiResponse<RecipeItem[]>>("get", `/api/v1/recipes/${encodeURIComponent(recipeId)}/versions`);
 }
