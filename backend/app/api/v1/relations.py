@@ -21,6 +21,24 @@ from ...services.relation_metrics import (
 )
 
 router = APIRouter(prefix="/api/v1/relations", tags=["relations"])
+
+
+def _monotonic_updated_at(row: AssetRelation) -> datetime:
+    """PKG-FIX-3 S1：编辑刷新 updated_at 时与行内现值取 max，保证任何时钟偏移方向下单调不退。
+
+    根因同 Day1 的 AssetDsGrant.valid_from：裸 SQL/历史插入行走 server_default=func.now()
+    （PG 服务器时钟），本机应用时钟慢于服务器 1~3s 时，直接写 datetime.now 会出现
+    after < before（test_updated_at_changes_on_edit 3/3 失败）。取 max 后无论快慢均不回退。
+    """
+    now = datetime.now(timezone.utc)
+    current = row.updated_at
+    if current is None:
+        return now
+    if current.tzinfo is None:  # timestamptz 读取正常为 aware，此处仅防御裸值
+        current = current.replace(tzinfo=timezone.utc)
+    return max(now, current)
+
+
 LEGACY_TABLE_ALIASES = {
     "HIS.PAT_VISIT": "MEDREC.PAT_VISIT",
     "HIS.PAT_MASTER_INDEX": "MEDREC.PAT_MASTER_INDEX",
@@ -486,7 +504,7 @@ def batch_review_relations(
         # 98号 S0：审核状态变化时刷新 layer 与 updated_at
         from ...services.relation_identity import derive_layer
         row.relation_layer = derive_layer(row.confidence, row.validation_status)
-        row.updated_at = datetime.now(timezone.utc)
+        row.updated_at = _monotonic_updated_at(row)
         db.add(GovernAuditLog(
             module="asset", entity_type="relation", entity_ref=str(row.rel_id or row.id),
             action=f"batch_{req.action}", before_data={"validation_status": before},
@@ -524,7 +542,7 @@ def update_relation(relation_id: int, req: RelationUpdate, request: Request, db:
     # 98号 S0：端点字段/业务键/分层随 from_table/to_table/字段/状态同步刷新；updated_at 可靠刷新
     from ...services.relation_identity import populate_endpoint_fields
     populate_endpoint_fields(db, r)
-    r.updated_at = datetime.now(timezone.utc)
+    r.updated_at = _monotonic_updated_at(r)
     audit = GovernAuditLog(
         module="asset", entity_type="relation", entity_ref=str(r.rel_id or r.id),
         action="update", before_data=before, after_data=changes,
@@ -563,7 +581,7 @@ def review_relation(
     # 98号 S0：审核状态变化时刷新 layer 与 updated_at
     from ...services.relation_identity import derive_layer
     r.relation_layer = derive_layer(r.confidence, r.validation_status)
-    r.updated_at = datetime.now(timezone.utc)
+    r.updated_at = _monotonic_updated_at(r)
     audit = GovernAuditLog(
         module="asset", entity_type="relation", entity_ref=str(r.rel_id or r.id),
         action=action,

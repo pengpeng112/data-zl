@@ -29,6 +29,7 @@ from ...models.value_domain import (
     AssetColumnValueDomainVersion,
 )
 from ...schemas.common import ApiResponse
+from ...services import governance_workbench_service as gws
 from ...services import value_domain_service as vds
 
 router = APIRouter(prefix="/api/v1/value-domains", tags=["value_domains"])
@@ -308,6 +309,47 @@ def export_value_domains(
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f"attachment; filename={filename}"},
     )
+
+
+@router.get("/column-groups",
+            summary="字段值域聚类（完整键分组+冲突/待审排序；先于 /{domain_id} 注册——PKG-DAY4-PRO）")
+def get_column_groups(
+    sort: str = Query("conflicted_first", description="conflicted_first|pending_first"),
+    keyword: str | None = Query(None, description="系统/源/表/列关键字"),
+    system_code: str | None = Query(None),
+    source_code: str | None = Query(None),
+    table_name: str | None = Query(None),
+    column_name: str | None = Query(None),
+    conflicted_only: bool = Query(False, description="仅返回含未裁决冲突的字段（PKG-FIX-1）"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    _user: str = Depends(require_permission("value_domain.read")),
+) -> ApiResponse[dict]:
+    """PKG-DAY4-PRO D4-S2：主表先聚合分页，再对本页键批量聚合证据，
+    避免证据 join 使 pending/confirmed 计数翻倍；sample 为每来源累计口径。
+    PKG-FIX-1：conflicted_only=true 在聚合层 HAVING 过滤，仅保留 conflicted>0 的字段。"""
+    data = gws.column_groups(
+        db, sort=sort, keyword=keyword, system_code=system_code,
+        source_code=source_code, table_name=table_name, column_name=column_name,
+        conflicted_only=conflicted_only, page=page, page_size=page_size)
+    return ApiResponse(data=data)
+
+
+@router.post("/batch-confirm",
+             summary="值域批量确认（1—200 去重；任一 conflicted 整批 409；全批单事务）",
+             dependencies=[Depends(require_permission("value_domain.confirm"))])
+def batch_confirm_value_domains(
+    request: Request,
+    body: dict,
+    db: Session = Depends(get_db),
+) -> ApiResponse[dict]:
+    """PKG-DAY4-PRO D4-S2：复用确认前冲突检查/版本快照/审计；
+    已 confirmed 幂等 no_change；deprecated 整批拒绝；锁行防并发冲突。"""
+    operator = get_current_user(request)
+    result = gws.batch_confirm_value_domains(
+        db, operator, body.get("ids") or [], str(body.get("reason") or ""))
+    return ApiResponse(data=result)
 
 
 @router.get("/{domain_id}", summary="值域详情（含全部证据）")

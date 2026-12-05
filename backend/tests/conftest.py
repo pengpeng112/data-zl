@@ -38,18 +38,27 @@ _PURE_LOGIC_SUBDIRS = (
     "reporting_pipeline_unit",
 )
 
+# 纯逻辑根级测试文件（PKG-DAY1 T2 起维护）：与子目录同规则——不连数据库、
+# 不要求 APP_TEST_DB_URL，autouse clean_test_database 对其 no-op。
+_PURE_LOGIC_FILES = (
+    "test_ai_navigator.py",
+)
+
 
 def _only_pure_logic_subdirs() -> bool:
-    """判断本次 pytest 命令行是否仅涉及纯逻辑子目录。"""
+    """判断本次 pytest 命令行是否仅涉及纯逻辑目标（子目录或根级白名单文件）。"""
     args = [a for a in sys.argv if not a.startswith("-")]
     targets = [a for a in args if a.endswith(".py") or not a.endswith((".ini", ".cfg", ".toml"))]
-    candidates = [a for a in targets if "tests/" in a or a.endswith("tests")]
+    candidates = [a for a in targets if "tests/" in a or "tests\\" in a or a.endswith("tests")]
     if not candidates:
         return False
-    return all(
-        any(f"{sd}/" in a or a.endswith(f"{sd}") or f"{sd}\\" in a for sd in _PURE_LOGIC_SUBDIRS)
-        for a in candidates
-    )
+
+    def _is_pure(arg: str) -> bool:
+        if any(f"{sd}/" in arg or arg.endswith(f"{sd}") or f"{sd}\\" in arg for sd in _PURE_LOGIC_SUBDIRS):
+            return True
+        return Path(arg).name in _PURE_LOGIC_FILES
+
+    return all(_is_pure(a) for a in candidates)
 
 
 TEST_DB_URL = os.environ.get("APP_TEST_DB_URL", "")
@@ -384,6 +393,11 @@ def clean_test_database():
     # Every test receives the same deterministic minimum catalog.  The former
     # clone-dependent suite became order-dependent because the previous test
     # truncated every asset table during teardown.
+    # 纯逻辑目标（子目录或根级白名单文件）不建库会话：SessionLocal 等名在此
+    # 模式下未导入，直接 no-op（与各子目录 no-op conftest 同语义）。
+    if _only_pure_logic_subdirs():
+        yield
+        return
     seed_minimal_assets()
     yield
     db = SessionLocal()

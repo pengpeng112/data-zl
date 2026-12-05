@@ -369,11 +369,19 @@ class TestJhemrAdapterConstants:
         assert "user_pwd_sm" in SENSITIVE_USER_FIELDS or "USER_PWD_SM" in {f.upper() for f in SENSITIVE_USER_FIELDS}
 
     def test_no_duplicate_forbidden_tables(self):
-        """回归：FORBIDDEN_WRITE_TABLES 只定义一次。"""
+        """回归：FORBIDDEN_WRITE_TABLES 只定义一次（215 Day5 拆分后跨门面+parts 统计）。"""
         import inspect
         import app.services.jhemr_identity_adapter as mod
+        import app.services.jhemr_identity_parts.constants as parts_constants
         source = inspect.getsource(mod)
-        assert source.count("FORBIDDEN_WRITE_TABLES = (") == 1
+        parts_source = inspect.getsource(parts_constants)
+        total_defs = (
+            source.count("FORBIDDEN_WRITE_TABLES = (")
+            + parts_source.count("FORBIDDEN_WRITE_TABLES = (")
+        )
+        assert total_defs == 1
+        # 门面重导出与 parts 定义同一对象（对象身份，非副本）
+        assert mod.FORBIDDEN_WRITE_TABLES is parts_constants.FORBIDDEN_WRITE_TABLES
         assert "user_pwd" in mod.FORBIDDEN_WRITE_TABLES
         assert "user_pwd_sm" in mod.FORBIDDEN_WRITE_TABLES
 
@@ -627,15 +635,20 @@ class TestJhemrPasswordGate:
 # ===========================================================================
 
 class TestMigrationStructure:
+    # PKG-FIX-3 S4：迁移文件定位改为 __file__ 锚定——此前相对路径依赖
+    # cwd=backend，从仓库根跑 pytest（python -m pytest backend/tests）时
+    # 3 例全挂；锚定后两种启动目录行为一致。
+    from pathlib import Path as _P
+    _BACKEND_ROOT = _P(__file__).resolve().parents[1]
+
     def test_migration_file_exists(self):
-        from pathlib import Path
-        migration = Path("alembic/versions/a3b4c5d6e7f8_identity_sync_tables.py")
+        migration = self._BACKEND_ROOT / "alembic/versions/a3b4c5d6e7f8_identity_sync_tables.py"
         assert migration.exists()
 
     def test_migration_revision_chain(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location(
-            "migration", "alembic/versions/a3b4c5d6e7f8_identity_sync_tables.py"
+            "migration", str(self._BACKEND_ROOT / "alembic/versions/a3b4c5d6e7f8_identity_sync_tables.py")
         )
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
@@ -647,7 +660,8 @@ class TestMigrationStructure:
     def test_group_class_migration_chain(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location(
-            "migration_gc", "alembic/versions/f8a9b0c1d2e3_add_identity_person_department_group_class.py"
+            "migration_gc",
+            str(self._BACKEND_ROOT / "alembic/versions/f8a9b0c1d2e3_add_identity_person_department_group_class.py")
         )
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)

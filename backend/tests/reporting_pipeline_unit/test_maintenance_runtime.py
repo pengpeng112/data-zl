@@ -1,9 +1,13 @@
 """Regress real assembly failures using injected in-memory ports only."""
+import sys
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from app.services.reporting_pipeline import contracts as c
 from app.services.reporting_pipeline.adapters.python_reader import ReadPage
@@ -19,6 +23,17 @@ from app.services.reporting_pipeline.production_runtime import (
 from app.services.reporting_pipeline.repositories import InMemoryControlRepository
 from app.services.reporting_pipeline.target_executor import FakeTargetConnection, SqlTargetApplyExecutor
 from test_a01_a05_k_fixes import _verified_spec, _SimBundle, _apply_request, _EXEC_CONFIG
+
+# PKG-FIX-3 S2：doctor 用例走 reporting_ctl 默认 --config（原指向仓内
+# output_r189 死路径，外迁后 doctor 因配置目录不存在抛 SystemExit 而非返回 2）。
+# 这里把 CLI 默认配置目录指到解析后的真实执行包；不在当前机器时仅跳过该语义，
+# 不影响本文件其余纯注入用例。
+from tests._r189_path_helper import package_dir, resolve_r189_root  # noqa: E402
+
+if resolve_r189_root() is not None:
+    import scripts.reporting_ctl as _reporting_ctl
+
+    _reporting_ctl.DEFAULT_CONFIG_DIR = str(package_dir())
 
 
 def assembly_for(tmp_path, rows):
@@ -173,6 +188,7 @@ def test_incomplete_or_conflicting_plan_cannot_claim_success(actions):
         executor.execute(_apply_request([{"K1": "k", "V1": "new"}]), ApplyPlan(actions, {}))
 
 
+@pytest.mark.skipif(resolve_r189_root() is None, reason="output_r189 外迁产物不在当前机器，doctor 默认配置不可用")
 def test_cli_doctor_does_not_claim_production_ready(capsys):
     from scripts.reporting_ctl import main
     assert main(["doctor"]) == 2

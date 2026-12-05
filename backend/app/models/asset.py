@@ -1,8 +1,20 @@
+from datetime import datetime, timezone
+
 from sqlalchemy import BigInteger, Column, Integer, Text, TIMESTAMP, Boolean
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.sql import func
 
 from ..core.db import Base
+
+
+def _utc_now() -> datetime:
+    """ORM 侧时间戳默认值：统一应用时钟（同 AssetDsGrant.valid_from 的 PKG-DAY1 T4 修复）。
+
+    仅 server_default=func.now()（DB 服务器时钟）时，ORM 插入行的时间戳快于/慢于
+    本机应用时钟，后续编辑若写应用时钟会出现 updated_at 回退。ORM 构造路径统一
+    走应用时钟；server_default 保留兜底（裸 SQL 插入仍可用）。
+    """
+    return datetime.now(timezone.utc)
 
 
 class AssetTable(Base):
@@ -38,8 +50,8 @@ class AssetTable(Base):
     row_presence_checked_at = Column(TIMESTAMP(timezone=True))
     row_presence_method = Column(Text)
     row_presence_error_code = Column(Text)
-    created_at = Column(TIMESTAMP(timezone=True), server_default=func.now())
-    updated_at = Column(TIMESTAMP(timezone=True), server_default=func.now())
+    created_at = Column(TIMESTAMP(timezone=True), default=_utc_now, server_default=func.now())
+    updated_at = Column(TIMESTAMP(timezone=True), default=_utc_now, server_default=func.now())
 
 
 class AssetColumn(Base):
@@ -103,9 +115,11 @@ class AssetRelation(Base):
     relation_layer = Column(Text)
     # 稳定业务幂等键（不依赖会漂移的 rel_id；导入查重用）
     relation_business_key = Column(Text)
-    # 时间戳：updated_at 由应用层（relations.py 审核编辑）手动刷新，非 server_default 单独兜底
-    created_at = Column(TIMESTAMP(timezone=True), server_default=func.now())
-    updated_at = Column(TIMESTAMP(timezone=True), server_default=func.now())
+    # 时间戳：updated_at 由应用层（relations.py 审核编辑）手动刷新，非 server_default 单独兜底。
+    # PKG-FIX-3 S1：client default=应用时钟（跨机器时钟偏差下与编辑时钟同源），
+    # server_default 保留兜底裸 SQL；relations.py 编辑侧走 _monotonic_updated_at 单调不退。
+    created_at = Column(TIMESTAMP(timezone=True), default=_utc_now, server_default=func.now())
+    updated_at = Column(TIMESTAMP(timezone=True), default=_utc_now, server_default=func.now())
 
 
 class AssetRelationReview(Base):

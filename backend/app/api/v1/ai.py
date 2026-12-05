@@ -928,14 +928,51 @@ class ToolExecuteRequest(BaseModel):
     params: dict | None = None
 
 
+class AskAssetRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=2000)
+    system_code: str = Field(..., pattern=r"^[A-Z0-9_]{2,64}$")
+    source_code: str | None = Field(None, pattern=r"^[A-Za-z0-9_\-]{1,64}$")
+    context_table: str | None = Field(None, max_length=128)
+    from_table: str | None = Field(None, max_length=128)
+    to_table: str | None = Field(None, max_length=128)
+
+
+class AiToolDispatchRequest(BaseModel):
+    tool_name: str = Field(..., max_length=64)
+    params: dict = Field(default_factory=dict)
+
+
 class SqlScanRequest(BaseModel):
     sql_text: str
+    # PKG-DAY2-PRO：可选方言/身份（向后兼容，缺省走旧 Oracle 行为）
+    dialect: str | None = Field(None, pattern="^(oracle|postgres|mysql|mssql)$")
+    system_code: str | None = Field(None, pattern=r"^[A-Z0-9_]{2,64}$")
+    source_code: str | None = Field(None, pattern=r"^[A-Za-z0-9_\-]{1,64}$")
+
+
+class RecommendTablesRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=2000)
+    system_code: str = Field(..., pattern=r"^[A-Z0-9_]{2,64}$")
+    source_code: str | None = Field(None, pattern=r"^[A-Za-z0-9_\-]{1,64}$")
+    limit: int = Field(8, ge=1, le=20)
+
+
+class PreviewContextRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=2000)
+    system_code: str = Field(..., pattern=r"^[A-Z0-9_]{2,64}$")
+    source_code: str | None = Field(None, pattern=r"^[A-Za-z0-9_\-]{1,64}$")
+    selected_tables: list[str] = Field(default_factory=list, max_length=20)
 
 
 class AiSqlGenerateRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=2000)
-    system_code: str = Field("DATA_CENTER", pattern="^DATA_CENTER$")
-    selected_tables: list[str] = Field(..., min_length=1, max_length=20)
+    # PKG-DAY2-PRO：system 放开到多系统（默认仍 DATA_CENTER）；选表可空=自动推荐
+    system_code: str = Field("DATA_CENTER", pattern=r"^[A-Z0-9_]{2,64}$")
+    source_code: str | None = Field(None, pattern=r"^[A-Za-z0-9_\-]{1,64}$")
+    selected_tables: list[str] = Field(default_factory=list, max_length=20)
+    # PKG-POLISH-2：可选全天候降级开关（默认 False 保持 Day2 503 契约不变）；
+    # True 时院内模型未配置/连接失败改走本地确定性规则引擎，响应如实标注 engine_mode
+    allow_rule_fallback: bool = False
 
 
 def _clean_generated_sql(text: str) -> str:
@@ -955,6 +992,173 @@ def _llm_was_truncated(reply) -> bool:
     return bool(choices and (choices[0] or {}).get("finish_reason") == "length")
 
 
+def _match_related_recipes(
+    db: Session,
+    *,
+    system_code: str,
+    question: str = "",
+    selected_tables: list[str] | None = None,
+    request: Request | None = None,
+    limit: int = 5,
+) -> dict:
+    """PKG-POLISH-2：按系统/问题关键词/选表匹配可复用标准资产。
+
+    - 关系配方 AssetRelationRecipe：ai_readable + active + is_active，且
+      source_system 匹配（或未登记系统）；
+    - 认证查询资产 AssetQueryDefinition：ai_readable + active + 同系统，带
+      现行 active 版本摘要；SQL 全文仅 ai.sql.full_read 权限可见，否则仅
+      标题/编码/哈希与跳转链接（strip_full_sql 权限边界，144 §4.6）。
+    全程只读平台元数据。
+    """
+    from ...models.query_asset import AssetQueryDefinition, AssetQueryVersion
+    from ...models.recipe import AssetRelationRecipe
+
+    q = (question or "").lower()
+    # 匹配短语：中文 3-gram（全包含判定对中文标题过弱）+ 英文标识符
+    phrases: list[str] = []
+    for run in re.findall(r"[\u4e00-\u9fff]{3,}", q):
+        phrases.extend(run[i:i + 3] for i in range(len(run) - 2))
+    phrases.extend(re.findall(r"[a-z_][a-z0-9_]{2,}", q))
+    phrases = phrases[:40]
+    # 选表键归一：全名（SCHEMA.TABLE）与短名（TABLE）都参与 primary_tables 重叠判定
+    sel_keys: set[str] = set()
+    for s in (selected_tables or []):
+        if s:
+            sel_keys.add(s.upper())
+            sel_keys.add(s.split(".")[-1].upper())
+
+    full_read = False
+    if request is not None:
+        try:
+            require_permission("ai.sql.full_read")(request, db)
+            full_read = True
+        except HTTPException:
+            full_read = False
+
+    def _text_hit(*texts: str | None) -> bool:
+        if not phrases:
+            return False
+        return any(t and any(p in t.lower() for p in phrases) for t in texts if t)
+
+    recipes_out: list[tuple[int, dict]] = []
+    for row in db.scalars(
+        select(AssetRelationRecipe).where(
+            AssetRelationRecipe.ai_readable.is_(True),
+            AssetRelationRecipe.status == "active",
+            AssetRelationRecipe.is_active.is_(True),
+        )
+    ).all():
+        if row.source_system and row.source_system != system_code:
+            continue
+        primary_keys: set[str] = set()
+        for x in (row.primary_tables or []):
+            x = str(x).upper()
+            primary_keys.add(x)
+            primary_keys.add(x.split(".")[-1])
+        score = 0
+        overlap = primary_keys & sel_keys if (primary_keys and sel_keys) else set()
+        if overlap:
+            score += 4
+        if _text_hit(row.recipe_name, row.description, row.domain, row.business_domain):
+            score += 3
+        if score <= 0:
+            continue
+        entry = {
+            "kind": "relation_recipe",
+            "id": row.recipe_id,
+            "version": row.version,
+            "title": row.recipe_name or row.recipe_id,
+            "description": (row.description or "")[:200] or None,
+            "domain": row.domain or row.business_domain,
+            "primary_tables": row.primary_tables or [],
+            "join_count": len(row.joins or []),
+            "matched_by": ("selected_tables" if overlap else "question"),
+            "link": "/asset/relation-recipes",
+        }
+        if full_read and row.generated_sql:
+            entry["generated_sql"] = row.generated_sql
+        recipes_out.append((score, entry))
+    recipes_out.sort(key=lambda pair: (-pair[0], str(pair[1].get("id"))))
+    recipes_out = [entry for _, entry in recipes_out[:limit]]
+
+    queries_out: list[tuple[int, dict]] = []
+    defs = db.scalars(
+        select(AssetQueryDefinition).where(
+            AssetQueryDefinition.ai_readable.is_(True),
+            AssetQueryDefinition.status == "active",
+            AssetQueryDefinition.system_code == system_code,
+        )
+    ).all()
+    if defs:
+        active_by_code: dict[str, AssetQueryVersion] = {}
+        for v in db.scalars(
+            select(AssetQueryVersion).where(
+                AssetQueryVersion.query_code.in_([d.query_code for d in defs]),
+                AssetQueryVersion.is_active.is_(True),
+            )
+        ).all():
+            active_by_code[v.query_code] = v
+        for d in defs:
+            v = active_by_code.get(d.query_code)
+            if v is None:
+                continue
+            score = 0
+            if _text_hit(d.title, d.purpose, d.query_code):
+                score += 3
+            if score <= 0:
+                continue
+            entry = {
+                "kind": "query_asset",
+                "query_code": d.query_code,
+                "title": d.title or d.query_code,
+                "purpose": (d.purpose or "")[:200] or None,
+                "version": v.version,
+                "dialect": v.dialect,
+                "certification_status": v.certification_status,
+                "sql_sha256": v.sql_sha256,
+                "sql_available": "full_read_permission_required",
+                "link": "/asset/queries",
+            }
+            if full_read:
+                entry["sql_text"] = v.sql_text
+                entry["sql_available"] = "granted"
+            queries_out.append((score, entry))
+    queries_out.sort(key=lambda pair: (-pair[0], str(pair[1].get("query_code"))))
+    queries_out = [entry for _, entry in queries_out[:limit]]
+    return {
+        "relation_recipes": recipes_out,
+        "query_assets": queries_out,
+        "sql_full_read": full_read,
+        "note": "命中即优先复用标准口径：认证查询资产与关系配方先于手写 SQL",
+    }
+
+
+@router.get(
+    "/ai-sql/related-recipes",
+    summary="PKG-POLISH-2：按系统/问题/选表匹配可复用标准资产（关系配方+认证查询摘要）",
+    dependencies=[Depends(require_permission("ai.context.read"))],
+)
+def ai_sql_related_recipes(
+    request: Request,
+    system_code: str = Query(..., pattern=r"^[A-Z0-9_]{2,64}$"),
+    question: str = Query("", max_length=2000),
+    tables: list[str] = Query(default_factory=list, max_length=20),
+    db: Session = Depends(get_db),
+) -> ApiResponse[dict]:
+    matched = _match_related_recipes(db, system_code=system_code, question=question,
+                                     selected_tables=list(tables), request=request)
+    db.add(GovernAuditLog(
+        module="ai", entity_type="ai_sql_related_recipes", entity_ref=system_code,
+        action="match",
+        after_data={"question_len": len(question or ""), "tables": len(tables),
+                    "recipes": len(matched["relation_recipes"]),
+                    "queries": len(matched["query_assets"])},
+        operator=getattr(request.state, "user_identifier", None) or get_current_user(request),
+    ))
+    db.commit()
+    return ApiResponse(data=matched)
+
+
 @router.post(
     "/ai-sql/generate",
     summary="依据正式关系与值域生成 Oracle 只读 SQL（永不执行）",
@@ -962,16 +1166,42 @@ def _llm_was_truncated(reply) -> bool:
 )
 def generate_ai_sql(req: AiSqlGenerateRequest, request: Request, db: Session = Depends(get_db)) -> ApiResponse[dict]:
     from ...core.config import settings
-    from ...services.ai_context_builder import build_ai_sql_context
+    from ...services.ai_sql_enhancer import (
+        build_ai_sql_context_pro,
+        recommend_tables,
+        resolve_system_dialect,
+    )
     from ...services.hospital_llm_client import HospitalLlmClient, HospitalLlmError
 
     question = sanitize_text(req.question, limit=1000).strip()
     question = re.sub(r"<[^>]{0,200}>", "", question).strip()
     if len(question) < 2:
         raise HTTPException(422, "需求描述清洗后为空")
+    try:
+        sysinfo = resolve_system_dialect(db, req.system_code)
+    except LookupError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, f"系统数据源方言不受支持：{exc}") from exc
+    if sysinfo["dialect_origin"] == "ambiguous" and not req.source_code:
+        raise HTTPException(422, {
+            "message": "同系统多源方言不一致，请指定 source_code",
+            "sources": sysinfo["sources"],
+        })
+    if req.source_code and sysinfo["dialect_origin"] == "ambiguous":
+        src = next((s for s in sysinfo["sources"] if s["source_code"] == req.source_code), None)
+        if src is None:
+            raise HTTPException(422, f"source_code 不属于该系统: {req.source_code}")
+        if not src["supported"]:
+            raise HTTPException(422, f"数据源方言不受支持: {src['db_type_raw']}")
+    dialect = sysinfo["dialect"]
+    dialect_origin = sysinfo["dialect_origin"]
+
     prompt_prefix = (
-        "你是 Oracle 11g 只读 SQL 编写助手。只能输出一条 SELECT 或只读 CTE，禁止 DDL/DML，"
-        "明细必须用 ROWNUM <= N 限量；只可使用上下文给出的表、字段与正式 JOIN 三要素。"
+        f"你是 {dialect} 只读 SQL 编写助手。只能输出一条 SELECT 或只读 CTE，禁止 DDL/DML，"
+        + ("明细必须用 ROWNUM <= N 限量；" if dialect == "oracle"
+           else "明细必须用外层限量（TOP/OFFSET-FETCH 或 LIMIT）；")
+        + "只可使用上下文给出的表、字段与正式 JOIN 三要素。"
         "不确定的值域不得猜测。不要解释，不要 Markdown 围栏，不得执行 SQL。\n"
         f"用户需求（已脱敏）：{question}\n上下文："
     )
@@ -980,20 +1210,50 @@ def generate_ai_sql(req: AiSqlGenerateRequest, request: Request, db: Session = D
     context_budget = settings.hospital_llm_max_payload_bytes - len(prompt_prefix.encode("utf-8")) - 256
     if context_budget < 1024:
         raise HTTPException(503, "院内模型上下文预算配置过小")
+
+    auto_selected: list[str] = []
+    selected = list(req.selected_tables)
+    if not selected:
+        rec = recommend_tables(db, question=question, system_code=req.system_code,
+                               source_code=req.source_code, limit=5)
+        selected = [r["full_name"] for r in rec["recommended_tables"]]
+        auto_selected = selected
+        if not selected:
+            raise HTTPException(422, "智能选表未命中任何表，请手动选择或补充问题关键词")
+    if len(selected) > 20:
+        raise HTTPException(422, "选表超过 20 上限")
+    from ...services.ai_sql_enhancer import build_scoped_metadata_index, resolve_selected_tables
+
+    scoped = build_scoped_metadata_index(db, req.system_code, source_code=req.source_code)
+    selected_pairs, table_candidates = resolve_selected_tables(scoped, selected)
+    if table_candidates:
+        raise HTTPException(422, {
+            "message": "选表无法唯一解析（歧义/不存在），请指定 schema 或切换源",
+            "candidates": table_candidates,
+        })
     try:
-        context = build_ai_sql_context(
+        context = build_ai_sql_context_pro(
             db,
             system_code=req.system_code,
-            selected_tables=req.selected_tables,
+            dialect=dialect,
+            selected_tables=selected_pairs,
+            source_code=req.source_code,
+            question=question,
             max_payload_bytes=context_budget,
         )
     except ValueError as exc:
-        raise HTTPException(422, "所选表上下文过大，请减少选表后重试") from exc
+        raise HTTPException(422, f"所选表上下文无法满足预算：{exc}") from exc
     context_json = json.dumps(context, ensure_ascii=False, separators=(",", ":"))
     prompt = prompt_prefix + context_json
     client = HospitalLlmClient()
     sql = ""
     reply = None
+    # PKG-POLISH-2：engine_mode 如实标注——hospital_llm / deterministic_rule_fallback，
+    # 降级不伪装成大模型输出；审计同步落 engine_mode。
+    engine_mode = "hospital_llm"
+    degrade_note: str | None = None
+    rule_meta: dict | None = None
+    risk_items: list[dict] = []
     try:
         for attempt in range(2):
             reply = client.complete(prompt + ("\n上次输出被截断或格式无效，请重新完整输出一条 SQL。" if attempt else ""), max_tokens=1800)
@@ -1001,27 +1261,87 @@ def generate_ai_sql(req: AiSqlGenerateRequest, request: Request, db: Session = D
             if sql and not _llm_was_truncated(reply):
                 break
     except HospitalLlmError as exc:
-        raise HTTPException(503, f"院内模型暂不可用：{exc.error_class}") from exc
-    if not sql or (reply is not None and _llm_was_truncated(reply)):
-        raise HTTPException(502, "模型未返回完整 SQL")
-    risk = _scan_sql_risk(sql)
+        if not req.allow_rule_fallback:
+            raise HTTPException(503, f"院内模型暂不可用：{exc.error_class}") from exc
+        # 全天候降级：本地元数据规则引擎按正式 JOIN 与方言规范生成可编辑只读模板
+        from ...services.ai_sql_enhancer import build_deterministic_readonly_sql
+
+        try:
+            rule = build_deterministic_readonly_sql(question, dialect, context)
+        except ValueError as exc2:
+            raise HTTPException(503, f"院内模型暂不可用且本地规则引擎无法生成模板：{exc2}") from exc2
+        sql = rule["sql"]
+        engine_mode = "deterministic_rule_fallback"
+        degrade_note = "院内大模型当前未连接，已由本地元数据规则引擎按正式 JOIN 与方言规范生成可编辑只读 SQL 模板"
+        rule_meta = {
+            "join_tables": rule["join_tables"],
+            "projection_count": rule["projection_count"],
+            "domain_hints": rule["domain_hints"],
+            "big_table_bounds": rule["big_table_bounds"],
+        }
+        # 降级模板同样过 scan_sql_risk_pro 只读门禁；不合规即拒绝返回（fail-closed）
+        from ...services.ai_sql_enhancer import scan_sql_risk_pro
+
+        pro = scan_sql_risk_pro(sql, dialect=dialect,
+                                system_code=req.system_code, source_code=req.source_code)
+        if pro["blocked"]:
+            raise HTTPException(503, "院内模型暂不可用，本地规则模板未过只读风险门禁（已拒绝返回）")
+        risk = pro["risk_flags"]
+        risk_items = pro["risk_items"]
+    if engine_mode == "hospital_llm":
+        if not sql or (reply is not None and _llm_was_truncated(reply)):
+            raise HTTPException(502, "模型未返回完整 SQL")
+        risk = _scan_sql_risk(sql)
     user = get_current_user(request)
     question_hash = hashlib.sha256(question.encode("utf-8")).hexdigest()
     session_key = f"ai-sql:{user}"
+    related = _match_related_recipes(db, system_code=req.system_code, question=question,
+                                     selected_tables=selected, request=request)
     db.add(AiToolCall(
         session_key=session_key,
         tool_name="ai_sql_generate",
         request={
             "question_summary": question[:120], "question_sha256": question_hash,
-            "system_code": req.system_code, "selected_tables": req.selected_tables,
+            "system_code": req.system_code, "source_code": req.source_code,
+            "dialect": dialect, "selected_tables": selected,
+            "auto_selected": bool(auto_selected),
+            "engine_mode": engine_mode,
             "context_digest": {"tables": len(context["tables"]), "relations": len(context["relations"]), "value_domains": len(context["value_domains"]), "payload_bytes": context["payload_bytes"]},
         },
-        response_summary=f"generated={len(sql)} chars; blocked={bool(risk.get('blocked'))}",
+        response_summary=(
+            f"engine_mode={'rule_fallback' if engine_mode == 'deterministic_rule_fallback' else 'hospital_llm'}; "
+            f"generated={len(sql)} chars; blocked={bool(risk.get('blocked'))}"),
     ))
     db.commit()
     return ApiResponse(data={
-        "sql": sql, "risk": risk, "dialect": "oracle", "executed": False,
+        "sql": sql, "risk": risk, "risk_items": risk_items,
+        "engine_mode": engine_mode,
+        "degrade_note": degrade_note,
+        "rule_engine": rule_meta,
+        "dialect": dialect, "dialect_origin": dialect_origin,
+        "executed": False,
+        "auto_selected_tables": auto_selected,
+        "selected_tables": selected,
+        "related_recipes": related,
         "context_digest": {"tables": len(context["tables"]), "relations": len(context["relations"]), "value_domains": len(context["value_domains"]), "payload_bytes": context["payload_bytes"], "truncated": context["truncated"]},
+        "context_details": {
+            "tables_detail": [
+                {"schema_name": t["schema_name"], "table_name": t["table_name"],
+                 "table_name_cn": t.get("table_name_cn") or "", "pk": t.get("pk") or "",
+                 "column_count": len(t["columns"]),
+                 "column_labels": t.get("column_labels") or {}}
+                for t in context["tables"]
+            ],
+            "relations_detail": [
+                {"id": r["id"], "from_table": r["from_table"], "to_table": r["to_table"],
+                 "from_columns": r["from_columns"], "to_columns": r["to_columns"],
+                 "join_condition": r["join_condition"], "cardinality": r["cardinality"]}
+                for r in context["relations"]
+            ],
+            "value_domains_detail": context["value_domains"],
+            "auto_selected": bool(auto_selected),
+            "selected_tables": selected,
+        },
     })
 
 
@@ -1038,6 +1358,13 @@ def ai_sql_history(request: Request, page: int = Query(1, ge=1), page_size: int 
 _INLINE_TOOL_DISPATCH = {
     "sql_risk_scan",
     "list_tools",
+}
+
+# PKG-DAY3-PRO：只读分发白名单（走 ai_tool_dispatcher，含权限/审计）
+_DAY3_READONLY_DISPATCH = {
+    "search_tables", "get_table_schema", "get_relations", "get_path",
+    "search_columns", "get_graph", "get_graph_neighbors", "get_system_context",
+    "list_value_domains", "search_value_domains", "search_recipes",
 }
 
 
@@ -1059,6 +1386,39 @@ def tool_execute(req: ToolExecuteRequest, request: Request, db: Session = Depend
     result: dict
     executed = False
     status = "unsupported"
+    data_access = None
+
+    # PKG-DAY3-PRO：只读白名单优先走统一分发器（含权限/审计/not_supported 结构化拒绝）
+    from ...services.ai_tool_dispatcher import ToolDispatchContext, dispatch_tool
+    from ...core.security import effective_permission_scope
+
+    if req.tool_name in _DAY3_READONLY_DISPATCH:
+        try:
+            perms = set(effective_permission_scope(request, db) or [])
+            ctx = ToolDispatchContext(db, perms)
+            dispatched = dispatch_tool(ctx, req.tool_name, params)
+            result = dispatched["result"]
+            executed = True
+            status = "success"
+            data_access = dispatched["data_access"]
+            db.add(GovernAuditLog(
+                module="ai", entity_type="tool_execute", entity_ref=req.tool_name,
+                action="dispatch_readonly",
+                after_data={"params": params, "data_access": data_access},
+                operator=getattr(request.state, "user_identifier", None) or "ai-system",
+            ))
+            db.commit()
+            return ApiResponse(data={
+                "tool_name": req.tool_name,
+                "executed": executed,
+                "status": status,
+                "data_access": data_access,
+                "result": result,
+            })
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except LookupError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     if req.tool_name == "sql_risk_scan":
         sql_text = str(params.get("sql_text") or "")
@@ -1110,14 +1470,310 @@ def tool_execute(req: ToolExecuteRequest, request: Request, db: Session = Depend
     })
 
 
-@router.post("/sql-risk-scan", summary="SQL 风险扫描（P10 增强，独立接口）")
-def sql_risk_scan(req: SqlScanRequest) -> ApiResponse[dict]:
-    flags = _scan_sql_risk(req.sql_text)
+@router.post("/sql-risk-scan", summary="SQL 风险扫描（P10 增强，独立接口；DAY2 增可选方言/身份）")
+def sql_risk_scan(req: SqlScanRequest, db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    from ...services.ai_sql_enhancer import scan_sql_risk_pro
+
+    dialect = req.dialect
+    if dialect is None and req.system_code:
+        from ...services.ai_sql_enhancer import resolve_dialect_or_default
+        dialect = resolve_dialect_or_default(db, req.system_code, req.source_code)
+    if dialect:
+        pro = scan_sql_risk_pro(req.sql_text, dialect=dialect,
+                                system_code=req.system_code, source_code=req.source_code)
+        flags, risk_items = pro["risk_flags"], pro["risk_items"]
+    else:
+        flags, risk_items = _scan_sql_risk(req.sql_text), []
     return ApiResponse(data={
         "sql_length": len(req.sql_text),
+        "dialect": dialect or "oracle",
         "risk_flags": flags,
+        "risk_items": risk_items,
         "safe_for_review": not flags.get("blocked", False),
     })
+
+
+# ===== PKG-DAY2-PRO：推荐表与上下文预览（只读元数据，不调模型不执行 SQL） =====
+
+
+@router.post(
+    "/ai-sql/recommend-tables",
+    summary="按问题推荐表（中文业务词/英文标识符匹配，score 可追溯）",
+    dependencies=[Depends(require_permission("ai.context.read"))],
+)
+def recommend_tables_endpoint(req: RecommendTablesRequest, request: Request, db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    from ...services.ai_sql_enhancer import recommend_tables, resolve_system_dialect
+
+    question = sanitize_text(req.question, limit=1000).strip()
+    question = re.sub(r"<[^>]{0,200}>", "", question).strip()
+    if len(question) < 2:
+        raise HTTPException(422, "需求描述清洗后为空")
+    try:
+        sysinfo = resolve_system_dialect(db, req.system_code)
+    except LookupError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, f"系统数据源方言不受支持：{exc}") from exc
+    if sysinfo["dialect_origin"] == "ambiguous" and not req.source_code:
+        raise HTTPException(422, {
+            "message": "同系统多源方言不一致，请指定 source_code",
+            "sources": sysinfo["sources"],
+        })
+    result = recommend_tables(db, question=question, system_code=req.system_code,
+                              source_code=req.source_code, limit=req.limit)
+    result["dialect_origin"] = sysinfo["dialect_origin"]
+    user = get_current_user(request)
+    db.add(GovernAuditLog(
+        module="ai", entity_type="ai_sql_recommend", entity_ref=req.system_code,
+        action="recommend",
+        after_data={"question_summary": question[:80], "limit": req.limit,
+                    "recommended": len(result.get("recommended_tables", []))},
+        operator=getattr(request.state, "user_identifier", None) or user,
+    ))
+    db.commit()
+    return ApiResponse(data=result)
+
+
+@router.post(
+    "/ai-sql/preview-context",
+    summary="上下文预览（不调用模型：选表解析/自动选表/预算/骨架）",
+    dependencies=[Depends(require_permission("ai.context.read"))],
+)
+def preview_context_endpoint(req: PreviewContextRequest, request: Request, db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    from ...core.config import settings
+    from ...services.ai_sql_enhancer import (
+        build_ai_sql_context_pro,
+        build_sql_skeleton,
+        recommend_tables,
+        resolve_system_dialect,
+    )
+
+    question = sanitize_text(req.question, limit=1000).strip()
+    question = re.sub(r"<[^>]{0,200}>", "", question).strip()
+    if len(question) < 2:
+        raise HTTPException(422, "需求描述清洗后为空")
+    try:
+        sysinfo = resolve_system_dialect(db, req.system_code)
+    except LookupError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, f"系统数据源方言不受支持：{exc}") from exc
+    if sysinfo["dialect_origin"] == "ambiguous" and not req.source_code:
+        raise HTTPException(422, {
+            "message": "同系统多源方言不一致，请指定 source_code",
+            "sources": sysinfo["sources"],
+        })
+    dialect = sysinfo["dialect"]
+    prompt_prefix = f"你是 {dialect} 只读 SQL 编写助手。上下文："
+    context_budget = settings.hospital_llm_max_payload_bytes - len(prompt_prefix.encode("utf-8")) - 256
+
+    auto_selected: list[str] = []
+    selected = list(req.selected_tables)
+    if not selected:
+        rec = recommend_tables(db, question=question, system_code=req.system_code,
+                               source_code=req.source_code, limit=5)
+        selected = [r["full_name"] for r in rec["recommended_tables"]]
+        auto_selected = selected
+    from ...services.ai_sql_enhancer import build_scoped_metadata_index, resolve_selected_tables
+
+    selected_pairs, table_candidates = [], []
+    if selected:
+        scoped = build_scoped_metadata_index(db, req.system_code, source_code=req.source_code)
+        selected_pairs, table_candidates = resolve_selected_tables(scoped, selected)
+        if table_candidates:
+            raise HTTPException(422, {
+                "message": "选表无法唯一解析（歧义/不存在），请指定 schema 或切换源",
+                "candidates": table_candidates,
+            })
+    try:
+        context = build_ai_sql_context_pro(
+            db, system_code=req.system_code, dialect=dialect,
+            selected_tables=selected_pairs, source_code=req.source_code,
+            question=question, max_payload_bytes=max(1024, context_budget),
+        ) if selected_pairs else {"tables": [], "relations": [], "value_domains": [],
+                                  "dialect": dialect, "payload_bytes": 0, "truncated": False,
+                                  "dropped_counts": {}}
+    except ValueError as exc:
+        raise HTTPException(422, f"上下文无法满足预算：{exc}") from exc
+    skeleton = build_sql_skeleton(context, question) if context.get("tables") else {
+        "sql_skeleton": None,
+        "missing_requirements": ["无可用地表：请手动选择表或补充问题关键词"],
+    }
+    user = get_current_user(request)
+    db.add(GovernAuditLog(
+        module="ai", entity_type="ai_sql_preview", entity_ref=req.system_code,
+        action="preview",
+        after_data={"question_summary": question[:80],
+                    "auto_selected": bool(auto_selected), "tables": len(context.get("tables", []))},
+        operator=getattr(request.state, "user_identifier", None) or user,
+    ))
+    db.commit()
+    return ApiResponse(data={
+        "engine_mode": "context_preview",
+        "executed": False,
+        "dialect": dialect,
+        "dialect_origin": sysinfo["dialect_origin"],
+        "auto_selected_tables": auto_selected,
+        "selected_tables": selected,
+        "context_digest": {
+            "tables": len(context.get("tables", [])),
+            "relations": len(context.get("relations", [])),
+            "value_domains": len(context.get("value_domains", [])),
+            "payload_bytes": context.get("payload_bytes", 0),
+            "truncated": context.get("truncated", False),
+        },
+        "context_details": {
+            "tables_detail": context.get("tables", []),
+            "relations_detail": context.get("relations", []),
+            "value_domains_detail": context.get("value_domains", []),
+            "auto_selected": bool(auto_selected),
+        },
+        "sql_skeleton": skeleton.get("sql_skeleton"),
+        "missing_requirements": skeleton.get("missing_requirements", []),
+    })
+
+
+# ===== PKG-DAY3-PRO：资产问答助手（本地确定性引擎 + 可选模型润色） =====
+
+
+@router.get(
+    "/system-dialect",
+    summary="PKG-FIX-2：按系统（可选数据源）解析 SQL 方言（只读元数据，供 AI SQL 页顶栏即时显示）",
+    dependencies=[Depends(require_permission("ai.context.read"))],
+)
+def system_dialect_endpoint(
+    system_code: str = Query(..., description="系统编码"),
+    source_code: str | None = Query(None, description="可选数据源编码（多源方言不一致时用于归一）"),
+    db: Session = Depends(get_db),
+) -> ApiResponse[dict]:
+    from ...services.ai_sql_enhancer import resolve_system_dialect
+
+    try:
+        info = resolve_system_dialect(db, system_code)
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, f"数据源方言不受支持（fail-closed）: {exc}") from exc
+    if info.get("dialect") is None and source_code:
+        # 多源不一致：按指定源归一。resolve_dialect_or_default 忽略 source_code，
+        # 故此处直接在已解析的 sources 清单内定位该源（不悄悄回 Oracle 默认）。
+        src = next((x for x in (info.get("sources") or [])
+                    if x.get("source_code") == source_code), None)
+        if src is None:
+            raise HTTPException(422, f"source_code 不属于该系统或不存在: {source_code}")
+        if not src.get("supported"):
+            raise HTTPException(422, f"数据源方言不受支持（fail-closed）: {source_code}")
+        info["dialect"] = src["db_type"]
+        info["dialect_origin"] = f"data_source:{source_code}"
+        info["resolved_source_code"] = source_code
+    return ApiResponse(data={
+        "system_code": system_code,
+        "source_code": source_code,
+        "dialect": info.get("dialect"),
+        "dialect_origin": info.get("dialect_origin"),
+        "sources": info.get("sources") or [],
+        "hint": info.get("hint"),
+    })
+
+
+@router.post(
+    "/ask-asset",
+    summary="资产问答（查表/寻径/问口径；本地引擎确定性回答，模型仅可选润色，不执行 SQL）",
+    dependencies=[Depends(require_permission("ai.context.read"))],
+)
+def ask_asset_endpoint(req: AskAssetRequest, request: Request, db: Session = Depends(get_db)) -> ApiResponse[dict]:
+
+    from ...services.ai_asset_copilot import build_local_answer, retrieve_evidence
+    from ...services.ai_sql_enhancer import resolve_system_dialect
+
+    question = sanitize_text(req.question, limit=1000).strip()
+    question = re.sub(r"<[^>]{0,200}>", "", question).strip()
+    if len(question) < 2:
+        raise HTTPException(422, "问题清洗后为空")
+    try:
+        resolve_system_dialect(db, req.system_code)
+    except LookupError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, f"系统数据源方言不受支持：{exc}") from exc
+    try:
+        evidence = retrieve_evidence(
+            db, question=question, system_code=req.system_code,
+            source_code=req.source_code,
+            from_table=req.from_table, to_table=req.to_table,
+            context_table=req.context_table)
+        local = build_local_answer(evidence, question, context_table=req.context_table)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    # 可选润色（任何失败回退本地；不吞参数/认证错误——它们在更早处已抛）
+    polished = None
+    try:
+        from ...services.ai_asset_copilot import _model_polish
+        polished = _model_polish(evidence, local, question)
+    except Exception:
+        polished = None
+    engine_mode = polished["engine_mode"] if polished else "local_knowledge_engine"
+    answer = polished["polished_markdown"] if polished else local["answer_markdown"]
+    degrade_note = None if polished else (
+        "模型未配置或不可用，已使用本地知识引擎回答（证据与结构不受影响）")
+    user = get_current_user(request)
+    db.add(GovernAuditLog(
+        module="ai", entity_type="ai_asset_ask", entity_ref=req.system_code,
+        action="ask",
+        after_data={"question_summary": question[:80],
+                    "matched_tables": len(local["matched_tables"]),
+                    "engine_mode": engine_mode},
+        operator=getattr(request.state, "user_identifier", None) or user,
+    ))
+    db.commit()
+    return ApiResponse(data={
+        "engine_mode": engine_mode,
+        "degrade_note": degrade_note,
+        "executed": False,
+        "data_access": "metadata_only",
+        "dialect": evidence.get("dialect"),
+        "answer_markdown": answer,
+        **{k: local[k] for k in (
+            "matched_tables", "join_paths", "matched_columns", "value_domains",
+            "recipes", "join_sql_snippet", "suggested_questions", "pitfalls")},
+        "context_table": evidence.get("context_table"),
+        "context_neighbors": evidence.get("context_neighbors") or [],
+    })
+
+
+@router.post(
+    "/tools/dispatch",
+    summary="AI 只读工具统一分发（白名单 11 工具；执行/写入类结构化拒绝；data_access=metadata_only）",
+    dependencies=[Depends(require_permission("ai.context.read"))],
+)
+def tools_dispatch_endpoint(req: AiToolDispatchRequest, request: Request, db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    from ...core.security import effective_permission_scope
+    from ...services.ai_tool_dispatcher import EXECUTION_TOOLS, ToolDispatchContext, dispatch_tool
+
+    if req.tool_name in EXECUTION_TOOLS:
+        return ApiResponse(code=400, message="not_supported", data={
+            "tool_name": req.tool_name, "executed": False, "status": "not_supported",
+            "rejection_reason": EXECUTION_TOOLS[req.tool_name]})
+    perms = set(effective_permission_scope(request, db) or [])
+    ctx = ToolDispatchContext(db, perms)
+    try:
+        dispatched = dispatch_tool(ctx, req.tool_name, req.params)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    user = get_current_user(request)
+    db.add(GovernAuditLog(
+        module="ai", entity_type="tool_dispatch", entity_ref=req.tool_name,
+        action="dispatch_readonly",
+        after_data={"params": {k: str(v)[:80] for k, v in (req.params or {}).items()},
+                    "data_access": dispatched["data_access"]},
+        operator=getattr(request.state, "user_identifier", None) or user,
+    ))
+    db.commit()
+    return ApiResponse(data=dispatched)
 
 
 # ===== 144 S6: unified AI context (ai-data-context/v1) =====

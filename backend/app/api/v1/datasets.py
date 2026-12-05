@@ -14,9 +14,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ...core.db import get_db
@@ -30,6 +30,7 @@ from ...schemas.common import ApiResponse
 from ...services import dataset_pipeline as pipe
 from ...services import dataset_products as prod
 from ...services import dataset_security as sec
+from ...services import governance_workbench_service as gws
 
 router = APIRouter(prefix="/api/v1/datasets", tags=["datasets"])
 
@@ -423,11 +424,8 @@ def set_classification(request: Request, body: ClassificationBody,
 
 
 def _proposal_hash(ref: str, version: int, labels: dict) -> str:
-    import hashlib
-    import json
-    payload = json.dumps({"ref": ref, "version": version, "labels": labels},
-                         sort_keys=True, ensure_ascii=False)
-    return hashlib.sha256(payload.encode()).hexdigest()
+    # PKG-DAY4-PRO：与批提案/批审共用同一实现（governance_workbench_service）
+    return gws.classification_proposal_hash(ref, version, labels)
 
 
 def _parse_iso(value: str | None) -> datetime | None:
@@ -439,27 +437,85 @@ def _parse_iso(value: str | None) -> datetime | None:
         raise HTTPException(status_code=422, detail=f"非法时间: {value!r}")
 
 
-@router.get("/classifications", summary="分类清单（active/pending/候选区分）",
+@router.get("/classifications", summary="分类清单（active/pending/候选区分；SQL 过滤+稳定分页）",
             dependencies=[Depends(require_permission("ds.read"))])
 def list_classifications(request: Request, db: Session = Depends(get_db),
                          object_type: str | None = None,
-                         include_pending: bool = True) -> ApiResponse[list[dict]]:
+                         include_pending: bool = True,
+                         paged: bool = False,
+                         limit: int = Query(200, ge=1, le=500),
+                         offset: int = Query(0, ge=0),
+                         status: str | None = None,
+                         label_source: str | None = None,
+                         protection_level: str | None = None,
+                         match_mode: str | None = None,
+                         keyword: str | None = None) -> ApiResponse:
+    """PKG-DAY4-PRO：全部筛选在数据库 WHERE 执行，稳定 order_by(id desc) 后
+    offset/limit；total 复用相同 WHERE 不含 limit。
+
+    兼容模式（默认 paged=false）：data 为 list（默认 limit 200，上限 500），
+    含 210 时期 object_type/include_pending 原语义。
+    分页模式（paged=true）：data 为 {items,total,limit,offset} 信封。
+    """
     _principal(request)
-    q = select(AssetDsClassification).order_by(AssetDsClassification.id.desc()).limit(200)
-    rows = db.scalars(q).all()
-    out = [{
-        "id": r.id, "object_type": r.object_type, "object_ref": r.object_ref,
-        "version": r.version, "status": r.status, "label_source": r.label_source,
-        "protection_level": r.protection_level, "labels": r.labels,
-        "classified_by": r.classified_by,
-        "evidence": r.evidence,
-        "retention_until": r.retention_until.isoformat() if r.retention_until else None,
-        "created_at": r.created_at.isoformat() if r.created_at else None,
-    } for r in rows
-        if (object_type is None or r.object_type == object_type)
-        and (include_pending or r.status == "active")]
+    mm = gws.classification_match_mode_expr().label("mm")
+    stmt = gws.apply_classification_filters(
+        select(AssetDsClassification, mm),
+        object_type=object_type, include_pending=include_pending,
+        status=status, label_source=label_source,
+        protection_level=protection_level, match_mode=match_mode, keyword=keyword,
+    ).order_by(AssetDsClassification.id.desc())
+    if paged:
+        # PKG-FIX-3 S3：total 用同 WHERE 的裸 count（不裹全实体列+ORDER BY 的
+        # subquery），27 万行下少一次宽投影与排序；WHERE 语义与列表完全一致。
+        count_stmt = gws.apply_classification_filters(
+            select(func.count()).select_from(AssetDsClassification),
+            object_type=object_type, include_pending=include_pending,
+            status=status, label_source=label_source,
+            protection_level=protection_level, match_mode=match_mode, keyword=keyword,
+        )
+        total = db.scalar(count_stmt) or 0
+        rows = db.execute(stmt.offset(offset).limit(limit)).all()
+        items = [gws.classification_item_payload(r, m) for r, m in rows]
+        db.commit()
+        return ApiResponse(data={"items": items, "total": int(total),
+                                 "limit": limit, "offset": offset})
+    rows = db.execute(stmt.limit(limit)).all()
+    items = [gws.classification_item_payload(r, m) for r, m in rows]
     db.commit()
-    return ApiResponse(data=out)
+    return ApiResponse(data=items)
+
+
+@router.get("/classifications/summary",
+            summary="分类汇总（当前有效对象/confirmed/pending/规则命中三桶）",
+            dependencies=[Depends(require_permission("ds.read"))])
+def classifications_summary(request: Request,
+                            db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    _principal(request)
+    data = gws.classification_summary(db)
+    db.commit()
+    return ApiResponse(data=data)
+
+
+@router.post("/classifications/batch-propose",
+             summary="候选批量转正提案（1—100；一律独立审批，不原地转正）",
+             dependencies=[Depends(require_permission("ds.classification.manage"))])
+def classifications_batch_propose(request: Request, body: dict,
+                                  db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    principal = _principal(request)
+    result = gws.batch_propose_classifications(db, principal, body.get("items") or [])
+    return ApiResponse(data=result)
+
+
+@router.post("/classifications/batch-review",
+             summary="分类批量审批（全批预检+单事务；混自审403/冲突整批409）",
+             dependencies=[Depends(require_permission("ds.classification.review"))])
+def classifications_batch_review(request: Request, body: dict,
+                                 db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    principal = _principal(request)
+    result = gws.batch_review_classifications(
+        db, principal, body.get("items") or [], note=body.get("note"))
+    return ApiResponse(data=result)
 
 
 @router.post("/classifications/{row_id}/review",
@@ -614,6 +670,12 @@ def create_grant(request: Request, body: GrantBody,
                      project_code=body.project_code,
                      status="pending", requested_by=principal)
     from datetime import timedelta
+    # PKG-DAY1 T4：valid_from 由应用时钟显式写入（与 grant_active 校验同一时钟）。
+    # 此前依赖 DB 侧 server_default=func.now()，测试机与 PG 服务器存在秒级时钟
+    # 偏差时（实测约 +2.8s），建授权后立即访问会被判 deny_not_yet_valid——
+    # plan193_db 14 例 WIP 既有失败根因。语义不变（生效时刻=申请时刻），
+    # 不放宽 grant_active 的任何时间窗校验。
+    g.valid_from = datetime.now(timezone.utc)
     g.valid_until = datetime.now(timezone.utc) + timedelta(hours=body.valid_hours)
     db.add(g)
     db.flush()

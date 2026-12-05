@@ -44,16 +44,19 @@ from sqlalchemy import create_engine, text  # noqa: E402
 TEST_URL = os.environ.get("APP_TEST_DB_URL", "")
 ISOLATED = bool(TEST_URL) and "data_asset_test" in TEST_URL
 
+# PKG-FIX-3 S2：output_r189 已外迁（AGENTS.md「三甲独立工作区」），
+# 按 env→仓内→E盘 优先级解析执行包；不在当前机器时模块级跳过，不炸收集。
+from tests._r189_path_helper import package_dir, skip_if_r189_missing  # noqa: E402
+
+skip_if_r189_missing()
+
 SRC_SCHEMA = "t1_it_src"
 TGT_SCHEMA = "t1_it_tgt"
 EXECUTOR_CODE = "sql-target-apply-1"
 TARGET_INSTANCE = "data_asset_test"
 DAY = "2026-10-22"
 
-SOURCE_CONFIG_DIR = (
-    REPO_ROOT / "开发起步包" / "output_r189" / "r189-20261015-upload-audit"
-    / "daily_t1_20261015" / "python_datax_execution_20261019"
-)
+SOURCE_CONFIG_DIR = package_dir()
 
 CMD = [
     sys.executable,

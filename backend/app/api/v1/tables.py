@@ -202,166 +202,24 @@ def overview_charts(db: Session = Depends(get_db)) -> ApiResponse[dict]:
 
 @router.get("/dashboard/summary", summary="首页指挥中心真实指标（聚合只读）")
 def dashboard_summary(db: Session = Depends(get_db)) -> ApiResponse[dict]:
-    """Aggregate live counts for /welcome KPI cards and lightweight charts."""
-    from ...models.asset_system import AssetDataSource, AssetSystem
-    from ...models.governance import MetadataSnapshot
-    from ...models.identity import IdentityDepartment, IdentityPerson, IdentitySyncDiff
-    from ...models.quality import QualityCheckRun, QualityFinding, QualityRule
+    """Aggregate live counts for /welcome KPI cards and lightweight charts.
 
-    tables = db.scalar(select(func.count()).select_from(AssetTable)) or 0
-    columns = db.scalar(select(func.count()).select_from(AssetColumn)) or 0
-    relations = db.scalar(select(func.count()).select_from(AssetRelation)) or 0
-    domains = db.scalar(
-        select(func.count(func.distinct(AssetTable.domain))).where(AssetTable.domain.isnot(None))
-    ) or 0
-    systems = db.scalar(select(func.count()).select_from(AssetSystem)) or 0
-    sources_enabled = db.scalar(
-        select(func.count()).select_from(AssetDataSource).where(AssetDataSource.enabled.is_(True))
-    ) or 0
-    sources_total = db.scalar(select(func.count()).select_from(AssetDataSource)) or 0
-    persons = db.scalar(select(func.count()).select_from(IdentityPerson)) or 0
-    departments = db.scalar(select(func.count()).select_from(IdentityDepartment)) or 0
-    identity_diffs_open = db.scalar(
-        select(func.count()).select_from(IdentitySyncDiff).where(IdentitySyncDiff.status == "open")
-    ) or 0
-    quality_rules = db.scalar(
-        select(func.count()).select_from(QualityRule).where(QualityRule.enabled.is_(True))
-    ) or 0
-    quality_findings_open = db.scalar(
-        select(func.count())
-        .select_from(QualityFinding)
-        .where(QualityFinding.status.in_(["open", "acknowledged"]))
-    ) or 0
-    snapshots = db.scalar(select(func.count()).select_from(MetadataSnapshot)) or 0
+    215 Day5：聚合实现移至 cockpit_stats_service.dashboard_assets（口径/字段不变）；
+    新增 ai_governance_pulse 段（AI 治理脉搏，逐节故障隔离，失败不遮已有 KPI）。
+    """
+    from ...services.cockpit_stats_service import ai_governance_pulse, dashboard_assets
 
-    last_run = db.scalar(select(QualityCheckRun).order_by(QualityCheckRun.id.desc()).limit(1))
-    quality_last_run = None
-    if last_run:
-        quality_last_run = {
-            "id": last_run.id,
-            "status": last_run.status,
-            "total_rules": last_run.total_rules,
-            "total_findings": last_run.total_findings,
-            "pass_rate": last_run.pass_rate,
-            "triggered_by": last_run.triggered_by,
-            "finished_at": last_run.finished_at.isoformat() if last_run.finished_at else None,
-        }
+    data = dashboard_assets(db)
+    data["ai_governance_pulse"] = ai_governance_pulse(db)
+    return ApiResponse(data=data)
 
-    # domain distribution (top 12)
-    domain_rows = db.execute(
-        select(AssetTable.domain, func.count())
-        .where(AssetTable.domain.isnot(None), AssetTable.domain != "")
-        .group_by(AssetTable.domain)
-        .order_by(func.count().desc())
-        .limit(12)
-    ).all()
-    domain_top = [{"name": r[0] or "未分类", "count": int(r[1])} for r in domain_rows]
-    if not domain_top and tables:
-        domain_top = [{"name": "未分类", "count": tables}]
 
-    # relation confidence breakdown
-    conf_rows = db.execute(
-        select(AssetRelation.confidence, func.count())
-        .group_by(AssetRelation.confidence)
-        .order_by(func.count().desc())
-    ).all()
-    relation_by_confidence = [
-        {"name": (r[0] or "未分级"), "count": int(r[1])} for r in conf_rows
-    ]
+@router.get("/dashboard/ai-pulse", summary="AI 治理脉搏（独立端点；逐节降级）")
+def dashboard_ai_pulse(db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    """AI 治理脉搏四卡 + governance_progress（复用 Day4 口径，见 §10 契约）。"""
+    from ...services.cockpit_stats_service import ai_governance_pulse
 
-    # schema heat by table count
-    # PG requires the exact GROUP BY expression; bind coalesce once via label.
-    schema_key = func.coalesce(AssetTable.schema_name, AssetTable.namespace_name, "?")
-    schema_rows = db.execute(
-        select(schema_key.label("schema_key"), func.count().label("cnt"))
-        .group_by(schema_key)
-        .order_by(func.count().desc())
-        .limit(10)
-    ).all()
-    schema_top = [{"name": str(r[0] or "?"), "count": int(r[1])} for r in schema_rows]
-
-    # recent quality runs for mini trend (up to 7)
-    runs = db.scalars(select(QualityCheckRun).order_by(QualityCheckRun.id.desc()).limit(7)).all()
-    quality_run_trend = [
-        {
-            "id": r.id,
-            "label": (r.finished_at or r.started_at).strftime("%m-%d")
-            if (r.finished_at or r.started_at)
-            else str(r.id),
-            "findings": r.total_findings or 0,
-            "pass_rate": r.pass_rate or 0,
-        }
-        for r in reversed(list(runs))
-    ]
-
-    activities: list[dict] = []
-    if identity_diffs_open:
-        activities.append(
-            {
-                "title": "人员主数据待复核",
-                "desc": f"open 差异 {identity_diffs_open} 条（不自动覆盖主档）",
-                "status": "待处理",
-                "tone": "warning",
-                "href": "/identity/sync-diffs",
-            }
-        )
-    if quality_last_run:
-        activities.append(
-            {
-                "title": f"最近质量检查 #{quality_last_run['id']}",
-                "desc": f"findings={quality_last_run.get('total_findings') or 0}，pass_rate={quality_last_run.get('pass_rate') or 0}%",
-                "status": quality_last_run.get("status") or "-",
-                "tone": "primary",
-                "href": "/asset/quality",
-            }
-        )
-    if sources_enabled:
-        activities.append(
-            {
-                "title": "数据源登记",
-                "desc": f"启用 {sources_enabled}/{sources_total} 个数据源",
-                "status": "运行中",
-                "tone": "success",
-                "href": "/asset/sources",
-            }
-        )
-    if snapshots:
-        activities.append(
-            {
-                "title": "元数据快照",
-                "desc": f"共 {snapshots} 份 live/缓存快照",
-                "status": "可对比",
-                "tone": "info",
-                "href": "/metadata-changes/snapshots",
-            }
-        )
-
-    return ApiResponse(
-        data={
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "assets": {
-                "tables": tables,
-                "columns": columns,
-                "relations": relations,
-                "domains": domains,
-            },
-            "systems": systems,
-            "sources_enabled": sources_enabled,
-            "sources_total": sources_total,
-            "persons": persons,
-            "departments": departments,
-            "identity_diffs_open": identity_diffs_open,
-            "quality_rules": quality_rules,
-            "quality_findings_open": quality_findings_open,
-            "quality_last_run": quality_last_run,
-            "metadata_snapshots": snapshots,
-            "domain_top": domain_top,
-            "relation_by_confidence": relation_by_confidence,
-            "schema_top": schema_top,
-            "quality_run_trend": quality_run_trend,
-            "activities": activities,
-        }
-    )
+    return ApiResponse(data=ai_governance_pulse(db))
 
 
 def _build_table_query(
@@ -378,7 +236,9 @@ def _build_table_query(
         stmt = stmt.where(
             AssetTable.schema_name.ilike(like)
             | AssetTable.table_name.ilike(like)
+            | AssetTable.table_name_cn.ilike(like)
             | AssetTable.comment.ilike(like)
+            | AssetTable.business_desc_cn.ilike(like)
         )
     if domain:
         stmt = stmt.where(AssetTable.domain == domain)
@@ -397,7 +257,7 @@ def _build_table_query(
 
 @router.get("/tables", response_model=ApiResponse[PageData[TableBrief]], summary="表清单（搜索/分页）")
 def list_tables(
-    keyword: str | None = Query(None, description="按 schema/table/comment 模糊匹配"),
+    keyword: str | None = Query(None, description="按 schema/table/中文名/comment/业务说明模糊匹配"),
     domain: str | None = None,
     system_code: str | None = None,
     source_code: str | None = None,
@@ -419,8 +279,47 @@ def list_tables(
     )
 
 
-def _full(schema_name: str, table_name: str) -> str:
-    return f"{schema_name}.{table_name}"
+def _relation_matches_table(
+    schema_name: str,
+    table_name: str,
+    system_code: str | None = None,
+) -> ColumnElement:
+    """表详情关系匹配条件（PKG-POLISH-1）。
+
+    兼容两种端点写法（大小写不敏感）：
+    - 旧式满串 `SCHEMA.TABLE`（from_table / to_table）；
+    - 结构化四元组 from_schema_name+from_table_name / to_schema_name+to_table_name
+      （新接入系统的关系常只回填结构化列，裸表名靠 schema 匹配命中）。
+
+    若传入 system_code（表详情已查到 row.system_code 或显式传入），当关系端点
+    自带 from_system_code/to_system_code 时做同系统校验，排除异系统同名表的
+    关系污染；端点未携带系统编码的旧记录保持兼容（不排除）。
+    """
+    schema_upper = schema_name.upper()
+    table_upper = table_name.upper()
+    full_upper = f"{schema_upper}.{table_upper}"
+
+    from_side = (func.upper(AssetRelation.from_table) == full_upper) | (
+        (func.upper(AssetRelation.from_schema_name) == schema_upper)
+        & (func.upper(AssetRelation.from_table_name) == table_upper)
+    )
+    to_side = (func.upper(AssetRelation.to_table) == full_upper) | (
+        (func.upper(AssetRelation.to_schema_name) == schema_upper)
+        & (func.upper(AssetRelation.to_table_name) == table_upper)
+    )
+    cond: ColumnElement = from_side | to_side
+
+    if system_code:
+        sys_upper = system_code.upper()
+
+        def _endpoint_system_ok(col) -> ColumnElement:
+            carried = func.upper(func.nullif(col, ""))
+            return (carried.is_(None)) | (carried == sys_upper)
+
+        cond = (from_side & _endpoint_system_ok(AssetRelation.from_system_code)) | (
+            to_side & _endpoint_system_ok(AssetRelation.to_system_code)
+        )
+    return cond
 
 
 @router.get("/tables/{schema}/{table}", response_model=ApiResponse[dict], summary="表详情")
@@ -437,10 +336,9 @@ def get_table(
     if not row:
         raise HTTPException(status_code=404, detail="表不存在")
     detail = TableDetail.model_validate(row)
-    full = _full(schema, table)
     rel_count = db.scalar(
         select(func.count()).select_from(AssetRelation).where(
-            (AssetRelation.from_table == full) | (AssetRelation.to_table == full)
+            _relation_matches_table(schema, table, row.system_code)
         )
     )
     col_count = db.scalar(
@@ -477,7 +375,10 @@ def get_columns(
 
 @router.get("/columns/search", response_model=ApiResponse[PageData[ColumnOut]], summary="字段搜索")
 def search_columns(
-    keyword: str = Query(..., min_length=1, description="字段名/注释关键词"),
+    keyword: str = Query(..., min_length=1, description="字段名/中文名/注释/业务说明/取值说明关键词"),
+    system_code: str | None = Query(None, description="按系统编码过滤"),
+    schema_name: str | None = Query(None, description="按 schema 过滤"),
+    table_name: str | None = Query(None, description="按表名过滤"),
     sort: str | None = Query(None, description="排序字段: schema_name/table_name/column_name/column_id/data_type，前缀 - 表示降序"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=200),
@@ -485,8 +386,18 @@ def search_columns(
 ) -> ApiResponse[PageData[ColumnOut]]:
     like = f"%{keyword}%"
     base = select(AssetColumn).where(
-        AssetColumn.column_name.ilike(like) | AssetColumn.comment.ilike(like)
+        AssetColumn.column_name.ilike(like)
+        | AssetColumn.column_name_cn.ilike(like)
+        | AssetColumn.comment.ilike(like)
+        | AssetColumn.business_desc_cn.ilike(like)
+        | AssetColumn.value_desc_cn.ilike(like)
     )
+    if system_code:
+        base = base.where(AssetColumn.system_code == system_code)
+    if schema_name:
+        base = base.where(AssetColumn.schema_name == schema_name)
+    if table_name:
+        base = base.where(AssetColumn.table_name == table_name)
     total = db.scalar(select(func.count()).select_from(base.subquery()))
     order = _parse_sort(sort, COLUMN_SORT_COLUMNS)
     stmt = base.order_by(order) if order is not None else base.order_by(AssetColumn.schema_name, AssetColumn.table_name, AssetColumn.column_id)
@@ -508,17 +419,17 @@ def get_table_relations(
     source_code: str | None = Query(None, description="物理来源；提供后校验表归属，避免串库（146 E5）"),
     db: Session = Depends(get_db),
 ) -> ApiResponse[list[RelationOut]]:
+    table_conditions = [
+        AssetTable.schema_name == schema,
+        AssetTable.table_name == table,
+    ]
     if source_code:
-        table_conditions = [
-            AssetTable.schema_name == schema,
-            AssetTable.table_name == table,
-            AssetTable.source_code == source_code,
-        ]
-        if not db.scalar(select(AssetTable).where(*table_conditions)):
-            raise HTTPException(status_code=404, detail="表不存在或来源不匹配")
-    full = _full(schema, table)
+        table_conditions.append(AssetTable.source_code == source_code)
+    row = db.scalar(select(AssetTable).where(*table_conditions))
+    if source_code and not row:
+        raise HTTPException(status_code=404, detail="表不存在或来源不匹配")
     stmt = select(AssetRelation).where(
-        (AssetRelation.from_table == full) | (AssetRelation.to_table == full)
+        _relation_matches_table(schema, table, row.system_code if row else None)
     )
     return ApiResponse(data=[RelationOut.model_validate(r) for r in db.scalars(stmt)])
 

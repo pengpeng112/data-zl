@@ -15,6 +15,9 @@ class TableBrief(BaseModel):
     name_cn_status: str | None = None
     table_role: str | None = None
     comment: str | None = None
+    business_desc_cn: str | None = None
+    include_status: str | None = None
+    review_status: str | None = None
     column_count: int | None = None
     domain: str | None = None
     source: str | None = None
@@ -53,6 +56,8 @@ class ColumnOut(BaseModel):
 
 class RelationOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+    # 主键：新接入系统的关系 rel_id 常为空，复核/详情等前端交互须以 id 为准
+    id: int | None = None
     rel_id: int | None = None
     domain: str | None = None
     from_table: str | None = None

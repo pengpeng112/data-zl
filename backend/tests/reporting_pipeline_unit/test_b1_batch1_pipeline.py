@@ -17,30 +17,45 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 # 纯逻辑模式（同 test_maintenance_ops 模式）：本文件导入 production_apply →
 # pg_repository → app.models 链，需要满足 pytest 进程的测试库标记。
+# PKG-FIX-3 S2：导入完成后恢复原值——此前模块级覆写不回收，会把 sqlite URL
+# 泄漏给同进程后续目录（reporting_pipeline_integration 引擎全变 sqlite，
+# CREATE SCHEMA/资产表全炸）；与 test_maintenance_ops 的恢复范式对齐。
 _pure_logic_db_url = "sqlite:///data_asset_test_pure_logic.db"
+_old_test_db_url = os.environ.get("APP_TEST_DB_URL")
+_old_app_db_url = os.environ.get("APP_DB_URL")
 os.environ["APP_TEST_DB_URL"] = _pure_logic_db_url
 os.environ["APP_DB_URL"] = _pure_logic_db_url
 
-from app.services.reporting_pipeline.apply_policy import (
-    ApplyPartition,
-    build_parent_presence,
-    record_partition_ledger,
-    snapshot_diff_partition,
-)
-from app.services.reporting_pipeline.apply_port import ApplyRequest
-from app.services.reporting_pipeline.contracts import (
-    BatchManifest,
-    EndReason,
-    RowClassification,
-)
-from app.services.reporting_pipeline.readback_types import ColumnMeta
-from app.services.reporting_pipeline.recovery import RecoveryExecutor
-from app.services.reporting_pipeline.repositories import InMemoryControlRepository
-from app.services.reporting_pipeline.target_executor import (
-    ExecutorTargetConfig,
-    FakeTargetConnection,
-    SqlTargetApplyExecutor,
-)
+try:
+    from app.services.reporting_pipeline.apply_policy import (
+        ApplyPartition,
+        build_parent_presence,
+        record_partition_ledger,
+        snapshot_diff_partition,
+    )
+    from app.services.reporting_pipeline.apply_port import ApplyRequest
+    from app.services.reporting_pipeline.contracts import (
+        BatchManifest,
+        EndReason,
+        RowClassification,
+    )
+    from app.services.reporting_pipeline.readback_types import ColumnMeta
+    from app.services.reporting_pipeline.recovery import RecoveryExecutor
+    from app.services.reporting_pipeline.repositories import InMemoryControlRepository
+    from app.services.reporting_pipeline.target_executor import (
+        ExecutorTargetConfig,
+        FakeTargetConnection,
+        SqlTargetApplyExecutor,
+    )
+finally:
+    if _old_test_db_url is None:
+        os.environ.pop("APP_TEST_DB_URL", None)
+    else:
+        os.environ["APP_TEST_DB_URL"] = _old_test_db_url
+    if _old_app_db_url is None:
+        os.environ.pop("APP_DB_URL", None)
+    else:
+        os.environ["APP_DB_URL"] = _old_app_db_url
 
 META = {
     "ID": ColumnMeta("ID", "VARCHAR"),

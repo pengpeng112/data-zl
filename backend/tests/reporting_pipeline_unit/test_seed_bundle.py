@@ -18,12 +18,13 @@ from app.services.reporting_pipeline.seed_loader import (
     load_seed_bundle,
     validate_bundle,
 )
+from tests._r189_path_helper import package_dir, skip_if_r189_missing
 
-_REPO_ROOT = Path(__file__).resolve().parents[3]
-PACKAGE_DIR = (
-    _REPO_ROOT / "开发起步包" / "output_r189" / "r189-20261015-upload-audit"
-    / "daily_t1_20261015" / "python_datax_execution_20261019"
-)
+# PKG-FIX-3 S2：output_r189 已外迁，按 env→仓内→E盘 优先级解析；
+# 不在当前机器时模块级跳过（setUpClass 不再触 FileNotFoundError）。
+skip_if_r189_missing()
+
+PACKAGE_DIR = package_dir()
 
 
 class TestSeedBundle(unittest.TestCase):

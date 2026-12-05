@@ -227,11 +227,54 @@ class OracleTargetConnection:
         self._connection_factory = connection_factory
         self._lock_wait = lock_wait_seconds
         self._conn = None
+        self._char_columns_cache: dict[str, set[str]] = {}
 
     def _connection(self):
         if self._conn is None:
             self._conn = self._connection_factory()
+            # Oracle 会话日期格式：避免 datetime 绑定到 VARCHAR2 时按
+            # NLS_DATE_FORMAT（简体中文 DD-MON-RR）隐式写成 [27-10月-26]。
+            # 必须在 begin() 的 SET TRANSACTION 之前执行。
+            cursor = getattr(self._conn, "cursor", None)
+            if cursor is not None:
+                cur = cursor()
+                try:
+                    cur.execute(
+                        "ALTER SESSION SET "
+                        "NLS_DATE_FORMAT = 'YYYY-MM-DD HH24:MI:SS' "
+                        "NLS_TIMESTAMP_FORMAT = 'YYYY-MM-DD HH24:MI:SS'"
+                    )
+                finally:
+                    cur.close()
         return self._conn
+
+    def _char_columns(self, table: str) -> set[str]:
+        """目标表字符型列集合（按表缓存），用于 datetime 显式格式化绑定。"""
+        key = table.strip().upper()
+        cached = self._char_columns_cache.get(key)
+        if cached is not None:
+            return cached
+        owner = None
+        name = key
+        if "." in key:
+            owner, name = key.split(".", 1)
+        owner = (owner or "").strip('"')
+        name = name.strip('"')
+        conn = self._connection()
+        cursor = conn.cursor()
+        try:
+            cursor.execute(
+                "SELECT COLUMN_NAME FROM ALL_TAB_COLUMNS "
+                "WHERE OWNER = COALESCE(:owner, SYS_CONTEXT('USERENV','CURRENT_SCHEMA')) "
+                "AND TABLE_NAME = :table_name "
+                "AND DATA_TYPE IN ('VARCHAR2','CHAR','NVARCHAR2','NCHAR')",
+                {"owner": owner or None, "table_name": name},
+            )
+            cached = {str(row[0]).upper() for row in cursor.fetchall()}
+        finally:
+            cursor.close()
+        self._char_columns_cache[key] = cached
+        return cached
 
     @staticmethod
     def _normalize_read(value):
@@ -346,15 +389,23 @@ class OracleTargetConnection:
             return value.astimezone(BUSINESS_TZ)
         return value
 
-    def _dml_rows(self, rows: Sequence[Mapping], columns: Sequence[str]) -> list[dict]:
+    def _dml_rows(self, rows: Sequence[Mapping], columns: Sequence[str], table: str | None = None) -> list[dict]:
+        char_columns = self._char_columns(table) if table else set()
         out = []
         for row in rows:
             bound = {}
             for column in columns:
                 value = row.get(column)
-                bound[column.lower()] = (
-                    _wall_clock(value) if isinstance(value, datetime) else value
-                )
+                if isinstance(value, datetime):
+                    wall = _wall_clock(value)
+                    # 目标列为 VARCHAR2/CHAR 时必须显式绑定字符串，
+                    # 否则 Oracle 按会话 NLS_DATE_FORMAT 隐式转换
+                    # （简体中文库会写 [27-10月-26]）。
+                    if column.upper() in char_columns:
+                        value = wall.strftime("%Y-%m-%d %H:%M:%S")
+                    else:
+                        value = wall
+                bound[column.lower()] = value
             out.append(bound)
         return out
 
@@ -369,7 +420,7 @@ class OracleTargetConnection:
         try:
             cursor.executemany(
                 f"INSERT INTO {table_name} ({collist}) VALUES ({ph})",
-                self._dml_rows(rows, columns),
+                self._dml_rows(rows, columns, table),
             )
             return len(rows)
         finally:
@@ -387,7 +438,7 @@ class OracleTargetConnection:
         try:
             cursor.executemany(
                 f"UPDATE {table_name} SET {setlist} WHERE {where}",
-                self._dml_rows(rows, columns),
+                self._dml_rows(rows, columns, table),
             )
             return len(rows)
         finally:

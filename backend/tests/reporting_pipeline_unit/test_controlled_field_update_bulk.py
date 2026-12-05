@@ -10,14 +10,18 @@ import sys
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 from app.services.reporting_pipeline import controlled_field_update as core
+from tests._r189_path_helper import resolve_r189_root, skip_if_r189_missing
 
+# PKG-FIX-3 S2：output_r189 已外迁（AGENTS.md「三甲独立工作区」），
+# 按优先级解析真实根目录；不在当前机器时模块级跳过，不在收集期崩溃。
+skip_if_r189_missing()
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = resolve_r189_root()
 BULK_PATH = (
     ROOT
-    / "开发起步包"
-    / "output_r189"
     / "r189-20261015-upload-audit"
     / "specialty_ods_view_audit_20261021"
     / "field_update_apply_20261021"

@@ -123,7 +123,9 @@ def _encode_for_hash(value, meta: ColumnMeta) -> bytes:
         return b"\x00D" + str(dec.normalize()).encode("ascii")
     if meta.logical_type in TIME_LIKE and isinstance(value, (datetime, date)):
         # 保精度：datetime isoformat 含微秒；date 无时间成分
-        return b"\x00T" + value.isoformat(sep=" ").encode("utf-8")
+        return b"\x00T" + (
+            value.isoformat(sep=" ") if isinstance(value, datetime) else value.isoformat()
+        ).encode("utf-8")
     if isinstance(value, bytes):
         return b"\x00B" + value.hex().encode("ascii")
     if isinstance(value, str):

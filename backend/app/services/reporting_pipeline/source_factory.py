@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Callable, Mapping, Sequence
 from zoneinfo import ZoneInfo
@@ -38,6 +39,39 @@ def _wall_clock(moment: datetime) -> datetime:
     if moment.tzinfo is None:
         return moment
     return moment.astimezone(BUSINESS_TZ).replace(tzinfo=None)
+
+
+_ORACLE_AS_ALIAS_RE = re.compile(r"\bAS\s+([A-Za-z_][\w#$]*)\s*$", re.IGNORECASE)
+_PG_SIMPLE_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_$]*$")
+
+
+def _pg_ident(name: str) -> str:
+    """PG 标识符：简单名加双引号，已带引号的原样保留。"""
+    value = name.strip()
+    if value.startswith('"') and value.endswith('"'):
+        return value
+    if _PG_SIMPLE_IDENT_RE.match(value):
+        return f'"{value}"'
+    return value
+
+
+def _pg_relation(name: str) -> str:
+    return ".".join(_pg_ident(part) for part in name.split("."))
+
+
+def _pg_projection(expr: str, target: str) -> str:
+    """源表达式加引号并显式别名到目标列（支持 USAGE -> USAGE_）。"""
+    return f"{_pg_ident(expr)} AS \"{target}\""
+
+
+def _oracle_outer_name(expr: str) -> str:
+    """外层子查询引用名：`X AS Y` 折叠为输出别名 Y，裸列名保持原样。
+
+    外层只能引用内层输出列名；表达式源 X（如 DATETIME）在内外层同写
+    时会 ORA-00904（v7 RECIPE_ITEM 实证，2026-11-16 会话099）。
+    """
+    m = _ORACLE_AS_ALIAS_RE.search(expr.strip())
+    return m.group(1) if m else expr.strip()
 
 
 class OracleProjectionQueryBuilder:
@@ -71,10 +105,14 @@ class OracleProjectionQueryBuilder:
         self, window: TimeWindow, keyset: KeysetCursor | None, limit_rows: int
     ) -> tuple[str, list]:
         column_list = ", ".join(self._columns)
+        # 099(2026-11-16)：外层子查询只能引用内层输出名。表达式投影（如
+        # v7 RECIPE_ITEM 的 DATETIME AS VISIT_DATE）在外层必须折叠为输出
+        # 别名，否则 ORA-00904（旧 NULL AS X 形态因字面量不引用列而侥幸通过）。
+        outer_list = ", ".join(_oracle_outer_name(c) for c in self._columns)
         # oracledb 序列绑定要求严格位置占位符 :1 :2 ...（命名占位符须配 dict）
         params: list = [_wall_clock(window.start), _wall_clock(window.end_exclusive)]
         sql = (
-            f"SELECT {column_list} FROM ("
+            f"SELECT {outer_list} FROM ("
             f"SELECT {column_list} FROM {self._object} "
             f"WHERE {self._anchor_term} >= :1 AND {self._anchor_term} < :2"
         )
@@ -113,15 +151,23 @@ class PgProjectionQueryBuilder:
     """PostgreSQL 投影查询：LIMIT 限量 + 序内 keyset（隔离验收/PG 源）。"""
 
     def __init__(self, spec: TableRuntimeSpec) -> None:
-        self._object = spec.source_object
+        self._object = _pg_relation(spec.source_object)
         self._columns = [f.source_expression for f in spec.projection]
+        self._select_terms = [
+            _pg_projection(
+                f.source_expression,
+                getattr(f, "target_column", getattr(f, "name", f.source_expression)),
+            )
+            for f in spec.projection
+        ]
         self._anchor = spec.anchor_column
         if not self._anchor:
             raise SourceFactoryError(
                 f"[{spec.canonical_table}] 冻结配置缺业务锚点列，无法构建窗口查询"
             )
         # 表达式锚点原样进谓词（不可加引号）；纯列名保持标识符引号
-        self._anchor_term = getattr(spec, "anchor_expression", None) or f'"{self._anchor}"'
+        anchor_expr = getattr(spec, "anchor_expression", None) or self._anchor
+        self._anchor_term = _pg_ident(anchor_expr)
         self._keys = list(spec.stable_key)
         if not self._keys:
             raise SourceFactoryError(f"[{spec.canonical_table}] 稳定键为空")
@@ -129,7 +175,7 @@ class PgProjectionQueryBuilder:
     def __call__(
         self, window: TimeWindow, keyset: KeysetCursor | None, limit_rows: int
     ) -> tuple[str, list]:
-        column_list = ", ".join(f'"{c}"' for c in self._columns)
+        column_list = ", ".join(self._select_terms)
         params: list = [_wall_clock(window.start), _wall_clock(window.end_exclusive)]
         sql = (
             f"SELECT {column_list} FROM {self._object} "
@@ -140,19 +186,19 @@ class PgProjectionQueryBuilder:
                 raise SourceFactoryError(
                     "keyset 排序列与冻结稳定键不一致（禁止未核键续页）"
                 )
-            columns = self._keys
+            columns = [_pg_ident(k) for k in self._keys]
             values = list(keyset.last_values)
             parts: list[str] = []
             for depth in range(len(columns)):
                 equality = " AND ".join(
-                    f'"{columns[i]}" = %s' for i in range(depth)
+                    f"{columns[i]} = %s" for i in range(depth)
                 )
                 params.extend(values[:depth])
-                strict = f'"{columns[depth]}" > %s'
+                strict = f"{columns[depth]} > %s"
                 params.append(values[depth])
                 parts.append(f"({strict})" if not equality else f"({equality} AND {strict})")
             sql += " AND (" + " OR ".join(parts) + ")"
-        sql += ' ORDER BY ' + ", ".join(f'"{k}"' for k in self._keys) + " LIMIT %s"
+        sql += " ORDER BY " + ", ".join(_pg_ident(k) for k in self._keys) + " LIMIT %s"
         params.append(int(limit_rows))
         return sql, params
 

@@ -101,10 +101,10 @@ RESOURCE_CATALOG: list[dict] = [
     {"code": "identity.permission_request.create", "name_cn": "发起权限申请", "type": "button", "parent_code": "identity.permission_request.view"},
     {"code": "identity.permission_request.approve", "name_cn": "审批权限申请", "type": "button", "parent_code": "identity.permission_request.view"},
     {"code": "identity.permission_request.execute", "name_cn": "执行权限申请", "type": "button", "parent_code": "identity.permission_request.view"},
-    # ===== 治理执行器 governance（186 v1.10 P0-11：默认仅 platform_admin）=====
+    # ===== 治理执行器 governance（默认仅 platform_admin 可见）=====
     {"code": "govern.executor.manage", "name_cn": "治理执行器注册管理", "type": "button", "parent_code": None},
-    {"code": "govern.config.manage", "name_cn": "治理枚举配置管理（QA ST-019：默认仅 platform_admin）", "type": "button", "parent_code": None},
-    {"code": "asset.admin.manage", "name_cn": "治理后台数据维护（QA ST-016：默认仅 platform_admin）", "type": "button", "parent_code": "asset"},
+    {"code": "govern.config.manage", "name_cn": "治理枚举配置管理", "type": "button", "parent_code": None},
+    {"code": "asset.admin.manage", "name_cn": "治理后台数据维护", "type": "button", "parent_code": "asset"},
     # ===== 运维工具 ops =====
     {"code": "ops", "name_cn": "运维工具", "type": "menu", "parent_code": None},
     {"code": "ops.sql.view", "name_cn": "SQL 工作台", "type": "page", "parent_code": "ops"},

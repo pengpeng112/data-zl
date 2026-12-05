@@ -10,11 +10,18 @@
 - 撤销账本 asset_ds_revocation_ledger：grant/version/policy/export 撤销可重放（F11）。
 - 导出补真实闭环字段（申请/审批分离、审批 hash、受控工件引用）。
 """
+from datetime import datetime, timezone
+
 from sqlalchemy import BigInteger, CheckConstraint, Column, Index, Integer, Text, TIMESTAMP, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.sql import func
 
 from ..core.db import Base
+
+
+def _utc_now() -> datetime:
+    """ORM 侧时间戳默认值：统一应用时钟（见 AssetDsGrant.valid_from 注释）。"""
+    return datetime.now(timezone.utc)
 
 
 class AssetDsClassification(Base):
@@ -84,7 +91,12 @@ class AssetDsGrant(Base):
     column_scope = Column(JSONB, server_default="{}")  # 列白名单（空=按等级默认）
     operations = Column(JSONB, nullable=False)        # ["read","export","train","derive"]
     legal_basis_ref = Column(Text, nullable=False)    # 法律/授权依据引用
-    valid_from = Column(TIMESTAMP(timezone=True), server_default=func.now())
+    # PKG-DAY1 T4：client default=应用时钟。此前仅 server_default=func.now()（DB 时钟），
+    # 与 grant_active 校验用的应用时钟在跨机秒级偏差下会判 deny_not_yet_valid
+    # （plan193_db 14 例 WIP 既有失败根因）。ORM 构造路径统一走应用时钟；
+    # server_default 保留兜底（裸 SQL 插入仍可用），不弱化任何时间窗校验。
+    valid_from = Column(TIMESTAMP(timezone=True),
+                        default=_utc_now, server_default=func.now())
     valid_until = Column(TIMESTAMP(timezone=True))
     # 210：pending（待审批，grant_active 拒绝）|active|rejected|revoked|expired
     status = Column(Text, nullable=False, server_default="active")

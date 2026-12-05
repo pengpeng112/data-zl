@@ -19,10 +19,16 @@ from app.services.reporting_pipeline.recovery import FAULT_RULE_IMPLEMENTATION
 from app.services.reporting_pipeline.reports import build_daily_report
 from app.services.reporting_pipeline.repositories import InMemoryControlRepository
 from app.services.reporting_pipeline.seed_loader import (
-    PACKAGE_DIR,
     _load_json,
     load_seed_bundle,
 )
+from tests._r189_path_helper import package_dir, skip_if_r189_missing
+
+# PKG-FIX-3 S2：output_r189 已外迁，PACKAGE_DIR 改按 env→仓内→E盘 解析
+# （不再沿用 seed_loader 内指向仓内死路径的默认值）；不在当前机器时模块级跳过。
+skip_if_r189_missing()
+
+PACKAGE_DIR = package_dir()
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 
