@@ -75,6 +75,36 @@ def require_permission(resource_code: str):
     return dependency
 
 
+def require_any_permission(*resource_codes: str):
+    """任一权限码命中即放行（224 B1：关系审批双码兼容）。
+
+    关系复核中心的旧权限码 ``relation:review`` 与权限目录页码
+    ``asset.relation.review`` 长期错配：按目录授权的角色调用审批端点会 403。
+    本依赖与 require_permission 同口径（granted 经 normalize/_permission_matches
+    归一化），命中任意一个 resource_codes 即放行；platform_admin 同样直接放行；
+    全部未命中时以首个资源码抛 PermissionDenied，403 信封五字段与原契约一致。
+    """
+
+    def dependency(request: Request, db: Session = Depends(get_db)) -> str:
+        user_identifier = get_current_user(request)
+        role_codes = _effective_role_codes(db, user_identifier)
+        if "platform_admin" in role_codes:
+            return user_identifier
+        rows = db.scalars(
+            select(AssetRolePermission).where(AssetRolePermission.role_code.in_(role_codes))
+        ).all() if role_codes else []
+        granted = [normalize_permission_code(row.resource, row.action) for row in rows]
+        if not any(
+            _permission_matches(item, wanted)
+            for item in granted
+            for wanted in resource_codes
+        ):
+            raise PermissionDenied(resource_codes[0])
+        return user_identifier
+
+    return dependency
+
+
 def effective_permission_scope(request: Request, db: Session) -> list[str]:
     """215 E5：调用方有效权限码清单（与 require_permission 同口径）。
 

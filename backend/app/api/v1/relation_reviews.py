@@ -9,10 +9,15 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ...core.db import get_db
-from ...core.security import get_current_user, get_request_operator, require_permission
+from ...core.security import (
+    get_current_user,
+    get_request_operator,
+    require_any_permission,
+)
 from ...models.asset import AssetRelation, AssetRelationReview
 from ...models.governance_base import GovernAuditLog
 from ...schemas.common import ApiResponse
+from ...services import governance_workbench_service as gws
 from ...services.relation_review_service import approve_review, reject_review
 
 router = APIRouter(prefix="/api/v1/relation-reviews", tags=["relation-reviews"])
@@ -20,12 +25,15 @@ router = APIRouter(prefix="/api/v1/relation-reviews", tags=["relation-reviews"])
 
 class ReviewActionRequest(BaseModel):
     note: str | None = None
+    # PKG-DAY4-PRO D4-S3：带显式风险信号的参考批准须显式知悉（formal 仍不提升）
+    risk_ack: dict | None = Field(None, description='{"acknowledged": true} 风险知悉声明')
 
 
 class BatchReviewRequest(BaseModel):
     review_ids: list[int] = Field(..., min_length=1, max_length=100)
     action: str = Field(..., pattern="^(approve|reject)$")
     note: str | None = None
+    risk_ack: dict | None = None
 
 
 def _item(r: AssetRelationReview) -> dict:
@@ -76,10 +84,17 @@ def review_counts(db: Session = Depends(get_db)) -> ApiResponse[dict]:
     )
 
 
+@router.get("/risk-buckets", summary="关系风险分桶统计（PKG-DAY4-PRO；先于 /{review_id} 注册）")
+def risk_buckets(db: Session = Depends(get_db)) -> ApiResponse[dict]:
+    """三桶统计与 list bucket= 过滤共用同一 SQL 谓词；risk>caution>safe。"""
+    return ApiResponse(data=gws.relation_risk_stats(db))
+
+
 @router.get("", summary="关系复核草稿列表")
 def list_reviews(
     review_status: str | None = Query(None, description="draft/approved/rejected/reviewing"),
     keyword: str | None = Query(None),
+    bucket: str | None = Query(None, description="safe|caution|risk（PKG-DAY4-PRO，分页前过滤）"),
     page: int = Query(1, ge=1),
     page_size: int = Query(30, ge=1, le=200),
     db: Session = Depends(get_db),
@@ -101,14 +116,25 @@ def list_reviews(
         stmt = stmt.where(
             AssetRelationReview.from_table.ilike(like) | AssetRelationReview.to_table.ilike(like)
         )
+    if bucket:
+        if bucket not in {"safe", "caution", "risk"}:
+            raise HTTPException(status_code=422, detail="bucket 仅允许 safe|caution|risk")
+        stmt = stmt.where(gws.relation_risk_bucket_expr() == bucket)
     total = db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
     rows = db.scalars(
         stmt.order_by(AssetRelationReview.id.desc())
         .offset((page - 1) * page_size)
         .limit(page_size)
     ).all()
+    items = []
+    for r in rows:
+        item = _item(r)
+        item["risk_bucket"] = db.scalar(
+            select(gws.relation_risk_bucket_expr()).where(AssetRelationReview.id == r.id)
+        )
+        items.append(item)
     return ApiResponse(
-        data={"total": total, "page": page, "page_size": page_size, "items": [_item(r) for r in rows]}
+        data={"total": total, "page": page, "page_size": page_size, "items": items}
     )
 
 
@@ -135,7 +161,9 @@ def get_review(review_id: int, db: Session = Depends(get_db)) -> ApiResponse[dic
 @router.post(
     "/{review_id}/approve",
     summary="批准复核草稿（链接既有 formal，禁止重复提升 candidate）",
-    dependencies=[Depends(require_permission("relation:review"))],
+    # 224 B1：双码兼容——目录页码 asset.relation.review 与旧端点码 relation:review
+    # 任一命中即放行（permissions.py 目录与默认授权未动）。
+    dependencies=[Depends(require_any_permission("asset.relation.review", "relation:review"))],
 )
 def approve(
     review_id: int,
@@ -147,9 +175,17 @@ def approve(
     if not r:
         raise HTTPException(status_code=404, detail="复核草稿不存在")
     user = get_request_operator(request, default="reviewer")
+    # PKG-DAY4-PRO D4-S3：审批门禁走共享风险 service（防绕过 UI）；
+    # risk 桶硬拒绝，显式风险信号须 risk_ack+reason；formal 仍不提升。
+    risk = gws.assert_approvable_risk(
+        db, r, risk_ack=(req.risk_ack if req else None),
+        reason=(req.note if req else None))
     result = approve_review(db, r, reviewer=user, note=(req.note if req else None))
     if not result.get("ok"):
         raise HTTPException(status_code=400, detail=result.get("error") or "approve failed")
+    result["risk_bucket"] = risk["bucket"]
+    result["risk_warnings"] = risk["warnings"]
+    result["risk_ack"] = (req.risk_ack if req else None)
     db.add(
         GovernAuditLog(
             module="relation_review",
@@ -167,7 +203,7 @@ def approve(
 @router.post(
     "/{review_id}/reject",
     summary="拒绝复核草稿（保留证据，不物理删除）",
-    dependencies=[Depends(require_permission("relation:review"))],
+    dependencies=[Depends(require_any_permission("asset.relation.review", "relation:review"))],
 )
 def reject(
     review_id: int,
@@ -197,7 +233,7 @@ def reject(
 @router.post(
     "/batch",
     summary="批量批准/拒绝",
-    dependencies=[Depends(require_permission("relation:review"))],
+    dependencies=[Depends(require_any_permission("asset.relation.review", "relation:review"))],
 )
 def batch_review(
     req: BatchReviewRequest,
@@ -212,7 +248,23 @@ def batch_review(
             results.append({"review_id": rid, "ok": False, "error": "not_found"})
             continue
         if req.action == "approve":
-            results.append(approve_review(db, r, reviewer=user, note=req.note))
+            # PKG-DAY4-PRO D4-S3：批量批准同样过共享风险门禁；
+            # 硬风险/缺 risk_ack 记为该条失败（rel 批量保持逐项结果契约），
+            # 已通过条目照常落库，失败原因含 risk_warnings。
+            try:
+                risk = gws.assert_approvable_risk(
+                    db, r, risk_ack=req.risk_ack, reason=req.note)
+            except HTTPException as e:
+                detail = e.detail if isinstance(e.detail, dict) else {"message": str(e.detail)}
+                results.append({"review_id": rid, "ok": False,
+                                "error": detail.get("message"),
+                                "error_code": detail.get("error_code"),
+                                "risk_warnings": detail.get("risk_warnings")})
+                continue
+            item = approve_review(db, r, reviewer=user, note=req.note)
+            if item.get("ok"):
+                item["risk_bucket"] = risk["bucket"]
+            results.append(item)
         else:
             results.append(reject_review(db, r, reviewer=user, note=req.note))
     # B4：批量复核补一条汇总审计（含 review_ids 与计数），避免逐条写放大。

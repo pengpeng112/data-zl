@@ -830,6 +830,20 @@ app.include_router(quality_runs.router)
 app.include_router(quality_vendors.router)
 app.include_router(quality_notifications.router)
 
+# 224 B1（S121 安全化）：三甲监控路由防御式条件挂载。本地仓库/部分分支没有
+# app/api/sanjia_monitor.py 时 ImportError 优雅跳过（check_openapi_drift 与
+# 单测保持原基线）；部署到 8.83 且 apply_overlay.sh 注入该模块后自动挂载，
+# 并把 /api/sanjia-monitor 加入公开前缀（匿名可读，与 S121 overlay 版一致）。
+# 中间件按请求读模块级 PUBLIC_PREFIXES（main.py auth middleware L621 附近），
+# 此处重赋值在任一请求到来前完成，时序安全。
+try:
+    from .api import sanjia_monitor as sanjia_monitor_api  # noqa: E402
+except ImportError:
+    sanjia_monitor_api = None  # type: ignore[assignment]
+if sanjia_monitor_api is not None:
+    PUBLIC_PREFIXES = (*PUBLIC_PREFIXES, "/api/sanjia-monitor")
+    app.include_router(sanjia_monitor_api.router)
+
 @app.get("/", summary="根")
 def root() -> dict[str, str]:
     return {"name": "data-asset-platform", "docs": "/docs"}

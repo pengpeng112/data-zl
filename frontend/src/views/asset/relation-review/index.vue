@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, watch } from "vue";
+import RePageHeader from "@/components/RePageHeader/index.vue";
 import EpArrowDown from "~icons/ep/arrow-down";
 import { useRoute, useRouter } from "vue-router";
 import {
@@ -314,11 +315,24 @@ async function batchReview(action: "approve" | "reject") {
     return;
   }
   try {
-    await batchReviewRelations({
+    // 224 B1：Toast 如实读取后端真实 updated/missing_ids，不再按选中条数虚报——
+    // 本页批量操作作用在正式关系主表（asset_relations）的验证状态，
+    // 未匹配到的 ID 会以 missing_ids 返回，逐一如实展示。
+    const res = await batchReviewRelations({
       relation_ids: selectedRelations.value.map(row => row.id),
       action
     });
-    ElMessage.success(`已批量${action === "approve" ? "批准" : "驳回"} ${selectedRelations.value.length} 条关系`);
+    const updated = res.data?.updated ?? 0;
+    const missingIds = (res.data?.missing_ids as number[] | undefined) ?? [];
+    if (updated === 0) {
+      ElMessage.warning("未匹配到可更新的正式关系");
+    } else {
+      ElMessage.success(
+        `已批量${action === "approve" ? "批准" : "驳回"} ${updated} 条正式关系${
+          missingIds.length ? `；${missingIds.length} 条 ID 未匹配已跳过` : ""
+        }`
+      );
+    }
     selectedRelations.value = [];
     loadRelations();
   } catch (e: any) {
@@ -389,6 +403,14 @@ onMounted(() => {
       subtitle="审的是“表和表怎么关联”。批准后进入正式关系图谱；视图解析出来、没有 JOIN 字段的只能当线索，不能直接当外键。"
     >
       <template #actions>
+        <!-- PKG-FIX-1（P2-03）：直达治理快审工作台关系风险三桶视图 -->
+        <el-button
+          v-perms="'asset.relation.review'"
+          data-testid="rel-goto-risk-wb"
+          @click="$router.push('/asset/governance-workbench?tab=relation')"
+        >
+          按风险三桶快审
+        </el-button>
         <!-- 186 N1/A3：验证统计隐藏页常驻入口（独立权限 relation.view） -->
         <el-button v-perms="'asset.relation.view'" @click="$router.push('/asset/relation-rates')">验证统计</el-button>
       </template>
@@ -400,6 +422,15 @@ onMounted(() => {
       show-icon
       :closable="false"
       title="待复核是还没点头的关系。已经批准的在「已确认」，不会留在待复核里。最近人工复核的记录会单独列在已确认顶部。"
+    />
+
+    <!-- 224 B1：防误用提示——本页批量操作直接写正式主表，治理草稿批量审阅走快审工作台 -->
+    <el-alert
+      class="review-hint"
+      type="warning"
+      show-icon
+      :closable="false"
+      title="本页批量操作直接修改正式关系主表（asset_relations）的验证状态；治理草稿（relation_reviews，含 223 新增草稿）批量审阅请前往 治理快审工作台 → 关系风险分桶。"
     />
 
     <el-tabs v-model="relationClass" class="relation-tabs" @tab-change="changeClass">
