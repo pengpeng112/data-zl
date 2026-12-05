@@ -1,0 +1,119 @@
+{
+  "batch": "B1",
+  "run_id": "r224-20261206",
+  "session": "zcode-r224-B1-20261206",
+  "tool_model": "ZCode / GLM-5.3",
+  "started_at": "2026-12-06T06:40:00+08:00",
+  "finished_at": "2026-12-06T07:40:00+08:00",
+  "plan_ref": "开发起步包/224_生产磁盘治理工作台修复与223终验闭环分批执行计划.md §2",
+  "user_approvals": {
+    "D3_workbench_fix_and_release": "approved",
+    "D5_local_git_commit_only": "approved_no_push_no_tag"
+  },
+  "steps": [
+    {
+      "step": "S1.1_dual_permission_code",
+      "files": [
+        "backend/app/core/security.py",
+        "backend/app/api/v1/relation_reviews.py"
+      ],
+      "result": "require_any_permission 新增; approve/reject/batch 三端点双码兼容 asset.relation.review + relation:review; permissions.py 目录与默认授权零改动(仅既有遗留注释文案)",
+      "evidence": "test_permissions_catalog_213.py 3 passed"
+    },
+    {
+      "step": "S1.2_relation_risk_batch_ui",
+      "files": ["frontend/src/views/asset/governance-workbench/RelationRiskWorkbench.vue"],
+      "result": "多选列+批量批准/拒绝; 硬风险自动过滤; caution 知悉勾选 risk_ack; results 逐项如实统计; 失败文案 load() 后落 lastError",
+      "evidence": "governanceWorkbenchR224.test.ts 4 例"
+    },
+    {
+      "step": "S1.3_relation_review_page",
+      "files": ["frontend/src/views/asset/relation-review/index.vue"],
+      "result": "页顶正式主表vs快审工作台警示条; Toast 读后端真实 updated/missing_ids",
+      "evidence": "governanceWorkbenchR224.test.ts 3 例"
+    },
+    {
+      "step": "S1.4_vd_batch_confirm_guard",
+      "files": [
+        "backend/app/services/governance_workbench_service.py",
+        "frontend/src/views/asset/governance-workbench/ValueDomainColumnCluster.vue"
+      ],
+      "result": "deprecated 校验移入 with_for_update 锁内; is_placeholder_meaning 硬拦截 409+placeholder_ids; 前端同口径过滤+按钮改「确认本页可审项」+doConfirm 兼容三类 id",
+      "evidence": "test_governance_workbench_r224.py 3 例"
+    },
+    {
+      "step": "S1.4b_main_conditional_mount",
+      "files": ["backend/app/main.py"],
+      "result": "sanjia_monitor ImportError 防御式条件挂载; 本地优雅跳过",
+      "evidence": "check_openapi_drift 0 漂移; 生产容器 sanjia-monitor/overview IN"
+    },
+    {
+      "step": "S1.5_gates",
+      "backend_tests": "新增 6 passed + fix1/day4 44 passed + 权限契约 3 passed (data_asset_test 隔离库)",
+      "migrations": "68 环 head=b8c9d0e1f2a3 未跟踪 0",
+      "openapi_drift": "0 漂移",
+      "frontend": "typecheck 双过; build gzip 三包 PASS entry=index-DZvLrcKW.js; vitest 69 文件/466 例全绿 (--maxWorkers=2, 首跑 11 worker 超时为环境抖动)",
+      "protected_files_13": "0 diff (开工前+收尾双查)"
+    },
+    {
+      "step": "S1.6_local_commits",
+      "commits": [
+        {"n": 1, "sha": "ab52bf7", "domain": "backend 累积改造", "files": 66},
+        {"n": 2, "sha": "c3fd875", "domain": "frontend 累积改造", "files": 63},
+        {"n": 3, "sha": "872fabf", "domain": "tools", "files": 12},
+        {"n": 4, "sha": "00809eb", "domain": "B1 本轮修复 9 文件", "files": 9},
+        {"n": 5, "sha": "abebb92", "domain": "文档与证据基线", "files": 2015}
+      ],
+      "push_count": 0,
+      "tag_count": 0,
+      "excluded": "14 个 >5MB 中间大包(candidates 189MB 等)/梁志刚数据治理(1).pdf(人名保守不入库)/output_r224/b1_* 进行中留痕"
+    },
+    {
+      "step": "S1.7_release",
+      "backup": {
+        "file": "/opt/data-asset/backup/data_asset_pre_r224_b1_20261206_0717.dump",
+        "size": "1.7G",
+        "sha16": "27640711c5cf2d2a",
+        "chmod": 600
+      },
+      "dist_package": {
+        "sha16_local_remote": "cf82468d36fde990",
+        "excludes": ["backend/app/services/reporting_pipeline", "backend/scripts/t1_daily_run.py", "__pycache__"]
+      },
+      "image": {
+        "tag": "data-asset:r224-20261206",
+        "base": "data-asset:r212d-lob-20261105",
+        "reporting_pipeline_and_t1_same_as_base": 9,
+        "mismatch": 0,
+        "grep_marks": {"require_any_permission": 1, "placeholder_ids": 1, "sanjia_monitor": 5}
+      },
+      "container_switch": "run_data_asset_api.sh OK, container ae73e6f6f1a4",
+      "overlay": {
+        "apply": "OVERLAY_APPLIED count=12 (py_compile OK)",
+        "verify": "OVERLAY_OK count=12",
+        "container_main_py": "sha256 与 manifest 一致 (930916797adbde6b...) = overlay 版生效; 镜像内为本批防御式版本; security.py/governance_workbench_service.py 新代码容器内生效"
+      },
+      "frontend": {
+        "current": "releases/r224-20261206",
+        "previous": "releases/r223-20261205",
+        "note": "首次 build 早于 lastError 修复, 已重建(新 entry hash)后发布"
+      },
+      "smoke_7": {
+        "1_docker_ps": "healthy (r224-20261206)",
+        "2_health": "200; alembic head=b8c9d0e1f2a3 match=true; build_id 字段仍为历史常量 r186-20260910g(223 时代即如此, 如实记录)",
+        "3_openapi": "438 paths; sanjia-monitor/overview + relation-reviews/batch + value-domains/batch-confirm 全 IN",
+        "4_no_auth_401": "datasets/classifications/summary 未登录 401",
+        "5_sql_risk": "blocked=True; risk_item_codes=[row_limit, big_table_unbounded]; 注: 计划将 big_table_unbounded 写在 risk_flags 名下与代码契约不符, 按 risk_items[].code 断言 PASS",
+        "6_workbench_queries": "relation_risk_stats safe=4/caution=1036/risk=17 total=1057; column_groups total=831",
+        "7_overlay": "OVERLAY_OK count=12"
+      }
+    }
+  ],
+  "result": "ALL_GATES_PASS",
+  "three_strike_blocks": 0,
+  "deviations": [
+    "冒烟⑤断言口径按代码契约修正(risk_items[].code 而非 risk_flags 键), 已在执行记录 §6 如实登记",
+    "前端 lastError 落序缺陷在 vitest 中发现后修复并重建发布",
+    "vitest 默认并发在 Windows 下 fork worker 启动抖动, 限 --maxWorkers=2 后全绿, 未改测试绕过"
+  ]
+}

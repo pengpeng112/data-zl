@@ -3,7 +3,7 @@
  "plan_version": "v1-20261205",
  "run_id": "r224-20261205",
  "created_at": "2026-12-05T20:15:00+08:00",
- "updated_at": "2026-12-05T21:40:00+08:00",
+ "updated_at": "2026-12-06T07:40:00+08:00",
  "user_approvals_20261205": {
   "D1_disk_cleanup_8_83": "approved_keep_r1_r4hot_and_r223_r212d_ubuntu_images",
   "D2_identity_nightly": "plan_A_user_workbench_adjudication_no_threshold_change",
@@ -37,7 +37,7 @@
   "identity_cb_consecutive_nights": 26,
   "uncommitted_files": 920
  },
- "current_batch": "B1",
+ "current_batch": "B2",
  "batches": {
   "B0": {
    "status": "DONE",
@@ -61,8 +61,24 @@
    "record": "output_r224/b0_disk_and_sync/执行记录_B0.md"
   },
   "B1": {
-   "status": "PENDING",
-   "evidence_dir": "开发起步包/output_r224/b1_workbench_fix_and_release/"
+   "status": "DONE",
+   "finished_at": "2026-12-06T07:40:00+08:00",
+   "gates": {
+    "backend_tests": "新增 r224 6 passed + fix1/day4 44 passed + 权限契约 3 passed（data_asset_test 隔离库）",
+    "frontend": "typecheck 双过 / build gzip 三包 PASS（entry=index-DZvLrcKW.js）/ vitest 69 文件 466 例全绿",
+    "migrations": "68 环 head=b8c9d0e1f2a3 零新增",
+    "openapi_drift": "0 漂移",
+    "protected_files_13": "0 diff（开工前+收尾双查）",
+    "local_commits": "ab52bf7 / c3fd875 / 872fabf / 00809eb / abebb92（5 域；零 push 零 tag；排除 14 个 >5MB 中间大包与人名 PDF）",
+    "backup": "data_asset_pre_r224_b1_20261206_0717.dump 1.7G sha16=27640711c5cf2d2a",
+    "image": "data-asset:r224-20261206（基底 r212d-lob-20261105；9 文件与基底 sha256 全 SAME；grep 标记全命中）",
+    "overlay": "OVERLAY_APPLIED count=12 → OVERLAY_OK count=12；容器内 main.py=overlay 版（manifest 哈希一致），security/vd 防呆新代码容器内生效",
+    "frontend_release": "current→r224-20261206 / previous→r223-20261205",
+    "smoke_7": "①healthy ②health 200+alembic match ③438 路径三关键全 IN ④未登录 401 ⑤blocked=True+big_table_unbounded（risk_items[].code 口径）⑥工作台底层查询正常（buckets 4/1036/17, cg=831）⑦OVERLAY_OK count=12"
+   },
+   "deviations": "冒烟⑤计划断言与代码契约口径差（risk_items[].code 非 risk_flags 键）按契约 PASS 如实登记；lastError 落序缺陷 vitest 捕获后修复并重建发布；vitest 默认并发 Windows 抖动限 worker 后全绿",
+   "trace": "output_r224/b1_workbench_fix_and_release/execution_trace.json",
+   "record": "output_r224/b1_workbench_fix_and_release/执行记录_B1.md"
   },
   "B2": {
    "status": "PENDING",
@@ -73,7 +89,7 @@
    "evidence_dir": "开发起步包/output_r224/b3_closure/"
   }
  },
- "last_safe_step": "2026-12-05：224 计划与三件套交接包已就绪（已获 D1–D6 拍板授权）；待按 B0→B1→B2→用户签批→B3 顺序执行",
+ "last_safe_step": "2026-12-06：B1 全门禁绿并上线 r224-20261206（7 项冒烟全过、OVERLAY_OK count=12、前端 current 已切）；下一批 B2（污染脚本根治+253 行回填+D4 裁决落库+签批指引），活采默认限 22:00–06:00 夜间窗口",
  "open_gates": [
   "B0：8.83 磁盘清理至 <75% + 刷新 187 + 修正 223 §4.3",
   "B1：修复工作台 4 处 Bug + S121 main.py 安全挂载 + 本地测试/分域提交 + 上线 r224",
