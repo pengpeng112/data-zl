@@ -1,0 +1,16 @@
+{
+ "source_code": "bloodnew_sqlserver_10_10_8_7",
+ "system_code": "TRANSFUSION_NEW",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "XH_BIS_4.0.dbo",
+   "src_tables": 0,
+   "src_columns": 134,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 0,
+   "delta_columns": 134
+  }
+ ]
+}

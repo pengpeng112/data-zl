@@ -1,0 +1,169 @@
+{
+ "source_code": "interconnect_10_10_10_5",
+ "system_code": "INTERCONNECT_PROV",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "DC_DATA1",
+   "src_tables": 111,
+   "src_columns": 722,
+   "platform_tables": 111,
+   "platform_col_rows": 722,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "HEALTH_EXCHANGE",
+   "src_tables": 98,
+   "src_columns": 2691,
+   "platform_tables": 98,
+   "platform_col_rows": 2691,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "HOS_ODS",
+   "src_tables": 171,
+   "src_columns": 4597,
+   "platform_tables": 175,
+   "platform_col_rows": 4597,
+   "delta_tables": -4,
+   "delta_columns": 0
+  },
+  {
+   "schema": "HR",
+   "src_tables": 7,
+   "src_columns": 35,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 7,
+   "delta_columns": 35
+  },
+  {
+   "schema": "IS_INFA",
+   "src_tables": 479,
+   "src_columns": 4812,
+   "platform_tables": 665,
+   "platform_col_rows": 4812,
+   "delta_tables": -186,
+   "delta_columns": 0
+  },
+  {
+   "schema": "IX",
+   "src_tables": 17,
+   "src_columns": 171,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 171
+  },
+  {
+   "schema": "ODS",
+   "src_tables": 41,
+   "src_columns": 1190,
+   "platform_tables": 41,
+   "platform_col_rows": 1190,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "OE",
+   "src_tables": 10,
+   "src_columns": 53,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 10,
+   "delta_columns": 53
+  },
+  {
+   "schema": "PM",
+   "src_tables": 2,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 2,
+   "delta_columns": 18
+  },
+  {
+   "schema": "RS_INFA",
+   "src_tables": 342,
+   "src_columns": 3491,
+   "platform_tables": 512,
+   "platform_col_rows": 3491,
+   "delta_tables": -170,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  },
+  {
+   "schema": "SH",
+   "src_tables": 17,
+   "src_columns": 171,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 171
+  },
+  {
+   "schema": "SPT_EXCHANGE",
+   "src_tables": 81,
+   "src_columns": 2873,
+   "platform_tables": 81,
+   "platform_col_rows": 2873,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SPT_HEALTH",
+   "src_tables": 75,
+   "src_columns": 2773,
+   "platform_tables": 75,
+   "platform_col_rows": 2773,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SPT_RTD",
+   "src_tables": 27,
+   "src_columns": 407,
+   "platform_tables": 27,
+   "platform_col_rows": 407,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SPT_YPGYBZ",
+   "src_tables": 11,
+   "src_columns": 200,
+   "platform_tables": 11,
+   "platform_col_rows": 200,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "WINDMILL",
+   "src_tables": 96,
+   "src_columns": 563,
+   "platform_tables": 96,
+   "platform_col_rows": 563,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "ZK_DT",
+   "src_tables": 40,
+   "src_columns": 553,
+   "platform_tables": 40,
+   "platform_col_rows": 553,
+   "delta_tables": 0,
+   "delta_columns": 0
+  }
+ ]
+}

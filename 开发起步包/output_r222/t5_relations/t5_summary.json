@@ -1,0 +1,39 @@
+{
+ "generated_at": "2026-11-23T08:51:25+08:00",
+ "s5_1": {
+  "kept": 0,
+  "unresolved": 0,
+  "dropped": 701,
+  "confidence_a": 0,
+  "confidence_c": 0,
+  "recoverable_after_t2": 23,
+  "stat": {
+   "drop_child_empty": 31,
+   "child_cols_ok": 663,
+   "drop_column_missing": 499,
+   "drop_column_recoverable": 23,
+   "drop_sample_schema": 96,
+   "drop_table_missing": 68,
+   "drop_hisbase": 1,
+   "drop_disabled": 6
+  }
+ },
+ "s5_2": {
+  "total": 105,
+  "by_system": {
+   "EMERGENCY_CLINIC": 20,
+   "SDDW_PROD": 4,
+   "ADVERSE_EVENT": 7,
+   "RESEARCH_MYSQL": 20,
+   "QUEUE": 20,
+   "HEARING_TEST": 20,
+   "ECG": 14
+  }
+ },
+ "s5_3": {
+  "audit_rows": 1008,
+  "a_recommend": 12,
+  "b_manual": 916,
+  "c_reject": 80
+ }
+}

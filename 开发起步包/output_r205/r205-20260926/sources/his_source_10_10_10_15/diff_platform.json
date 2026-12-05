@@ -1,0 +1,439 @@
+{
+ "source_code": "his_source_10_10_10_15",
+ "system_code": "HIS",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "ACCT",
+   "src_tables": 30,
+   "src_columns": 228,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 30,
+   "delta_columns": 228
+  },
+  {
+   "schema": "BLDBANK",
+   "src_tables": 41,
+   "src_columns": 417,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 41,
+   "delta_columns": 417
+  },
+  {
+   "schema": "COMM",
+   "src_tables": 392,
+   "src_columns": 3573,
+   "platform_tables": 383,
+   "platform_col_rows": 2600,
+   "delta_tables": 9,
+   "delta_columns": 973
+  },
+  {
+   "schema": "CP",
+   "src_tables": 25,
+   "src_columns": 540,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 25,
+   "delta_columns": 540
+  },
+  {
+   "schema": "CPR",
+   "src_tables": 19,
+   "src_columns": 170,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 19,
+   "delta_columns": 170
+  },
+  {
+   "schema": "DRUG_PHARMACEUTICAL",
+   "src_tables": 42,
+   "src_columns": 1152,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 42,
+   "delta_columns": 1152
+  },
+  {
+   "schema": "DRUG_RATIONAL",
+   "src_tables": 67,
+   "src_columns": 1772,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 67,
+   "delta_columns": 1772
+  },
+  {
+   "schema": "DRUG_USER",
+   "src_tables": 130,
+   "src_columns": 3464,
+   "platform_tables": 123,
+   "platform_col_rows": 2931,
+   "delta_tables": 7,
+   "delta_columns": 533
+  },
+  {
+   "schema": "ECONSTAT",
+   "src_tables": 102,
+   "src_columns": 818,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 102,
+   "delta_columns": 818
+  },
+  {
+   "schema": "EQUIPMENT",
+   "src_tables": 190,
+   "src_columns": 2538,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 190,
+   "delta_columns": 2538
+  },
+  {
+   "schema": "EXAM",
+   "src_tables": 39,
+   "src_columns": 456,
+   "platform_tables": 39,
+   "platform_col_rows": 213,
+   "delta_tables": 0,
+   "delta_columns": 243
+  },
+  {
+   "schema": "EXAM_NJ",
+   "src_tables": 1,
+   "src_columns": 5,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 5
+  },
+  {
+   "schema": "FINEDB1",
+   "src_tables": 106,
+   "src_columns": 690,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 106,
+   "delta_columns": 690
+  },
+  {
+   "schema": "FINEDB2",
+   "src_tables": 101,
+   "src_columns": 647,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 101,
+   "delta_columns": 647
+  },
+  {
+   "schema": "FXHIS",
+   "src_tables": 175,
+   "src_columns": 4028,
+   "platform_tables": 4,
+   "platform_col_rows": 82,
+   "delta_tables": 171,
+   "delta_columns": 3946
+  },
+  {
+   "schema": "FXJCPT",
+   "src_tables": 24,
+   "src_columns": 410,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 24,
+   "delta_columns": 410
+  },
+  {
+   "schema": "GCSJ",
+   "src_tables": 22,
+   "src_columns": 374,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 22,
+   "delta_columns": 374
+  },
+  {
+   "schema": "HISUSER",
+   "src_tables": 380,
+   "src_columns": 6266,
+   "platform_tables": 2,
+   "platform_col_rows": 144,
+   "delta_tables": 378,
+   "delta_columns": 6122
+  },
+  {
+   "schema": "HRPTE",
+   "src_tables": 1,
+   "src_columns": 5,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 5
+  },
+  {
+   "schema": "INFECT",
+   "src_tables": 38,
+   "src_columns": 717,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 38,
+   "delta_columns": 717
+  },
+  {
+   "schema": "INPADM",
+   "src_tables": 26,
+   "src_columns": 685,
+   "platform_tables": 26,
+   "platform_col_rows": 543,
+   "delta_tables": 0,
+   "delta_columns": 142
+  },
+  {
+   "schema": "INPBILL",
+   "src_tables": 68,
+   "src_columns": 1883,
+   "platform_tables": 67,
+   "platform_col_rows": 1759,
+   "delta_tables": 1,
+   "delta_columns": 124
+  },
+  {
+   "schema": "INQUIRE",
+   "src_tables": 17,
+   "src_columns": 94,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 94
+  },
+  {
+   "schema": "INSURANCE",
+   "src_tables": 150,
+   "src_columns": 2220,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 150,
+   "delta_columns": 2220
+  },
+  {
+   "schema": "INSUR_EXP",
+   "src_tables": 8,
+   "src_columns": 255,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 8,
+   "delta_columns": 255
+  },
+  {
+   "schema": "INSUR_EXPORT",
+   "src_tables": 28,
+   "src_columns": 773,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 28,
+   "delta_columns": 773
+  },
+  {
+   "schema": "LAB",
+   "src_tables": 137,
+   "src_columns": 1707,
+   "platform_tables": 137,
+   "platform_col_rows": 219,
+   "delta_tables": 0,
+   "delta_columns": 1488
+  },
+  {
+   "schema": "LUNA_MCS_SDSEY",
+   "src_tables": 1,
+   "src_columns": 4,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 4
+  },
+  {
+   "schema": "MEDADM",
+   "src_tables": 74,
+   "src_columns": 628,
+   "platform_tables": 73,
+   "platform_col_rows": 396,
+   "delta_tables": 1,
+   "delta_columns": 232
+  },
+  {
+   "schema": "MEDREC",
+   "src_tables": 166,
+   "src_columns": 3691,
+   "platform_tables": 163,
+   "platform_col_rows": 1868,
+   "delta_tables": 3,
+   "delta_columns": 1823
+  },
+  {
+   "schema": "MONURSING",
+   "src_tables": 1,
+   "src_columns": 4,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 4
+  },
+  {
+   "schema": "NURSING",
+   "src_tables": 34,
+   "src_columns": 438,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 34,
+   "delta_columns": 438
+  },
+  {
+   "schema": "OGG",
+   "src_tables": 14,
+   "src_columns": 100,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 14,
+   "delta_columns": 100
+  },
+  {
+   "schema": "ORDADM",
+   "src_tables": 56,
+   "src_columns": 1432,
+   "platform_tables": 55,
+   "platform_col_rows": 919,
+   "delta_tables": 1,
+   "delta_columns": 513
+  },
+  {
+   "schema": "OUTPADM",
+   "src_tables": 36,
+   "src_columns": 490,
+   "platform_tables": 36,
+   "platform_col_rows": 354,
+   "delta_tables": 0,
+   "delta_columns": 136
+  },
+  {
+   "schema": "OUTPBILL",
+   "src_tables": 32,
+   "src_columns": 556,
+   "platform_tables": 31,
+   "platform_col_rows": 441,
+   "delta_tables": 1,
+   "delta_columns": 115
+  },
+  {
+   "schema": "OUTPDOCT",
+   "src_tables": 39,
+   "src_columns": 716,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 39,
+   "delta_columns": 716
+  },
+  {
+   "schema": "PHARMACY",
+   "src_tables": 102,
+   "src_columns": 1931,
+   "platform_tables": 102,
+   "platform_col_rows": 1555,
+   "delta_tables": 0,
+   "delta_columns": 376
+  },
+  {
+   "schema": "PORTAL_SSO",
+   "src_tables": 175,
+   "src_columns": 2943,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 175,
+   "delta_columns": 2943
+  },
+  {
+   "schema": "PORTAL_USER",
+   "src_tables": 68,
+   "src_columns": 859,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 68,
+   "delta_columns": 859
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  },
+  {
+   "schema": "SURGERY",
+   "src_tables": 39,
+   "src_columns": 640,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 39,
+   "delta_columns": 640
+  },
+  {
+   "schema": "SYSHCE",
+   "src_tables": 68,
+   "src_columns": 859,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 68,
+   "delta_columns": 859
+  },
+  {
+   "schema": "TASK",
+   "src_tables": 13,
+   "src_columns": 103,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 13,
+   "delta_columns": 103
+  },
+  {
+   "schema": "TEST",
+   "src_tables": 1,
+   "src_columns": 1,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 1
+  },
+  {
+   "schema": "XYDY",
+   "src_tables": 1,
+   "src_columns": 49,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 49
+  },
+  {
+   "schema": "YGYJ",
+   "src_tables": 1,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 18
+  },
+  {
+   "schema": "YJTBIS",
+   "src_tables": 1,
+   "src_columns": 6,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 6
+  }
+ ]
+}

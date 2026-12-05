@@ -1,0 +1,201 @@
+{
+ "rows": [
+  {
+   "source": "来源1_资产包",
+   "new_tables": 7,
+   "platform_existing": 1241,
+   "limit_30pct": 372,
+   "over": false
+  },
+  {
+   "source": "来源2_fancyhis",
+   "new_tables": 563,
+   "platform_existing": 1241,
+   "limit_30pct": 372,
+   "over": true
+  },
+  {
+   "source": "r205:adverse_event_10_10_10_50",
+   "new_tables": 0,
+   "platform_existing": 623,
+   "limit_30pct": 186,
+   "over": false
+  },
+  {
+   "source": "r205:cardionet_sqlserver_10_10_10_80",
+   "new_tables": 0,
+   "platform_existing": 4,
+   "limit_30pct": 1,
+   "over": false
+  },
+  {
+   "source": "r205:core2db_mysql_10_10_8_135",
+   "new_tables": 2,
+   "platform_existing": 568,
+   "limit_30pct": 170,
+   "over": false
+  },
+  {
+   "source": "r205:dialysis_postgresql_10_10_10_88",
+   "new_tables": 0,
+   "platform_existing": 183,
+   "limit_30pct": 54,
+   "over": false
+  },
+  {
+   "source": "r205:docare_oracle_10_10_10_68",
+   "new_tables": 2,
+   "platform_existing": 646,
+   "limit_30pct": 193,
+   "over": false
+  },
+  {
+   "source": "r205:drg_postgresql_10_10_10_107",
+   "new_tables": 4,
+   "platform_existing": 161,
+   "limit_30pct": 48,
+   "over": false
+  },
+  {
+   "source": "r205:ecg_sqlserver_10_10_10_80",
+   "new_tables": 0,
+   "platform_existing": 61,
+   "limit_30pct": 18,
+   "over": false
+  },
+  {
+   "source": "r205:emergency_clinic_10_10_10_120",
+   "new_tables": 0,
+   "platform_existing": 198,
+   "limit_30pct": 59,
+   "over": false
+  },
+  {
+   "source": "r205:hearing_test_postgresql_10_10_9_187",
+   "new_tables": 0,
+   "platform_existing": 155,
+   "limit_30pct": 46,
+   "over": false
+  },
+  {
+   "source": "r205:his_source_10_10_10_15",
+   "new_tables": 549,
+   "platform_existing": 1241,
+   "limit_30pct": 372,
+   "over": true
+  },
+  {
+   "source": "r205:interconnect_10_10_10_5",
+   "new_tables": 0,
+   "platform_existing": 1932,
+   "limit_30pct": 579,
+   "over": false
+  },
+  {
+   "source": "r205:jhemr_vastbase_10_10_8_177",
+   "new_tables": 0,
+   "platform_existing": 1421,
+   "limit_30pct": 426,
+   "over": false
+  },
+  {
+   "source": "r205:lis_sqlserver_10_10_10_73",
+   "new_tables": 0,
+   "platform_existing": 1254,
+   "limit_30pct": 376,
+   "over": false
+  },
+  {
+   "source": "r205:mandala_emr_oracle_10_10_10_177",
+   "new_tables": 0,
+   "platform_existing": 1354,
+   "limit_30pct": 406,
+   "over": false
+  },
+  {
+   "source": "r205:mobile_nursing_oracle_10_10_10_125",
+   "new_tables": 1,
+   "platform_existing": 567,
+   "limit_30pct": 170,
+   "over": false
+  },
+  {
+   "source": "r205:mr_mgmt_10_10_10_55",
+   "new_tables": 0,
+   "platform_existing": 1304,
+   "limit_30pct": 391,
+   "over": false
+  },
+  {
+   "source": "r205:oa_sqlserver_10_10_10_69",
+   "new_tables": 19,
+   "platform_existing": 1685,
+   "limit_30pct": 505,
+   "over": false
+  },
+  {
+   "source": "r205:occupational_disease_sqlserver_10_10_8_96",
+   "new_tables": 0,
+   "platform_existing": 291,
+   "limit_30pct": 87,
+   "over": false
+  },
+  {
+   "source": "r205:ods_8_216",
+   "new_tables": 428,
+   "platform_existing": 701,
+   "limit_30pct": 210,
+   "over": true
+  },
+  {
+   "source": "r205:pacs_mysql_10_10_10_191",
+   "new_tables": 0,
+   "platform_existing": 536,
+   "limit_30pct": 160,
+   "over": false
+  },
+  {
+   "source": "r205:paperless_cdms_oracle_10_10_10_93",
+   "new_tables": 3,
+   "platform_existing": 349,
+   "limit_30pct": 104,
+   "over": false
+  },
+  {
+   "source": "r205:pathology_sqlserver_10_10_9_41",
+   "new_tables": 1,
+   "platform_existing": 294,
+   "limit_30pct": 88,
+   "over": false
+  },
+  {
+   "source": "r205:physical_exam_sqlserver_10_10_10_96",
+   "new_tables": 3,
+   "platform_existing": 578,
+   "limit_30pct": 173,
+   "over": false
+  },
+  {
+   "source": "r205:queue_mysql_10_10_8_163",
+   "new_tables": 0,
+   "platform_existing": 62,
+   "limit_30pct": 18,
+   "over": false
+  },
+  {
+   "source": "r205:research_mysql_10_10_8_200",
+   "new_tables": 0,
+   "platform_existing": 276,
+   "limit_30pct": 82,
+   "over": false
+  },
+  {
+   "source": "r205:sddw_oracle_10_10_10_152",
+   "new_tables": 0,
+   "platform_existing": 340,
+   "limit_30pct": 102,
+   "over": false
+  }
+ ],
+ "conflict_total": 1
+}

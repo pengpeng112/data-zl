@@ -1,106 +1,52 @@
 {
   "schema_version": "asset-manifest/v1",
-  "asset_version": "20260831T235725Z",
-  "generated_at": "2026-08-31T23:57:21.436541+00:00",
-  "builder_version": "sync_asset_package/171-followup-1",
+  "asset_version": "20261205T091144Z",
+  "generated_at": "2026-12-05T09:11:44.919860+00:00",
+  "builder_version": "build_asset_manifest/1",
   "package": "数据资产_资产包",
-  "file_count": 10,
+  "file_count": 5,
   "files": [
     {
       "path": "catalog.json",
       "role": "summary",
-      "bytes": 62558,
+      "bytes": 58660,
       "rows": 45,
-      "sha256": "cdf823b9b70103c6de2e47e7ff368d3115f42c5aaa763a044020a3185ca80116",
-      "pii_scan": []
-    },
-    {
-      "path": "catalog.json.bak.20260728",
-      "role": "summary",
-      "bytes": 46262,
-      "rows": null,
-      "sha256": "a68a1f1e512359f792a24d925cd5d7eb3e80efd6a58b3596b5e2ef4c13dc4669",
+      "sha256": "52daf29aa226e44c4f926c31f262ced77273cba6d5f1afb2939f32925fbbe1ad",
       "pii_scan": []
     },
     {
       "path": "columns.csv",
       "role": "full",
-      "bytes": 10531225,
-      "rows": 178840,
-      "sha256": "79c1f87a396e20a747edd44af1baf75538bba004addd6290a2582dae22e2b74a",
-      "pii_scan": []
-    },
-    {
-      "path": "columns.csv.bak.20260901",
-      "role": "evidence",
-      "bytes": 1569856,
-      "rows": null,
-      "sha256": "874ad6ef2e6d585b670d6fa22ad81ad4bf0b0cb07839c72e76b95d3ce7ebfc4f",
+      "bytes": 17335411,
+      "rows": 302397,
+      "sha256": "445c547a19247010b9c92813ed0194e475afdb6ddd7af6139e7d5bb7736212bc",
       "pii_scan": []
     },
     {
       "path": "relationships.csv",
       "role": "full",
-      "bytes": 517395,
-      "rows": 1329,
-      "sha256": "f27ef797e5f14ede80379069de1aec17f3ae9c8909f4e1497ac78e9ce8603687",
-      "pii_scan": []
-    },
-    {
-      "path": "relationships.csv.bak.20260728",
-      "role": "evidence",
-      "bytes": 13385,
-      "rows": null,
-      "sha256": "7e239cc91e4cbbb5f50a03005f753e610a95d88bda2b14371a8a8ebd0c99c78e",
-      "pii_scan": []
-    },
-    {
-      "path": "relationships.csv.bak.20260901",
-      "role": "evidence",
-      "bytes": 27743,
-      "rows": null,
-      "sha256": "82bc7ef3df686a801680d270b0541fe519eecb67c38a0667489e771e4c03cf0b",
+      "bytes": 537805,
+      "rows": 1413,
+      "sha256": "612d550a77f739a6d47b8c36978accb73555f8076e734db6fbc8cf34fff30861",
       "pii_scan": []
     },
     {
       "path": "tables.csv",
       "role": "full",
-      "bytes": 1126156,
-      "rows": 12817,
-      "sha256": "f706516489ca5026ed64f2ae08f74b28a62f93c3a60bfc645901b78251585099",
-      "pii_scan": []
-    },
-    {
-      "path": "tables.csv.bak.20260901",
-      "role": "evidence",
-      "bytes": 48315,
-      "rows": null,
-      "sha256": "73d5c851593feda5a163b7ac9e17d72a7865f916aa5cf9146c9ddd80d57340c1",
+      "bytes": 1677549,
+      "rows": 19347,
+      "sha256": "a22b1dd052f43290e9099bbb3394af0762519440cc3874287a830d993b6a5286",
       "pii_scan": []
     },
     {
       "path": "value_domains.json",
-      "role": "full",
-      "bytes": 16097,
-      "rows": null,
-      "sha256": "d94998c17f7f48b67d79f60903b48696a4c4f926fc392ff297ff3c7348de9f07",
+      "role": "evidence",
+      "bytes": 44524,
+      "rows": 1,
+      "sha256": "fc71a9be63d151774c105832783572db8386097bbb03f6d26f4ecde84ecc897e",
       "pii_scan": []
     }
   ],
-  "sync_source": {
-    "note": "2026-09-01 经隧道从生产 data_asset 只读全量刷新（用户授权同步）",
-    "prod_counts": {
-      "asset_systems": 26,
-      "asset_tables": 12767,
-      "asset_relations": 1329,
-      "asset_columns": 178547,
-      "asset_column_value_domains": 77,
-      "asset_quality_rules": 422
-    },
-    "annotations_note": "tables.csv 旧包策展注记（domain/grain/pk/confidence/note/source=curated）按 schema+table 保留；新行 source=platform",
-    "relationships_note": "from_table/to_table 为生产权威三段式（系统.Schema.表）",
-    "supplement_20261009": "live 补采 6 张医保表（INSURANCE.SETTLE_ZY_REC / INSUR_VSH_CENTER_ITEM_NEW / DRG_PERSON_INFO / OUTP_RCPT_MASTER_YB / FXHIS.PUB_PATIENTINFO_INSURE / SURGERY.OPERATION_MASTER，222 列；表 6 行），source=live_supplement；下次生产全量同步时若平台已登记会覆盖"
-  },
   "catalog_summary": {
     "note": "catalog.json 是核心摘要，不是全量清单；全量见 role=full 的 CSV",
     "top_keys": [

@@ -1,0 +1,156 @@
+warning: Invalid `# noqa` directive on tools\check_openapi_drift.py:73: expected code to consist of uppercase letters followed by digits only (e.g. `F401`)
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> tools\ai_navigator.py:2:1
+  |
+1 | #!/usr/bin/env python3
+2 | # -*- coding: utf-8 -*-
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+3 | """ai_navigator.py —— 面向后续 AI 的极简目录与代码导航生成器（PKG-DAY1 T2）。
+  |
+help: Remove unnecessary coding comment
+  |
+1 | #!/usr/bin/env python3
+  - # -*- coding: utf-8 -*-
+2 | """ai_navigator.py —— 面向后续 AI 的极简目录与代码导航生成器（PKG-DAY1 T2）。
+  |
+
+FURB167 [*] Use of regular expression alias `re.M`
+  --> tools\ai_navigator.py:45:51
+   |
+43 | VIEW_API_IMPORT_RE = re.compile(r'["\']@/api/([A-Za-z0-9_-]+)["\']')
+44 | TABLENAME_RE = re.compile(r'__tablename__\s*=\s*"([^"]+)"')
+45 | CLASS_RE = re.compile(r"^class\s+([A-Za-z_]\w*)", re.M)
+   |                                                   ^^^^
+help: Replace with `re.MULTILINE`
+   |
+44 | TABLENAME_RE = re.compile(r'__tablename__\s*=\s*"([^"]+)"')
+   - CLASS_RE = re.compile(r"^class\s+([A-Za-z_]\w*)", re.M)
+45 + CLASS_RE = re.compile(r"^class\s+([A-Za-z_]\w*)", re.MULTILINE)
+46 |
+   |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> tools\ai_navigator.py:263:84
+    |
+261 | # ---------------------------------------------------------------- AGENTS.md 陷阱摘要
+262 |
+263 | PITFALL_SECTION_RE = re.compile(r"##\s*探库/写\s*SQL\s*时的硬约束[^\n]*\n(.*?)(?=\n##\s)", re.S)
+    |                                                                                            ^^^^
+264 | PITFALL_ITEM_RE = re.compile(r"^\d+\.\s", re.M)
+265 | ORG_FIELD_RE = re.compile(r"'(\d{8}[A-Z]?|[0-9]{6})'\s*AS\s+(ORG_CODE|ORG_NAME|DISTRICT_CODE|ID)\b[^'\n]*('49557032X'\|\|'[^']*')?")
+    |
+help: Replace with `re.DOTALL`
+    |
+262 |
+    - PITFALL_SECTION_RE = re.compile(r"##\s*探库/写\s*SQL\s*时的硬约束[^\n]*\n(.*?)(?=\n##\s)", re.S)
+263 + PITFALL_SECTION_RE = re.compile(r"##\s*探库/写\s*SQL\s*时的硬约束[^\n]*\n(.*?)(?=\n##\s)", re.DOTALL)
+264 | PITFALL_ITEM_RE = re.compile(r"^\d+\.\s", re.M)
+    |
+
+FURB167 [*] Use of regular expression alias `re.M`
+   --> tools\ai_navigator.py:264:43
+    |
+263 | PITFALL_SECTION_RE = re.compile(r"##\s*探库/写\s*SQL\s*时的硬约束[^\n]*\n(.*?)(?=\n##\s)", re.S)
+264 | PITFALL_ITEM_RE = re.compile(r"^\d+\.\s", re.M)
+    |                                           ^^^^
+265 | ORG_FIELD_RE = re.compile(r"'(\d{8}[A-Z]?|[0-9]{6})'\s*AS\s+(ORG_CODE|ORG_NAME|DISTRICT_CODE|ID)\b[^'\n]*('49557032X'\|\|'[^']*')?")
+266 | FXHIS_LINE_RE = re.compile(r"^.*FXHIS.*$", re.M)
+    |
+help: Replace with `re.MULTILINE`
+    |
+263 | PITFALL_SECTION_RE = re.compile(r"##\s*探库/写\s*SQL\s*时的硬约束[^\n]*\n(.*?)(?=\n##\s)", re.S)
+    - PITFALL_ITEM_RE = re.compile(r"^\d+\.\s", re.M)
+264 + PITFALL_ITEM_RE = re.compile(r"^\d+\.\s", re.MULTILINE)
+265 | ORG_FIELD_RE = re.compile(r"'(\d{8}[A-Z]?|[0-9]{6})'\s*AS\s+(ORG_CODE|ORG_NAME|DISTRICT_CODE|ID)\b[^'\n]*('49557032X'\|\|'[^']*')?")
+    |
+
+FURB167 [*] Use of regular expression alias `re.M`
+   --> tools\ai_navigator.py:266:44
+    |
+264 | PITFALL_ITEM_RE = re.compile(r"^\d+\.\s", re.M)
+265 | ORG_FIELD_RE = re.compile(r"'(\d{8}[A-Z]?|[0-9]{6})'\s*AS\s+(ORG_CODE|ORG_NAME|DISTRICT_CODE|ID)\b[^'\n]*('49557032X'\|\|'[^']*')?")
+266 | FXHIS_LINE_RE = re.compile(r"^.*FXHIS.*$", re.M)
+    |                                            ^^^^
+help: Replace with `re.MULTILINE`
+    |
+265 | ORG_FIELD_RE = re.compile(r"'(\d{8}[A-Z]?|[0-9]{6})'\s*AS\s+(ORG_CODE|ORG_NAME|DISTRICT_CODE|ID)\b[^'\n]*('49557032X'\|\|'[^']*')?")
+    - FXHIS_LINE_RE = re.compile(r"^.*FXHIS.*$", re.M)
+266 + FXHIS_LINE_RE = re.compile(r"^.*FXHIS.*$", re.MULTILINE)
+267 |
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> tools\ai_navigator.py:411:62
+    |
+409 |     if dev_env.exists():
+410 |         text = dev_env.read_text(encoding="utf-8", errors="replace")
+411 |         m = re.search(r"OTHER_DOMAIN_FILES=\((.*?)\)", text, re.S)
+    |                                                              ^^^^
+412 |         if m:
+413 |             found = [a or b for a, b in QUOTED_ITEM_RE.findall(m.group(1))]
+    |
+help: Replace with `re.DOTALL`
+    |
+410 |         text = dev_env.read_text(encoding="utf-8", errors="replace")
+    -         m = re.search(r"OTHER_DOMAIN_FILES=\((.*?)\)", text, re.S)
+411 +         m = re.search(r"OTHER_DOMAIN_FILES=\((.*?)\)", text, re.DOTALL)
+412 |         if m:
+    |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> tools\ai_navigator.py:530:33
+    |
+529 | def build_all(repo: Path = REPO) -> dict:
+530 |     generated_at = datetime.now(timezone.utc).isoformat()
+    |                                 ^^^^^^^^^^^^
+531 |     routes = scan_frontend(repo)
+532 |     apis = scan_backend(repo)
+    |
+help: Convert to `datetime.UTC` alias
+    |
+28  | import sys
+    - from datetime import datetime, timezone
+29  + from datetime import datetime, timezone, UTC
+30  | from pathlib import Path
+--------------------------------------------------------------------------------
+529 | def build_all(repo: Path = REPO) -> dict:
+    -     generated_at = datetime.now(timezone.utc).isoformat()
+530 +     generated_at = datetime.now(UTC).isoformat()
+531 |     routes = scan_frontend(repo)
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> tools\ai_navigator.py:544:101
+    |
+542 |     id_state_doc = ""
+543 |     if id_state_path.exists():
+544 |         dm = re.search(r'"""(.*?)"""', id_state_path.read_text(encoding="utf-8", errors="replace"), re.S)
+    |                                                                                                     ^^^^
+545 |         id_state_doc = dm.group(1) if dm else ""
+546 |     report_219 = repo / "开发起步包/219_新HIS源码hisuser库表结构关系值域分析报告.md"
+    |
+help: Replace with `re.DOTALL`
+    |
+543 |     if id_state_path.exists():
+    -         dm = re.search(r'"""(.*?)"""', id_state_path.read_text(encoding="utf-8", errors="replace"), re.S)
+544 +         dm = re.search(r'"""(.*?)"""', id_state_path.read_text(encoding="utf-8", errors="replace"), re.DOTALL)
+545 |         id_state_doc = dm.group(1) if dm else ""
+    |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> tools\check_openapi_drift.py:2:1
+  |
+1 | #!/usr/bin/env python3
+2 | # -*- coding: utf-8 -*-
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+3 | """check_openapi_drift.py — OpenAPI 快照漂移检查器（215 号 E8，tools 族）。
+  |
+help: Remove unnecessary coding comment
+  |
+1 | #!/usr/bin/env python3
+  - # -*- coding: utf-8 -*-
+2 | """check_openapi_drift.py — OpenAPI 快照漂移检查器（215 号 E8，tools 族）。
+  |
+
+Found 9 errors.
+[*] 9 fixable with `--fix`.

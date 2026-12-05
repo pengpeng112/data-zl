@@ -1,0 +1,25 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "jhemr_vastbase_10_10_8_177",
+ "engine": "postgresql",
+ "note": "R3 pilot: vastbase 首试（PGEngine 连 10.10.8.177:5432/jhemr；W2 前置）；运行须加 --limit-schemas jhemr",
+ "budget": {
+  "batch_objects": 10,
+  "row_cap": 500,
+  "statement_timeout_ms": 10000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 1000,
+  "pause_seconds": 0,
+  "max_statements_per_source": 14,
+  "max_db_seconds_per_source": 60.0,
+  "max_wall_seconds_per_source": 300.0,
+  "definition_max_bytes": 65536,
+  "max_space_objects": 5,
+  "max_definitions": 1
+ },
+ "host": "10.10.8.177",
+ "port": 5432,
+ "database": "jhemr",
+ "_limit_schemas": "jhemr"
+}

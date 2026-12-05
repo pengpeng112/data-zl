@@ -1,0 +1,20 @@
+{
+ "backend/app/api/v1/datasets.py": "2c85432ec7498cc9e0de9e8dd891a1422ef8d579ecccb59437ebaade74611a3c",
+ "backend/app/api/v1/value_domains.py": "2930bae04ccb4f4e4ff2c6ca3ba0967876bc716539ab94507e9bf0f676b7018e",
+ "backend/app/api/v1/relation_reviews.py": "c401f90f5b5ac264876570ec59f61e656b14e47536fcb8958be28e141edb6473",
+ "backend/app/services/governance_workbench_service.py": "9ef904fa41742676d09aa516d1a8bdf6e2191240e22435163891daeac03ba8d9",
+ "backend/tests/test_governance_workbench_pro_day4.py": "96c57d0af6fabe64fb16cb8d08913984db8444128500d7809f66b685bcd607ff",
+ "frontend/src/api/datasets.ts": "9c10d9db5e0bc21b8d9722daa61c8eb5730846aad4e665e40d5ab457232ed67a",
+ "frontend/src/api/asset.ts": "75daf4a10057a6b7e13cb12518f01fd99faa0fe79215a2c29b8822ac6fb32d5b",
+ "frontend/src/router/modules/standards.ts": "d9eb7479406c0d95612624c22b26a73a166ca7acb47342d99e072e2ca2eee532",
+ "frontend/src/views/asset/governance-workbench/index.vue": "483bb1cdd9988f71dd85d7392cf0eec33ddf8c9bb290d9091c79da2c725a154a",
+ "frontend/src/views/asset/governance-workbench/ClassificationSmartWorkbench.vue": "bda6dae7cdea464671ead5e67a47abb0437c97bc6b3543c0dbda3eed5c620c95",
+ "frontend/src/views/asset/governance-workbench/ValueDomainColumnCluster.vue": "548bf14ed024d937a179ce7c988eda85c4a7b8d2426cd6277139d42eef00c3e8",
+ "frontend/src/views/asset/governance-workbench/RelationRiskWorkbench.vue": "ae55b463c48d50e909bc6be3d23412c07567d28b7827e88fe9700739544f535c",
+ "frontend/src/views/asset/governance-workbench/RelationRiskBucketBar.vue": "c351b9c9cec07c137b06b30ece9928d75f1b95f213777481967d23413213993c",
+ "frontend/src/style/animate-slim.css": "f38eab46dd8112daf9bd28bd161255d14f3cc5168a29c34bd1d98798b5d520d2",
+ "frontend/build/utils.ts": "4797dafff0b57a878e2a12572dcb2885255683ebb7a29aedf540b52de8c11375",
+ "frontend/src/views/asset/quality/index.vue": "7bdbb7845fba6b5ddb396832e2838615a2bbfa9b0eb252c9a8610042db858077",
+ "frontend/tests/governanceWorkbenchDay4.test.ts": "07f5966b1ceb75c087ce749137b22e49daf8f3e784a15950d6d140416c03d081",
+ "frontend/tests/plan186Menus.test.ts": "4f0792bbac505fada71e9a11c6dffdf795d16380a201b066c29aad566c008e5a"
+}

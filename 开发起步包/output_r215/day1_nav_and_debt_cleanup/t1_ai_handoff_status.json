@@ -1,0 +1,25 @@
+[
+  {
+    "checkpoint": null,
+    "created_at": "2026-11-09T11:00:01Z",
+    "expired": false,
+    "expires_at": "2026-11-09T21:00:01Z",
+    "heartbeat_at": "2026-11-09T11:00:01Z",
+    "model": "GLM-5.3",
+    "scopes": [
+      "backend/tests/test_ai_navigator.py",
+      "frontend/src/api",
+      "frontend/src/views/identity/accounts/index.vue",
+      "frontend/src/views/identity/departments/index.vue",
+      "frontend/src/views/identity/local-accounts/index.vue",
+      "frontend/src/views/identity/persons/index.vue",
+      "frontend/tests/identityStatusLabels.test.ts",
+      "tools/ai_navigator.py",
+      "开发起步包/output_r215/day1_nav_and_debt_cleanup"
+    ],
+    "session": "zcode-pkgday1-20261109",
+    "task": "PKG-DAY1 AI导航包与工作区技术债收口",
+    "tool": "ZCode",
+    "ttl_minutes": 600
+  }
+]

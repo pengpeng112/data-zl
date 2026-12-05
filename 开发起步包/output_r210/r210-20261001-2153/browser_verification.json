@@ -1,0 +1,118 @@
+{
+ "total": 22,
+ "passed": 22,
+ "failed": 0,
+ "results": [
+  {
+   "case": "T33 viewer 页签[目录]存在",
+   "ok": true,
+   "detail": "目录"
+  },
+  {
+   "case": "T33 viewer 页签[分类治理]存在",
+   "ok": true,
+   "detail": "分类治理"
+  },
+  {
+   "case": "T33 viewer 页签[用途授权]存在",
+   "ok": true,
+   "detail": "用途授权"
+  },
+  {
+   "case": "T33 viewer 页签[受控导出]存在",
+   "ok": true,
+   "detail": "受控导出"
+  },
+  {
+   "case": "T33 目录含 SYNTH-DS210 且已授权",
+   "ok": true,
+   "detail": "catalog row"
+  },
+  {
+   "case": "T33 分类行 P3/confirmed 可见",
+   "ok": true,
+   "detail": "classification row"
+  },
+  {
+   "case": "T34 viewer 无[提交分类提案]入口",
+   "ok": true,
+   "detail": "hidden"
+  },
+  {
+   "case": "T34 viewer 无审批[通过]按钮",
+   "ok": true,
+   "detail": "hidden"
+  },
+  {
+   "case": "T33 viewer 自身授权行可见",
+   "ok": true,
+   "detail": "grant row"
+  },
+  {
+   "case": "T34 viewer 无[新建授权申请]",
+   "ok": true,
+   "detail": "hidden"
+  },
+  {
+   "case": "T34 viewer 无撤权按钮",
+   "ok": true,
+   "detail": "hidden"
+  },
+  {
+   "case": "T34 viewer 直接API提交分类被拒",
+   "ok": true,
+   "detail": "status=403"
+  },
+  {
+   "case": "T32 viewer 导出申请已创建(review_pending)",
+   "ok": true,
+   "detail": "row present"
+  },
+  {
+   "case": "T32 导出码非空(服务端随机)",
+   "ok": true,
+   "detail": "EXP-YusGF5xIqKgC1Ju8"
+  },
+  {
+   "case": "T34 plain 直接访问/#/datasets被路由守卫拒绝",
+   "ok": true,
+   "detail": "route guard 403"
+  },
+  {
+   "case": "T34 plain 分类清单API被拒(403)",
+   "ok": true,
+   "detail": "status=403"
+  },
+  {
+   "case": "T32 approver 可见待审行",
+   "ok": true,
+   "detail": "EXP-YusGF5xIqKgC"
+  },
+  {
+   "case": "T32 approver 审批后状态离开待审",
+   "ok": true,
+   "detail": "approved"
+  },
+  {
+   "case": "T32 admin 生成后显示行数/SHA",
+   "ok": true,
+   "detail": "generated"
+  },
+  {
+   "case": "T32 下载真实CSV字节",
+   "ok": true,
+   "detail": "header='fact_key,fact_kind,internal_patient_id,standard_value' bytes=155"
+  },
+  {
+   "case": "T32 下载仅含行范围内患者",
+   "ok": true,
+   "detail": "rows present"
+  },
+  {
+   "case": "T33 console 无非预期错误",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "finished_at": "2026-10-01T23:30:26"
+}

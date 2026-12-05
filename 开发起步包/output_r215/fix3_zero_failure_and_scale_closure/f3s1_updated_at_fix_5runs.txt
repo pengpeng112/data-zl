@@ -1,0 +1,27 @@
+PKG-FIX-3 S1：AssetRelation.updated_at 跨机器时钟偏差根治
+日期：2026-11-19
+隔离库：APP_TEST_DB_URL -> 127.0.0.1:15432/data_asset_test（SSH 隧道复用，8.83 服务器）
+
+根因（与任务包判断一致）：
+- AssetRelation/AssetTable 的 created_at/updated_at 此前仅 server_default=func.now()（PG 服务器时钟）。
+- 种子经 ORM 插入后 updated_at=PG 时钟（实测快于本机 1~3s）；
+  relations.py 编辑（batch-review PATCH /{id} PATCH /{id}/review 三处）写本机应用时钟
+  datetime.now(timezone.utc) → 刚插入再编辑时 after < before，
+  test_updated_at_changes_on_edit 在 Day5 中 3/3 稳定失败。
+
+修复（零迁移，不改表结构）：
+1. backend/app/models/asset.py
+   - 新增 _utc_now() 应用时钟助手（同 Day1 AssetDsGrant.valid_from 修复范式）。
+   - AssetTable.created_at/updated_at、AssetRelation.created_at/updated_at
+     补充 default=_utc_now（ORM 构造路径统一应用时钟），server_default=func.now() 保留兜底裸 SQL。
+2. backend/app/api/v1/relations.py
+   - 新增 _monotonic_updated_at(row)：max(datetime.now(timezone.utc), row.updated_at)，
+     任何时钟偏移方向下单调不退（防御 naive 值补 UTC tzinfo）。
+   - 三处赋值（原 489/527/566 行）改为 _monotonic_updated_at：batch_review_relations、
+     update_relation、review_relation。
+
+静态检查：ruff check app/models/asset.py app/api/v1/relations.py = All checks passed!
+验证：隔离库连续 5 次
+  ./.venv/Scripts/python.exe -m pytest tests/test_relation_endpoints_migration.py -q
+  RUN1 6 passed / RUN2 6 passed / RUN3 6 passed / RUN4 6 passed / RUN5 6 passed
+  （含 TestUpdatedAtRefresh::test_updated_at_changes_on_edit，5/5 稳定 100% 通过，无警告级失败）

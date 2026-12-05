@@ -1,0 +1,443 @@
+{
+  "task": "210",
+  "status": "READ_ONLY_PLATFORM_VERIFIED",
+  "collected_at_utc": "2026-10-01T09:13:20.417104+00:00",
+  "channel": "global sjzc -> SSH 10.10.8.83 -> platform PostgreSQL data_asset",
+  "scope": "asset metadata and dataset policy aggregates; no business source connections or patient rows",
+  "statement_timeout_ms": 10000,
+  "ssh_timeout_seconds": 60,
+  "data_writes": 0,
+  "business_source_queries": 0,
+  "git_head": "77eee5dcc6b3c91dd14dfec4177c3e7030109469",
+  "sections": {
+    "identity": {
+      "database": "data_asset",
+      "migration": "b3c4d5e6f7a8",
+      "observed_at": "2026-10-01T17:12:42.9572+08:00",
+      "transaction_read_only": "on"
+    },
+    "metadata_totals": {
+      "tables": 18684,
+      "columns": 252104,
+      "sources": 40,
+      "systems": 37,
+      "enabled_sources": 40
+    },
+    "table_coverage": {
+      "total": 18684,
+      "role_missing": 932,
+      "domain_missing": 820,
+      "source_missing": 0,
+      "namespace_missing": 0
+    },
+    "table_domains": [
+      {
+        "domain": "互联互通省平台",
+        "objects": 1932
+      },
+      {
+        "domain": "OA办公系统",
+        "objects": 1685
+      },
+      {
+        "domain": "电子病历",
+        "objects": 1421
+      },
+      {
+        "domain": "EMR",
+        "objects": 1354
+      },
+      {
+        "domain": "病案管理系统(华健)",
+        "objects": 1304
+      },
+      {
+        "domain": "检验信息系统（源端）",
+        "objects": 1254
+      },
+      {
+        "domain": "超声内镜系统",
+        "objects": 825
+      },
+      {
+        "domain": "UNCLASSIFIED",
+        "objects": 820
+      },
+      {
+        "domain": "医院感染实时监控(杏林)",
+        "objects": 750
+      },
+      {
+        "domain": "Docare 手术麻醉系统",
+        "objects": 646
+      },
+      {
+        "domain": "医疗安全不良事件(火龙果)",
+        "objects": 623
+      },
+      {
+        "domain": "体检",
+        "objects": 578
+      },
+      {
+        "domain": "门诊病历",
+        "objects": 568
+      },
+      {
+        "domain": "移动护理系统",
+        "objects": 567
+      },
+      {
+        "domain": "PACS 影像系统（源端）",
+        "objects": 536
+      },
+      {
+        "domain": "字典",
+        "objects": 383
+      },
+      {
+        "domain": "无纸化病案系统",
+        "objects": 349
+      },
+      {
+        "domain": "医保结算系统正式(山大地纬)",
+        "objects": 340
+      },
+      {
+        "domain": "病理",
+        "objects": 294
+      },
+      {
+        "domain": "职业病",
+        "objects": 291
+      }
+    ],
+    "table_review_states": [
+      {
+        "objects": 12306,
+        "review_status": null,
+        "include_status": "keep"
+      },
+      {
+        "objects": 3435,
+        "review_status": null,
+        "include_status": "excluded_empty"
+      },
+      {
+        "objects": 2384,
+        "review_status": null,
+        "include_status": "candidate"
+      },
+      {
+        "objects": 365,
+        "review_status": null,
+        "include_status": "included"
+      },
+      {
+        "objects": 145,
+        "review_status": null,
+        "include_status": "excluded"
+      },
+      {
+        "objects": 28,
+        "review_status": null,
+        "include_status": "core"
+      },
+      {
+        "objects": 16,
+        "review_status": "unreviewed",
+        "include_status": "core"
+      },
+      {
+        "objects": 2,
+        "review_status": "rejected",
+        "include_status": "excluded_unused"
+      },
+      {
+        "objects": 2,
+        "review_status": "reviewed",
+        "include_status": "keep"
+      },
+      {
+        "objects": 1,
+        "review_status": "unreviewed",
+        "include_status": "candidate"
+      }
+    ],
+    "column_sensitivity": {
+      "total": 252104,
+      "sensitive_null": 238333,
+      "sensitive_true": 2,
+      "source_missing": 0,
+      "sensitive_false": 13769,
+      "semantic_missing": 252007,
+      "name_signal_columns": 2022,
+      "name_signal_marked_sensitive": 0
+    },
+    "per_system": [
+      {
+        "tables": 1932,
+        "system_code": "INTERCONNECT_PROV",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 1685,
+        "system_code": "OA",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 1421,
+        "system_code": "JHEMR_VASTBASE",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 1354,
+        "system_code": "MANDALA_EMR",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 1304,
+        "system_code": "MEDICAL_RECORD_MGMT",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 1254,
+        "system_code": "LIS_SOURCE",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 1241,
+        "system_code": "HIS",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 865,
+        "system_code": "DATA_CENTER",
+        "domain_missing": 820,
+        "source_missing": 0
+      },
+      {
+        "tables": 825,
+        "system_code": "ULTRASOUND_ENDOSCOPY",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 750,
+        "system_code": "INFECTION_SURVEILLANCE",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 646,
+        "system_code": "DOCARE",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 623,
+        "system_code": "ADVERSE_EVENT",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 578,
+        "system_code": "PHYSICAL_EXAM",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 568,
+        "system_code": "CORE2DB",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 567,
+        "system_code": "MOBILE_NURSING",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 536,
+        "system_code": "PACS_SOURCE",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 349,
+        "system_code": "PAPERLESS_CDMS",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 340,
+        "system_code": "SDDW_PROD",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 294,
+        "system_code": "PATHOLOGY",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 291,
+        "system_code": "OCCUPATIONAL_DISEASE",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 276,
+        "system_code": "RESEARCH_MYSQL",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 198,
+        "system_code": "EMERGENCY_CLINIC",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 183,
+        "system_code": "HEMODIALYSIS",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 161,
+        "system_code": "DRG",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 155,
+        "system_code": "HEARING_TEST",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 94,
+        "system_code": "OUTPATIENT_APPT",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 67,
+        "system_code": "HRP",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 65,
+        "system_code": "ECG",
+        "domain_missing": 0,
+        "source_missing": 0
+      },
+      {
+        "tables": 62,
+        "system_code": "QUEUE",
+        "domain_missing": 0,
+        "source_missing": 0
+      }
+    ],
+    "ds_tables": [
+      {
+        "name": "asset_ds_batches",
+        "total_bytes": 24576,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_classifications",
+        "total_bytes": 32768,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_dataset_versions",
+        "total_bytes": 24576,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_datasets",
+        "total_bytes": 24576,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_exports",
+        "total_bytes": 24576,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_facts",
+        "total_bytes": 32768,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_grants",
+        "total_bytes": 24576,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_identity_maps",
+        "total_bytes": 32768,
+        "estimated_rows": -1
+      },
+      {
+        "name": "asset_ds_quality_assertions",
+        "total_bytes": 24576,
+        "estimated_rows": -1
+      }
+    ],
+    "ds_policy_states": [],
+    "ds_exact_counts": {
+      "grants": 0,
+      "exports": 0,
+      "datasets": 0,
+      "versions": 0,
+      "classifications": 0
+    },
+    "ds_grant_states": [],
+    "ds_version_states": [],
+    "ds_permissions": [],
+    "physical_key_duplicates": {
+      "table_duplicate_groups": 0,
+      "column_duplicate_groups": 0
+    }
+  },
+  "deployed_file_hashes": {
+    "app/api/v1/datasets.py": {
+      "local_sha256": "568cd29357e3e43a1109b2fb4e80e00583e9e8850539114fcdeff4277027397b",
+      "deployed_sha256": "568cd29357e3e43a1109b2fb4e80e00583e9e8850539114fcdeff4277027397b",
+      "same": true
+    },
+    "app/services/dataset_security.py": {
+      "local_sha256": "fdbc48b8285afcaa431a0d3e1b1b7d587a4c63c907fe0a5c7330a838bfd877bd",
+      "deployed_sha256": "fdbc48b8285afcaa431a0d3e1b1b7d587a4c63c907fe0a5c7330a838bfd877bd",
+      "same": true
+    },
+    "app/services/dataset_products.py": {
+      "local_sha256": "2ce02535b0917a155a9309b4c4ac9d53d80ca767301da473c7a940f969ec04b0",
+      "deployed_sha256": "2ce02535b0917a155a9309b4c4ac9d53d80ca767301da473c7a940f969ec04b0",
+      "same": true
+    },
+    "app/services/dataset_pipeline.py": {
+      "local_sha256": "7b09bc35065d8bb36893919bf81f3c3d9c92610df0c00811d3c460962b75e922",
+      "deployed_sha256": "a825726659a140338d990fc95f333a1e180bad61af157d5b6d1f3a299b544869",
+      "same": false
+    },
+    "app/models/dataset.py": {
+      "local_sha256": "69f2d5b7086a77716b43bde775a7f1505e534982bf3ed8a529a81390cd76e120",
+      "deployed_sha256": "69f2d5b7086a77716b43bde775a7f1505e534982bf3ed8a529a81390cd76e120",
+      "same": true
+    }
+  }
+}

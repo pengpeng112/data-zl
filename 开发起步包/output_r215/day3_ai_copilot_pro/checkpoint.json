@@ -1,0 +1,46 @@
+{
+ "package_id": "PKG-DAY3-PRO",
+ "contract_version": "v2.0-20261113",
+ "run_id": "day3_run_20261115",
+ "stage": "S0+S1+S3",
+ "status": "PASS",
+ "baseline_commit": "927bc7c",
+ "done": [
+  "D3-S0: tool_capability_matrix.json（15 工具：11 只读可分发+4 执行类结构化拒绝）",
+  "D3-S1: ai_graph_paths.py（多条等长 BFS ≤4跳≤3条/全局最短优先同长正式优先/candidate 显式模式/edge_usable 证据标记/LEFT JOIN 方向保留/组合键配对）",
+  "D3-S1: ai_tool_dispatcher.py（11 只读白名单+底层权限逐工具声明+fail-closed 过滤）",
+  "D3-S1: ai_asset_copilot.py（确定性检索+本地回答+模型润色幻觉闸回退）",
+  "ai.py: POST /ai/ask-asset + POST /ai/tools/dispatch + tool-execute 只读白名单接入",
+  "D3-S3: 25/25 真实PG（20 场景全覆盖+边界）；修复=candidate 全局最短语义/裸表名匹配/列命中给表加分/ hallucination 回退"
+ ],
+ "waiting": [
+  "D3-S2 前端",
+  "D3-S4 行为测试+浏览器",
+  "D3-S5 回归",
+  "D3-S6 交付"
+ ],
+ "evidence": [
+  "contracts/tool_capability_matrix.json",
+  "tests/test_ai_copilot_and_tools_day3.py 25P",
+  "回归 generate+context 8P"
+ ],
+ "stages": [
+  {
+   "stage": "S0+S1+S3",
+   "status": "PASS",
+   "finished_at": "2026-11-15T20:40:00Z"
+  },
+  {
+   "stage": "S2+S4+S5+S6",
+   "status": "PASS",
+   "finished_at": "2026-11-15T21:30:00Z"
+  }
+ ],
+ "package_status": "LOCAL_VERIFIED_WITH_EXCEPTIONS",
+ "exceptions": [
+  "模型润色链路待真实院内 LLM 在线验证（本地引擎+降级已实测）"
+ ],
+ "current_wait": [
+  "Day4 依赖 Day2 契约（已满足）；无阻塞"
+ ]
+}

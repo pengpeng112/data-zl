@@ -1,0 +1,45 @@
+{
+ "batch": "B0",
+ "status": "DONE",
+ "started_at": "2026-12-05T21:05:00+08:00",
+ "finished_at": "2026-12-05T21:40:00+08:00",
+ "operator": "zcode-r224-B0-20261205 (ZCode/GLM-5.4, ai_handoff 3-scope claim)",
+ "authorization": ["D1_disk_cleanup_8_83", "用户提示词点名执行 B0"],
+ "backup_verification": {
+  "pre_r223_r1": {"file": "/opt/data-asset/backup/data_asset_pre_r223_r1_20261205_0715.dump", "bytes": 1786878060, "sha256_16": "b6305b6e2092e19d", "exists": true},
+  "pre_r223_r4hot": {"file": "/opt/data-asset/backup/data_asset_pre_r223_r4hot_20261205_1657.dump", "bytes": 1799989091, "sha256_16": "7b5a08f509fa2e58", "exists": true},
+  "verdict": "两份基准均在且与 223 留痕一致，允许清理"
+ },
+ "commands": [
+  {"step": "S0.1-inventory", "cmd": "ls+sha256sum 基准备份；docker ps -a；docker images；df -h", "exit_code": 0, "summary": "93% (5.0G)；9 容器/109 镜像"},
+  {"step": "S0.2-del-3dumps", "cmd": "rm -f 显式 3 文件名（pre_r223_r2_0942 / r2enrich_0951 / r2b_1143）", "exit_code": 0, "summary": "释放 ~5.1G；r1/r4hot 完好；→85%"},
+  {"step": "S0.3-rm-7containers", "cmd": "docker rm 显式 7 容器", "exit_code": 0, "summary": "仅剩 data-asset-api(healthy)+hdis-drill"},
+  {"step": "S0.3-prune-dangling", "cmd": "docker image prune -f", "exit_code": 0, "summary": "回收 104.2MB"},
+  {"step": "S0.3-rmi-whitelist-dryrun", "cmd": "白名单过滤 dry-run + 双重校验（白名单不在删除列表/容器引用保护）", "exit_code": 0, "summary": "待删 100 个；白名单 3 个与引用镜像均不在列表"},
+  {"step": "S0.3-rmi-execute", "cmd": "docker rmi 100 个（逐个）+ 重试轮", "exit_code": 0, "summary": "100 删/0 失败；镜像仅剩 r223-20261205/r212d-lob-20261105/ubuntu:22.04；→76%"},
+  {"step": "S0.3-builder-cache", "cmd": "docker builder prune -f；/tmp 本批残留清理", "exit_code": 0, "summary": "build cache 0B 无可裁"},
+  {"step": "S0.4-verify", "cmd": "df；docker ps；curl /health；verify_overlay.sh", "exit_code": 0, "summary": "76%(17G)；healthy；200；OVERLAY_OK count=12"},
+  {"step": "S0.5-187-refresh", "cmd": "只读 SQL 生成 31 系统矩阵（同口径）→ 五处精确替换 + 专项注记更新", "exit_code": 0, "summary": "合计 19,347/302,397/62-4-3266 与基线一致；矩阵存档 187_matrix_full.md"},
+  {"step": "S0.5-223-plan-fix", "cmd": "§4.3 标签统一 ${RELEASE_TAG}（6+1 处）+ 回滚命令补 overlay 三步 + 节首修订说明", "exit_code": 0, "summary": "剩余 r223-20261123 仅 2 处合理保留（修订自述/模板 run_id）"}
+ ],
+ "disk_delta": {"before": "93% (5.0G free)", "after": "76% (17G free)", "reclaimed_gb": 12,
+                "breakdown": {"3_dumps": "5.1G", "dangling_images": "0.1G", "100_tagged_images": "~6.8G", "misc_tmp": "少量"}},
+ "gate_check": {
+  "free_ge_15g": true, "usage_lt_75pct": false,
+  "usage_actual": "76% —— 差 1pp；剩余可回收（r212d 基底 1.39GB/hdis-drill 可写层 297MB）均在 D1 保留清单，不越红线",
+  "container_healthy": true, "health_200": true, "overlay_ok_12": true
+ },
+ "doc_changes": {
+  "187": "页首状态行/§0 现状段/11-23 纠偏块改完成态/§1 说明段/§1 表体 33 行（SQL 实测矩阵）/列采集异常专项注记——共六处",
+  "223_plan_43": "标签统一 ${RELEASE_TAG}；回滚命令补 apply→restart→verify 三步；节首修订说明"
+ },
+ "redlines": {"business_code_changed": false, "pg_data_written": false, "git_commit_push": false,
+              "hrp_touched": false, "protected_13_files": "0 diff（收尾复查）", "overlay_files": "OVERLAY_OK count=12"},
+ "skipped_or_blocked": [
+  {"item": "使用率 <75%", "reason": "差 1pp（76%）", "detail": "剩余可回收项均在 D1 保留清单（r212d 三甲回滚基底/hdis-drill），不越授权；建议 B1 后由用户单独裁决 r212d 保留策略"}
+ ],
+ "outputs": {
+  "record": "output_r224/b0_disk_and_sync/执行记录_B0.md",
+  "matrix_raw": "output_r224/b0_disk_and_sync/187_matrix_full.md"
+ }
+}

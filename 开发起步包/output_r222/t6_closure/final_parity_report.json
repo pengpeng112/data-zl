@@ -1,0 +1,32 @@
+{
+ "generated_at": "2026-11-23T08:52:49+08:00",
+ "scope": "T2-Phase2B 资产包重导后的终版对账（S6.3）",
+ "tables": {
+  "local": 19143,
+  "server": 19143,
+  "diff": 0
+ },
+ "columns": {
+  "local": 278758,
+  "server": 278758,
+  "diff": 0
+ },
+ "relationships": {
+  "local": 1413,
+  "server": 1413,
+  "diff": 0
+ },
+ "value_domains": {
+  "confirmed_injectable_local_json": 22,
+  "server_confirmed": 22,
+  "pending_server": 3230,
+  "his_source_residual": 0
+ },
+ "pii_scan": {
+  "checked": 22,
+  "hits": [],
+  "conclusion": "无患者姓名/证件号/手机号模式"
+ },
+ "manifest": "regenerated verify ok:true files=8 pii_hits=[]",
+ "conclusion": "双端 0 差异 ✓（S6.3 达成）"
+}

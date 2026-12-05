@@ -1,0 +1,105 @@
+
+{
+ "phase": "7_prod_verify",
+ "cases": {
+  "A1_admin_datasets_200": {
+   "expect": 200,
+   "status": 200,
+   "pass": true
+  },
+  "A2_admin_classifications_200": {
+   "expect": 200,
+   "status": 200,
+   "pass": true
+  },
+  "A2_sample": {
+   "rows_returned": 200,
+   "first_label_source": "candidate"
+  },
+  "V1_viewer_datasets_200": {
+   "expect": 200,
+   "status": 200,
+   "pass": true
+  },
+  "V2_viewer_post_datasets_403": {
+   "expect": 403,
+   "status": 403,
+   "pass": true,
+   "detail": "{\"detail\":\"缺少权限: ds.manage\"}"
+  },
+  "V3_viewer_post_classification_403": {
+   "expect": 403,
+   "status": 403,
+   "pass": true,
+   "detail": "{\"detail\":\"缺少权限: ds.classification.manage\"}"
+  },
+  "P1_plain_datasets_browse_200_by_design": {
+   "expect": 200,
+   "status": 200,
+   "pass": true
+  },
+  "P2_plain_classifications_403": {
+   "expect": 403,
+   "status": 403,
+   "pass": true,
+   "detail": "{\"detail\":\"缺少权限: ds.read\"}"
+  },
+  "gateway": {
+   "G1_pending_candidate": {
+    "object_ref_head": "{\"k\":{\"namespace_name\":\"HIS\",\"schema_name\":\"HIS\",\"source_code\":\"ods_8_216\",\"table_name\":\"血栓弹力图试验TEG\"},\"t\":\"table\"}",
+    "decision": "deny_unclassified",
+    "allowed": false,
+    "reason": "对象未分类定级（fail-closed，默认拒绝）"
+   },
+   "G2_p2_candidate": {
+    "object_ref_head": "{\"k\":{\"namespace_name\":\"HIS\",\"schema_name\":\"HIS\",\"source_code\":\"ods_8_216\",\"table_name\":\"EXP_DICT_1\"},\"t\":\"table\"}",
+    "decision": "deny_purpose",
+    "allowed": false,
+    "reason": "用途 research 不在对象允许用途内"
+   }
+  },
+  "R1_admin1_proposal": {
+   "expect": 200,
+   "status": 200,
+   "pass": true,
+   "resp": {
+    "version": 2,
+    "status": "pending_approval",
+    "needs_approval": true,
+    "reasons": [
+     "protection_level 下降 P4->P3"
+    ]
+   }
+  },
+  "R1_pending_row_id": 270788,
+  "R2_admin1_self_review_403": {
+   "expect": 403,
+   "status": 403,
+   "pass": true,
+   "detail": "{\"detail\":\"审批人与提案人必须不同\"}"
+  },
+  "R3_admin2_reject": {
+   "expect": 200,
+   "status": 200,
+   "pass": true
+  },
+  "R3_final_state": {
+   "proposal_status": "retired",
+   "active_row_label_source": "candidate",
+   "active_row_version": 1
+  },
+  "R4_denial_audit_rows": [
+   {
+    "action": "classify_review:deny",
+    "operator": "ai_r210_s10_admin1",
+    "entity_ref_head": "{\"k\":{\"namespace_name\":\"HIS\",\"schema_name\":\"HIS\",\"source_code\":\"ods_8_216\",\"table_name\":\"血栓弹力图试验TEG\"",
+    "created_at": "2026-10-02 19:06:26.122649+08:00"
+   }
+  ]
+ },
+ "temp_credentials_for_browser": {
+  "note": "阶段7-3 删除；仅用于本验证",
+  "r210s10_viewer": "R210s10v-mXOeYbVvvASC",
+  "r210s10_plain": "R210s10p-OL-YkMLzc8ob"
+ }
+}

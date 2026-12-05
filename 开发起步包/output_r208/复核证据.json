@@ -1,0 +1,86 @@
+{
+  "date": "2026-09-28",
+  "scope": "local_document_and_evidence_review",
+  "test_environment": "pure_logic_ready",
+  "initial_doc_check": {
+    "error": 0,
+    "warn": 0,
+    "info": 26
+  },
+  "live_connections": 0,
+  "production_actions": 0,
+  "full_stack_tests_run": false,
+  "files": [
+    {
+      "path": "开发起步包/207_质量治理闭环开发_结果.json",
+      "exists": true,
+      "sha256": "0df2d82d98f6a35f605408f99a5aabd005be7fb3f3e28ae5ea4bdadc5843be86"
+    },
+    {
+      "path": "开发起步包/output_r207/screenshots/T34_浏览器四角色链路_状态说明.md",
+      "exists": true,
+      "sha256": "817d7fd722b81b5b6949c1a68640714ca694dc21e181c7cc24ddc7acfd42ad03"
+    },
+    {
+      "path": "开发起步包/output_r205/r205-20260926/checkpoint.json",
+      "exists": true,
+      "sha256": "6035e855851d84823646459f669583f8f304654e0a18b56a5737a5b89f21b0c6"
+    },
+    {
+      "path": "开发起步包/output_r205/r205-20260926/sources/bloodnew_sqlserver_10_10_8_7/objects.csv",
+      "exists": true,
+      "sha256": "10714df73fbcaf36c862810fbe767b5efd10492e9652891ccedf6776455c7816"
+    },
+    {
+      "path": "开发起步包/output_r205/r205-20260926/sources/bloodnew_sqlserver_10_10_8_7/columns.csv",
+      "exists": true,
+      "sha256": "75bb9cd0445e254f7c8600d2cffdd4d90fade224c86cbf400b996424b7346cc9"
+    },
+    {
+      "path": "开发起步包/output_r205/r205-20260926/sources/dialysis_postgresql_10_10_10_88/source_summary.md",
+      "exists": true,
+      "sha256": "d431267698bd72b3955b17647f3bb895805d7eaea83f54aeff067cac60b5ca0f"
+    },
+    {
+      "path": "开发起步包/output_r205/r205-20260926/sources/jhemr_vastbase_10_10_8_177/source_summary.md",
+      "exists": true,
+      "sha256": "1ab61dc8e7d41f999b610ea6118d41b393568c3d45c0587797d2bc846867d817"
+    },
+    {
+      "path": "开发起步包/output_r203/release_execution_prod_20260925.json",
+      "exists": true,
+      "sha256": "905f4375a6ba5fa9df8498155c2a67bfbdc07a4323f5874f9487b1f6d0f4e3cf"
+    },
+    {
+      "path": "开发起步包/output_r203/l4_治理第一批_20260925.md",
+      "exists": true,
+      "sha256": "1da38cd495bfc38daeaedacac8717b0b7f2bea00c4528f04119fd6ac777bc6a2"
+    }
+  ],
+  "validation": {
+    "documents": [
+      {
+        "file": "208_剩余事项人工决策与每日长任务修订计划.md",
+        "lines": 139,
+        "category": true,
+        "fences_balanced": true,
+        "missing_links": []
+      },
+      {
+        "file": "209_前后端数据与运维全栈长任务测试计划.md",
+        "lines": 282,
+        "category": true,
+        "fences_balanced": true,
+        "missing_links": []
+      }
+    ],
+    "doc_index": {
+      "error": 0,
+      "warn": 0,
+      "info": 26
+    },
+    "domain_protection_files_unchanged": 13,
+    "git_diff_check": "PASS (tracked edited entry files; line-ending advisory only)",
+    "full_stack_tests_run": false
+  }
+}

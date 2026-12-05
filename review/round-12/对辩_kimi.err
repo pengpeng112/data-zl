@@ -1,0 +1,32 @@
+• Read the two files (or directories). review/round-12/分歧表.md and review/round-12/审查_kimi — the latter might be a directory or file. Let me check.The task: respond point-by-point on item #4 (scheduler route debate). My (Kimi's) position: cron-table-driven scheduler + multi-instance unlocking. Grok's position: extend existing `_start_scheduler` + `asset_scheduler_jobs`, fix `start()` condition bug, no new scheduler; worker heartbeat as read-only page.
+
+  The user asks me to respond as Kimi (my position in the 分歧表) with 坚持/让步/修正 per point, plus one-sentence evaluation of the other's reason. Known evidence: main.py:147 start() condition missing quality_execution_scheduler_enabled; APScheduler BackgroundScheduler is in-process; slowapi no storage_uri.
+
+  Note the tension: my own review (审查_kimi) says "方案 §5 建议4提 cron 表驱动调度器 恰好是正确方向，但没说明它同时解锁多实例" — so my position supports cron-table direction + multi-instance. Grok says don't add a new scheduler, extend existing.
+
+  Let me structure the response around the sub-points of the conflict:
+
+  1. start() condition defect (quality_execution_scheduler_enabled missing) — this is Grok's new finding, evidence-backed. I should 让步/采纳: fixing start() condition is orthogonal to route choice; both routes need it. Actually it's a bug fix regardless.
+
+  2. Whether to add a new cron-table-driven scheduler vs extend existing _start_scheduler + asset_scheduler_jobs. My position: cron table driven direction correct + unlocks multi-instance. Grok: extend existing. 
+
+  Consideration: asset_scheduler_jobs already exists as a table? The 分歧表 #3 says "govern/scheduler/jobs已有". So there's already a jobs registry. The debate is whether "cron 表驱动" means a new scheduler or evolving existing one into table-driven. I could 修正: converge — the disagreement may be smaller than it looks: "cron表驱动" doesn't necessarily mean a new scheduler component; it means job definitions in a table (asset_scheduler_jobs) driving the existing APScheduler. If that's the reading, positions merge. But the multi-instance claim: APScheduler BackgroundScheduler with default jobstore is in-memory, per-process; table-driven alone doesn't unlock multi-instance unless jobstore is shared (DB-backed jobstore) or a leader-election/claim mechanism exists. So I should 修正 my claim: cron表驱动是必要条件但非充分条件——多实例还需要 DB jobstore 或抢占/租约，否则表驱动只是配置外置，仍然每个进程各跑各的。
+
+  3. Worker heartbeat read-only page — 让步/采纳，low cost, consistent.
+
+  One-sentence evaluation of Grok's reason: e.g. "Grok的'不新增调度器'理由（扩展现有设施、先修缺陷）符合最小改动原则且证据扎实，但它只解决单实例正确性，不回应多实例横向扩展这个方案建议4要解决的扩展性问题。"
+
+  Structure per point: 坚持/让步/修正 + 原因. Let me enumerate the conflict's sub-claims:
+
+  - Point A: 是否新增独立调度器组件 → 修正（或让步大部分）：同意不另起炉灶，"cron表驱动"应实现为对现有 _start_scheduler + asset_scheduler_jobs 的表驱动化演进，而非新建第二调度器。原因：已有设施存在，新建会造成双调度源；但坚持"表驱动"语义本身。
+  - Point B: 多实例解锁 → 坚持方向、修正论证：进程内 BackgroundScheduler + 内存 jobstore 下，仅把 cron 配置搬进表不会解锁多实例；真正解锁需要 DB 支持 jobstore/任务抢占。但扩展性问题真实存在（slowapi 内存限流同理），方案应点破。所以坚持"横向扩展约束必须登记"，修正"cron表驱动即解锁"的因果链。
+  - Point C: start() 条件缺陷 → 让步采纳：这是独立于路线的 bug，先修（一行条件），不属于路线取舍。
+  - Point D: worker 心跳只读页 → 让步采纳：低成本、与 R5 运营面缺口一致。
+
+  Final recommendation: converge to "修 start() 缺陷 + 现有调度器表驱动化（asset_scheduler_jobs 为唯一任务注册面）+ 明确多实例为后续独立门槛（DB jobstore/租约），心跳只读页"。
+
+  One-sentence evaluation of Grok's reason: "Grok 以'现有设施已存在、缺陷在条件判断'反对新调度器，举证扎实且符合最小改动，但其方案把问题收敛为单实例 bug 修复，回避了 BackgroundScheduler 进程内本质带来的多实例天花板——而这恰是建议4的原始动机之一。"
+
+  No file changes. Just reply.
+
+To resume this session: kimi -r session_1d7950dd-7f45-4c92-89af-db92282ea38f

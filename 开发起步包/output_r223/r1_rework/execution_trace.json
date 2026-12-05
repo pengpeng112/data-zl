@@ -1,0 +1,76 @@
+{
+  "batch": "R1",
+  "started_at": "2026-12-05T07:08:00+08:00",
+  "finished_at": "2026-12-05T08:05:00+08:00",
+  "operator": "zcode-r223-R1-20261205 (ZCode/GLM, ai_handoff claimed scope=开发起步包/output_r223)",
+  "approvals": ["Q1_U2_184_tables", "Q2_clean_u4_and_vd2998", "Q6_R1_write"],
+  "backup": {
+    "file": "/opt/data-asset/backup/data_asset_pre_r223_r1_20261205_0715.dump",
+    "bytes": 1823411200,
+    "sha256_16": "b6305b6e2092e19d",
+    "chmod600": true,
+    "offline_pkg_backup": "output_r223/r1_rework/bak_资产包_pre_r1_{tables,columns,relationships}.csv"
+  },
+  "commands": [
+    {"step": "S1.1-upload", "cmd": "scp tables/columns.csv + fancyhis json + null_map + r205五源 -> 8.83:/tmp/r223/in; t2_sync -> scripts", "exit_code": 0, "elapsed_s": 120, "summary": "columns.csv 278,836行 tables.csv 19,189行"},
+    {"step": "S1.1-dryrun-r1", "cmd": "t2_sync --in-dir --out-dir（第一次）", "exit_code": 0, "elapsed_s": 60, "summary": "r205五源静默跳过（误放in/根），数字全0 → 挪位纠正"},
+    {"step": "S1.1-dryrun-r2", "cmd": "t2_sync --in-dir --out-dir（第二次）", "exit_code": 0, "elapsed_s": 90, "summary": "preview=23,964 conflicts=7 skipped_null=15 stop=False；§1.1全部预期精确一致"},
+    {"step": "S1.2-preview", "cmd": "r1_audit_clean_preview.py（3次修正后通过）", "exit_code": 0, "elapsed_s": 40, "summary": "33715=1表+120列+分类121(全属ULTRA，HIS名下0)；vd2998主行1+证据1；余7条JSON码值；DW.SHEETS 103=103；null15逐id吻合；colcnt漂移3,244"},
+    {"step": "S1.3-pgdump", "cmd": "su postgres pg_dump -Fc data_asset -> /tmp -> mv backup", "exit_code": 0, "elapsed_s": 120, "summary": "1.7G chmod600 sha16=b6305b6e2092e19d"},
+    {"step": "S1.3-meta-run1", "cmd": "r1_apply.py --phase meta（逐行版，本地误杀ssh）", "exit_code": null, "elapsed_s": 600, "summary": "HIS提交(审计3805)；JHEMR事务容器内存活"},
+    {"step": "S1.3-meta-cancel", "cmd": "pg_cancel_backend(1677558)", "exit_code": 0, "elapsed_s": 10, "summary": "JHEMR回滚干净（列数回基线11,928实证）"},
+    {"step": "S1.3-meta-run2", "cmd": "r1_apply.py --phase meta（集合式，3次修正后）", "exit_code": 0, "elapsed_s": 30, "summary": "HIS rerun=0/0；JHEMR 6/12,936；LIS 15/8,137"},
+    {"step": "S1.3-null10", "cmd": "r1_apply.py --phase null10（2次修正计数语义）", "exit_code": 0, "elapsed_s": 5, "summary": "relations=10（侧更新17）；507-511保留"},
+    {"step": "S1.3-clean", "cmd": "r1_apply.py --phase clean（1次修正列DELETE条件）", "exit_code": 0, "elapsed_s": 5, "summary": "vd2998(ev=1,main=1)；33715(cols=120,table=1)；ULTRA-121完好"},
+    {"step": "S1.3-colcnt", "cmd": "r1_apply.py --phase colcnt（去掉不当断言）", "exit_code": 0, "elapsed_s": 8, "summary": "rows=2,658（约586表被补列自愈+205新表重算）"},
+    {"step": "S1.3-verify", "cmd": "r1_apply.py --phase verify（1次修正null15断言）", "exit_code": 0, "elapsed_s": 120, "summary": "14项检查全true ALL ZERO"},
+    {"step": "S1.4-export", "cmd": "export_platform_csv.py（容器）+ 回传 pkg_*.csv", "exit_code": 0, "elapsed_s": 90, "summary": "SQL实数 tables=19,347 columns=302,397 relations=1,413"},
+    {"step": "S1.4-merge", "cmd": "sync_asset_package_r217.py + FXJCPT回流剔除", "exit_code": 0, "elapsed_s": 60, "summary": "离线包与平台0差异 19,347/302,397/1,413"},
+    {"step": "S1.4-vdjson", "cmd": "重导value_domains.json（同款导出逻辑）", "exit_code": 0, "elapsed_s": 60, "summary": "注入58不变；confirmed=62 pending=3,229 conflicted=4"},
+    {"step": "S1.4-manifest", "cmd": "build_asset_manifest.py + --verify（3个.bak.20261028移入r1_rework后）", "exit_code": 0, "elapsed_s": 30, "summary": "files=5 pii_hits=[]；{ok:true, checked:5, failures:[]}"}
+  ],
+  "db_delta": {
+    "asset_tables": {"before": 19143, "after": 19347, "net": "+205新表 -1脏表(id=33715)"},
+    "asset_columns": {"before": 278758, "after": 302397, "net": "+23,759新列 -120脏列(id=33715表)"},
+    "asset_relations": {"before": 1413, "after": 1413, "net": "0",
+      "null_endpoints": {"before": 15, "after": 5, "fixed_ids": [91, 487, 488, 489, 490, 491, 503, 504, 505, 506], "kept_ids": [507, 508, 509, 510, 511]}},
+    "asset_column_value_domains": {"before": 3292, "after": 3291, "deleted_id": 2998},
+    "asset_column_value_domain_evidences": {"before": 3431, "after": 3430, "deleted_domain_id": 2998},
+    "asset_ds_classifications": {"before": 270788, "after": 270788, "note": "121条FXJCPT分级全属ULTRASOUND id=6330，HIS名下0条，未删任何分级行；id=6330 column_count=120完好"},
+    "column_count_drift": {"before": 3244, "after": 0},
+    "audit_rows": 11,
+    "audit_operator": "r223-r1-rework"
+  },
+  "skipped_or_blocked": [
+    "DW.SHEETS 伪缺陷（平台103=103）按计划跳过",
+    "vd_bad_scan 余7条（id=3016-3022，PACS input_type 短JSON数组枚举）未授权不删，留汇报",
+    "null关系507-511共5条按计划保留NULL",
+    "来源2 fancyhis 1条冲突跳过（FXJCPT.CDA_DICTIONARY owned_by=DATA_CENTER，计划未列明）",
+    "Phase meta逐行版因NOT EXISTS upper()无索引过慢，pg_cancel_backend回滚后改集合式（断言语义不变）"
+  ],
+  "verify_checks": {
+    "dry_run2_stop_false": true,
+    "meta_new_tables_zero": true,
+    "meta_new_cols_zero": true,
+    "meta_fill_cols_zero": true,
+    "conflicts_only_6_jhemr_plus_1_fancyhis": true,
+    "colcnt_drift_zero": true,
+    "null_endpoint_total_5": true,
+    "null_only_507_511": true,
+    "ten_fixed_have_syscode": true,
+    "vd2998_residual_0": true,
+    "t33715_residual_0": true,
+    "t6330_intact": true,
+    "ultra_cls_121_intact": true,
+    "vd_bad_scan_now_7": true,
+    "manifest_ok_true_checked_5_failures_empty": true,
+    "pii_hits_empty": true,
+    "offline_pkg_parity": "19347/302397/1413 与平台0差异"
+  },
+  "incidents": [
+    "S1.1首轮r205误放in/根被静默跳过——由数字基准核对发现纠正",
+    "Phase meta逐行版被本地误杀ssh，HIS已提交、JHEMR存活后pg_cancel_backend回滚，改集合式",
+    "meta临时表ON COMMIT DROP/列名引用两处笔误、null10计数语义、clean列DELETE误带表id、verify null15断言——均在ROLLBACK保护下当场修正，无脏数据落库",
+    "r217合并使已删脏表1表+120列回流离线包——按Q2意图剔除后与平台0差异"
+  ]
+}

@@ -1,0 +1,42 @@
+PKG-FIX-3 S2：三甲管道测试外迁路径解析修复
+日期：2026-11-19
+
+基线（修复前，f3s2_baseline_before_fix.log，完整落盘）：
+  pytest tests/reporting_pipeline_unit tests/reporting_pipeline_integration -q
+  → 19 failed, 491 passed, 2 skipped, 28 errors（合计 47 项 F/E）
+
+根因两类：
+A. r189 死路径（32 项）：2026-11-04 output_r189 整树外迁至 E 盘独立工作区后，
+   5 个测试文件仍硬编码仓内旧路径 开起步包/output_r189：
+   - test_controlled_field_update_bulk.py：模块导入期 importlib 加载 BULK_PATH → 收集错误；
+   - test_seed_bundle.py：setUpClass load_seed_bundle(PACKAGE_DIR) → 13 ERROR；
+   - test_tickets_reports.py：seed_loader.PACKAGE_DIR 默认死路径 → 11 FAILED；
+   - test_full_chain_cli_isolated_pg.py：SOURCE_CONFIG_DIR 死路径 → 6 ERROR；
+   - test_maintenance_runtime.py：doctor 走 CLI 默认 --config，配置目录不存在时
+     _load_bundle 抛 SystemExit(2) 而非返回 2 → 1 FAILED。
+B. env 毒化（15 项，本任务验证命令顺序 unit→integration 才暴露；Day5 全仓
+   字母序 integration 在前故未显形）：test_b1_batch1_pipeline.py 模块导入期把
+   APP_TEST_DB_URL/APP_DB_URL 覆写为 sqlite 且不恢复 → 同进程后续
+   reporting_pipeline_integration 引擎全变 sqlite → CREATE SCHEMA /
+   asset.asset_reporting_* 全炸（control_state 3F+3E、durable_repository 4F、
+   target_executor 5E）。
+
+修复（全部测试侧，零 app/scripts 代码改动、零迁移）：
+1. 新增 backend/tests/_r189_path_helper.py：
+   resolve_r189_root() 按 ① env SANJIA_OUTPUT_R189_DIR → ② 仓内原路径 →
+   ③ 本机已登记外迁路径（E:/三甲复审/.../governance/output_r189，实存核对）
+   优先级解析；skip_if_r189_missing() 在三处均无时模块级优雅跳过
+   （allow_module_level，不炸收集不冒充通过）；package_dir() 返回执行包子目录。
+2. 上述 5 个测试文件改用助手解析；doctor 用例另加 skipif（无 r189 机器跳过），
+   并把 scripts.reporting_ctl.DEFAULT_CONFIG_DIR 指到解析后真实执行包
+   （仅测试进程内，生产 CLI 不受影响）。
+3. test_b1_batch1_pipeline.py：模块导入块包 try/finally 恢复 env 原值
+   （与 test_maintenance_ops.py 既有恢复范式对齐），消除 sqlite 毒化。
+
+静态检查：ruff check tests/_r189_path_helper.py tests/reporting_pipeline_unit
+tests/reporting_pipeline_integration = All checks passed!
+
+验证（修复后，f3s2_after_fix.log，完整落盘）：
+  pytest tests/reporting_pipeline_unit tests/reporting_pipeline_integration -q
+  → 542 passed, 2 skipped（Windows ACL 平台项，基线同款既有）, 0 failed, 0 errors
+  本机 E 盘实存 → 全部测试 100% 真实运行（非跳过）。

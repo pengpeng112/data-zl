@@ -1,0 +1,54 @@
+{
+ "TRANSFUSION_NEW": {
+  "total": 24,
+  "tier": {
+   "A": 24,
+   "B": 0,
+   "C_excluded_early": 0
+  }
+ },
+ "ADVERSE_EVENT_NEW": {
+  "total": 20,
+  "tier": {
+   "A": 20,
+   "B": 0,
+   "C_excluded_early": 0
+  }
+ },
+ "PATHOLOGY": {
+  "total": 55,
+  "tier": {
+   "A": 39,
+   "B": 16,
+   "C_excluded_early": 0
+  }
+ },
+ "PAPERLESS_CDMS": {
+  "total": 7,
+  "tier": {
+   "A": 7,
+   "B": 0,
+   "C_excluded_early": 1
+  }
+ },
+ "DOCARE": {
+  "total": 100,
+  "tier": {
+   "A": 93,
+   "B": 7,
+   "C_excluded_early": 6
+  }
+ },
+ "MOBILE_NURSING": {
+  "total": 100,
+  "tier": {
+   "A": 80,
+   "B": 20,
+   "C_excluded_early": 5
+  }
+ },
+ "_meta": {
+  "generated_at": "2026-11-22T17:28:43+08:00",
+  "note": "T3-S3.1 静态筛选；活采需用户点名批准且限 22:00–06:00"
+ }
+}

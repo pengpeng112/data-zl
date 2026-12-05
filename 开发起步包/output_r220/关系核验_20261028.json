@@ -1,0 +1,107 @@
+{
+ "Doc_ApplyItems.AppId->Doc_ApplySheet.AppId": {
+  "distinct_vals": 2095,
+  "matched": 2087,
+  "rate": 0.9962
+ },
+ "Xk_BloodBag.AppId->Doc_ApplySheet.AppId": {
+  "distinct_vals": 1264,
+  "matched": 1264,
+  "rate": 1.0
+ },
+ "Xk_BloodBag.BloodBreedId->Dict_BloodBreed.Id": {
+  "distinct_vals": 6,
+  "matched": 6,
+  "rate": 1.0
+ },
+ "Xk_BloodBag.BloodBreedDetailsId->Dict_BloodBreedDetails.Id": {
+  "distinct_vals": 23,
+  "matched": 23,
+  "rate": 1.0
+ },
+ "Xk_BloodBag.EntryId->Xk_BloodEntry.EntryId": {
+  "distinct_vals": 188,
+  "matched": 187,
+  "rate": 0.9947
+ },
+ "Xk_BloodBag.TakeId->Nur_BloodTakeSheet.TakeId": {
+  "distinct_vals": 1419,
+  "matched": 1418,
+  "rate": 0.9993
+ },
+ "Xk_BloodBag.ReacId->Xk_UnusualReaction.ReacId": {
+  "distinct_vals": 3,
+  "matched": 3,
+  "rate": 1.0
+ },
+ "Xk_BloodBag.ReturnId->Xk_BloodReturn.ReturnId": {
+  "distinct_vals": 7,
+  "matched": 7,
+  "rate": 1.0
+ },
+ "Xk_BloodBag.ScrapId->Xk_BloodScrap.ScrapId": {
+  "distinct_vals": 9,
+  "matched": 9,
+  "rate": 1.0
+ },
+ "Doc_ApplySheet.DeptCode->Sys_Department.DepartmentCode": {
+  "distinct_vals": 59,
+  "matched": 59,
+  "rate": 1.0
+ },
+ "Doc_ApplySheet.HigDocCode->Sys_User.UserName": {
+  "distinct_vals": 74,
+  "matched": 74,
+  "rate": 1.0
+ },
+ "Lis_CrossConfig.BgId->Xk_BloodBag.BgId": {
+  "distinct_vals": 2424,
+  "matched": 2423,
+  "rate": 0.9996
+ },
+ "Xk_UnusualReaction.AppId->Doc_ApplySheet.AppId": {
+  "distinct_vals": 3,
+  "matched": 3,
+  "rate": 1.0
+ },
+ "Lis_ResultRef.AppId->Doc_ApplySheet.AppId": {
+  "distinct_vals": 2095,
+  "matched": 2087,
+  "rate": 0.9962
+ },
+ "Xk_PatrolRecord.AppId->Doc_ApplySheet.AppId": {
+  "distinct_vals": 1270,
+  "matched": 1270,
+  "rate": 1.0
+ },
+ "Xk_PatrolRecord.BgId->Xk_BloodBag.BgId": {
+  "distinct_vals": 2415,
+  "matched": 2414,
+  "rate": 0.9996
+ },
+ "Nur_BloodTakeSheet.AppId->Doc_ApplySheet.AppId": {
+  "distinct_vals": 1262,
+  "matched": 1262,
+  "rate": 1.0
+ },
+ "Doc_ApplySheet.VisitNo->Yy_MedRecords.VisitNo": {
+  "distinct_vals": 739,
+  "matched": 739,
+  "rate": 1.0
+ },
+ "Doc_ApplySheet.HospNo->Yy_MedRecords.HospNo": {
+  "distinct_vals": 667,
+  "matched": 667,
+  "rate": 1.0
+ },
+ "LS_useBlood.APPLY_NUM->LS_apply.APPLY_NUMBER": {
+  "distinct_vals": 15538,
+  "matched": 15538,
+  "rate": 1.0
+ },
+ "LS_applyItem.APPLY_NUMBER->LS_apply.APPLY_NUMBER": {
+  "distinct_vals": 26079,
+  "matched": 26079,
+  "rate": 1.0
+ }
+}

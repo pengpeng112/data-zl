@@ -1,0 +1,10 @@
+{
+ "generated_at": "2026-11-22T14:09:24.905015+00:00",
+ "source": "CORE2DB",
+ "mode": "dry-run",
+ "collected_results": 0,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {},
+ "by_column": []
+}

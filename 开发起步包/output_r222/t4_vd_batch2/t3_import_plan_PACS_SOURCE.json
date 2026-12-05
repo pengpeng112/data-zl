@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:11:10.778684+00:00",
+ "source": "PACS_SOURCE",
+ "mode": "dry-run",
+ "collected_results": 76,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 376,
+  "null_or_empty": 18
+ },
+ "by_column": []
+}

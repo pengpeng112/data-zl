@@ -1,0 +1,79 @@
+{
+ "total": 14,
+ "passed": 14,
+ "failed": 0,
+ "console_errors": [],
+ "results": [
+  {
+   "case": "viewer 登录成功（跳离登录页）",
+   "pass": true,
+   "note": "http://127.0.0.1:18080/#/workbench"
+  },
+  {
+   "case": "viewer 页签[目录]存在",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 页签[分类治理]存在",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 页签[用途授权]存在",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 页签[受控导出]存在",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "分类治理可见候选行（生产 270,787 候选分页）",
+   "pass": true,
+   "note": "rows=200"
+  },
+  {
+   "case": "viewer 无[提交分类提案]入口",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 无审批[通过]按钮",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 无[新建授权申请]入口",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 无[撤权]按钮",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "viewer 无[申请导出]入口",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "case": "plain 登录成功（账号本身可登录）",
+   "pass": true,
+   "note": "http://127.0.0.1:18080/#/workbench"
+  },
+  {
+   "case": "plain 直接访问 /#/datasets 被守卫（403/无权限页）",
+   "pass": true,
+   "note": "http://127.0.0.1:18080/#/error/403"
+  },
+  {
+   "case": "plain 无数据集页签",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "finished_at": "2026-10-02T19:10:51+0800"
+}

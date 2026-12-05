@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:18:08.651632+00:00",
+ "source": "LIS_SOURCE",
+ "mode": "dry-run",
+ "collected_results": 90,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 169,
+  "null_or_empty": 51
+ },
+ "by_column": []
+}

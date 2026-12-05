@@ -1,0 +1,54 @@
+{
+ "schema_version": "r205-scope-v1",
+ "run_id": "r205-20260926",
+ "generated_at": "2026-09-26T09:01:28+08:00",
+ "plan_ref": "开发起步包/205_全系统数据库只读再探索与差量分析长任务计划.md",
+ "scope_hash": "096ad6ee4d9f58c32d766e29e02a6cc5c1a9b96b5258897ce9889368a45452a2",
+ "frozen_identity": {
+  "system_rows": 37,
+  "active_systems": 32,
+  "merged_alias": 5,
+  "sources": 40,
+  "physical_instances": 33,
+  "engines": [
+   "cache",
+   "mysql",
+   "oracle",
+   "postgresql",
+   "sqlserver",
+   "vastbase"
+  ]
+ },
+ "baseline_refs": {
+  "r188_run": "output_r188/exploration/r188-20260913/",
+  "r188_local_snapshots": "_scratch/r188_night1_snaps/ (16份，r2>xh40>base优先)",
+  "platform_pull_at": "2026-09-26T09:01:28+08:00",
+  "platform_channel": "SSH root@10.10.8.83 -> su postgres -> psql data_asset -At（只读元数据）"
+ },
+ "exclusions": [
+  "SDDW_TEST（用户移除确认，不在平台）",
+  "Oracle 示例 schema 80 键（188 S10 规则 B 排除）",
+  "EMERGENCY_CLINIC.MEDCOMM 17 对象（平台归属 DOCARE，188 S10 规则 A）",
+  "5 个 merged 别名系统行（EMR/HIS_SOURCE/LIS/PACS/SM）不重复扫描"
+ ],
+ "phase_status": {
+  "R0_scope_freeze": "DONE",
+  "R1_coverage_matrix": "DONE (daytime static diff vs 188 baseline)",
+  "R2_capability_precheck": "DONE (static; collector SHA aligned local/server)",
+  "R3_engine_pilot": "PENDING_WINDOW",
+  "R4_collect": "PENDING_WINDOW"
+ },
+ "checkpoint": {
+  "run_id": "r205-20260926",
+  "scope_hash": "096ad6ee4d9f58c32d766e29e02a6cc5c1a9b96b5258897ce9889368a45452a2",
+  "last_success_key": "R0/R1/R2 day-block",
+  "budget_cumulative": {
+   "sql_source_side": 0,
+   "db_seconds_source_side": 0.0,
+   "wall_minutes": 0.0
+  },
+  "state": "DAY1_R0R1R2_DONE_R3_PENDING_WINDOW",
+  "cancellation_confirmed": true,
+  "next_safe_action": "夜窗批准后：R3 引擎试点（oracle/mysql/sqlserver/pg 复证+vastbase/cache 首试）→R4 按 R5 波次"
+ }
+}

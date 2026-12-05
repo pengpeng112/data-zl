@@ -1,0 +1,162 @@
+{
+ "generated_at": "2026-11-22T08:48:28.959510+00:00",
+ "match_note": "键为 (UPPER(schema), UPPER(table[, column]))；本地包无 system_code，按二键集合差",
+ "tables": {
+  "local_total": 18895,
+  "server_total": 18889,
+  "only_local": [
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016"
+   ],
+   [
+    "FXHIS",
+    "PUB_PATIENTINFO_INSURE"
+   ],
+   [
+    "INSURANCE",
+    "DRG_PERSON_INFO"
+   ],
+   [
+    "INSURANCE",
+    "INSUR_VSH_CENTER_ITEM_NEW"
+   ],
+   [
+    "INSURANCE",
+    "OUTP_RCPT_MASTER_YB"
+   ],
+   [
+    "INSURANCE",
+    "SETTLE_ZY_REC"
+   ],
+   [
+    "SURGERY",
+    "OPERATION_MASTER"
+   ]
+  ],
+  "only_server": [
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016 "
+   ]
+  ]
+ },
+ "columns": {
+  "local_total": 255645,
+  "server_total": 255423,
+  "only_local_count": 343,
+  "only_server_count": 121,
+  "only_local_by_table": {
+   "ANYIMAGE.DBO.FXJCPT_ESB_BS25016": 120,
+   "DW.SHEETS": 1,
+   "FXHIS.PUB_PATIENTINFO_INSURE": 48,
+   "INSURANCE.DRG_PERSON_INFO": 13,
+   "INSURANCE.INSUR_VSH_CENTER_ITEM_NEW": 43,
+   "INSURANCE.OUTP_RCPT_MASTER_YB": 39,
+   "INSURANCE.SETTLE_ZY_REC": 33,
+   "SURGERY.OPERATION_MASTER": 46
+  },
+  "only_local_samples": [
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "AGE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "ANAMNESIS_NO"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "ANES_CWM_IND_CODE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "ANES_DR_SIGN"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "ANES_METHOD_CODE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "ANES_OBSERVE_RESULT"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DATE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DATE_TIME"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DEPT_CODE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DEPT_INDEX_NO"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DEPT_NAME"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DR_CODE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DR_INDEX_NO"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "APPLY_DR_NAME"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "CLINIC_DIAG_CODE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "CLINIC_DIAG_NAME"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "CREATED_DATE"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "CRITICAL_VALUE_FLAG"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "DATE_BIRTH"
+   ],
+   [
+    "ANYIMAGE.DBO",
+    "FXJCPT_ESB_BS25016",
+    "DIAG_DATE"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "generated_at": "2026-12-05T07:10:00+08:00",
+ "mode": "dry-run",
+ "tasks": {
+  "his_identity": "ok",
+  "null_relations": "ok",
+  "metadata_source1": "ok",
+  "metadata_source2": "ok",
+  "metadata_source3": "ok",
+  "column_count": "ok"
+ },
+ "his_identity": {
+  "assert_overlap": 0,
+  "plan_a_total_rows": 0,
+  "plan_b_rows": 1
+ },
+ "null_relations": {
+  "fixable_deterministic_exact": 759,
+  "skipped": 15
+ },
+ "metadata_per_source": {
+  "来源1_资产包": {
+   "mapped_schema_count": 0,
+   "new_tables": 0,
+   "new_columns": 0,
+   "fill_tables": 0,
+   "fill_columns": 0,
+   "conflict_skipped": 0,
+   "unmapped_new_schemas": 0
+  },
+  "来源2_fancyhis": {
+   "mapped_schema_count": 2,
+   "new_tables": 0,
+   "new_columns": 0,
+   "fill_tables": 0,
+   "fill_columns": 0,
+   "conflict_skipped": 1,
+   "unmapped_new_schemas": 0,
+   "views_pending_no_columns": 389
+  },
+  "r205:cardionet_sqlserver_10_10_10_80": {
+   "platform_schemas": 1,
+   "mapped_schema_count": 1,
+   "new_tables": 0,
+   "new_columns": 0,
+   "fill_tables": 0,
+   "fill_columns": 0,
+   "conflict_skipped": 0,
+   "unmapped_new_schemas": 0,
+   "excluded_sample_dup_objects": 0,
+   "excluded_blocklist_rows": 0,
+   "dedup_by_source2": 0,
+   "views_pending_no_columns": 0,
+   "objects_total": 6,
+   "columns_total": 188
+  },
+  "r205:ecg_sqlserver_10_10_10_80": {
+   "platform_schemas": 1,
+   "mapped_schema_count": 1,
+   "new_tables": 0,
+   "new_columns": 0,
+   "fill_tables": 0,
+   "fill_columns": 0,
+   "conflict_skipped": 0,
+   "unmapped_new_schemas": 0,
+   "excluded_sample_dup_objects": 0,
+   "excluded_blocklist_rows": 0,
+   "dedup_by_source2": 0,
+   "views_pending_no_columns": 0,
+   "objects_total": 118,
+   "columns_total": 931
+  },
+  "r205:his_source_10_10_10_15": {
+   "platform_schemas": 17,
+   "mapped_schema_count": 15,
+   "new_tables": 184,
+   "new_columns": 2686,
+   "fill_tables": 0,
+   "fill_columns": 0,
+   "conflict_skipped": 0,
+   "unmapped_new_schemas": 73,
+   "excluded_sample_dup_objects": 0,
+   "excluded_blocklist_rows": 1295,
+   "dedup_by_source2": 117,
+   "views_pending_no_columns": 250,
+   "objects_total": 4775,
+   "columns_total": 51373
+  },
+  "r205:jhemr_vastbase_10_10_8_177": {
+   "platform_schemas": 6,
+   "mapped_schema_count": 6,
+   "new_tables": 6,
+   "new_columns": 163,
+   "fill_tables": 810,
+   "fill_columns": 12773,
+   "conflict_skipped": 6,
+   "unmapped_new_schemas": 1,
+   "excluded_sample_dup_objects": 0,
+   "excluded_blocklist_rows": 259,
+   "dedup_by_source2": 0,
+   "views_pending_no_columns": 0,
+   "objects_total": 1694,
+   "columns_total": 22762
+  },
+  "r205:lis_sqlserver_10_10_10_73": {
+   "platform_schemas": 1,
+   "mapped_schema_count": 1,
+   "new_tables": 15,
+   "new_columns": 88,
+   "fill_tables": 738,
+   "fill_columns": 8049,
+   "conflict_skipped": 0,
+   "unmapped_new_schemas": 0,
+   "excluded_sample_dup_objects": 0,
+   "excluded_blocklist_rows": 0,
+   "dedup_by_source2": 0,
+   "views_pending_no_columns": 0,
+   "objects_total": 2464,
+   "columns_total": 17168
+  }
+ },
+ "metadata_totals": {
+  "new_tables": 205,
+  "new_columns": 2937,
+  "fill_columns": 20822,
+  "conflict_skipped": 7,
+  "unmapped_new_schemas": 74
+ },
+ "column_count": {
+  "plan_sql_rows": 0,
+  "four_key_rows": 3244,
+  "note": "计划原 SQL 按 (schema,table) 二键分组——LIS/ECG 共用 dbo 时会把 LIS 列数算到 ECG 同名表；修正版采用 LEFT JOIN 四键（含实际 0 列与 NULL 漂移全量重算），本行数为其影响预估"
+ },
+ "zero_col_projection": {
+  "note": "0 列表预计减少数 = 补列表(已有表补列后不再为0列的部分，按 fill_tables 汇总) + 新表本身带列不入 0 列口径",
+  "fill_tables_total": 1548
+ },
+ "stop_reasons": [],
+ "stop": false
+}

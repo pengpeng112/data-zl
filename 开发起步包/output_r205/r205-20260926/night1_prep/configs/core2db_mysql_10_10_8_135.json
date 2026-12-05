@@ -1,0 +1,24 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "core2db_mysql_10_10_8_135",
+ "engine": "mysql",
+ "budget": {
+  "batch_objects": 50,
+  "row_cap": 2000,
+  "statement_timeout_ms": 15000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 50,
+  "pause_seconds": 60.0,
+  "max_statements_per_source": 500,
+  "max_db_seconds_per_source": 600.0,
+  "max_wall_seconds_per_source": 2700.0,
+  "definition_max_bytes": 262144,
+  "max_space_objects": 400,
+  "max_definitions": 200
+ },
+ "note": "W4 门诊病历 MySQL；库名 core2db 由登录可见范围界定（188 同口径）；R4 pass2: mysql_ssl_disabled=true（pass1 SSL WRONG_VERSION_NUMBER，core2db 不支持 TLS 握手，历史取数同结论）",
+ "host": "10.10.8.135",
+ "port": 3306,
+ "mysql_ssl_disabled": true
+}

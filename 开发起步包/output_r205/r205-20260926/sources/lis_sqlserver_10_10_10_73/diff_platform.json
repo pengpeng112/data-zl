@@ -1,0 +1,25 @@
+{
+ "source_code": "lis_sqlserver_10_10_10_73",
+ "system_code": "LIS_SOURCE",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "dbo",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 1254,
+   "platform_col_rows": 9031,
+   "delta_tables": -1254,
+   "delta_columns": -9031
+  },
+  {
+   "schema": "rmcloudlis7.dbo",
+   "src_tables": 2390,
+   "src_columns": 17168,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 2390,
+   "delta_columns": 17168
+  }
+ ]
+}

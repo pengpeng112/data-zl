@@ -1,0 +1,74 @@
+{
+  "run": "r210-20261002-s10",
+  "phase": "0_readonly_precheck",
+  "executed_at": "2026-10-02 18:1x-18:4x (北京时间)",
+  "git": {
+    "head": "77eee5dcc6b3c91dd14dfec4177c3e7030109469",
+    "dirty_files": 108,
+    "note": "脏文件为 207/210 等 LOCAL_VERIFIED 未提交工作区（210 code_manifest 18 文件指纹全 MATCH）"
+  },
+  "tooling": {
+    "register_doc_check": "PASS（仅 info 级 multi_form_registered 提示，无 error/warn）",
+    "ai_handoff_status_before_claim": "空（无其他会话占用）",
+    "ai_handoff_claim": "zcode-s10-20261002（backend/alembic、app、scripts、frontend/src、output_r210、210/README/55）",
+    "local_pytest_conflict": "无。发现 2 个 pytest 进程（PID 35628/11444，18:16:44 启动）属 F:\\python\\blyb\\implementation（round4-pre-baseline.xml 在该仓库 var/），与本仓库无文件域交集"
+  },
+  "local_files_vs_code_manifest": "18/18 MATCH（含 CRLF 原样）",
+  "container": {
+    "name": "data-asset-api",
+    "image": "data-asset:r203-20260925",
+    "status": "Up 7 days (healthy)",
+    "alembic_current": "b3c4d5e6f7a8 (head of container chain)",
+    "versions_file_count": 60
+  },
+  "fingerprint_drift_check": {
+    "method": "容器当前 SHA256 vs 210 核查期(2026-10-01) 结果JSON deployed_sha256",
+    "datasets.py": {"container_now": "568cd29357e3e43a...", "audit_deployed": "568cd29357e3e43a...", "match": true},
+    "dataset_security.py": {"container_now": "fdbc48b8285afcaa...", "audit_deployed": "fdbc48b8285afcaa...", "match": true},
+    "dataset_products.py": {"container_now": "2ce02535b0917a15...", "audit_deployed": "2ce02535b0917a15...", "match": true},
+    "dataset_pipeline.py": {"container_now": "a825726659a14033...", "audit_deployed": "a825726659a14033...", "match": true},
+    "main.py": {"container_now": "0eeff1e91d51884a...", "audit_deployed": "0eeff1e91d51884a...", "match": true},
+    "conclusion": "2026-10-01 之后生产无新热补，无漂移，可继续"
+  },
+  "migration_chain": {
+    "local_head": "c0d1e2f3a4b5（单头）",
+    "local_versions_count": 63,
+    "production_head_in_local": true,
+    "decision_tree_branch": "生产落后于本地，正常升级即可（无需合并/stamp/merge 迁移）",
+    "pending_migrations_in_production_order": [
+      "c4d5e6f7b8a9 (207 A1: 质量治理执行闭环四表+清单台账增量列+事件类型约束+幂等权限种子)",
+      "a9b8c7d6e5f4 (208 A3: 质量域 CHECK 约束重建扩展)",
+      "c0d1e2f3a4b5 (210 S1: 数据集安全分类分级闭环——契约增列、版本成员与撤销账本)"
+    ],
+    "shared_file_content_diff": "仅 2 文件 CRLF/LF 行尾差异（a7b8c9d0e1f2、c6d7e8f9a0b1），行尾归一后逐字节相同；其余 58 文件哈希一致",
+    "container_only_migrations": "无",
+    "207_seed_idempotency": "ON CONFLICT (resource_code) DO NOTHING / ON CONFLICT (role_code,resource,action) DO NOTHING；downgrade 有行数保护拒绝删有数据表"
+  },
+  "production_db_readonly": {
+    "target": ["data_asset", "postgres"],
+    "mode": "SESSION REPEATABLE READ + default_transaction_read_only=on + statement_timeout=10s，结束 ROLLBACK，零写入",
+    "asset_tables_count": 126,
+    "ds_table_counts_all_zero": true,
+    "ds_table_counts": {
+      "asset_ds_classifications": 0, "asset_ds_grants": 0, "asset_ds_datasets": 0,
+      "asset_ds_dataset_versions": 0, "asset_ds_facts": 0, "asset_ds_exports": 0,
+      "asset_ds_batches": 0, "asset_ds_identity_maps": 0, "asset_ds_quality_assertions": 0
+    },
+    "permission_resources": {"ds.%": 0, "dataset%": 0, "quality.%": 15},
+    "pending_migration_objects_all_absent": true,
+    "notable": [
+      "uq_ds_cls_single_active / ix_ds_vm_version / ix_ds_revocation_* 索引均不存在（210 迁移将首次创建）",
+      "asset_ds_version_members / asset_ds_revocation_ledger 表不存在",
+      "210 增列（schema_version/label_source/proposal_hash/requested_by/project_code/frozen_by/approved_by 放开可空前的 approved_by NOT NULL/approval_hash/artifact_uri 等）均不存在",
+      "207 四表（quality_control_revisions/runs/vendors/notifications）不存在",
+      "asset_ds_grants.approved_by 当前 is_nullable=NO（210 将放开）"
+    ],
+    "uq_ds_cls_single_active_risk": "生产 ds 表全 0 行，建部分唯一索引无双 active 冲突风险"
+  },
+  "platform_metadata_denominator": {
+    "asset_tables": 18684,
+    "asset_columns": 252104,
+    "matches_210_audit": true
+  },
+  "phase0_verdict": "PASS——迁移链可安全走正常升级路径；无热补漂移；生产库处于干净基线（ds 全 0、无 ds.* 权限、210/207/208 目标对象全部不存在）"
+}

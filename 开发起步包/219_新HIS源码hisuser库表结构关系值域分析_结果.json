@@ -1,0 +1,215 @@
+{
+ "schema_version": 1,
+ "run": "fancyhis_src_20261028",
+ "date": "2026-10-28",
+ "operator": "zcode-20261028",
+ "task": "结合 E:/嘉和/fancyhis 省二HIS C# 源码分析 hisuser 库表结构/业务关系/值域，更新本地与平台数据资产",
+ "materials": {
+  "src_root": "E:/嘉和/fancyhis/省二HIS",
+  "cs_files_scanned": 7462,
+  "entities": 727,
+  "enums": 113,
+  "enums_with_descriptions": 91,
+  "linq_join_calls": 517,
+  "linq_distinct_edges": 276,
+  "distinct_raw_sql": 214,
+  "raw_sql_with_joins": 57
+ },
+ "dbkey_findings": {
+  "default": "admindb(AppDb)=hisuser@10.10.10.14:1521/his（老HIS Oracle RAC 集群，同库直写）",
+  "same_db_keys": [
+   "HisRead",
+   "HISLOG"
+  ],
+  "jhopen_public_route": "120.221.183.227 user=hisuser",
+  "other_keys_to_registered_sources": {
+   "ODS": "ods_8_216",
+   "SM": "DOCARE(10.10.10.68)",
+   "bloodSystem": "BIS(10.10.10.67)",
+   "Jhemr": "jhemr_vastbase_10_10_8_177"
+  },
+  "asset": "开发起步包/数据资产_新HIS逆向资产包/fancyhis_src_dbkeys.json"
+ },
+ "table_structure": {
+  "bare_entities": 666,
+  "bare_distinct_tables": 483,
+  "owner_resolved": {
+   "synonym": 109,
+   "unique_name": 120,
+   "explicit_schema": 61,
+   "multi": 1
+  },
+  "not_in_20260703_snapshot": 436,
+  "not_found_classification": "HISUSER 快照后新建表 + OPEN_*(HisV2Open中间库) + TASK_*(ScheduleMaster) + 视图",
+  "platform_gap": "平台 HIS_SOURCE 无 HISUSER owner（仅 2 表）→ 缺口定案",
+  "asset": "fancyhis_src_entity_tables.csv"
+ },
+ "relation_candidates": {
+  "his_pairs": 236,
+  "new_candidate": 225,
+  "existing_match": 10,
+  "subset_or_overlap": 1,
+  "ingestable_now": 58,
+  "hold_for_metadata": 103,
+  "ods_side_pairs": 12,
+  "assets": [
+   "fancyhis_src_relation_candidates.json",
+   "fancyhis_src_relation_candidates_ods.json"
+  ]
+ },
+ "value_domains": {
+  "candidate_rows": 413,
+  "lyfs_cross_check": "FXJCPT.EMR_SHOUYE.LYFS 1/2/3/4/5/9 与 148 confirmed 口径一致（4=非医嘱离院、5=死亡）",
+  "conflicts_found": [
+   "MEDREC.DIAGNOSIS.DIAGNOSIS_TYPE code=1/2/3",
+   "OUTPADM.CLINIC_MASTER.REGISTTYPE code=6"
+  ],
+  "asset": "fancyhis_src_value_domain_candidates.json"
+ },
+ "platform_writes": {
+  "relation_reviews_draft": {
+   "scope": "fancyhis_src_20261028",
+   "count": 58,
+   "verified": true
+  },
+  "value_domains_pending": {
+   "created": 409,
+   "conflicts_marked": 4,
+   "verified": true
+  },
+  "audit_rows": 2,
+  "dry_run_first": true,
+  "no_formal_or_confirmed_touched": true
+ },
+ "pending": [
+  "90条草稿复核(A25/B65)+4值域冲突人工裁决(DIAGNOSIS_TYPE已有字典证据)",
+  "平台FXHIS owner元数据登记待用户执行",
+  "30个新观测值含义待确认(防猜测未入库);HYZK自由文本数据质量观察"
+ ],
+ "round2_live_verification": {
+  "date": "2026-10-28",
+  "authorization": "用户批准白天只读分析（不过夜、控制资源）",
+  "channel": "8.83容器受控连接器（READY_HIS 会话）",
+  "harvest": {
+   "owners": {
+    "HISUSER": 392,
+    "FXHIS": 176,
+    "FXJCPT": 24
+   },
+   "views": {
+    "HISUSER": 214,
+    "FXHIS": 126,
+    "FXJCPT": 264
+   },
+   "columns_harvested": 26322,
+   "pk_rows": 455,
+   "synonym_resolutions": 105
+  },
+  "corrections": [
+   "新HIS产品schema=FXHIS（PUBLIC同义词133条裸名访问）；一轮HISUSER新建推断作废",
+   "HISUSER@his 392表=帆软FINE_*/SMP_*/QRTZ工具表（PLATE_EMR_PDF除外）",
+   "158号masterdb推断勘误为FXHIS.SYS_EMPLOYEE",
+   ".14/.15同RAC集群定案成立（OPS_CLINIC_INFO 110万行昨夜活跃写入互证）",
+   "未部署模块158表（IPC_CLI_*等）his集群无表无同义词",
+   "新owner发现：TASK(13表)/YGYJ(1表)；新HIS表混合落FXHIS/COMM(7)/SYSTEM(1)"
+  ],
+  "column_verification": "96对可入草稿关系 join列 0缺失（活库字典+16快照双源）",
+  "platform_writes": {
+   "relation_drafts_total": 96,
+   "relation_drafts_added_round2": 38,
+   "ods_drafts": 7,
+   "ods_formal_dup_removed": 5,
+   "vd_schema_fixes": 36,
+   "vd_undeployed_note_updates": 176,
+   "still_held": 55,
+   "audit_rows_round2": 1
+  },
+  "assets": [
+   "fancyhis_src_live_metadata_20261028.json",
+   "v2候选全量替换包内"
+  ]
+ },
+ "round3_draft_audit": {
+  "date": "2026-10-28",
+  "trigger": "用户\"请你仔细帮我把草稿核查下\"",
+  "checks": [
+   "全库查重(1413正式含null遗留+841草稿池)",
+   "内部重复",
+   "ODS列级核验(DATA_CENTER)",
+   "结构检查",
+   "全量证据行级复检(全路径+注释识别)",
+   "疑点回源深查"
+  ],
+  "rejected_17": {
+   "dup_r197": [
+    843,
+    844,
+    861,
+    865,
+    885
+   ],
+   "dup_formal": [
+    859
+   ],
+   "dup_formal_pool": [
+    894,
+    1021
+   ],
+   "asymmetric_split": [
+    1022
+   ],
+   "concat_join_distorted": [
+    1028
+   ],
+   "cte_not_table": [
+    1033
+   ],
+   "ods_misclass": [
+    1034
+   ],
+   "phantom_comment_evidence": [
+    858,
+    876,
+    883,
+    893,
+    991
+   ]
+  },
+  "inserted_corrected": [
+   1035,
+   1036,
+   1037,
+   1038
+  ],
+  "final_active": {
+   "total": 90,
+   "his": 86,
+   "ods": 4
+  },
+  "tiers": {
+   "A-推荐批准": 25,
+   "B-细看": 65
+  },
+  "packet": "数据资产_新HIS逆向资产包/fancyhis_src_draft_review_packet_20261028.md"
+ },
+ "round4_value_domain_live_verify": {
+  "date": "2026-10-28",
+  "trigger": "用户\"hisuser库的值域能否再采集下确认下\"",
+  "queries": 87,
+  "columns_live_checked": 81,
+  "columns_undeployed_unverifiable": 75,
+  "code_hit_evidence_appended": 114,
+  "code_unobserved_noted": 110,
+  "new_observed_values_no_meaning": 30,
+  "conflict_dict_evidence": {
+   "DIAGNOSIS_TYPE_dict": "1=门诊诊断,2=入院初诊,3=出院诊断,4-9,A/B/C中医",
+   "REGISTTYPE": "样本段全空无裁决证据"
+  },
+  "view_corrections": [
+   "FXJCPT.EMR_SHOUYE",
+   "COMM.INPUT_DRUG_LISTS",
+   "COMM.INPUT_DRUG_LISTS_FOR_PRE"
+  ],
+  "asset": "数据资产_新HIS逆向资产包/fancyhis_src_value_domain_live_verification_20261028.json"
+ }
+}

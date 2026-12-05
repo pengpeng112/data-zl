@@ -1,0 +1,56 @@
+{
+ "mode": "dry-run",
+ "formal_keys": 1410,
+ "existing_reviews": 948,
+ "existing_review_keys": 939,
+ "inputs": {
+  "kept_declared_fk": 143,
+  "recovered_s51b": 350,
+  "struct_candidates": 105,
+  "probe_results": 67,
+  "t1_existing_draft_rows": 903
+ },
+ "to_insert": 109,
+ "to_insert_by_scope_confidence": {
+  "r223_t5_declared_fk|C": 2,
+  "r223_t5_declared_fk|A": 18,
+  "r223_t5_struct_cand|C": 87,
+  "r223_t5_struct_cand|B": 2
+ },
+ "to_insert_by_validation": {
+  "inferred_parent_col": 2,
+  "declared_fk": 18,
+  "probe_insufficient_sample": 45,
+  "sample_verified": 2,
+  "probe_blocked": 38,
+  "probe_unverified": 4
+ },
+ "to_insert_by_system": {
+  "HIS": 2,
+  "DATA_CENTER": 1,
+  "MEDICAL_RECORD_MGMT": 17,
+  "EMERGENCY_CLINIC": 17,
+  "SDDW_PROD": 4,
+  "ADVERSE_EVENT": 7,
+  "RESEARCH_MYSQL": 17,
+  "QUEUE": 14,
+  "HEARING_TEST": 20,
+  "ECG": 10
+ },
+ "audit_rows": 1501,
+ "audit_by_bucket": {
+  "T1_B_MANUAL_REVIEW": 811,
+  "T1_C_MISSING_META": 68,
+  "T1_C_COLUMN_MISMATCH": 6,
+  "T1_C_DUP_FORMAL": 1,
+  "T1_C_DUP_DRAFT": 5,
+  "T1_A_RECOMMEND_APPROVE": 12,
+  "B_INFERRED": 2,
+  "C_DUP_FORMAL": 164,
+  "C_SELF_JOIN": 13,
+  "A_DECLARED": 18,
+  "C_DUP_DRAFT": 302,
+  "B_STRUCT": 89,
+  "C_PROBE_REJECTED_LT5PCT": 10
+ }
+}

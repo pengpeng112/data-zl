@@ -1,0 +1,43 @@
+{
+ "source_code": "docare_oracle_10_10_10_68",
+ "system_code": "DOCARE",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "MEDCOMM",
+   "src_tables": 141,
+   "src_columns": 1232,
+   "platform_tables": 166,
+   "platform_col_rows": 1995,
+   "delta_tables": -25,
+   "delta_columns": -763
+  },
+  {
+   "schema": "MEDICU",
+   "src_tables": 218,
+   "src_columns": 2905,
+   "platform_tables": 218,
+   "platform_col_rows": 288,
+   "delta_tables": 0,
+   "delta_columns": 2617
+  },
+  {
+   "schema": "MEDSURGERY",
+   "src_tables": 235,
+   "src_columns": 4210,
+   "platform_tables": 262,
+   "platform_col_rows": 2344,
+   "delta_tables": -27,
+   "delta_columns": 1866
+  },
+  {
+   "schema": "OGG",
+   "src_tables": 14,
+   "src_columns": 100,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 14,
+   "delta_columns": 100
+  }
+ ]
+}

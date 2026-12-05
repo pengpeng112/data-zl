@@ -1,0 +1,59 @@
+{
+ "_说明": "B3 托管形态（清单驱动）。占位符 @KEY_LIST@（控制入口生成的文书键清单 IN 列表，空清单渲染为 NULL 防呆）与 @ATTEMPT_BATCH@（批次号，写入 BATCH_ID 列与 preSql 清理）。凭据占位 <USER_ENC>/<PWD_ENC> 由调度中心托管（B3 起不再独立解密）。errorLimit.record=0（V3 已实证：1 条脏数据→退出码 1）。Reader 列数=Writer 列数（index 68/text 3/dg 11 含 BATCH_ID，B2 列差已修复固化）。DataX-Web 托管触发待联调（B2 为执行器直跑）。 本文件：正文 2+1 列。未执行。",
+ "job": {
+  "setting": {
+   "speed": {
+    "channel": 2
+   },
+   "errorLimit": {
+    "record": 0
+   }
+  },
+  "content": [
+   {
+    "reader": {
+     "name": "postgresqlreader",
+     "parameter": {
+      "username": "<USER_ENC>",
+      "password": "<PWD_ENC>",
+      "splitPk": "",
+      "fetchSize": 5000,
+      "connection": [
+       {
+        "jdbcUrl": [
+         "jdbc:postgresql://10.10.8.177:5432/jhemr"
+        ],
+        "querySql": [
+         "select jhemr.safe_convert_from(a.mr_content) as MR_CONTENT, a.file_unique_id as FILE_UNIQUE_ID, '@ATTEMPT_BATCH@' AS BATCH_ID from jhfile.jhmr_file_content_text a where a.file_unique_id IN (@KEY_LIST@)"
+        ]
+       }
+      ]
+     }
+    },
+    "writer": {
+     "name": "oraclewriter",
+     "parameter": {
+      "username": "<USER_ENC>",
+      "password": "<PWD_ENC>",
+      "column": [
+       "MR_CONTENT",
+       "FILE_UNIQUE_ID",
+       "BATCH_ID"
+      ],
+      "preSql": [
+       "delete from JHEMR_STG.STG_DOC_TEXT where BATCH_ID = '@ATTEMPT_BATCH@'"
+      ],
+      "connection": [
+       {
+        "table": [
+         "STG_DOC_TEXT"
+        ],
+        "jdbcUrl": "jdbc:oracle:thin:@//10.10.8.216:1521/orcl"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "generated_at": "2026-11-22T11:57:47.763196+00:00",
+ "purpose": "T6 当前基线（终版对账对照用；HIS 方案未定未执行，per_system['HIS'] 即方案未生效实证）",
+ "per_system": {
+  "HIS": {
+   "tables": 1241,
+   "columns": 14024,
+   "endpoint_relations": 0,
+   "vd_confirmed": 0,
+   "vd_pending": 37
+  },
+  "JHEMR_VASTBASE": {
+   "tables": 1421,
+   "columns": 11928,
+   "endpoint_relations": 280,
+   "vd_confirmed": 0,
+   "vd_pending": 1041
+  },
+  "DATA_CENTER": {
+   "tables": 865,
+   "columns": 26894,
+   "endpoint_relations": 82,
+   "vd_confirmed": 2,
+   "vd_pending": 0
+  },
+  "MOBILE_NURSING": {
+   "tables": 567,
+   "columns": 7619,
+   "endpoint_relations": 14,
+   "vd_confirmed": 0,
+   "vd_pending": 0
+  },
+  "DOCARE": {
+   "tables": 646,
+   "columns": 4627,
+   "endpoint_relations": 46,
+   "vd_confirmed": 0,
+   "vd_pending": 10
+  },
+  "TRANSFUSION_NEW": {
+   "tables": 92,
+   "columns": 2041,
+   "endpoint_relations": 24,
+   "vd_confirmed": 0,
+   "vd_pending": 0
+  },
+  "MEDICAL_RECORD_MGMT": {
+   "tables": 1304,
+   "columns": 23154,
+   "endpoint_relations": 0,
+   "vd_confirmed": 0,
+   "vd_pending": 0
+  }
+ },
+ "global_counts": {
+  "systems_total": 38,
+  "injectable_vd": 22,
+  "vd_conflicted": 4,
+  "vd_pending": 1564,
+  "relations_total": 1413,
+  "relations_null_endpoint": 774,
+  "reviews_draft": 903,
+  "reviews_approved": 23,
+  "reviews_rejected": 22
+ },
+ "expected_after_all_batches": {
+  "injectable_vd_formula": "22 + 冲突解锁(0-4) + 用户确认数（取决于你在值域管理页的操作）",
+  "parity": "本地三件套行数 = 服务器（需 T2-Phase2B 资产包重导后才可达 0 差异；当前本地多 7 表/343 列）"
+ }
+}

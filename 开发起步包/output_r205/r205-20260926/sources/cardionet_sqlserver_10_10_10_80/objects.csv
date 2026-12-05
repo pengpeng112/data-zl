@@ -1,0 +1,7 @@
+﻿schema,object_name,object_type
+cardioNet.dbo,患者检查报告信息_TABLE,TABLE
+cardioNet.dbo,患者检查申请信息_TABLE,TABLE
+cardioNet.dbo,患者检查报告信息,VIEW
+cardioNet.dbo,患者检查报告信息_TABLE,TABLE
+cardioNet.dbo,患者检查申请信息,VIEW
+cardioNet.dbo,患者检查申请信息_TABLE,TABLE

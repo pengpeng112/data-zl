@@ -1,0 +1,568 @@
+{
+ "scope": "fancyhis_src_20261028_ods",
+ "system_code": "DATA_CENTER",
+ "candidates": [
+  {
+   "from_table": "COMM.DRUG_PRICE_LIST",
+   "to_table": "ORDERS_COSTS",
+   "from_columns": [
+    "DRUG_CODE",
+    "FIRM_ID"
+   ],
+   "to_columns": [
+    "ITEM_CODE",
+    "ITEM_SPEC"
+   ],
+   "join_condition": "COMM.DRUG_PRICE_LIST.DRUG_CODE = ORDERS_COSTS.ITEM_CODE; COMM.DRUG_PRICE_LIST.FIRM_ID = ORDERS_COSTS.ITEM_SPEC",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 2,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\IPC\\Disp\\PivasService.cs",
+     "line": 154,
+     "sql_sha256": "73b67c98f1d3dc7fe2058c33bf83577bcbefd6273c42652a1e1ce3acd3eaaaa1"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\IPC\\Disp\\PivasService.cs",
+     "line": 154,
+     "sql_sha256": "73b67c98f1d3dc7fe2058c33bf83577bcbefd6273c42652a1e1ce3acd3eaaaa1"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.DIAGNOSIS",
+   "to_table": "HIS.PAT_VISIT",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.DIAGNOSIS.PATIENT_ID = HIS.PAT_VISIT.PATIENT_ID; HIS.DIAGNOSIS.VISIT_ID = HIS.PAT_VISIT.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 2,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 876,
+     "sql_sha256": "3a69efb15c47f301d04bfcad5a26d795acd29aef31e4e967ef08a4bae86b6ef9"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 876,
+     "sql_sha256": "3a69efb15c47f301d04bfcad5a26d795acd29aef31e4e967ef08a4bae86b6ef9"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.OPERATION",
+   "to_table": "HIS.PAT_VISIT",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.OPERATION.PATIENT_ID = HIS.PAT_VISIT.PATIENT_ID; HIS.OPERATION.VISIT_ID = HIS.PAT_VISIT.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 6,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 847,
+     "sql_sha256": "a1f722cb9a7fe8a30d1e1c2c127b121037c90e2ead073bb99cfbf87df69a5271"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 847,
+     "sql_sha256": "a1f722cb9a7fe8a30d1e1c2c127b121037c90e2ead073bb99cfbf87df69a5271"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1319,
+     "sql_sha256": "d8835cbfc0d2a7ea4ea367fe6eab860ae5296ac0b91b9992cbc644eb537532ae"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1319,
+     "sql_sha256": "d8835cbfc0d2a7ea4ea367fe6eab860ae5296ac0b91b9992cbc644eb537532ae"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1344,
+     "sql_sha256": "01a37984a9c9eb9b431648d2d3a08a6bc1d9dba9057c24e009c45f4476d3037b"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1344,
+     "sql_sha256": "01a37984a9c9eb9b431648d2d3a08a6bc1d9dba9057c24e009c45f4476d3037b"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.OPERATION",
+   "to_table": "JHEMR.JHMR_FILE_INDEX",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.OPERATION.PATIENT_ID = JHEMR.JHMR_FILE_INDEX.PATIENT_ID; HIS.OPERATION.VISIT_ID = JHEMR.JHMR_FILE_INDEX.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 4,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1319,
+     "sql_sha256": "d8835cbfc0d2a7ea4ea367fe6eab860ae5296ac0b91b9992cbc644eb537532ae"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1319,
+     "sql_sha256": "d8835cbfc0d2a7ea4ea367fe6eab860ae5296ac0b91b9992cbc644eb537532ae"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1344,
+     "sql_sha256": "01a37984a9c9eb9b431648d2d3a08a6bc1d9dba9057c24e009c45f4476d3037b"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1344,
+     "sql_sha256": "01a37984a9c9eb9b431648d2d3a08a6bc1d9dba9057c24e009c45f4476d3037b"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.OPERATION_MASTER",
+   "to_table": "HIS.PAT_VISIT",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.OPERATION_MASTER.PATIENT_ID = HIS.PAT_VISIT.PATIENT_ID; HIS.OPERATION_MASTER.VISIT_ID = HIS.PAT_VISIT.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 16,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 694,
+     "sql_sha256": "1ae105c1ab0194c48c8292dd29844d69b9ed0b6fcbd7f9410f9b34215f46d597"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 694,
+     "sql_sha256": "1ae105c1ab0194c48c8292dd29844d69b9ed0b6fcbd7f9410f9b34215f46d597"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 721,
+     "sql_sha256": "14ed32bc3a450c272c76e6dcf6a9c8fed710d1de8db13cb55067d178f65ef291"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 721,
+     "sql_sha256": "14ed32bc3a450c272c76e6dcf6a9c8fed710d1de8db13cb55067d178f65ef291"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 747,
+     "sql_sha256": "d94c51c46695dacd31ec9ce1703797c066fd49646a49692a832714a21db259f6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 747,
+     "sql_sha256": "d94c51c46695dacd31ec9ce1703797c066fd49646a49692a832714a21db259f6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 769,
+     "sql_sha256": "17710b3536b4ffb9e63aaa904fee3dd80f2de794627f1ae745853e070bcfe133"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 769,
+     "sql_sha256": "17710b3536b4ffb9e63aaa904fee3dd80f2de794627f1ae745853e070bcfe133"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.OPERATION_MASTER",
+   "to_table": "HIS.STAFF_DICT",
+   "from_columns": [
+    "SURGEON"
+   ],
+   "to_columns": [
+    "EMP_NO"
+   ],
+   "join_condition": "HIS.OPERATION_MASTER.SURGEON = HIS.STAFF_DICT.EMP_NO",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 2,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 694,
+     "sql_sha256": "1ae105c1ab0194c48c8292dd29844d69b9ed0b6fcbd7f9410f9b34215f46d597"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 721,
+     "sql_sha256": "14ed32bc3a450c272c76e6dcf6a9c8fed710d1de8db13cb55067d178f65ef291"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.OPERATION_MASTER",
+   "to_table": "JHEMR.JHMR_FILE_INDEX",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.OPERATION_MASTER.PATIENT_ID = JHEMR.JHMR_FILE_INDEX.PATIENT_ID; HIS.OPERATION_MASTER.VISIT_ID = JHEMR.JHMR_FILE_INDEX.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 12,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 694,
+     "sql_sha256": "1ae105c1ab0194c48c8292dd29844d69b9ed0b6fcbd7f9410f9b34215f46d597"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 694,
+     "sql_sha256": "1ae105c1ab0194c48c8292dd29844d69b9ed0b6fcbd7f9410f9b34215f46d597"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 721,
+     "sql_sha256": "14ed32bc3a450c272c76e6dcf6a9c8fed710d1de8db13cb55067d178f65ef291"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 721,
+     "sql_sha256": "14ed32bc3a450c272c76e6dcf6a9c8fed710d1de8db13cb55067d178f65ef291"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 747,
+     "sql_sha256": "d94c51c46695dacd31ec9ce1703797c066fd49646a49692a832714a21db259f6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 747,
+     "sql_sha256": "d94c51c46695dacd31ec9ce1703797c066fd49646a49692a832714a21db259f6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 806,
+     "sql_sha256": "72065a7e4f79860ce994c1174d75e8041e9f016c1ac659a29b17a60db403e59b"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 806,
+     "sql_sha256": "72065a7e4f79860ce994c1174d75e8041e9f016c1ac659a29b17a60db403e59b"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.ORDERS",
+   "to_table": "HIS.PAT_VISIT",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.ORDERS.PATIENT_ID = HIS.PAT_VISIT.PATIENT_ID; HIS.ORDERS.VISIT_ID = HIS.PAT_VISIT.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 4,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 959,
+     "sql_sha256": "ee96697b89cbbdfea0168e2020e3ef4b1cd3023e86dacc0e118b367fa829e5e6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 959,
+     "sql_sha256": "ee96697b89cbbdfea0168e2020e3ef4b1cd3023e86dacc0e118b367fa829e5e6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1009,
+     "sql_sha256": "2eac9732f96ffde6dba426f5ed9e60f83397811678d71d355d8b438fb17e8736"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1009,
+     "sql_sha256": "2eac9732f96ffde6dba426f5ed9e60f83397811678d71d355d8b438fb17e8736"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.PAT_VISIT",
+   "to_table": "JHEMR.JHMR_FILE_INDEX",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.PAT_VISIT.PATIENT_ID = JHEMR.JHMR_FILE_INDEX.PATIENT_ID; HIS.PAT_VISIT.VISIT_ID = JHEMR.JHMR_FILE_INDEX.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 8,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 939,
+     "sql_sha256": "9fa2fb60dbba2ef4997d49c51f34d5e235f8894ae67601fe585357283d77739c"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 939,
+     "sql_sha256": "9fa2fb60dbba2ef4997d49c51f34d5e235f8894ae67601fe585357283d77739c"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 988,
+     "sql_sha256": "b9e4a20fe377cebaa6c1ba5ea5d7345f1f3e53bb4c2603149a3909d98ca0e7fb"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 988,
+     "sql_sha256": "b9e4a20fe377cebaa6c1ba5ea5d7345f1f3e53bb4c2603149a3909d98ca0e7fb"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1248,
+     "sql_sha256": "9c8ddda4ed39043f97bf6c573830bb141b716ba63d363f0d74ff7516e9c741b1"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1248,
+     "sql_sha256": "9c8ddda4ed39043f97bf6c573830bb141b716ba63d363f0d74ff7516e9c741b1"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1272,
+     "sql_sha256": "2c2018d961a3f07abcfa629a2d74cdb73a82f8c3862b8e1fc9e507f938278116"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1272,
+     "sql_sha256": "2c2018d961a3f07abcfa629a2d74cdb73a82f8c3862b8e1fc9e507f938278116"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "HIS.PAT_VISIT",
+   "to_table": "SM.MED_OPERATION_MASTER",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "HIS.PAT_VISIT.PATIENT_ID = SM.MED_OPERATION_MASTER.PATIENT_ID; HIS.PAT_VISIT.VISIT_ID = SM.MED_OPERATION_MASTER.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 6,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1077,
+     "sql_sha256": "c958e09910fedd7b9f7b50c870fbe892b73f0850d02c436eae668a481da4a02c"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1077,
+     "sql_sha256": "c958e09910fedd7b9f7b50c870fbe892b73f0850d02c436eae668a481da4a02c"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1183,
+     "sql_sha256": "020e70bbbc433de60b2b6fa4595637c6d3e0a1ac2a822db0521c50236d2ea7f9"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1183,
+     "sql_sha256": "020e70bbbc433de60b2b6fa4595637c6d3e0a1ac2a822db0521c50236d2ea7f9"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1215,
+     "sql_sha256": "64e45d679891a1c30b40281f955e2c51ff1802bcd64e6f449becab559cd2dd1c"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 1215,
+     "sql_sha256": "64e45d679891a1c30b40281f955e2c51ff1802bcd64e6f449becab559cd2dd1c"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "JHEMR.JHMR_FILE_INDEX",
+   "to_table": "RESCUE_EVT",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "JHEMR.JHMR_FILE_INDEX.PATIENT_ID = RESCUE_EVT.PATIENT_ID; JHEMR.JHMR_FILE_INDEX.VISIT_ID = RESCUE_EVT.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 2,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 959,
+     "sql_sha256": "ee96697b89cbbdfea0168e2020e3ef4b1cd3023e86dacc0e118b367fa829e5e6"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 959,
+     "sql_sha256": "ee96697b89cbbdfea0168e2020e3ef4b1cd3023e86dacc0e118b367fa829e5e6"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  },
+  {
+   "from_table": "MEDREC.PAT_VISIT",
+   "to_table": "SURGERY.OPERATION_MASTER",
+   "from_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "to_columns": [
+    "PATIENT_ID",
+    "VISIT_ID"
+   ],
+   "join_condition": "MEDREC.PAT_VISIT.PATIENT_ID = SURGERY.OPERATION_MASTER.PATIENT_ID; MEDREC.PAT_VISIT.VISIT_ID = SURGERY.OPERATION_MASTER.VISIT_ID",
+   "system_code": "DATA_CENTER",
+   "evidence_count": 2,
+   "evidence": [
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 500,
+     "sql_sha256": "b431544076c20966b5bdc76907fa3f313910cc0aa8fa7a664d6cb377aa25e68e"
+    },
+    {
+     "type": "raw_sql_join",
+     "file": "E:\\嘉和\\fancyhis\\省二HIS\\Fancy.His.Admin\\src\\platform\\Fancy.His.Micro\\Services\\ThirdParty\\SecureCore\\SecureCoreService.cs",
+     "line": 500,
+     "sql_sha256": "b431544076c20966b5bdc76907fa3f313910cc0aa8fa7a664d6cb377aa25e68e"
+    }
+   ],
+   "intake_status": "candidate",
+   "confidence": "C",
+   "risk_note": "新HIS 经 dbkey=ODS(ods@10.10.8.216) 查询的证据（HIS./SM./JHEMR. owner 前缀），属数据中心镜像关系"
+  }
+ ]
+}

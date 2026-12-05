@@ -1,0 +1,36 @@
+{
+  "run_id": "r209-20260929-1218",
+  "generated_at": "2026-09-29T15:10:00+08:00",
+  "verdict": {
+    "local_verified": "LOCAL_VERIFIED_WITH_EXCEPTIONS",
+    "exceptions": [
+      "后端全量 pytest 1项既有失败（DEF-01，拒绝行为正确、信封断言漂移）→ §9.4'后端全量通过'门禁未达全绿",
+      "DEF-02 SPA导航不重渲染（疑似IAB webview环境）待普通浏览器人工复现——若复现为真升P1",
+      "O07 隔离负载 / O10 备份恢复 NOT_RUN（本轮容量）；O09 离线部署演练 BLOCKED（无干净Linux）",
+      "S7 生产与真实源验收全部未执行（无批准，符合209边界）→ 不判 PRODUCTION_VERIFIED"
+    ],
+    "p0_count": 0,
+    "p1_count": 0,
+    "p2_count": 2,
+    "release_recommendation": "不构成发布阻断（无P0/P1）；发布前须：①DEF-01处置（修测试或统一信封）后全量回归；②DEF-02普通浏览器复现结论；③按§9.4该两项未闭环前验收判定为'未完成全绿'"
+  },
+  "denominators": {
+    "backend_api": {"total_paths": 410, "total_operations": 466, "covered_by": "S2全量pytest(1933P覆盖主路径+负例) + S3 API负例3条 + 浏览器链路触发", "method_level_mapping": "逐operation级映射留待修复授权轮补全（本轮以套件级+关键路径级覆盖）"},
+    "frontend_routes": {"total_objects": 74, "unique_paths": 72, "visited_directly": 57, "visit_rate": "79%(57/72; 余为/redirect与login变体等不可直达/已含动态3条)", "menu_structure": "plan186Menus vitest 332/332(含菜单结构断言)"},
+    "requirements": {"matrix": "requirements.csv", "交代率": "S0盘点项均有用例映射或不适用说明"},
+    "roles": {"tested": ["t34admin(+platform_admin)", "t34handler", "t34verifier(+read_all补齐)", "t34other", "r209sweep(120码)"], "negative": "t34other URL+API双拒; handler无验证按钮(职责分离)"},
+    "write_api_negative": {"covered": "分派越权403/无认证401/超范围读403/复测FAIL不伪造通过/非空downgrade拒绝", "evidence": "cases.json"}
+  },
+  "stage_execution": {
+    "S0": "DONE",
+    "S1": "DONE(全PASS)",
+    "S2": "DONE(1933P/1F[DEF-01既有]/1S)",
+    "S2b": "DONE(D12/D13全PASS)",
+    "S3": "DONE(F16九步全链PASS+57路由扫描; DEF-02记录)",
+    "S4": "DONE(离线部分: D16/D17/D22/D24; 采集器断点D10类留待修复授权轮)",
+    "S5": "PARTIAL(O11/O13/O01过; O09 BLOCKED; O07/O10 NOT_RUN)",
+    "S6": "DONE(本报告)",
+    "S7": "NOT_RUN(无批准,按边界)"
+  },
+  "evidence_files": ["environment.json", "environment_git.txt", "SHA256SUMS_wip_gitobj.txt", "domain_baseline.txt", "inventory/apis.json", "inventory/routes.json", "logs/*.log", "browser/*.png+json", "data_checks/*.json", "defects.md", "cases.json", "requirements.csv", "checkpoint.json", "SHA256SUMS", "测试报告.md"]
+}

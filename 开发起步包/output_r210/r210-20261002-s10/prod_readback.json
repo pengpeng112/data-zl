@@ -1,0 +1,85 @@
+{
+  "run": "r210-20261002-s10",
+  "title": "210 S10 生产落地回读与真实负例证据（PROD_VERIFIED 材料）",
+  "executed_at": "2026-10-02 18:10—19:11（北京时间）",
+  "target": "10.10.8.83（容器 data-asset-api + 宿主 PG 14.10 data_asset）",
+  "phase3_migration": {
+    "command": "docker run --rm --network host --env-file /etc/data-asset/backend.env --entrypoint python data-asset:r210-20261002-s10 -m alembic upgrade head",
+    "applied": ["b3c4d5e6f7a8 -> c4d5e6f7b8a9 (207 A1)", "c4d5e6f7b8a9 -> a9b8c7d6e5f4 (208 A3)", "a9b8c7d6e5f4 -> c0d1e2f3a4b5 (210 S1)"],
+    "rc": 0,
+    "readback": {
+      "alembic_version": "c0d1e2f3a4b5",
+      "asset_tables_count": 132,
+      "ds_new_tables": ["asset_ds_version_members", "asset_ds_revocation_ledger", "asset_quality_runs", "asset_quality_vendors", "asset_quality_notifications", "asset_quality_control_revisions"],
+      "indexes": ["uq_ds_cls_single_active", "ix_ds_vm_version", "ix_ds_revocation_target", "ix_ds_revocation_pending"],
+      "cols_210_present": ["classification_schema_version", "label_source", "proposal_hash", "effective_at", "retention_until", "requested_by", "approved_at", "project_code", "frozen_by", "approval_hash", "artifact_path", "file_sha256", "row_count"],
+      "grants_approved_by_nullable": "YES",
+      "ds_data_row_counts": {"classifications_before_import": 0, "grants": 0, "datasets": 0}
+    },
+    "note": "生产既有链外遗留表 asset_relations_bak129(手工备份)与 import_log(遗留) 与迁移对象零交集，未触碰"
+  },
+  "phase6a_backend_release": {
+    "image": "data-asset:r210-20261002-s10（18fcc9a9426f，BASE=r203-20260925）",
+    "grep_smoke": {"ds.read": 20, "uq_ds_cls_single_active": 7, "transport_kwargs(r200b符号保留)": 22, "asset_quality_runs": 40, "asset_ds_revocation_ledger": 15, "candidates:import": 1},
+    "post_switch": {"container": "Up (healthy)", "health": 200, "openapi": "401(生产关闭文档,ST-021,鉴权正常)", "startup_log": "无 error/traceback，APScheduler 1 job 启动", "alembic_current": "c0d1e2f3a4b5", "unauth_401": ["/api/v1/datasets", "/api/v1/permissions/resources", "/api/v1/quality/issues"]},
+    "rollback_anchor_image": "data-asset:r203-20260925"
+  },
+  "phase4_permission_seed": {
+    "endpoint": "POST /api/v1/permissions/seed（一次性 platform_admin ApiKey，用后即删）",
+    "preview_diff": {"new_resources": 13, "resources_before": 120, "roles": {"platform_admin": "+13", "approver": "+6(含菜单)", "asset_viewer": "+2(含菜单)", "quality_admin": "+2(含菜单)"}},
+    "seed_response": {"status": 200, "created_roles": 0, "created_resources": 17, "created_permissions": 36},
+    "readback": {"resources_after": 137, "ds_resources": 13, "role_grants": {"platform_admin": "13/13 missing=0 unexpected=0", "approver": "6/6 missing=0 unexpected=0", "asset_viewer": "2/2 missing=0 unexpected=0", "quality_admin": "2/2 missing=0 unexpected=0"}},
+    "residual_keys": 0
+  },
+  "phase5_candidates": {
+    "denominator_recheck": {"asset_tables": 18684, "asset_columns": 252104, "与210核查期一致": true},
+    "parse_skip": "1 列被拒（drg_postgresql_10_10_10_107 dw.sheets 列名为3个空格，真实平台数据，计入未解析队列）",
+    "generated": {"objects": 270787, "tables": 18684, "columns": 252103, "rule_version": "cand_r1", "by_level_summary": {"P2": 1290, "P3": 232, "P4": 6424, "undecided": 262841}},
+    "import": {"batches": 55, "batch_size": 5000, "imported": 270787, "skipped_confirmed": 0, "rejected": 0, "elapsed_s": 570.6},
+    "idempotency_reimport_batch0": {"imported": 0, "skipped_same": 5000, "rejected": 0},
+    "readback": {"active_candidate_rows": 270787, "by_object_type": {"column": 252103, "table": 18684}, "by_level_db": {"P2": 1290, "P3": 232, "P4": 269265}, "by_level_note": "DB P4=summary P4(6424)+undecided(262841)：undecided 候选按保守 P4 入列", "by_personal_info": {"none": 1290, "pending": 265586, "personal": 3392, "sensitive_personal": 519}},
+    "script_extension": "build_security_classification_candidates.py 增显式 namespace 列与 columns source 列（生产 source_code 为真实连接源码且 namespace/schema 存在同值含点形态，rpartition 组合串无法往返）；离线包复跑三产物 SHA 与 r210-20261001-2155 完全一致（零回归实证）"
+  },
+  "phase6b_frontend_release": {
+    "gates": {"typecheck": "tsc+vue-tsc 双过", "build": "EXIT 0，主入口 gz 660.2/700KB、图谱 404.5/430KB、CSS 108.3/110KB 三预算内", "entry": "index-DTtVvc_G.js"},
+    "release": "release_frontend.sh r210-20261002-s10，asset 校验全过",
+    "links": {"current": "releases/r210-20261002-s10", "previous": "releases/r203-20260925（脚本 previous 未随切换更新，已显式修正指向 r203）"},
+    "smoke": {"front_index": 200, "entry_js_served": "index-DTtVvc_G.js=200", "unauth_api": "401"}
+  },
+  "phase7_prod_verification": {
+    "identities": "一次性：admin1/admin2(platform_admin,ApiKey)、r210s10_viewer(asset_viewer,AuthUser)、r210s10_plain(无角色,AuthUser)；全部用后即删",
+    "api_cases": {
+      "A1_admin_GET_datasets": "200",
+      "A2_admin_GET_classifications": "200（返回200行/页，首行 label_source=candidate）",
+      "V1_viewer_GET_datasets": "200（ds.read 经 asset_viewer 生效）",
+      "V2_viewer_POST_datasets": "403 缺少权限: ds.manage",
+      "V3_viewer_POST_classifications": "403 缺少权限: ds.classification.manage",
+      "P1_plain_GET_datasets": "200（设计内：目录为元数据浏览端点，不挂权限，读取许可由网关标注 readable/decision；210 §4.1 契约）",
+      "P2_plain_GET_classifications": "403 缺少权限: ds.read"
+    },
+    "gateway_real_candidates": {
+      "G1_ods_8_216_HIS_血栓弹力图试验TEG": {"decision": "deny_unclassified", "reason": "对象未分类定级（fail-closed，默认拒绝）"},
+      "G2_ods_8_216_HIS_EXP_DICT_1(P2候选)": {"decision": "deny_purpose", "reason": "用途 research 不在对象允许用途内"},
+      "conclusion": "候选标签不构成读取许可：pending 候选 deny_unclassified，非 pending 候选倒在用途/授权门"
+    },
+    "rejection_audit_flow": {
+      "R1_admin1_proposal": "对真实候选对象(TEG表)提交 P4→P3 降级提案 → 200 pending_approval（行 id=270788）",
+      "R2_admin1_self_review": "403 审批人与提案人必须不同",
+      "R3_admin2_reject": "200；提案终态 retired；active 候选 v1 原样（label_source=candidate, version=1）",
+      "R4_audit_readback": "asset_govern_audit_logs 存在 action=classify_review:deny, operator=ai_r210_s10_admin1, created_at=2026-10-02 19:06:26+08（业务 403 后独立提交可回读）"
+    },
+    "browser": {"result": "14/14 PASS", "detail": "viewer 登录→/#/datasets 四页签(目录/分类治理/用途授权/受控导出)渲染；分类治理见生产候选分页行；提交分类提案/通过/新建授权申请/撤权/申请导出五类入口全隐藏；plain 登录后直达 /#/datasets 被 /#/error/403 守卫", "screenshots": ["01_viewer_catalog.png", "02_viewer_classification.png", "03_viewer_grants.png", "04_viewer_exports.png", "05_plain_blocked.png"], "access": "经 SSH 隧道 127.0.0.1:18080→8.83:80（本机网段到 80 被网络策略阻断，未改任何防火墙）"},
+    "cleanup": {"deleted": {"auth_users": 2, "api_keys": 4, "asset_user_roles": 3}, "residual": {"auth_users": 0, "api_keys": 0, "asset_user_roles": 0, "active_confirmed_labels": 0, "active_candidate_labels": 270787}}
+  },
+  "rollback_anchors": {
+    "db_backup": "/opt/data-asset/backup/data_asset_pre_r210_20261002.dump（15704061B, SHA256前16=4c691b80002965be, pg_dump -Fc）",
+    "backend_image": "data-asset:r203-20260925",
+    "frontend": "previous -> releases/r203-20260925",
+    "alembic": "downgrade -1 已在 data_asset_test 演练 rc=0（含非空降级保护路径）"
+  },
+  "residual_notes": [
+    "生产新增 1 条被驳回的人工提案终态行（id=270788, retired）与其审批流审计——治理留痕，未生效任何标签",
+    "S10 验证过程新增审计行（账户铸造/删除、seed、导入、提案、拒绝审计）均带 operator=ai:r210-s10 或 ai_r210_s10_* 标识，可追溯",
+    "导出工件目录 APP_DS_EXPORT_ARTIFACTS_DIR 未配置（env 不在本轮授权），代码默认容器内 /app/ds_export_artifacts 相对路径；真实导出启用前应按部署清单配置（不阻塞本轮）"
+  ]
+}

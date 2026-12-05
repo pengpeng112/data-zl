@@ -1,0 +1,113 @@
+{
+  "review": {
+    "date": "2026-10-24",
+    "session": "zcode-ui-review-20261024",
+    "mode": "只读代码复核 + 隔离环境真实浏览器核查；未修改前端代码",
+    "environment": {
+      "database": "data_asset_test（经 tools/check_test_environment.py --probe --json 显式核验 migration_ready）",
+      "backend": "127.0.0.1:8000（本会话启动，已停止）",
+      "frontend": "当前源码 pnpm run build 成功后 vite preview 127.0.0.1:8898（本会话启动，已停止）",
+      "browser": "ZCode 内置 Chromium 页面，1600×900 / 1366×768；运行总览补证使用 1600×1200",
+      "accounts": "两个专用隔离评审账号，只用于本地环境；未写入凭据到证据文件",
+      "production": "未连接生产网页、生产数据库或业务源库；未执行写入、审批、导出、运维或发布"
+    },
+    "baseline": {
+      "visible_menu_leaves": 42,
+      "partitions": 7,
+      "previous_visual_acceptance": "2026-10-07 output_r214 覆盖17个业务页面+登录页",
+      "not_covered_by_previous_acceptance": 25,
+      "current_build": "pnpm run build 成功",
+      "typecheck_and_vitest": "本轮未重复执行；纳入整改后必跑门禁",
+      "console_errors": "当前浏览器工具未提供控制台日志采集能力，本轮不以 console=0 作为结论；整改后自动化脚本必须采集"
+    },
+    "live_reviewed": [
+      "登录/首次改密/退出登录",
+      "日常工作台",
+      "运行总览",
+      "血缘与影响",
+      "查询、指标与产品（查询资产/指标看板）",
+      "调度看板",
+      "平台能力全景",
+      "质控清单",
+      "平台角色权限",
+      "数据集目录/分类治理",
+      "通知中心"
+    ],
+    "findings": [
+      {
+        "id": "F01",
+        "priority": "P1",
+        "title": "首次改密成功后弹窗不关闭，阻断继续登录",
+        "evidence": "两个不同隔离账号均复现；成功提示后等待5秒，dialog仍 display:block 且页面可见；重新进入登录页后新密码可登录",
+        "screenshot": "screenshots/F01_首次改密成功5秒后弹窗仍未关闭.png",
+        "code": "frontend/src/views/login/index.vue:146-183,307-344"
+      },
+      {
+        "id": "F02",
+        "priority": "P1",
+        "title": "运行总览真实空数据被误报为等待指标加载/后端不可用",
+        "evidence": "summary成功、健康检查运行正常、指标均为0时，最近工作台仍显示等待指标加载并要求刷新/确认后端",
+        "screenshot": "screenshots/F02_运行总览真实空数据仍提示等待加载.png",
+        "code": "frontend/src/views/welcome/index.vue:316-327,358-377"
+      },
+      {
+        "id": "F03",
+        "priority": "P1",
+        "title": "调度看板首次失败与后台刷新失败缺乏可见状态，易把失败/陈旧数据当真实零值或当前值",
+        "evidence": "代码证实：初次失败仅toast且board=null，页面按0/5和空表渲染；30秒静默刷新失败后仍展示旧数据，没有失败/过期提示",
+        "screenshot": "screenshots/F03_调度看板首屏.png",
+        "code": "frontend/src/views/ops/scheduler-board/index.vue:19-44,75-123",
+        "note": "本条为代码路径证据，未在生产制造故障；执行时必须补mock故障与恢复用例"
+      },
+      {
+        "id": "F04",
+        "priority": "P2",
+        "title": "内部测试编号和技术术语直接进入用户界面",
+        "evidence": "角色权限显示 QA ST-016/ST-019；数据集分类显示 dataset_version/CAS/expected_version/object_ref；调度页写既有端点；系统图写 force",
+        "screenshot": "screenshots/F04_角色权限可见QA内部文案.png",
+        "code": "backend/app/api/v1/permissions.py:104-107; frontend/src/views/datasets/catalog/index.vue:676-710; frontend/src/views/ops/scheduler-board/index.vue:77-80; frontend/src/views/asset/system-map/index.vue:145"
+      },
+      {
+        "id": "F05",
+        "priority": "P2",
+        "title": "查询资产和统计指标仅靠行点击打开详情，缺少可发现且可键盘操作的入口",
+        "evidence": "两个列表只有 @row-click，没有详情操作列或提示；运行记录已有点击行提示，交互不一致",
+        "screenshot": "screenshots/F05_查询资产列表操作可发现性.png",
+        "code": "frontend/src/views/query-center/queries/index.vue:18-46,58-64,95-119"
+      },
+      {
+        "id": "F06",
+        "priority": "P2",
+        "title": "顶栏搜索/通知/全屏/设置使用不可聚焦的span或div且缺可读名称",
+        "evidence": "DOM中搜索和通知按钮名称为空；代码无aria-label/tabindex/键盘处理，不能可靠键盘操作",
+        "code": "frontend/src/layout/components/lay-search/index.vue:11-20; frontend/src/layout/components/lay-notice/index.vue:31-46; frontend/src/layout/components/lay-sidebar/components/SidebarFullScreen.vue:26-29; frontend/src/layout/components/lay-navbar/index.vue:42-70（另含NavHorizontal/NavMix同型实现）"
+      },
+      {
+        "id": "F07",
+        "priority": "P2",
+        "title": "通知弹层在路由切换后仍覆盖新页面",
+        "evidence": "通知打开时从数据集页切换到角色权限页，弹层仍覆盖新页标题和页签；需手动再点铃铛才关闭",
+        "screenshot": "screenshots/F07_路由切换后通知弹层仍遮挡页面.png",
+        "code": "frontend/src/layout/components/lay-notice/index.vue:1-32（无路由关闭监听）"
+      },
+      {
+        "id": "F08",
+        "priority": "P2",
+        "title": "视觉验收覆盖与数据样本不足，25个当前页面没有同等复验",
+        "evidence": "当前42个可见菜单页；上一轮仅17个业务页面；本轮空库截图不能验证长文本、操作列、图表与业务数据溢出",
+        "code": "frontend/tests/plan186Menus.test.ts:65-103; 开发起步包/output_r214/capture_r214.py:27-46"
+      }
+    ],
+    "explicitly_not_defects": [
+      "登录页1366/1600稳定状态布局正常；自动操作滚动/过渡造成的瞬时负坐标不作为缺陷",
+      "分类表单和账号/通知弹层展开初期的压扁或0高度，稳定后均正常，不作为缺陷",
+      "隔离库真实0条数据、空表、暂无通知本身不是缺陷",
+      "角色权限与质控清单在1366×768稳定状态未见主内容横向溢出",
+      "调度标签、数据集分类表单、退出菜单稳定后均可见"
+    ],
+    "baseline_screenshots": [
+      "screenshots/B01_角色权限1366稳定布局基线.png",
+      "screenshots/B02_登录页1366稳定布局基线.png"
+    ]
+  }
+}

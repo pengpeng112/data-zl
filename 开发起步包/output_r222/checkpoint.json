@@ -1,0 +1,370 @@
+{
+ "plan_ref": "开发起步包/222_全系统数据资产对齐与深度治理分批执行计划.md",
+ "plan_version": "v2-20261121",
+ "run_id": "r222-20261122",
+ "updated_at": "2026-12-05T20:15:00+08:00",
+ "current_batch": "HANDED_OVER_TO_223_AND_224",
+ "next_plan": "开发起步包/224_生产磁盘治理工作台修复与223终验闭环分批执行计划.md",
+ "batches": {
+  "T1": {
+   "status": "DONE",
+   "artifacts": [
+    "开发起步包/output_r222/scripts/t1_platform_audit.py",
+    "开发起步包/output_r222/scripts/t1b_dump_keys.py",
+    "开发起步包/output_r222/scripts/t1_build_packs.py",
+    "开发起步包/output_r222/t1_platform_audit/out/systems_matrix.json",
+    "开发起步包/output_r222/t1_platform_audit/out/systems_matrix.md",
+    "开发起步包/output_r222/t1_platform_audit/out/tables_without_columns.csv",
+    "开发起步包/output_r222/t1_platform_audit/out/column_count_drift.csv",
+    "开发起步包/output_r222/t1_platform_audit/out/null_system_relations_map.json",
+    "开发起步包/output_r222/t1_platform_audit/out/his_split_inventory.json",
+    "开发起步包/output_r222/t1_platform_audit/out/local_vs_server_diff.json",
+    "开发起步包/output_r222/t1_platform_audit/out/platform_keys.json",
+    "开发起步包/output_r222/t1_platform_audit/out/raw_value_domain_conflicts.json",
+    "开发起步包/output_r222/t1_platform_audit/out/raw_pending_value_domains.csv",
+    "开发起步包/output_r222/t1_platform_audit/out/raw_domain_evidences.csv",
+    "开发起步包/output_r222/t1_platform_audit/out/raw_relation_reviews.json",
+    "开发起步包/output_r222/t1_platform_audit/out/raw_formal_relations.json",
+    "开发起步包/output_r222/t1_human_decisions/值域决策包_A.md",
+    "开发起步包/output_r222/t1_human_decisions/值域决策包_A.json",
+    "开发起步包/output_r222/t1_human_decisions/关系草稿体检包_B.md",
+    "开发起步包/output_r222/t1_human_decisions/关系草稿体检包_B.json",
+    "开发起步包/output_r222/t1_human_decisions/关系草稿分桶_B.csv",
+    "开发起步包/187_平台各系统数据探索情况总说明.md（顶部/A类/B类/merged 四处更新）",
+    "开发起步包/216_数据库连接说明_AI工具与项目通用.md（§6 四处修正）"
+   ],
+   "verified": true,
+   "verification": {
+    "check_doc_index": "0E0W (exit=0)",
+    "check_instruction_drift": "{}",
+    "protected_files_13_diff": "0 字节",
+    "platform_pg": "全程 SET TRANSACTION READ ONLY，零 DML，零业务源库连接"
+   },
+   "baseline_drift_report": {
+    "tables_total_18897": "与基线一致",
+    "zero_col_13938_vs_4914": "漂移：column_count IS NULL 13,644 + =0 294（基线记 4,914 张 0 列）；总表数不变，漂移集中在 column_count 空值口径，待 T2 复核判明",
+    "null_relations_774_vs_769": "+5（<1%），口径含 to_system_code IS NULL",
+    "local_diff_7_tables": "基线 6 表（FXHIS 1 + INSURANCE 4 + SURGERY 1）复现；另多 ANYIMAGE.DBO.FXJCPT_ESB_BS25016（120 列）与 DW.SHEETS（1 列），共 343 列",
+    "his_vd_overlap_0": "复验一致（HIS 37 键 / HIS_SOURCE 488 键）"
+   }
+  },
+  "T2_2A": {
+   "status": "DONE",
+   "dry_run_summary": {
+    "his_plan_a_rows": 1513,
+    "his_plan_b_rows": 1,
+    "vd_key_overlap": 0,
+    "null_relations_fixable": 759,
+    "null_relations_skipped": 15,
+    "metadata_new_tables": 256,
+    "metadata_new_columns": 6286,
+    "metadata_fill_columns": 17137,
+    "fill_tables": 1400,
+    "conflict_skipped": 1,
+    "views_pending_no_columns": 1036,
+    "new_schemas_not_imported": 94,
+    "column_count_rows": 10326,
+    "redline_stop": false
+   },
+   "schema_map_rows": 110,
+   "artifacts": [
+    "开发起步包/output_r222/scripts/t2_sync_platform_metadata.py",
+    "开发起步包/output_r222/t2_metadata_sync/out/dry_run_report.md",
+    "开发起步包/output_r222/t2_metadata_sync/out/dry_run_summary.json",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_his_identity_plans.json",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_null_relations_fix.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/skipped_null_relations.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_schema_name_map.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_conflicts.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_new_schemas_not_imported.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_insert_preview.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_views_pending_no_columns.csv",
+    "开发起步包/output_r222/t2_metadata_sync/out/t2_redline_check.json",
+    "开发起步包/output_r222/t2_metadata_sync/T2-Phase2B写入审批清单.md"
+   ],
+   "verified": true,
+   "redline_note": "首跑 3 条红线（fancyhis/ods 新表超 30%）经归因修正后解除：无列视图 1036 不导入（导入即制造 0 列表）、来源2/3 同源同对象去重 289（222 计划'来源2优先于来源3'）；修正逻辑均出自计划条文，非绕过"
+  },
+  "T2_2B": {
+   "status": "DONE",
+   "approval": "用户回复'批准'（2026-11-22 20:11），按审批清单默认=HIS 方案甲",
+   "backup": "data_asset_pre_r222_t2_20261122_2011.dump 1.2GB sha256前16=c53e73704be63b04",
+   "phases": {
+    "his_plan_a": "1514 行（与 dry-run 1513+canonical 精确吻合）",
+    "null_relations": "759 条补齐（平台现查 NULL 余 15=skipped）",
+    "meta": "246 新表行 + 23032 列行（逐源 13 事务，NOT EXISTS 幂等）",
+    "column_count": "11473 行四键重算"
+   },
+   "verify": {
+    "his_residual": 0,
+    "fill_residual": 0,
+    "null_now": 15,
+    "recipes_residual": 0,
+    "residual_round2": "184 表/2686 列（pkg 引入 INSURANCE/SURGERY schema 解锁 r205 映射的二次收敛差量），不越批准范围写入，清单 t2_apply/t2_residual_round2.csv 待裁决"
+   },
+   "repackage": {
+    "tables": 19143,
+    "columns": 278758,
+    "relationships": 1413,
+    "parity": "双端 0 差异",
+    "manifest": "regenerated ok pii_hits=[]",
+    "value_domains": "confirmed 22 HIS_SOURCE=0",
+    "catalog_note": "已注明"
+   },
+   "doc_sync": {
+    "hisuser_skill": "改 HIS",
+    "context_json": "system_code=HIS",
+    "216": "无需改",
+    "sjzc": "无命中无需改"
+   },
+   "receipt": "t2_apply/t2_apply_receipt.json",
+   "idempotent_zero": true
+  },
+  "T3": {
+   "status": "DONE_WITH_BLOCKED",
+   "window": "22:00-22:18（夜批）",
+   "collected": {
+    "TRANSFUSION_NEW": 0,
+    "ADVERSE_EVENT_NEW": 29,
+    "PATHOLOGY": 38,
+    "PAPERLESS_CDMS": 6,
+    "DOCARE": 185,
+    "MOBILE_NURSING": 461
+   },
+   "written_pending": {
+    "ADVERSE_EVENT_NEW": 29,
+    "PATHOLOGY": 38,
+    "PAPERLESS_CDMS": 6,
+    "DOCARE": 185,
+    "MOBILE_NURSING": 461
+   },
+   "completed_sources": [
+    "ADVERSE_EVENT_NEW",
+    "PATHOLOGY",
+    "PAPERLESS_CDMS",
+    "DOCARE",
+    "MOBILE_NURSING"
+   ],
+   "blocked_sources": [
+    {
+     "source": "TRANSFUSION_NEW",
+     "reason": "候选表为 linked server 引用（XH_BIS_4 sa 不可见），3 连败熔断；并入 W6 工单熙恒授权项，candidates 就绪 --resume 续采"
+    }
+   ],
+   "rerun_zero": true,
+   "operator": "r222-t3-vd-batch1"
+  },
+  "T4": {
+   "status": "DONE_WITH_BLOCKED",
+   "dc": {
+    "collected": 54,
+    "written": 114,
+    "rerun_zero": true
+   },
+   "collected": {
+    "EMERGENCY_CLINIC": 44,
+    "DRG": 20,
+    "CORE2DB": 0,
+    "PACS_SOURCE": 76,
+    "MEDICAL_RECORD_MGMT": 98,
+    "LIS_SOURCE": 90
+   },
+   "written_pending": {
+    "EMERGENCY_CLINIC": 130,
+    "DRG": 89,
+    "PACS_SOURCE": 376,
+    "MEDICAL_RECORD_MGMT": 69,
+    "LIS_SOURCE": 169,
+    "DATA_CENTER": 114
+   },
+   "completed_sources": [
+    "DATA_CENTER",
+    "EMERGENCY_CLINIC",
+    "DRG",
+    "PACS_SOURCE",
+    "MEDICAL_RECORD_MGMT",
+    "LIS_SOURCE"
+   ],
+   "blocked_sources": [
+    {
+     "source": "CORE2DB",
+     "reason": "asset_core2_ro 对 clinic_api_chinafirstoutrecord 无 SELECT（1142），3 连败熔断；候选剔除无权限表后 --resume 续采，或 DBA 授权",
+     "candidates_left": 45
+    }
+   ],
+   "rerun_zero": true,
+   "operator_note": "夜批 12 源审计 operator 实记为 r222-t3-vd-batch1（脚本硬编码，T4 未分批号）——记录口径瑕疵，写入数据无损，不改历史审计"
+  },
+  "T5": {
+   "status": "WAITING_APPROVAL",
+   "s5_1_done": {
+    "kept": 0,
+    "dropped": 701,
+    "drop_breakdown": {
+     "示例schema": 96,
+     "列不在平台": 499,
+     "表不在平台": 68,
+     "血透child空点名剔除": 31,
+     "disabled": 6,
+     "hisbase": 1
+    },
+    "recoverable_after_t2": 23,
+    "conclusion": "kept=0 属实：FK 候选指向的表/列元数据在平台缺失（mr_mgmt/oa/interconnect 全为 0 列表系统）；S5.1 无虚增，以实算为准（222 §6 注）",
+    "unresolved_for_5_1b": 0
+   },
+   "s5_2_done": {
+    "total": 105,
+    "by_system": {
+     "EMERGENCY_CLINIC": 20,
+     "SDDW_PROD": 4,
+     "ADVERSE_EVENT": 7,
+     "RESEARCH_MYSQL": 20,
+     "QUEUE": 20,
+     "HEARING_TEST": 20,
+     "ECG": 14,
+     "PATHOLOGY": 0,
+     "PHYSICAL_EXAM": 0,
+     "OCCUPATIONAL_DISEASE": 0
+    },
+    "note": "三系统 0 条为表名/列词语干无匹配（数据事实）；十系统平台 pk 全空，主表判定走语义对应路径"
+   },
+   "s5_3_done": {
+    "audit_rows": 1008,
+    "a_recommend": 12,
+    "b_manual": 916,
+    "c_reject_or_fix": 80,
+    "output": [
+     "output_r222/t5_relations/all_drafts_dedup_audit.csv",
+     "output_r222/t5_relations/一页纸关系复核总包.md"
+    ]
+   },
+   "artifacts": [
+    "开发起步包/output_r222/scripts/t5_ingest_fk_and_discover.py",
+    "开发起步包/output_r222/scripts/t5b_dump_pk_types.py",
+    "开发起步包/output_r222/t5_relations/（7 件产物）"
+   ],
+   "completed_sources": [],
+   "blocked_sources": [],
+   "resume_point": {},
+   "open_sub_steps": [
+    "S5.1b 父列字典补查（夜间，需批准；本轮 unresolved=0 无对象）",
+    "S5.4 匹配率探针（夜间，需批准；候选=105 条结构候选）",
+    "S5.5 写草稿（需批准；写入对象=A 桶 12 既有 + S5.2 结构候选 105，写 relation_reviews draft 一事务）"
+   ],
+   "rerun_after_t2b": {
+    "date": "2026-11-23",
+    "snapshot_refreshed": true,
+    "kept": 0,
+    "struct_cand": 105,
+    "audit": "A12/B916/C80",
+    "conclusion": "23 条'可恢复'为过估计——mr_mgmt r205 无列数据、oa/interconnect 列覆盖不足，需源端列级重采解锁"
+   }
+  },
+  "T6": {
+   "status": "HANDOVER_TO_223",
+   "done_this_run": {
+    "s6_2_workorders": "t6_closure/外部阻塞与DBA协作工单.md（W1-W7 外部 + D1-D5 内部裁决；注意其中 D3/D4 及 TRANSFUSION/CORE2DB 已由 2026-11-23 复核勘误转 223）",
+    "s6_1_operation_list_input": "t6_closure/操作清单.md（基线值域页：冲突4+转正20列逐值id；关系页：A12/B916/C80；E-A5 五条禁转明示；待 223-R2 重整为 v2）",
+    "s6_3_final_parity": "t6_closure/final_parity_report.json（双端 19,143/278,758/1,413；2026-11-23 复核已补齐 value_domains.json 与 manifest --verify checked=5 ok=true）",
+    "s6_4_baseline": "t6_closure/t6_readonly_baseline.json + scheme_a 生效实测（HIS 1,445表/25,036列/49+47端点/confirmed 20）",
+    "s6_4_pytest_baseline": "tools/tests 102P + backend test_ai_navigator 12P（分开跑）"
+   },
+   "final_parity_ok": true,
+   "all_done_blocked_by": [
+    "223-R1：返工补导被 T2 脚本 Bug 跳过的 JHEMR(808表)/LIS(723表)/ECG、清理 HIS/AnyImage 重复表与 PACS id=2998 JSON 脏值、清零 3,244 column_count 漂移、重导离线资产包",
+    "223-R2/R3：使用已修脚本夜间续采 TRANSFUSION_NEW/CORE2DB、对 2,317 纯占位 pending 低负载补义、重跑 T5 恢复 143+350 条声明 FK 并核验 105 结构候选",
+    "223-R4/R5：排查 identity_nightly 连续 6 晚 max_deactivate(24) 失败与图谱诊断项、批准热更新上线 Day4 批量工作台与 sql_risk_scan v2，并由用户完成值域/草稿批量签批"
+   ],
+   "path_to_all_done": "转由 开发起步包/223_222缺陷返工与平台全链路完善分批执行计划.md（R1–R5 五批次）闭环",
+   "pending_growth": {
+    "baseline": 1564,
+    "now": 3230,
+    "inserted": 1666,
+    "by_source": {
+     "DATA_CENTER": 114,
+     "PATHOLOGY": 38,
+     "PAPERLESS_CDMS": 6,
+     "DOCARE": 185,
+     "MOBILE_NURSING": 461,
+     "EMERGENCY_CLINIC": 130,
+     "DRG": 89,
+     "PACS_SOURCE": 376,
+     "MEDICAL_RECORD_MGMT": 69,
+     "LIS_SOURCE": 169,
+     "ADVERSE_EVENT_NEW": 29
+    }
+   },
+   "s6_3_done": {
+    "final_parity": "双端 0 差异（19,143/278,758/1,413；2026-11-23 重导 value_domains.json 并过 manifest --verify ok=true checked=5）",
+    "pii_scan": "22 条 confirmed 零命中",
+    "report": "t6_closure/final_parity_report.json"
+   },
+   "s6_4_done": {
+    "scheme_a_effect": "HIS 1,445表/25,036列/96端点(49 from + 47 to)/confirmed 20/pending 501",
+    "pytest": "tools/tests 102P + ai_navigator 12P"
+   }
+  }
+ },
+ "audit_20261123": {
+  "auditor": "agy-plan223-audit-20261123",
+  "verified_live_totals": {
+   "systems": "38(33 active + 5 merged)",
+   "sources": 41,
+   "tables": 19143,
+   "columns": 278758,
+   "relations": 1413,
+   "null_relations": 15,
+   "drafts": 903,
+   "vd_confirmed": 22,
+   "vd_conflicted": 4,
+   "vd_pending": 3230,
+   "actual_zero_col_tables": 3538,
+   "column_count_drift": 3244
+  },
+  "fixed_locally_20261123": [
+   "清理资产包 3 个 .bak.20261028、只读重导 value_domains.json(pending=3230/HIS_SOURCE=0)、重建 manifest.json 通过 --verify(checked=5, ok=true)",
+   "修复 t2_sync_platform_metadata.py JHEMR 白名单与 DBO 大小写两处 Bug",
+   "修复 t5_ingest_fk_and_discover.py 四元组键错配 Bug（col_missing 499→6，内存复演 143 kept + 350 S5.1b）",
+   "修复 collect_vd_safe.py XH_BIS_4.0.dbo 拆点与单表 1142 无权误触熔断两处 Bug",
+   "修复 import_vd_safe.py 超长/JSON 值截断及 --operator 参数"
+  ],
+  "handover_next_plan": "开发起步包/223_222缺陷返工与平台全链路完善分批执行计划.md"
+ },
+ "last_safe_step": "2026-11-23 独立复核收口：已修复本地离线资产包 manifest 与 4 份脚本缺陷、拉齐 187 与交接文档勘误，剩余返工与全链路完善转 223 号计划 R1–R5",
+ "open_approvals_note": "222 原 open_approvals 已于 11-23 转入 223，未闭环项（工作台签批/253 行回填/身份恢复）已随 2026-12-05 复核一并移交 224 号计划 B0–B3；以下原清单仅作历史追溯",
+ "open_approvals": [
+  "223-R1（需批写库）：回补 JHEMR/LIS/ECG 元数据 + U2 184表(2,686列)裁决 + U4 ANYIMAGE 重复表与 PACS id=2998 JSON 垃圾清理 + 全库 column_count 3,244 漂移清零",
+  "223-R2（需批夜间采集+写库）：续采 TRANSFUSION_NEW/CORE2DB + 2,317 纯占位 pending 低负载补义",
+  "223-R3（需批夜间 S5.1b/S5.4+写 draft）：恢复 143+350 条 FK 与探针验证 105 结构候选并写草稿",
+  "223-R4/R5（需批发布+用户界面签批）：发布本地全绿 PKG-FIX-3（Day4 批量工作台 + sql_risk_scan v2）→ 排查 identity_nightly 6 晚 max_deactivate=24 与图谱诊断项 → 批量签批值域与关系草稿"
+ ],
+ "notes": [
+  "T1 无需追加批准（授权边界总表：只读平台 PG + 本地文档）",
+  "8.83 /tmp/r222/ 已在结果拷回后清理（T1、T2、T3 三轮均清理）",
+  "B 包 68 条 C_MISSING_META 是 T2 元数据差量回灌后的重体检对象（含 fancyhis A 级中 10 条端点缺表：COMM.CURRENT_PRICE_LIST / INPUT_DRUG_LISTS_DM / FXHIS.* / SURGERY.*）",
+  "值域决策包 A 第二部分仅收 20 列/115 行（点名清单），全库真含义口径共 185 列/558 行可从 raw_pending_value_domains.csv 续筛",
+  "T2 dry-run：来源1 资产包实际 7 表 342 列（计划预期 6 表 222 列 + ANYIMAGE.DBO 1 表 120 列，schema 带点写法差异对象，2B 可决定是否排除）；pkg 来源未处理'表在平台但本地多列'的补列（仅 DW.SHEETS 1 列，影响极小已注明)",
+  "T3 收尾时对 output_r222/scripts/ 全目录跑 ruff --fix（70 处安全风格修复：导入排序/未用导入/UP009 等，逻辑零变化）；t1/t2 证据产物由执行时版本生成，风格 fix 不影响复现；剩余 37 项 BLE001/SIM115/S110 为运维脚本有意模式（段级隔离/重连/顶层 open），证据脚本不设 ruff 门禁，豁免记录",
+  "T4 口径修正（首跑发现）：ODS HIS.* 镜像覆盖判定原按三键全等恒 0 命中（值域键 schema 是源端 owner 非 'HIS'），改按 表名+列名 二键且限 schema='HIS'——修正后 skip=10，符合计划'同口径不在两系统各一套'意图",
+  "T5 两次修正（均为主逻辑完善，非失败绕过）：① S5.2 语义对应原按'表名=词干'索引恒 0 命中，改'父表名包含词干'后产出 105 条；② S5.1 可恢复预估原路径双 out 报错、且只统计'表不在平台'类，改为主循环对'列不在平台'行打标——实测 23 条 T2 回灌后可恢复。S5.1 kept=0 属实（候选指向元数据缺失），T5 写草稿若获批建议仅写 A 桶 12 条既有草稿批准建议 + S5.2 结构候选，S5.1 无条目可写",
+  "2026-11-22 批准执行夜批：T2-2B 全链路 + T3 五源 + T4 七源（DC 白天）完成；活采修复三处脚本缺陷（GROUP BY 方言别名/连接行键大小写/整列 PII 作废口径），两个源级阻塞（TRANSFUSION linked server、CORE2DB 表权限）按熔断纪律不重试留工单；13 源审计齐、写库 1,666 行 pending 与平台回读守恒"
+ ],
+ "uncertainties": [
+  "U1 HIS pending 差4",
+  "U2 二次收敛差量184表待裁决",
+  "U3 T5可恢复23条过估计（源端列重采解锁）",
+  "U4 ANYIMAGE.DBO 表已写入待裁决",
+  "U5 DW.SHEETS 1列补列未做",
+  "U6 夜批审计operator口径瑕疵",
+  "U7 dry-run/实际口径差异已解释",
+  "U8 148未随方案甲刷新",
+  "U9 用户平台操作未发生",
+  "U10 TRANSFUSION/CORE2DB 阻塞待外部",
+  "U11 pending 质量分层建议",
+  "U12 十系统 pk 全空",
+  "U13 本机开发 PG 处置未定"
+ ],
+ "handover_doc": "开发起步包/output_r222/222_交接任务文档.md",
+ "handover_note_20261205": "222 号主体已完成并转入 223（2026-12-05 执行 R1–R5），剩余磁盘/工作台修复/真签批与终验统一由 224 号计划 B0–B3 闭环（见 output_r224/checkpoint.json）",
+ "status": "HANDED_OVER_TO_223_AND_224"
+}

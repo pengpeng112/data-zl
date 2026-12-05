@@ -1,0 +1,15 @@
+# 208A 候选文件哈希（2026-09-29，HEAD=77eee5d 工作区）
+de926256191278d7b07f54cbab117a426a1526d5  backend/app/services/quality_value_domain.py
+ab9325abe175a8e3b9e42a7c52e503d886fff451  backend/app/services/quality_execution_service.py
+d90676fc138106c3a6b0d3f42cfa30675297cf76  backend/app/api/v1/quality_controls.py
+c3162403a28dd7d1da844134c09a2fbd43ce0cec  backend/app/api/v1/quality_issues.py
+9783323adabac949f71ceed0290875c30b7f8008  backend/alembic/versions/a9b8c7d6e5f4_detector_kind_value_domain_208a.py
+0e6e71321a7748ea54c39c9af23b34a764241cfd  backend/tests/plan207/test_value_domain.py
+6537d2961e65f36fcf9eaa905f13c8f99d06bcc9  backend/tests/test_quality_backfill_207_compat.py
+df0884f4aa679f39d3aba776516d275809e85cc7  backend/tests/test_quality_execution_207.py
+244a043a5fd8d13f3ab352da055204f119654a09  frontend/tests/plan186Menus.test.ts
+666693a2fc2e80b1090eb7ee1064470a1c4379c8  frontend/src/views/quality/controls/index.vue
+81c3ba653227ed662b86b78eb6000c067da93736  frontend/src/views/quality/issues/index.vue
+add5e5d070329ce57f88c840088f151c2f4438de  frontend/src/views/quality/issue-detail/index.vue
+9fa458c74ea016e9802d4fffe0b6023ccdfb9c54  frontend/src/api/quality.ts
+93b08fe9ea10b5bcbd4dbd17d4b33b42e4da2b2e  _scratch/seed_t34_browser.py

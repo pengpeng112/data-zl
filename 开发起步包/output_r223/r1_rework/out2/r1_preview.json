@@ -1,0 +1,2088 @@
+{
+ "generated_at": "2026-12-05T07:38:28",
+ "t33715_table_row": [],
+ "t33715_cols_exact": 0,
+ "t33715_multi_where_table": 0,
+ "t33715_refs": {
+  "relations": 0,
+  "reviews": 0,
+  "vds": 0
+ },
+ "t33715_classifications_all": [
+  {
+   "id": 6329,
+   "object_type": "table",
+   "object_ref": "{\"k\":{\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"table\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90178,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PAT_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PAT_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90179,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PAT_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PAT_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90180,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PATIENT_ID\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PATIENT_ID",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90181,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PHYSI_SEX_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PHYSI_SEX_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90182,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PHYSI_SEX_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PHYSI_SEX_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90183,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"DATE_BIRTH\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "DATE_BIRTH",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90184,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"AGE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "AGE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90185,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ETHNIC_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ETHNIC_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90186,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ETHNIC_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ETHNIC_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90187,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"MARITAL_STATUS_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "MARITAL_STATUS_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90188,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"MARITAL_STATUS_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "MARITAL_STATUS_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90189,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"INHOSP_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "INHOSP_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90190,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"INHOSP_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "INHOSP_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90191,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OUTHOSP_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OUTHOSP_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90192,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"VISIT_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "VISIT_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90193,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OUTHOSP_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OUTHOSP_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90194,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"INHOSP_NUM\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "INHOSP_NUM",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90195,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"MR_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "MR_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90196,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ANAMNESIS_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ANAMNESIS_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90197,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"VISIT_CARD_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "VISIT_CARD_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90198,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ELECTR_REQUISITION_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ELECTR_REQUISITION_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90199,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ORDER_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ORDER_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90200,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ORDER_GROUP_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ORDER_GROUP_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90201,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"REPORT_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "REPORT_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90202,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"REPORT_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "REPORT_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90203,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SAMPLE_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SAMPLE_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90204,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PAT_TYPE_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PAT_TYPE_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90205,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PAT_TYPE_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PAT_TYPE_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90206,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ID_NUMBER\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ID_NUMBER",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90207,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_PAT_RESOURCE_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_PAT_RESOURCE_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90208,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_PAT_RESOURCE_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_PAT_RESOURCE_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90209,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"RESULT_STATUS\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "RESULT_STATUS",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90210,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90211,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90212,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SAMPLING_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SAMPLING_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90213,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SAMPLING_STAFF\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SAMPLING_STAFF",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90214,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"CLINIC_DIAG_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "CLINIC_DIAG_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90215,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"CLINIC_DIAG_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "CLINIC_DIAG_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90216,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"DIAG_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "DIAG_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90217,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"DIAG_DR_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "DIAG_DR_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90218,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"DIAG_DR_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "DIAG_DR_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90219,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PROOF_DR_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PROOF_DR_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90220,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PROOF_DR_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PROOF_DR_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90221,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"FROZEN_DIAG\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "FROZEN_DIAG",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90222,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"FROZEN_DIAG_DR\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "FROZEN_DIAG_DR",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90223,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SEND_TEST_DEPT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SEND_TEST_DEPT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90224,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SEND_TEST_UNIT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SEND_TEST_UNIT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90225,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SEND_TEST_DR_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SEND_TEST_DR_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90226,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PHONE_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PHONE_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90227,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SUPPLEMENTARY_OPINION\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SUPPLEMENTARY_OPINION",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90228,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_REPORT_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_REPORT_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90229,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_TECHNICIAN_SIGN\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_TECHNICIAN_SIGN",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90230,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_DR_SIGN\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_DR_SIGN",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90231,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SYMPTOM_DESCR\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SYMPTOM_DESCR",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90232,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OPER_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OPER_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90233,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OPER_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OPER_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90234,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OPER_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OPER_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90235,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OPER_PART_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OPER_PART_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90236,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"OPER_PART_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "OPER_PART_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90237,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"INTERVENTION_OBJ_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "INTERVENTION_OBJ_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90238,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ANES_METHOD_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ANES_METHOD_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90239,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ANES_DR_SIGN\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ANES_DR_SIGN",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90240,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ANES_OBSERVE_RESULT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ANES_OBSERVE_RESULT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90241,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"ANES_CWM_IND_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "ANES_CWM_IND_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90242,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SPECIAL_EXAM_FLAG\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SPECIAL_EXAM_FLAG",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90243,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_METHOD_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_METHOD_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90244,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_METHOD_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_METHOD_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90245,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_CATEG_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_CATEG_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90246,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_SUB_CLASS\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_SUB_CLASS",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90247,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_CATEG_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_CATEG_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90248,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"STUDYINSTANCEUID\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "STUDYINSTANCEUID",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90249,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90250,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_ITEM_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_ITEM_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90251,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_ITEM_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_ITEM_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90252,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SPECIMEN_SAMPLING_DATE_TIME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SPECIMEN_SAMPLING_DATE_TIME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90253,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"RECEIVE_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "RECEIVE_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90254,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SAMPLE_TYPE_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SAMPLE_TYPE_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90255,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SAMPLE_TYPE_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SAMPLE_TYPE_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90256,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"SPECIMEN_FIXATIVE_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "SPECIMEN_FIXATIVE_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90257,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_RESULT_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_RESULT_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90258,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_RESULT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_RESULT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90259,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_DESCR\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_DESCR",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90260,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_RESULT_1\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_RESULT_1",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90261,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_RESULT_VALUE_UNIT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_RESULT_VALUE_UNIT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90262,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_REPORT_RESULT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_REPORT_RESULT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90263,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_RESULT_PROMPT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_RESULT_PROMPT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90264,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_REPORT_DEPT\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_REPORT_DEPT",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90265,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_REPORT_MI_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_REPORT_MI_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90266,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_REPORT_NOTE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_REPORT_NOTE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90267,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DEPT_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DEPT_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90268,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DEPT_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DEPT_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90269,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DATE_TIME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DATE_TIME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90270,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DEPT_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DEPT_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90271,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DEPT_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DEPT_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90272,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DEPT_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DEPT_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90273,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DEPT_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DEPT_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90274,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DR_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DR_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90275,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DR_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DR_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90276,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"APPLY_DR_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "APPLY_DR_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90277,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DR_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DR_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90278,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DR_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DR_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90279,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXECUT_DR_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXECUT_DR_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90280,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"REPORT_DR_INDEX_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "REPORT_DR_INDEX_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90281,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"REPORT_DR_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "REPORT_DR_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90282,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"REPORT_DR_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "REPORT_DR_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90283,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"RECORD_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "RECORD_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90284,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"UPDATE_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "UPDATE_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90285,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EQUIPMENT_CODE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EQUIPMENT_CODE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90286,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EQUIPMENT_NAME\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EQUIPMENT_NAME",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90287,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"NOTE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "NOTE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90288,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"CRITICAL_VALUE_FLAG\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "CRITICAL_VALUE_FLAG",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90289,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"URLink\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "URLink",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90290,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"FILE_VISIT_TYPE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "FILE_VISIT_TYPE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90291,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90292,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_ITEM_NO\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_ITEM_NO",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90293,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"CREATED_DATE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "CREATED_DATE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90294,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_EMIT_ID\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_EMIT_ID",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90295,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"EXAM_METHOD\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "EXAM_METHOD",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90296,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"MEDICAL_TOTAL_FEE\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "MEDICAL_TOTAL_FEE",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  },
+  {
+   "id": 90297,
+   "object_type": "column",
+   "object_ref": "{\"k\":{\"column_name\":\"PDFUrl\",\"namespace_name\":\"AnyImage.dbo\",\"schema_name\":\"AnyImage.dbo\",\"source_code\":\"ultrasound_endoscopy_sqlserver_10_10_10_161\",\"table_name\":\"FXJCPT_ESB_BS25016\"},\"t\":\"column\"}",
+   "object_physical_key": {
+    "table_name": "FXJCPT_ESB_BS25016",
+    "column_name": "PDFUrl",
+    "schema_name": "AnyImage.dbo",
+    "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+    "namespace_name": "AnyImage.dbo"
+   },
+   "object_id": null,
+   "status": "active",
+   "ref_exact_his_nospace": false
+  }
+ ],
+ "t33715_cls_count": 121,
+ "t6330_table_row": [
+  {
+   "id": 6330,
+   "system_code": "ULTRASOUND_ENDOSCOPY",
+   "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+   "schema_name": "AnyImage.dbo",
+   "table_name": "FXJCPT_ESB_BS25016 ",
+   "column_count": 120
+  }
+ ],
+ "t6330_cols": 120,
+ "t6330_cls": 0,
+ "vd2998_main": [],
+ "vd2998_evidences": 0,
+ "vd_bad_scan_count_all": 7,
+ "vd_bad_scan_sample": [
+  {
+   "id": 3016,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[\"boolean\"]",
+   "status": "pending",
+   "code_len": 11
+  },
+  {
+   "id": 3017,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[\"radio\"]",
+   "status": "pending",
+   "code_len": 9
+  },
+  {
+   "id": 3018,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[\"input\",\"number\",1]",
+   "status": "pending",
+   "code_len": 20
+  },
+  {
+   "id": 3019,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[\"input\",\"string\",1]",
+   "status": "pending",
+   "code_len": 20
+  },
+  {
+   "id": 3020,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[\"input\",\"number\",2]",
+   "status": "pending",
+   "code_len": 20
+  },
+  {
+   "id": 3021,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[]",
+   "status": "pending",
+   "code_len": 2
+  },
+  {
+   "id": 3022,
+   "system_code": "PACS_SOURCE",
+   "source_code": "pacs_mysql_10_10_10_191",
+   "table_name": "structure_report_template_node",
+   "column_name": "input_type",
+   "code": "[\"checkbox\"]",
+   "status": "pending",
+   "code_len": 12
+  }
+ ],
+ "dw_sheets_platform": [
+  {
+   "id": 21214,
+   "system_code": "DRG",
+   "source_code": "drg_postgresql_10_10_10_107",
+   "schema_name": "dw",
+   "table_name": "sheets",
+   "column_count": 103,
+   "actual_cols": 103
+  }
+ ],
+ "null15": [
+  {
+   "id": 91,
+   "domain": "JHEMR_VASTBASE",
+   "from_system_code": "JHEMR_VASTBASE",
+   "from_source_code": "jhemr_vastbase_10_10_8_177",
+   "from_table_name": "jhmr_file_index",
+   "to_system_code": "JHEMR_VASTBASE",
+   "to_source_code": "jhemr_vastbase_10_10_8_177",
+   "to_table_name": "jhmr_file_index_jc"
+  },
+  {
+   "id": 487,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_DOC_FORM",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "INPATIENTS"
+  },
+  {
+   "id": 488,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_DOC_FORM_RECORDS",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "MCS_DOC_FORM"
+  },
+  {
+   "id": 489,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_DOC_FORM",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "MCS_DOC_TEMPLATE"
+  },
+  {
+   "id": 490,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_EVENT_INFO",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "MCS_HIS_PATIENT"
+  },
+  {
+   "id": 491,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_VITAL_INFO",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "INPATIENTS"
+  },
+  {
+   "id": 503,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_DAILY_SETTLE_DATA",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "MCS_DAILY_SETTLE_DETAIL"
+  },
+  {
+   "id": 504,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_DOC_FORM_RECORDS",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "INPATIENTS"
+  },
+  {
+   "id": 505,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_EVENT_INFO",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "INPATIENTS"
+  },
+  {
+   "id": 506,
+   "domain": "MOBILE_NURSING",
+   "from_system_code": "MOBILE_NURSING",
+   "from_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "from_table_name": "MCS_HIS_PATIENT",
+   "to_system_code": "MOBILE_NURSING",
+   "to_source_code": "mobile_nursing_oracle_10_10_10_125",
+   "to_table_name": "INPATIENTS"
+  },
+  {
+   "id": 507,
+   "domain": "REVIEW_SYSTEM_LINEAGE",
+   "from_system_code": null,
+   "from_source_code": null,
+   "from_table_name": "EMR_HOS_PRACTITIONER",
+   "to_system_code": null,
+   "to_source_code": null,
+   "to_table_name": "EMR_HOS_PRACTITIONER_INFORMATION"
+  },
+  {
+   "id": 508,
+   "domain": "REVIEW_SYSTEM_LINEAGE",
+   "from_system_code": "LIS_SOURCE",
+   "from_source_code": "lis_sqlserver_10_10_10_73",
+   "from_table_name": "v_EMR_INSPECTION",
+   "to_system_code": null,
+   "to_source_code": null,
+   "to_table_name": "V_EMR_INSPECTION_TEST"
+  },
+  {
+   "id": 509,
+   "domain": "REVIEW_SYSTEM_LINEAGE",
+   "from_system_code": "LIS_SOURCE",
+   "from_source_code": "lis_sqlserver_10_10_10_73",
+   "from_table_name": "v_EMR_INSPECTION_ITEM",
+   "to_system_code": null,
+   "to_source_code": null,
+   "to_table_name": "V_EMR_INSPECTION_ITEM_TEST"
+  },
+  {
+   "id": 510,
+   "domain": "REVIEW_SYSTEM_LINEAGE",
+   "from_system_code": "LIS_SOURCE",
+   "from_source_code": "lis_sqlserver_10_10_10_73",
+   "from_table_name": "v_EMR_INSPECTION_ALLERGY",
+   "to_system_code": null,
+   "to_source_code": null,
+   "to_table_name": "V_EMR_INSPECTION_ALLERGY_TEST"
+  },
+  {
+   "id": 511,
+   "domain": "REVIEW_SYSTEM_LINEAGE",
+   "from_system_code": "LIS_SOURCE",
+   "from_source_code": "lis_sqlserver_10_10_10_73",
+   "from_table_name": "V_EMR_INSPECTION_IMAGE",
+   "to_system_code": null,
+   "to_source_code": null,
+   "to_table_name": "V_EMR_INSPECTION_IMAGE_TEST"
+  }
+ ],
+ "null_endpoint_total": 5,
+ "baseline": {
+  "tables_total": 19347,
+  "columns_total": 302397,
+  "relations_total": 1413,
+  "vd_total": 3291,
+  "vd_ev_total": 3430,
+  "cls_total": 270788
+ },
+ "colcnt_drift_before": 0
+}

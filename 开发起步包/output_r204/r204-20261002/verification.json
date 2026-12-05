@@ -1,0 +1,217 @@
+{
+  "run_id": "r204-20261002",
+  "generated_at": "2026-10-02T07:40:05.360231+00:00",
+  "scope": "local documentation and coordination; no database or production actions",
+  "checks": [
+    {
+      "name": "protected_files",
+      "passed": true,
+      "detail": {
+        "count": 13,
+        "changed": []
+      }
+    },
+    {
+      "name": "archive_byte_identity",
+      "passed": true,
+      "detail": "开发起步包/_archive/cross_repo_prompts_20261002/三仓库检查处理提示词-数据资产.md"
+    },
+    {
+      "name": "local_links:三仓库检查处理提示词-数据资产.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "local_links:开发起步包/204_启动入口与文档分层整理及持续维护执行计划.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "claude_local_import",
+      "passed": true,
+      "detail": "local import, no whole-catalog import"
+    },
+    {
+      "name": "repository_instruction_size",
+      "passed": true,
+      "detail": {
+        "root_bytes": 26989,
+        "note": "excludes user global instructions"
+      }
+    },
+    {
+      "name": "offline_route:接手",
+      "passed": true,
+      "detail": [
+        ".agents/skills/project-task-resume/SKILL.md"
+      ]
+    },
+    {
+      "name": "offline_route:探库计划",
+      "passed": true,
+      "detail": [
+        "开发起步包/205_全系统数据库只读再探索与差量分析长任务计划.md"
+      ]
+    },
+    {
+      "name": "offline_route:发布",
+      "passed": true,
+      "detail": [
+        ".agents/skills/ops-runbook/SKILL.md"
+      ]
+    },
+    {
+      "name": "offline_route:查询",
+      "passed": true,
+      "detail": [
+        "取数/START_HERE.md",
+        ".agents/skills/query-governance-intake/SKILL.md"
+      ]
+    },
+    {
+      "name": "offline_route:归档",
+      "passed": true,
+      "detail": [
+        "开发起步包/204_启动入口与文档分层整理及持续维护执行计划.md"
+      ]
+    },
+    {
+      "name": "offline_route:代码",
+      "passed": true,
+      "detail": [
+        "backend/AGENTS.md",
+        "frontend/AGENTS.md"
+      ]
+    },
+    {
+      "name": "doc_index",
+      "passed": true,
+      "detail": {
+        "command": [
+          "C:\\Users\\Administrator\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "tools/check_doc_index.py",
+          "--check"
+        ],
+        "exit_code": 0,
+        "log": "doc_index.log"
+      }
+    },
+    {
+      "name": "manifest_build",
+      "passed": true,
+      "detail": {
+        "command": [
+          "C:\\Users\\Administrator\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "tools/build_repo_manifest.py"
+        ],
+        "exit_code": 0,
+        "log": "manifest_build.log"
+      }
+    },
+    {
+      "name": "derived_classification",
+      "passed": true,
+      "detail": {
+        "items": 578,
+        "sections": {
+          "root_routes": 7,
+          "working_domains": 14,
+          "kb_md": 157,
+          "kb_companions": 72,
+          "archives": 92,
+          "kb_asset_pkgs": 15,
+          "kb_output_r": 32,
+          "tools_py": 39,
+          "backend_scripts": 127,
+          "exports_tasks": 23
+        },
+        "authority": [
+          "55_系统未完成事项统一执行计划.md",
+          "开发起步包/README.md",
+          "正文类别行"
+        ]
+      }
+    },
+    {
+      "name": "tool_tests",
+      "passed": true,
+      "detail": {
+        "command": [
+          "F:\\python\\数据资产\\backend\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tools/tests/test_ai_handoff.py",
+          "tools/tests/test_build_repo_manifest.py",
+          "tools/tests/test_check_doc_index.py",
+          "tools/tests/test_check_doc_index_ext.py",
+          "-q"
+        ],
+        "exit_code": 0,
+        "log": "tool_tests.log"
+      }
+    },
+    {
+      "name": "ignore_rules",
+      "passed": true,
+      "detail": {
+        "command": [
+          "git",
+          "check-ignore",
+          ".agents/collaboration/claims/example.json",
+          "tools/.cache/repo_manifest.json"
+        ],
+        "exit_code": 0,
+        "log": "ignore_rules.log"
+      }
+    },
+    {
+      "name": "handoff_status",
+      "passed": true,
+      "detail": {
+        "command": [
+          "C:\\Users\\Administrator\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "tools/ai_handoff.py",
+          "status"
+        ],
+        "exit_code": 0,
+        "log": "handoff_status.log"
+      }
+    },
+    {
+      "name": "diff_whitespace",
+      "passed": true,
+      "detail": {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "--",
+          "AGENTS.md",
+          "CLAUDE.md",
+          "INDEX.md",
+          "开发起步包/README.md",
+          "开发起步包/55_系统未完成事项统一执行计划.md",
+          "开发起步包/204_启动入口与文档分层整理及持续维护执行计划.md",
+          "三仓库检查处理提示词-数据资产.md",
+          "三仓库问题清单与评审提示词.md",
+          "三仓库互通地图.md",
+          "tools/build_repo_manifest.py",
+          "tools/check_doc_index.py",
+          ".gitignore",
+          "开发起步包/_archive/README.md",
+          "tools/ai_handoff.py",
+          "tools/tests/test_ai_handoff.py",
+          "tools/tests/test_build_repo_manifest.py"
+        ],
+        "exit_code": 0,
+        "log": "diff_whitespace.log"
+      }
+    }
+  ],
+  "passed": true,
+  "not_run": [
+    "各工具实机自动加载/网页客户端访问",
+    "数据库/全栈/生产验收",
+    "全仓逐文件引用及生成器核查"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "source_code": "sddw_oracle_10_10_10_152",
+ "system_code": "SDDW_PROD",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "AR",
+   "src_tables": 7,
+   "src_columns": 86,
+   "platform_tables": 7,
+   "platform_col_rows": 86,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "DWLESB",
+   "src_tables": 31,
+   "src_columns": 166,
+   "platform_tables": 32,
+   "platform_col_rows": 166,
+   "delta_tables": -1,
+   "delta_columns": 0
+  },
+  {
+   "schema": "MHS5",
+   "src_tables": 236,
+   "src_columns": 4491,
+   "platform_tables": 254,
+   "platform_col_rows": 4491,
+   "delta_tables": -18,
+   "delta_columns": 0
+  },
+  {
+   "schema": "PWE",
+   "src_tables": 6,
+   "src_columns": 52,
+   "platform_tables": 6,
+   "platform_col_rows": 52,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  },
+  {
+   "schema": "SEP",
+   "src_tables": 24,
+   "src_columns": 144,
+   "platform_tables": 28,
+   "platform_col_rows": 144,
+   "delta_tables": -4,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SHENHE",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 7,
+   "platform_col_rows": 0,
+   "delta_tables": -7,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SI0001",
+   "src_tables": 6,
+   "src_columns": 187,
+   "platform_tables": 6,
+   "platform_col_rows": 187,
+   "delta_tables": 0,
+   "delta_columns": 0
+  }
+ ]
+}

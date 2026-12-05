@@ -1,0 +1,744 @@
+{
+  "identity": {
+    "db": "data_asset_test",
+    "usr": "postgres",
+    "saddr": "127.0.0.1/32",
+    "sport": 5432,
+    "ver": "PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.3.1, 64-bit"
+  },
+  "data_asset_databases": [
+    "data_asset",
+    "data_asset_test",
+    "data_asset_test_r194"
+  ],
+  "pg_stat_activity_self_db": [
+    {
+      "pid": 3813,
+      "usename": "postgres",
+      "application_name": "",
+      "caddr": "127.0.0.1/32",
+      "state": "idle",
+      "bs": "2026-09-23 09:17:14.684119+08",
+      "xs": null,
+      "q": "COMMIT"
+    },
+    {
+      "pid": 3862,
+      "usename": "postgres",
+      "application_name": "",
+      "caddr": "127.0.0.1/32",
+      "state": "idle",
+      "bs": "2026-09-23 09:17:28.420793+08",
+      "xs": null,
+      "q": "COMMIT"
+    },
+    {
+      "pid": 4408,
+      "usename": "postgres",
+      "application_name": "",
+      "caddr": "127.0.0.1/32",
+      "state": "idle",
+      "bs": "2026-09-23 09:18:27.514958+08",
+      "xs": null,
+      "q": "COMMIT"
+    },
+    {
+      "pid": 4412,
+      "usename": "postgres",
+      "application_name": "",
+      "caddr": "127.0.0.1/32",
+      "state": "idle",
+      "bs": "2026-09-23 09:18:34.791119+08",
+      "xs": null,
+      "q": "COMMIT"
+    },
+    {
+      "pid": 4450,
+      "usename": "postgres",
+      "application_name": "",
+      "caddr": "127.0.0.1/32",
+      "state": "idle",
+      "bs": "2026-09-23 09:19:02.758168+08",
+      "xs": null,
+      "q": "COMMIT"
+    },
+    {
+      "pid": 1132666,
+      "usename": "postgres",
+      "application_name": "",
+      "caddr": "127.0.0.1/32",
+      "state": "active",
+      "bs": "2026-09-29 12:20:52.372334+08",
+      "xs": "2026-09-29 12:20:52.416757+08",
+      "q": "select pid, usename, application_name, client_addr::text caddr, state, backend_start::text"
+    }
+  ],
+  "occupant_count_excluding_self": 5,
+  "alembic_version_tables": [
+    {
+      "table_schema": "public",
+      "table_name": "alembic_version"
+    }
+  ],
+  "alembic_version_rows": [
+    {
+      "schema": "public",
+      "versions": [
+        "a9b8c7d6e5f4"
+      ]
+    }
+  ],
+  "asset_tables": [
+    {
+      "relname": "asset_action_executors",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ai_answer_events",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_ai_context_snapshots",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_ai_feedback",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ai_quality_job_findings",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ai_quality_jobs",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_ai_quality_results",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ai_sessions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ai_tool_calls",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_api_keys",
+      "est_rows": 0,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_auth_login_events",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_auth_sessions",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_auth_users",
+      "est_rows": 0,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_business_terms",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_candidate_relations",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_change_rules",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_column_value_domain_evidences",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_column_value_domain_versions",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_column_value_domains",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_columns",
+      "est_rows": 0,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_data_products",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_data_sources",
+      "est_rows": 0,
+      "size": "64 kB"
+    },
+    {
+      "relname": "asset_dict_categories",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_item_mappings",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_dict_medical_code_items",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_medical_code_mappings",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_medical_code_sets",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_medical_import_rows",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_dict_medical_import_runs",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_dict_medical_push_actions",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_dict_medical_push_plans",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_medical_push_runs",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_medical_sync_diffs",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_dict_standard_items",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_sync_outbox",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_system_items",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_dict_versions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ds_batches",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ds_classifications",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_ds_dataset_versions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ds_datasets",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ds_exports",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ds_facts",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_ds_grants",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ds_identity_maps",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_ds_quality_assertions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_govern_audit_logs",
+      "est_rows": 0,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_govern_change_requests",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_govern_enum_values",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_govern_events",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_graph_sync_batches",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_identity_account_state_attempts",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_identity_account_state_decisions",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_accounts",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_action_scope_members",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_action_scopes",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_circuit_breaker",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_classifications",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_department_sources",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_departments",
+      "est_rows": 0,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_managed_relations",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_person_departments",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_person_sources",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_persons",
+      "est_rows": 0,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_protected_accounts",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_role_mappings",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_scheduler_runs",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_sync_actions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_sync_alerts",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_sync_batches",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_sync_compensations",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_identity_sync_diffs",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_identity_sync_locks",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_sync_subtasks",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_sync_watermarks",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_identity_window_budgets",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_identity_window_reservations",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_lineage_edges",
+      "est_rows": -1,
+      "size": "48 kB"
+    },
+    {
+      "relname": "asset_metadata_change_events",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_metadata_column_snapshots",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_metadata_snapshots",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_metric_definitions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_metric_results",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_metric_runs",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_metric_versions",
+      "est_rows": -1,
+      "size": "48 kB"
+    },
+    {
+      "relname": "asset_ops_event_logs",
+      "est_rows": -1,
+      "size": "48 kB"
+    },
+    {
+      "relname": "asset_ops_tool_runs",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_ops_tool_templates",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_permission_resources",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_probe_findings",
+      "est_rows": -1,
+      "size": "56 kB"
+    },
+    {
+      "relname": "asset_probe_runs",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_quality_check_runs",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_quality_control_detectors",
+      "est_rows": 0,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_quality_control_revisions",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_quality_controls",
+      "est_rows": 0,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_quality_findings",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_quality_issue_events",
+      "est_rows": 0,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_quality_issues",
+      "est_rows": 0,
+      "size": "80 kB"
+    },
+    {
+      "relname": "asset_quality_metrics",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_quality_notifications",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_quality_observations",
+      "est_rows": 0,
+      "size": "56 kB"
+    },
+    {
+      "relname": "asset_quality_rules",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_quality_runs",
+      "est_rows": -1,
+      "size": "64 kB"
+    },
+    {
+      "relname": "asset_quality_tasks",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_quality_vendors",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_query_definitions",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_query_dependencies",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_query_evaluation_cases",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_query_evaluation_runs",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_query_results",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_query_runs",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_query_schedules",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_query_versions",
+      "est_rows": -1,
+      "size": "64 kB"
+    },
+    {
+      "relname": "asset_relation_recipes",
+      "est_rows": -1,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_relation_reviews",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_relations",
+      "est_rows": 0,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_role_permissions",
+      "est_rows": 0,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_roles",
+      "est_rows": 0,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_scheduler_jobs",
+      "est_rows": -1,
+      "size": "16 kB"
+    },
+    {
+      "relname": "asset_source_purpose_bindings",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_source_schemas",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_systems",
+      "est_rows": 0,
+      "size": "40 kB"
+    },
+    {
+      "relname": "asset_table_owners",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_tables",
+      "est_rows": 0,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_user_data_scopes",
+      "est_rows": -1,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_user_roles",
+      "est_rows": 0,
+      "size": "24 kB"
+    },
+    {
+      "relname": "asset_view_dependencies",
+      "est_rows": -1,
+      "size": "32 kB"
+    },
+    {
+      "relname": "asset_view_drafts",
+      "est_rows": -1,
+      "size": "16 kB"
+    }
+  ],
+  "asset_table_count": 128,
+  "sample_counts": {
+    "users": "ERR:ProgrammingError",
+    "roles": "ERR:InternalError",
+    "quality_issues": "ERR:InternalError",
+    "quality_controls": "ERR:InternalError",
+    "quality_observations": "ERR:InternalError",
+    "metadata_objects": "ERR:InternalError",
+    "metadata_columns": "ERR:InternalError",
+    "relations": "ERR:InternalError"
+  }
+}

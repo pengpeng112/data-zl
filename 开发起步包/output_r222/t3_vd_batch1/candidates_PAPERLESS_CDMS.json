@@ -1,0 +1,125 @@
+{
+ "generated_at": "2026-11-22T17:28:43+08:00",
+ "system_code": "PAPERLESS_CDMS",
+ "candidate_total": 7,
+ "tier_distribution": {
+  "A": 7,
+  "B": 0,
+  "C_excluded_early": 1
+ },
+ "excluded_stat": {
+  "not_in_priority_scope": 61,
+  "include_excluded": 0,
+  "tier_c_rows": 1,
+  "table_name_pattern": 24,
+  "blacklist": 2
+ },
+ "special_notes": {
+  "exclude_tables": [],
+  "focus_tables": [],
+  "blacklist_tables": [
+   "T_MSS_COLLECTLOG",
+   "T_MSS_SCANRECORD"
+  ]
+ },
+ "candidates": [
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "AC_JobConfig",
+   "column_name": "Status",
+   "data_type": "NUMBER",
+   "length": 22,
+   "row_count": 1,
+   "tier": "A",
+   "priority": 1,
+   "is_dict_table": false,
+   "in_relations": true
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "T_MCP_CER_LIST",
+   "column_name": "FC_TYPE",
+   "data_type": "VARCHAR2",
+   "length": 6,
+   "row_count": 2968,
+   "tier": "A",
+   "priority": 2,
+   "is_dict_table": false,
+   "in_relations": false
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "T_MCP_EAA_DETAIL",
+   "column_name": "FCERT_TYPE",
+   "data_type": "VARCHAR2",
+   "length": 4,
+   "row_count": 2960,
+   "tier": "A",
+   "priority": 2,
+   "is_dict_table": false,
+   "in_relations": false
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "T_MCP_EAA_DETAIL",
+   "column_name": "FMCERT_TYPE",
+   "data_type": "VARCHAR2",
+   "length": 4,
+   "row_count": 2960,
+   "tier": "A",
+   "priority": 2,
+   "is_dict_table": false,
+   "in_relations": false
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "T_MCP_EAA_DETAIL",
+   "column_name": "FM_TYPE",
+   "data_type": "VARCHAR2",
+   "length": 4,
+   "row_count": 2960,
+   "tier": "A",
+   "priority": 2,
+   "is_dict_table": false,
+   "in_relations": false
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "T_MSS_CONTROLDISCUSSFROM",
+   "column_name": "TYPE",
+   "data_type": "NUMBER",
+   "length": 22,
+   "row_count": 104,
+   "tier": "A",
+   "priority": 2,
+   "is_dict_table": false,
+   "in_relations": false
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "schema_name": "CDMS",
+   "table_name": "AbpUserLoginAttempts",
+   "column_name": "Result",
+   "data_type": "NUMBER",
+   "length": 22,
+   "row_count": 10,
+   "tier": "A",
+   "priority": 2,
+   "is_dict_table": false,
+   "in_relations": false
+  }
+ ]
+}

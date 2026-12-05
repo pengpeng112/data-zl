@@ -1,0 +1,24 @@
+{
+  "status": "FIXED_BEHAVIOR_VERIFIED",
+  "database_connections": 0,
+  "observed_at": "2026-10-01T14:11:12.944768+00:00",
+  "expected": {
+    "invalid_label_gateway_allowed": false,
+    "export_forbidden_label_gateway_allowed": false,
+    "blocked_column_gateway_allowed": false,
+    "future_grant_active": false,
+    "usage_widening_requires_approval": true
+  },
+  "observations": {
+    "invalid_label_gateway_allowed": false,
+    "invalid_label_decision": "deny_invalid_policy",
+    "export_forbidden_label_gateway_allowed": false,
+    "export_forbidden_decision": "deny_export_forbidden",
+    "blocked_column_gateway_allowed": false,
+    "blocked_columns": [],
+    "future_grant_active": false,
+    "future_grant_decision": "deny_not_yet_valid",
+    "usage_widening_requires_approval": true
+  },
+  "note": "run against 210 S3 fixed dataset_security; original gaps preserved in ../policy_gap_reproduction.json"
+}

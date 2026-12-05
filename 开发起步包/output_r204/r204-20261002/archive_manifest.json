@@ -1,0 +1,19 @@
+{
+  "old_path": "三仓库检查处理提示词-数据资产.md",
+  "new_path": "开发起步包/_archive/cross_repo_prompts_20261002/三仓库检查处理提示词-数据资产.md",
+  "sha256": "7a74dffae7ef4021e35b1fcf2744386ce1e3fb7abae10dd72ea55dde11a8c533",
+  "owner": "2026-08-27三仓库T1-T6任务",
+  "reason": "原文明确已完成，154与round-1证据引用；保留根路径跳转",
+  "replacement": "55当前事项 / 204协作 / 206任务包",
+  "references": [
+    "verify/round-1/核查报告.md",
+    "verify/round-1/任务包_原文.md",
+    "开发起步包/154_嘉和SQL沉淀入关系图谱试点报告.md",
+    "开发起步包/154_嘉和SQL沉淀入关系图谱试点报告_结果.json",
+    "review/round-10/方案_v2.md",
+    "review/round-10/方案_v3.md",
+    "开发起步包/README.md"
+  ],
+  "rollback": "核对跳转页未被并发编辑后，将归档原文移回根路径；只撤销本批登记，保留其他变动",
+  "time": "2026-10-02"
+}

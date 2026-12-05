@@ -1,0 +1,41 @@
+# 207 基线证据（会话开始）
+date: 2026-09-28
+
+== git status (short) ==
+ M ../AGENTS.md
+ M ../CLAUDE.md
+ M ../INDEX.md
+ M app/api/v1/metadata_changes.py
+ M app/api/v1/permissions.py
+ M app/api/v1/quality_controls.py
+ M app/api/v1/quality_issues.py
+ M app/api/v1/quality_observations.py
+ M app/api/v1/systems.py
+ M app/core/config.py
+ M app/main.py
+ M app/models/quality_governance.py
+ M app/services/db_connectors.py
+ M app/services/identity_source_collector.py
+ M app/services/medical_code_push.py
+ M app/services/medical_code_source_collector.py
+ M app/services/quality_governance_service.py
+ M app/services/quality_sql_runner.py
+ M scripts/harvest_r188_lowload.py
+ M scripts/run_probe.py
+ M tests/conftest.py
+ M tests/test_quality_governance_api.py
+ M tests/test_quality_governance_service.py
+ M ../frontend/src/api/quality.ts
+ M ../frontend/src/views/quality/controls/index.vue
+ M ../frontend/src/views/quality/issue-detail/index.vue
+ M ../frontend/src/views/quality/issues/index.vue
+ M ../frontend/src/views/quality/observations/index.vue
+ M "../\345\274\200\345\217\221\350\265\267\346\255\245\345\214\205/164_163\345\220\210\345\271\266\345\215\207\347\272\247_\346\211\247\350\241\214\346\212\245\345\221\212.md"
+ M "../\345\274\200\345\217\221\350\265\267\346\255\245\345\214\205/164_163\345\220\210\345\271\266\345\215\207\347\272\247_\346\265\213\350\257\225\344\273\273\345\212\241\344\270\216\345\200\274\345\237\237\347\225\214\351\235\242\344\270\216\350\267\250\347\263\273\347\273\237\346\225\260\346\215\256\350\264\250\346\216\247\344\270\223\351\241\271\350\256\241\345\210\222.md"
+
+== alembic head before ==
+b3c4d5e6f7a8 (60 revisions)
+
+== 隔离测试库指纹 ==
+host=127.0.0.1:15432 (SSH隧道→10.10.8.83 内 127.0.0.1:5432)
+database=data_asset_test; alembic_head=b3c4d5e6f7a8; quality_tables=10; idle_sessions=5(09-23残留,无活动占用)

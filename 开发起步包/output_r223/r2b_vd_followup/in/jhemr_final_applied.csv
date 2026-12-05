@@ -1,0 +1,435 @@
+id,obj,column_name,code,meaning,status,source_type,method,ev
+732,jhcdr.jhcdr_exam_report,exam_type,超声,超声,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+733,jhcdr.jhcdr_exam_report,exam_type,心电图,心电图,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+734,jhcdr.jhcdr_exam_report,exam_type,消化内镜,消化内镜,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+735,jhcdr.jhcdr_inpat_order,order_class,药疗,药疗,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+736,jhcdr.jhcdr_inpat_order,order_class,化验,化验,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+737,jhcdr.jhcdr_inpat_order,order_class,处置,处置,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+738,jhcdr.jhcdr_inpat_order,order_class,护理,护理,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+739,jhcdr.jhcdr_inpat_order,order_class,检查,检查,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+740,jhcdr.jhcdr_inpat_order,order_class,其他,其他,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+741,jhcdr.jhcdr_inpat_order,order_class,膳食,膳食,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+742,jhcdr.jhcdr_inpat_order,order_class,手术,手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+743,jhcdr.jhcdr_inpat_order,order_class,嘱托药疗,嘱托药疗,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+758,jhcdr.jhcdr_local_order_type_dict,order_type_name,麻醉,麻醉,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+759,jhcdr.jhcdr_local_order_type_dict,order_type_name,中药,中药,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+760,jhcdr.jhcdr_local_order_type_dict,order_type_name,检验,检验,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+761,jhcdr.jhcdr_local_order_type_dict,order_type_name,检查,检查,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+762,jhcdr.jhcdr_local_order_type_dict,order_type_name,手术,手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+763,jhcdr.jhcdr_local_order_type_dict,order_type_name,护理,护理,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+764,jhcdr.jhcdr_local_order_type_dict,order_type_name,治疗,治疗,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+765,jhcdr.jhcdr_local_order_type_dict,order_type_name,西药,西药,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+766,jhcdr.jhcdr_local_order_type_dict,order_type_name,其他,其他,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+767,jhcdr.jhcdr_local_order_type_dict,order_type_name,膳食,膳食,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+771,jhemr.BA_MANBING,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+807,jhemr.diagnosis,diagnosis_type,3,出院诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+808,jhemr.diagnosis,diagnosis_type,1,门诊诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+809,jhemr.diagnosis,diagnosis_type,8,肿瘤病理诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+810,jhemr.diagnosis,diagnosis_type,7,损伤和中毒的外部原因,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+811,jhemr.diagnosis,diagnosis_type,2,入院初诊,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+829,jhemr.emr_contagion_operation,mr_class,EMR33.00,上报卡,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+846,jhemr.emr_first_page_validate,validate_type,13,自定义规则验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+847,jhemr.emr_first_page_validate,validate_type,1,非空验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+848,jhemr.emr_first_page_validate,validate_type,14,SQL验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+849,jhemr.emr_first_page_validate,validate_type,7,正则匹配验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+850,jhemr.emr_first_page_validate,validate_type,0,固定验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+851,jhemr.emr_first_page_validate,validate_type,2,关联性非空验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+852,jhemr.emr_first_page_validate,validate_type,6,关联值验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+853,jhemr.emr_first_page_validate,validate_type,12,计算值验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+854,jhemr.emr_first_page_validate,validate_type,4,时间位于入院出院时间之间的验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+855,jhemr.emr_first_page_validate,validate_type,8,值验证,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(名称锚定)
+856,jhemr.emr_first_page_validate_type,validate_type_code,7,正则匹配验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+857,jhemr.emr_first_page_validate_type,validate_type_code,12,计算值验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+858,jhemr.emr_first_page_validate_type,validate_type_code,10,关联性空验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+859,jhemr.emr_first_page_validate_type,validate_type_code,0,固定验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+860,jhemr.emr_first_page_validate_type,validate_type_code,13,自定义规则验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+861,jhemr.emr_first_page_validate_type,validate_type_code,4,时间位于入院出院时间之间的验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+862,jhemr.emr_first_page_validate_type,validate_type_code,3,大小验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+863,jhemr.emr_first_page_validate_type,validate_type_code,2,关联性非空验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+864,jhemr.emr_first_page_validate_type,validate_type_code,6,关联值验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+865,jhemr.emr_first_page_validate_type,validate_type_code,9,设置该控件高亮显示，不影响保存打印,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+866,jhemr.emr_first_page_validate_type,validate_type_code,5,长度验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+867,jhemr.emr_first_page_validate_type,validate_type_code,14,SQL验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+868,jhemr.emr_first_page_validate_type,validate_type_code,1,非空验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+869,jhemr.emr_first_page_validate_type,validate_type_code,8,值验证,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: emr_first_page_validate_type.validate_type_code(同表)
+880,jhemr.emr_pat_ca_index,mr_class,EMR09.00.01,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+881,jhemr.emr_pat_ca_index,mr_class,EMR07.00.07,其他知情同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+882,jhemr.emr_pat_ca_index,mr_class,EMR09.00.02,二十四小时内入出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+883,jhemr.emr_pat_ca_index,mr_class,EMR07.00.03,特殊药品及材料使用同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+884,jhemr.emr_pat_ca_index,mr_class,EMR07.00.01,手术同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+885,jhemr.emr_pat_ca_index,mr_class,EMR07.00.02,特殊检查及治疗同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+886,jhemr.emr_pat_ca_index,mr_class,EMR07.00.05,病危（重）通知书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+887,jhemr.emr_pat_ca_index,mr_class,EMR07.00.04,输血同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+914,jhemr.emr_winform_templet,page_dept_type,西医,西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+915,jhemr.emr_winform_templet,page_dept_type,中西医,中西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+916,jhemr.emr_winform_templet,page_dept_type,中医,中医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+917,jhemr.jhauth_secret_dict,secret_level_name,公开,公开,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+918,jhemr.jhauth_secret_dict,secret_level_name,机密,机密,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+919,jhemr.jhauth_secret_dict,secret_level_name,秘密,秘密,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+920,jhemr.jhauth_secret_dict,secret_level_name,绝密,绝密,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+941,jhemr.jhcgcard_file_index,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+942,jhemr.jhcgcard_file_oper_log,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+945,jhemr.jhdr_basic_dict,dict_class,RC012,手术操作部位,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+946,jhemr.jhdr_basic_dict,dict_class,RC013,麻醉方式,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+950,jhemr.jhdr_basic_dict,dict_class,RC032,医疗付费方式,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+952,jhemr.jhdr_basic_dict,dict_class,RC009,诊断依据,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+953,jhemr.jhdr_basic_dict,dict_class,RC010,分化程度,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+954,jhemr.jhdr_basic_dict,dict_class,RC015,重症监护室,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+955,jhemr.jhdr_basic_dict,dict_class,RC024,麻醉分级,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+956,jhemr.jhdr_basic_dict,dict_class,RC019,离院方式,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+957,jhemr.jhdr_basic_dict,dict_class,RC030,ABO血型,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+960,jhemr.jhdr_basic_dict,dict_class,RC008,诊断符合情况,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+961,jhemr.jhdr_basic_dict,dict_class,RC031,Rh血型,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+963,jhemr.jhdr_basic_dict,dict_class,RC029,手术级别,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+964,jhemr.jhdr_basic_dict,dict_class,RC026,入院途径,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+965,jhemr.jhdr_basic_dict,dict_class,RC027,入院病情,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+966,jhemr.jhdr_basic_dict,dict_class,RC007,血液学检查,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+967,jhemr.jhdr_basic_dict,dict_class,RC025,手术患者,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+968,jhemr.jhdr_basic_dict,dict_class,RC011,病案质量,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+970,jhemr.jhdr_basic_dict,dict_class,RC018,输血反应,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+971,jhemr.jhdr_basic_dict,dict_class,RC028,出院31天内再住院,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+972,jhemr.jhdr_basic_dict,dict_class,RC016,判断,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+973,jhemr.jhdr_basic_dict,dict_class,RC017,随诊判断,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhdr_basic_dict.dict_class(同表)
+974,jhemr.jhemr_autofile_queue,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+975,jhemr.jhinpat_diagnose_group,diagnosis_type,2,入院初诊,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+976,jhemr.jhinpat_mr_grading_class,grading_class_code,J,专科护理,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+977,jhemr.jhinpat_mr_grading_class,grading_class_code,H,护理文书,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+978,jhemr.jhinpat_mr_grading_class,grading_class_code,E,辅助检查,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+979,jhemr.jhinpat_mr_grading_class,grading_class_code,I,基础护理,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+980,jhemr.jhinpat_mr_grading_class,grading_class_code,G,知情同意书,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+981,jhemr.jhinpat_mr_grading_class,grading_class_code,L,三测表,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+982,jhemr.jhinpat_mr_grading_class,grading_class_code,F,基本要求及医嘱单,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+983,jhemr.jhinpat_mr_grading_class,grading_class_code,A,病案首页,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+984,jhemr.jhinpat_mr_grading_class,grading_class_code,D,出院(死亡)记录,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+985,jhemr.jhinpat_mr_grading_class,grading_class_code,B,入院记录,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+986,jhemr.jhinpat_mr_grading_class,grading_class_code,C,病程记录,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+987,jhemr.jhinpat_mr_grading_class,grading_class_code,K,消毒隔离,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(同表)
+988,jhemr.jhinpat_mr_grading_class_other,grading_class_code,J,专科护理,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+989,jhemr.jhinpat_mr_grading_class_other,grading_class_code,H,护理文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+990,jhemr.jhinpat_mr_grading_class_other,grading_class_code,E,辅助检查,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+991,jhemr.jhinpat_mr_grading_class_other,grading_class_code,I,基础护理,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+992,jhemr.jhinpat_mr_grading_class_other,grading_class_code,G,知情同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+993,jhemr.jhinpat_mr_grading_class_other,grading_class_code,L,三测表,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+994,jhemr.jhinpat_mr_grading_class_other,grading_class_code,F,基本要求及医嘱单,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+995,jhemr.jhinpat_mr_grading_class_other,grading_class_code,A,病案首页,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+996,jhemr.jhinpat_mr_grading_class_other,grading_class_code,D,出院(死亡)记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+997,jhemr.jhinpat_mr_grading_class_other,grading_class_code,B,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+998,jhemr.jhinpat_mr_grading_class_other,grading_class_code,C,病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+999,jhemr.jhinpat_mr_grading_class_other,grading_class_code,K,消毒隔离,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1013,jhemr.jhinpat_mr_grading_vs_tclass,grading_class_code,C,病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1014,jhemr.jhinpat_mr_grading_vs_tclass,grading_class_code,D,出院(死亡)记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1015,jhemr.jhinpat_mr_grading_vs_tclass,grading_class_code,B,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1016,jhemr.jhinpat_mr_grading_vs_tclass,grading_class_code,A,病案首页,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1017,jhemr.jhkbs_specification_class,kbs_spec_class_code,4,治愈好转标准库,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(同表)
+1018,jhemr.jhkbs_specification_class,kbs_spec_class_code,3,医疗护理技术操作常规,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(同表)
+1019,jhemr.jhkbs_specification_class,kbs_spec_class_code,2,药品库,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(同表)
+1020,jhemr.jhkbs_specification_class,kbs_spec_class_code,5,111,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(同表)
+1021,jhemr.jhkbs_specification_class,kbs_spec_class_code,1,法律规范库,pending,dict_table,JHEMR 字典锚定(S) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(同表)
+1022,jhemr.jhkbs_specification_content,kbs_spec_class_code,2,药品库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1023,jhemr.jhkbs_specification_content,kbs_spec_class_code,4,治愈好转标准库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1024,jhemr.jhkbs_specification_content,kbs_spec_class_code,3,医疗护理技术操作常规,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1025,jhemr.jhkbs_specification_content,kbs_spec_class_code,1,法律规范库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1026,jhemr.jhkbs_specification_index,kbs_spec_class_code,2,药品库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1027,jhemr.jhkbs_specification_index,kbs_spec_class_code,4,治愈好转标准库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1028,jhemr.jhkbs_specification_index,kbs_spec_class_code,3,医疗护理技术操作常规,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1029,jhemr.jhkbs_specification_index,kbs_spec_class_code,1,法律规范库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhkbs_specification_class.kbs_spec_class_code(名称锚定)
+1032,jhemr.jhlog_operate_data,operate_type,删除,删除,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1033,jhemr.jhlog_operate_data,operate_type,增加,增加,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1074,jhemr.jhmr_file_cum_config,file_visit_type,2,住院,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_visit_type_dict.file_visit_type(名称锚定)
+1075,jhemr.jhmr_file_cum_elementverift,file_visit_type,2,住院,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_visit_type_dict.file_visit_type(名称锚定)
+1082,jhemr.jhmr_file_index,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1083,jhemr.jhmr_file_index,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1084,jhemr.jhmr_file_index,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1085,jhemr.jhmr_file_index,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1086,jhemr.jhmr_file_index,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1087,jhemr.jhmr_file_index,mr_class,EMR07.00.07,其他知情同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1088,jhemr.jhmr_file_index,mr_class,EMR10.00.03,上级医生查房记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1089,jhemr.jhmr_file_index,mr_class,EMR10.00.02,日常病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1090,jhemr.jhmr_file_index,mr_class,EMR12.00,出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1091,jhemr.jhmr_file_index,mr_class,EMR09.00.01,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1092,jhemr.jhmr_file_index,mr_class,EMR10.00.01,首次病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1093,jhemr.jhmr_file_index,mr_class,EMR07.00.01,手术同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1094,jhemr.jhmr_file_index,mr_class,EMR05.01.02,手术记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1095,jhemr.jhmr_file_index,mr_class,EMR10.00.10,术前小结及术前讨论结论记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1096,jhemr.jhmr_file_index,mr_class,EMR10.00.12,术后首次病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1097,jhemr.jhmr_file_index,mr_class,EMR07.00.02,特殊检查及治疗同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1098,jhemr.jhmr_file_index,mr_class,EMR07.00.03,特殊药品及材料使用同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1099,jhemr.jhmr_file_index,mr_class,EMR10.00.06,转科记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1100,jhemr.jhmr_file_index,mr_class,EMR10.00.08,抢救记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1101,jhemr.jhmr_file_index,mr_class,EMR07.00.05,病危（重）通知书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1102,jhemr.jhmr_file_index,mr_class,EMR09.00.02,二十四小时内入出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1103,jhemr.jhmr_file_index,mr_class,EMR07.00.04,输血同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1104,jhemr.jhmr_file_index,mr_class,EMR07.00.08,会诊文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1105,jhemr.jhmr_file_index,mr_class,EMR10.00.07,阶段小结,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1106,jhemr.jhmr_file_index,mr_class,EMR10.00.15,死亡病例讨论记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1107,jhemr.jhmr_file_index,mr_class,EMR10.00.14,死亡记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1108,jhemr.jhmr_file_index,mr_class,EMR10.00.04,疑难病例讨论,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1109,jhemr.jhmr_file_index,mr_class,EMR10.00.16,其他文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1110,jhemr.jhmr_file_index,mr_class,EMR10.00.13,出院小结,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1111,jhemr.jhmr_file_index,mr_class,EMR09.00.03,二十四小时内入院死亡记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1112,jhemr.jhmr_file_index,mr_class,EMR10.00.05,交接班记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1113,jhemr.jhmr_file_index,mr_class,EMR07.00.06,麻醉同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1114,jhemr.jhmr_file_index,mr_class,EMR05.01.04,输血记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1115,jhemr.jhmr_file_index,mr_class,EMR10.00.09,会诊记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1116,jhemr.jhmr_file_index,mr_class,EMR06.02.04,入院评估记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1117,jhemr.jhmr_file_index,mr_class,EMR05.01.01,治疗记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1118,jhemr.jhmr_file_index_jc,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1119,jhemr.jhmr_file_index_jc,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1120,jhemr.jhmr_file_index_jc,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1121,jhemr.jhmr_file_index_jc,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1122,jhemr.jhmr_file_index_jc,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1123,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.07,其他知情同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1124,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.03,上级医生查房记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1125,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.02,日常病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1126,jhemr.jhmr_file_index_jc,mr_class,EMR12.00,出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1127,jhemr.jhmr_file_index_jc,mr_class,EMR09.00.01,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1128,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.01,首次病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1129,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.01,手术同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1130,jhemr.jhmr_file_index_jc,mr_class,EMR05.01.02,手术记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1131,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.10,术前小结及术前讨论结论记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1132,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.12,术后首次病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1133,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.02,特殊检查及治疗同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1134,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.03,特殊药品及材料使用同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1135,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.06,转科记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1136,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.08,抢救记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1137,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.05,病危（重）通知书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1138,jhemr.jhmr_file_index_jc,mr_class,EMR09.00.02,二十四小时内入出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1139,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.04,输血同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1140,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.08,会诊文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1141,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.07,阶段小结,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1142,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.15,死亡病例讨论记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1143,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.14,死亡记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1144,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.04,疑难病例讨论,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1145,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.16,其他文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1146,jhemr.jhmr_file_index_jc,mr_class,EMR09.00.03,二十四小时内入院死亡记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1147,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.13,出院小结,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1148,jhemr.jhmr_file_index_jc,mr_class,EMR07.00.06,麻醉同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1149,jhemr.jhmr_file_index_jc,mr_class,EMR05.01.04,输血记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1150,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.05,交接班记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1151,jhemr.jhmr_file_index_jc,mr_class,EMR10.00.09,会诊记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1152,jhemr.jhmr_file_index_jc,mr_class,EMR05.01.01,治疗记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1153,jhemr.jhmr_file_index_jc,mr_class,EMR06.02.04,入院评估记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1154,jhemr.jhmr_file_maintain_apply,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1155,jhemr.jhmr_file_maintain_apply,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1156,jhemr.jhmr_file_maintain_apply,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1157,jhemr.jhmr_file_maintain_apply,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1158,jhemr.jhmr_file_maintain_apply,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1159,jhemr.jhmr_file_open,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1160,jhemr.jhmr_file_open,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1161,jhemr.jhmr_file_open,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1162,jhemr.jhmr_file_open,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1163,jhemr.jhmr_file_open,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1164,jhemr.jhmr_file_oper_log,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1165,jhemr.jhmr_file_oper_log,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1166,jhemr.jhmr_file_oper_log,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1167,jhemr.jhmr_file_oper_log,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1168,jhemr.jhmr_file_oper_log,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1169,jhemr.jhmr_file_oper_log_element,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1170,jhemr.jhmr_file_oper_log_element,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1171,jhemr.jhmr_file_oper_log_element,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1172,jhemr.jhmr_file_oper_log_element,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1173,jhemr.jhmr_file_oper_log_element,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1175,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,随访,随访,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1176,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,科研,科研,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1177,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,上报卡,上报卡,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1178,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,门诊,门诊,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1179,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,住院,住院,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1180,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,药历,药历,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1181,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,急诊留观,急诊留观,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1182,jhemr.jhmr_file_visit_type_dict,file_visit_type_name,体检,体检,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1185,jhemr.jhmr_rectification_item,grading_class_code,B,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1186,jhemr.jhmr_rectification_item,grading_class_code,C,病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1242,jhemr.jhmr_templet_pat_signelem,sign_type,0,手写板签字,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1243,jhemr.jhmr_templet_pat_signelem,sign_type,4,签名日期,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1244,jhemr.jhmr_templet_pat_signelem,sign_type,1,患者关系,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1245,jhemr.jhmr_templet_pat_signelem,sign_type,11,患方意见选择,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1251,jhemr.jhmr_templet_pat_signelem_beifen,sign_type,0,手写板签字,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1252,jhemr.jhmr_templet_pat_signelem_beifen,sign_type,4,签名日期,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1253,jhemr.jhmr_templet_pat_signelem_beifen,sign_type,1,患者关系,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1254,jhemr.jhmr_templet_pat_signelem_beifen,sign_type,11,患方意见选择,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1260,jhemr.jhmr_templet_pat_signelem_ces,sign_type,0,手写板签字,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1261,jhemr.jhmr_templet_pat_signelem_ces,sign_type,4,签名日期,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1262,jhemr.jhmr_templet_pat_signelem_ces,sign_type,1,患者关系,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1263,jhemr.jhmr_templet_pat_signelem_ces,sign_type,11,患方意见选择,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_sign_type_dict.sign_type_code(名称锚定)
+1265,jhemr.jhmr_templet_register_item,item_type,替换,替换,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1266,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.13,其他关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1267,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.09,手术记录关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1268,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.02,现病史关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1269,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.11,鉴别诊断关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1270,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.01,主诉关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1271,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.10,出院记录关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1272,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.12,诊疗计划关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1273,jhemr.jhmr_templet_segment_index,mr_class,JHR02.00,症状库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1274,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.08,辅助检查关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1275,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.07,专科检查关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1276,jhemr.jhmr_templet_segment_index,mr_class,JHR03.00,体征库,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1277,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.03,既往史关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1278,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.05,个人史关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1279,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.06,体格检查关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1280,jhemr.jhmr_templet_segment_index,mr_class,JHR01.00.04,家族史关键词,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1281,jhemr.jhmr_templet_segment_index,mr_class,JHR04.00.01,头部图,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1282,jhemr.jhmr_templet_segment_index,mr_class,JHR04.00.02,颈部图,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1283,jhemr.jhmr_templet_segment_index,mr_class,JHR04.00.04,腹部图,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1284,jhemr.jhmr_templet_segment_index,mr_class,JHR04.00.05,腰部图,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1285,jhemr.jhmr_templet_segment_index,mr_class,JHR04.00.03,胸部图,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1300,jhemr.jhmr_terminal_score_item,grading_class_code,C,病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1301,jhemr.jhmr_terminal_score_item,grading_class_code,B,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1302,jhemr.jhmr_terminal_score_item,grading_class_code,D,出院(死亡)记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhinpat_mr_grading_class.grading_class_code(名称锚定)
+1303,jhemr.jhms_stat_result_items,node_value_type,字符,字符,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1305,jhemr.jhms_stat_scheme_items,node_value_type,字符,字符,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1306,jhemr.jhms_stat_statistic_search,field_type,字符,字符,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1307,jhemr.jhms_stat_statistic_search,field_type,日期,日期,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1308,jhemr.jhms_stat_statistic_search,field_type,数值,数值,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1311,jhemr.jhms_stat_statistic_search,node_class,病案首页,病案首页,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1312,jhemr.jhms_stat_statistic_search,node_class,出院诊断,出院诊断,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1315,jhemr.jhpat_diagnosis_expand,diagnosis_type,3,出院诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1316,jhemr.jhpat_diagnosis_expand,diagnosis_type,2,入院初诊,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1361,jhemr.jhvte_winform_templet,page_dept_type,西医,西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1375,jhemr.operation,operation_type,择期手术,择期手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1376,jhemr.operation,operation_type,治疗操作,治疗操作,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1377,jhemr.operation,operation_type,急诊手术,急诊手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1378,jhemr.operation,operation_type,手术,手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1379,jhemr.operation,operation_type,诊断操作,诊断操作,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1380,jhemr.operation,operation_type,期限手术,期限手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1396,jhemr.pat_diagnosis,diagnosis_type,3,出院诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1397,jhemr.pat_diagnosis,diagnosis_type,2,入院初诊,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1399,jhemr.pat_master_index,marital_status,已婚,已婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1400,jhemr.pat_master_index,marital_status,未婚,未婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1401,jhemr.pat_master_index,marital_status,丧偶,丧偶,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1402,jhemr.pat_master_index,marital_status,离婚,离婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1403,jhemr.pat_master_index,marital_status,离异,离异,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1404,jhemr.pat_master_index,marital_status,其他,其他,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1408,jhemr.pat_master_index,marital_status,再婚,再婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1412,jhemr.pat_master_index,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1413,jhemr.pat_viis_522,marital_status,已婚,已婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1414,jhemr.pat_viis_522,marital_status,未婚,未婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1415,jhemr.pat_visit,blood_type,未查,未查,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1420,jhemr.pat_visit,blood_type,不详,不详,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1424,jhemr.pat_visit,blood_type_rh,未查,未查,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1426,jhemr.pat_visit,blood_type_rh,阳性,阳性,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1428,jhemr.pat_visit,blood_type_rh,不详,不详,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1430,jhemr.pat_visit,blood_type_rh,阴性,阴性,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1432,jhemr.pat_visit,marital_status,已婚,已婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1433,jhemr.pat_visit,marital_status,未婚,未婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1434,jhemr.pat_visit,marital_status,丧偶,丧偶,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1435,jhemr.pat_visit,marital_status,离婚,离婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1436,jhemr.pat_visit,marital_status,离异,离异,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1437,jhemr.pat_visit,marital_status,其他,其他,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1439,jhemr.pat_visit,marital_status,再婚,再婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1447,jhemr.pat_visit1,trt_type,西医,西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1448,jhemr.pat_visit1,trt_type,中西医,中西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1449,jhemr.pat_visit1,trt_type,中医,中医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1467,jhemr.users_sublogin,file_visit_type,2,住院,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_visit_type_dict.file_visit_type(名称锚定)
+1473,jhemr.v_admission_note,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1474,jhemr.v_cdaupload,charge_type,城镇职工基本医疗保险,城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1475,jhemr.v_cdaupload,charge_type,城乡居民基本医疗保险,城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1476,jhemr.v_cdaupload,charge_type,外埠城镇居民基本医疗保险,外埠城镇居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1477,jhemr.v_cdaupload,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1478,jhemr.v_cdaupload,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1479,jhemr.v_cdaupload,charge_type,本市城乡居民基本医疗保险,本市城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1480,jhemr.v_cdaupload,charge_type,全自费,全自费,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1481,jhemr.v_cdaupload,charge_type,其他社会保险,其他社会保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1483,jhemr.v_cdaupload,charge_type,新型农村合作医疗,新型农村合作医疗,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1486,jhemr.v_cdaupload,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1487,jhemr.v_cdaupload1,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1488,jhemr.v_cdaupload1,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1491,jhemr.v_cdaupload2,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1492,jhemr.v_cdaupload2,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1493,jhemr.v_cdaupload2,charge_type,全自费,全自费,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1496,jhemr.v_cdauploadbc,charge_type,城乡居民基本医疗保险,城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1497,jhemr.v_cdauploadbc,charge_type,城镇职工基本医疗保险,城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1498,jhemr.v_cdauploadbc,charge_type,全自费,全自费,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1499,jhemr.v_cdauploadbc,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1500,jhemr.v_cdauploadbc,charge_type,外埠城镇居民基本医疗保险,外埠城镇居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1501,jhemr.v_cdauploadbc,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1502,jhemr.v_cdauploadbc,charge_type,本市城乡居民基本医疗保险,本市城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1505,jhemr.v_cdaupload_dhzd,charge_type,城乡居民基本医疗保险,城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1506,jhemr.v_cdaupload_dhzd,charge_type,城镇职工基本医疗保险,城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1507,jhemr.v_cdaupload_dhzd,charge_type,外埠城镇居民基本医疗保险,外埠城镇居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1508,jhemr.v_cdaupload_dhzd,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1509,jhemr.v_cdaupload_dhzd,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1510,jhemr.v_cdaupload_dhzd,charge_type,本市城乡居民基本医疗保险,本市城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1511,jhemr.v_cdaupload_dhzd,charge_type,全自费,全自费,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1512,jhemr.v_cdaupload_dhzd,charge_type,其他社会保险,其他社会保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1514,jhemr.v_cdaupload_dhzd,charge_type,新型农村合作医疗,新型农村合作医疗,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1517,jhemr.v_cdaupload_dhzd,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1518,jhemr.v_cdaupload_sg,charge_type,城镇职工基本医疗保险,城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1519,jhemr.v_cdaupload_sg,charge_type,城乡居民基本医疗保险,城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1520,jhemr.v_cdaupload_sg,charge_type,外埠城镇居民基本医疗保险,外埠城镇居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1521,jhemr.v_cdaupload_sg,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1522,jhemr.v_cdaupload_sg,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1523,jhemr.v_cdaupload_sg,charge_type,本市城乡居民基本医疗保险,本市城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1524,jhemr.v_cdaupload_sg,charge_type,全自费,全自费,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1525,jhemr.v_cdaupload_sg,charge_type,其他社会保险,其他社会保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1528,jhemr.v_cdaupload_sg,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1529,jhemr.v_cdaupload_sgsb,charge_type,本市城镇职工基本医疗保险,本市城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1530,jhemr.v_cdaupload_sgsb,charge_type,外埠城镇居民基本医疗保险,外埠城镇居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1531,jhemr.v_cdaupload_sgsb,charge_type,外埠城镇职工基本医疗保险,外埠城镇职工基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1532,jhemr.v_cdaupload_sgsb,charge_type,全自费,全自费,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1533,jhemr.v_cdaupload_sgsb,charge_type,本市城乡居民基本医疗保险,本市城乡居民基本医疗保险,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1536,jhemr.v_diagnosis,diagnosis_type,3,出院诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1578,jhemr.v_hiszhenduan,diagnosis_type,3,出院诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1579,jhemr.v_hiszhenduan,diagnosis_type,1,门诊诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1580,jhemr.v_hiszhenduan,diagnosis_type,8,肿瘤病理诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1581,jhemr.v_hiszhenduan,diagnosis_type,7,损伤和中毒的外部原因,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1582,jhemr.v_hiszhenduan,diagnosis_type,2,入院初诊,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1583,jhemr.v_hiszhenduan1,diagnosis_type,3,出院诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1584,jhemr.v_hiszhenduan1,diagnosis_type,1,门诊诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1585,jhemr.v_hiszhenduan1,diagnosis_type,8,肿瘤病理诊断,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1586,jhemr.v_hiszhenduan1,diagnosis_type,7,损伤和中毒的外部原因,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1587,jhemr.v_hiszhenduan1,diagnosis_type,2,入院初诊,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: diagnosis_type_dict.diagnosis_type_code(名称锚定)
+1593,jhemr.v_jhmr_file_index,file_flag,1,经治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1594,jhemr.v_jhmr_file_index,file_flag,3,主任审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1595,jhemr.v_jhmr_file_index,file_flag,2,主治审签,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1596,jhemr.v_jhmr_file_index,file_flag,T,草稿,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1597,jhemr.v_jhmr_file_index,file_flag,0,草稿审签过,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_file_flag_dict.file_flag(名称锚定)
+1598,jhemr.v_jhmr_file_index,mr_class,EMR07.00.07,其他知情同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1599,jhemr.v_jhmr_file_index,mr_class,EMR10.00.03,上级医生查房记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1600,jhemr.v_jhmr_file_index,mr_class,EMR10.00.02,日常病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1601,jhemr.v_jhmr_file_index,mr_class,EMR12.00,出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1602,jhemr.v_jhmr_file_index,mr_class,EMR09.00.01,入院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1603,jhemr.v_jhmr_file_index,mr_class,EMR10.00.01,首次病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1604,jhemr.v_jhmr_file_index,mr_class,EMR07.00.01,手术同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1605,jhemr.v_jhmr_file_index,mr_class,EMR05.01.02,手术记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1606,jhemr.v_jhmr_file_index,mr_class,EMR10.00.10,术前小结及术前讨论结论记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1607,jhemr.v_jhmr_file_index,mr_class,EMR10.00.12,术后首次病程记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1608,jhemr.v_jhmr_file_index,mr_class,EMR07.00.02,特殊检查及治疗同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1609,jhemr.v_jhmr_file_index,mr_class,EMR07.00.03,特殊药品及材料使用同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1610,jhemr.v_jhmr_file_index,mr_class,EMR10.00.06,转科记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1611,jhemr.v_jhmr_file_index,mr_class,EMR10.00.08,抢救记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1612,jhemr.v_jhmr_file_index,mr_class,EMR07.00.05,病危（重）通知书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1613,jhemr.v_jhmr_file_index,mr_class,EMR09.00.02,二十四小时内入出院记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1614,jhemr.v_jhmr_file_index,mr_class,EMR07.00.04,输血同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1615,jhemr.v_jhmr_file_index,mr_class,EMR07.00.08,会诊文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1616,jhemr.v_jhmr_file_index,mr_class,EMR10.00.07,阶段小结,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1617,jhemr.v_jhmr_file_index,mr_class,EMR10.00.15,死亡病例讨论记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1618,jhemr.v_jhmr_file_index,mr_class,EMR10.00.14,死亡记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1619,jhemr.v_jhmr_file_index,mr_class,EMR10.00.04,疑难病例讨论,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1620,jhemr.v_jhmr_file_index,mr_class,EMR10.00.16,其他文书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1621,jhemr.v_jhmr_file_index,mr_class,EMR09.00.03,二十四小时内入院死亡记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1622,jhemr.v_jhmr_file_index,mr_class,EMR10.00.13,出院小结,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1623,jhemr.v_jhmr_file_index,mr_class,EMR07.00.06,麻醉同意书,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1624,jhemr.v_jhmr_file_index,mr_class,EMR05.01.04,输血记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1625,jhemr.v_jhmr_file_index,mr_class,EMR10.00.05,交接班记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1626,jhemr.v_jhmr_file_index,mr_class,EMR10.00.09,会诊记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1627,jhemr.v_jhmr_file_index,mr_class,EMR05.01.01,治疗记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1628,jhemr.v_jhmr_file_index,mr_class,EMR06.02.04,入院评估记录,pending,dict_table,JHEMR 字典锚定(D) 事实补义,JHEMR dict: jhmr_templet_class.mr_class_code(名称锚定)
+1679,report.r_operation_doct,operation_type,治疗操作,治疗操作,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1680,report.r_operation_doct,operation_type,手术,手术,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1681,report.r_operation_doct,operation_type,诊断操作,诊断操作,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1689,report.r_pat_master_index,sex,未知,未知,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1690,report.r_pat_visit,blood_type,未查,未查,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1695,report.r_pat_visit,blood_type,不详,不详,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1696,report.r_pat_visit,blood_type_rh,未查,未查,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1698,report.r_pat_visit,blood_type_rh,阳性,阳性,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1699,report.r_pat_visit,blood_type_rh,不详,不详,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1702,report.r_pat_visit,marital_status,已婚,已婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1703,report.r_pat_visit,marital_status,未婚,未婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1704,report.r_pat_visit,marital_status,丧偶,丧偶,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1705,report.r_pat_visit,marital_status,离婚,离婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1706,report.r_pat_visit,marital_status,离异,离异,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1707,report.r_pat_visit,marital_status,其他,其他,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1708,report.r_pat_visit,marital_status,再婚,再婚,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1716,report.r_pat_visit1,trt_type,西医,西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1717,report.r_pat_visit1,trt_type,中西医,中西医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）
+1718,report.r_pat_visit1,trt_type,中医,中医,pending,live_probe,自描述码值补义(L0),自描述中文字面码值（含义=码值本身）

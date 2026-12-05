@@ -1,0 +1,205 @@
+{
+ "source_code": "hisbase_oracle_10_10_10_14",
+ "system_code": "HIS",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "ACCT",
+   "src_tables": 4,
+   "src_columns": 35,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 35
+  },
+  {
+   "schema": "BLDBANK",
+   "src_tables": 1,
+   "src_columns": 5,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 5
+  },
+  {
+   "schema": "COMM",
+   "src_tables": 204,
+   "src_columns": 1859,
+   "platform_tables": 383,
+   "platform_col_rows": 2600,
+   "delta_tables": -179,
+   "delta_columns": -741
+  },
+  {
+   "schema": "DRUG_USER",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 123,
+   "platform_col_rows": 2931,
+   "delta_tables": -123,
+   "delta_columns": -2931
+  },
+  {
+   "schema": "ECONSTAT",
+   "src_tables": 29,
+   "src_columns": 308,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 29,
+   "delta_columns": 308
+  },
+  {
+   "schema": "EQUIPMENT",
+   "src_tables": 25,
+   "src_columns": 224,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 25,
+   "delta_columns": 224
+  },
+  {
+   "schema": "EXAM",
+   "src_tables": 1,
+   "src_columns": 2,
+   "platform_tables": 39,
+   "platform_col_rows": 213,
+   "delta_tables": -38,
+   "delta_columns": -211
+  },
+  {
+   "schema": "FXHIS",
+   "src_tables": 1,
+   "src_columns": 37,
+   "platform_tables": 4,
+   "platform_col_rows": 82,
+   "delta_tables": -3,
+   "delta_columns": -45
+  },
+  {
+   "schema": "HISUSER",
+   "src_tables": 6,
+   "src_columns": 76,
+   "platform_tables": 2,
+   "platform_col_rows": 144,
+   "delta_tables": 4,
+   "delta_columns": -68
+  },
+  {
+   "schema": "INPADM",
+   "src_tables": 6,
+   "src_columns": 88,
+   "platform_tables": 26,
+   "platform_col_rows": 543,
+   "delta_tables": -20,
+   "delta_columns": -455
+  },
+  {
+   "schema": "INPBILL",
+   "src_tables": 1,
+   "src_columns": 39,
+   "platform_tables": 67,
+   "platform_col_rows": 1759,
+   "delta_tables": -66,
+   "delta_columns": -1720
+  },
+  {
+   "schema": "INSURANCE",
+   "src_tables": 24,
+   "src_columns": 219,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 24,
+   "delta_columns": 219
+  },
+  {
+   "schema": "LAB",
+   "src_tables": 1,
+   "src_columns": 8,
+   "platform_tables": 137,
+   "platform_col_rows": 219,
+   "delta_tables": -136,
+   "delta_columns": -211
+  },
+  {
+   "schema": "MEDADM",
+   "src_tables": 7,
+   "src_columns": 60,
+   "platform_tables": 73,
+   "platform_col_rows": 396,
+   "delta_tables": -66,
+   "delta_columns": -336
+  },
+  {
+   "schema": "MEDREC",
+   "src_tables": 47,
+   "src_columns": 898,
+   "platform_tables": 163,
+   "platform_col_rows": 1868,
+   "delta_tables": -116,
+   "delta_columns": -970
+  },
+  {
+   "schema": "NURSING",
+   "src_tables": 1,
+   "src_columns": 4,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 4
+  },
+  {
+   "schema": "ORDADM",
+   "src_tables": 1,
+   "src_columns": 88,
+   "platform_tables": 55,
+   "platform_col_rows": 919,
+   "delta_tables": -54,
+   "delta_columns": -831
+  },
+  {
+   "schema": "OUTPADM",
+   "src_tables": 2,
+   "src_columns": 105,
+   "platform_tables": 36,
+   "platform_col_rows": 354,
+   "delta_tables": -34,
+   "delta_columns": -249
+  },
+  {
+   "schema": "OUTPBILL",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 31,
+   "platform_col_rows": 441,
+   "delta_tables": -31,
+   "delta_columns": -441
+  },
+  {
+   "schema": "OUTPDOCT",
+   "src_tables": 3,
+   "src_columns": 57,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 3,
+   "delta_columns": 57
+  },
+  {
+   "schema": "PHARMACY",
+   "src_tables": 13,
+   "src_columns": 180,
+   "platform_tables": 102,
+   "platform_col_rows": 1555,
+   "delta_tables": -89,
+   "delta_columns": -1375
+  },
+  {
+   "schema": "SYSHCE",
+   "src_tables": 1,
+   "src_columns": 4,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 4
+  }
+ ]
+}

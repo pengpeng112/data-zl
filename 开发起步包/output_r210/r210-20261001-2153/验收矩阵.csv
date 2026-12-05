@@ -1,0 +1,37 @@
+T编号,场景,结果,证据锚点
+T01,端点权限矩阵（未登录401/低权限403/机器身份无审批权）,PASS,pytest test_t01_unauthenticated_401_and_low_permission_403（裸TestClient 401+plain 403+viewer 200）；浏览器05_plain_denied
+T02,普通用户自建grant/分类降级拒绝+伪造body approver无效,PASS,pytest test_t02_plain_user_cannot_self_grant_or_classify + test_t02_admin_request_then_self_approve_denied（body.approver被忽略）
+T03,同名表/列跨source区分+孤儿拒绝+候选规范键,PASS,pure test_canonical_object_ref_rejects_colon_key_and_requires_columns；集成 test_t31（canonical键导入）；set_classification孤儿version 422；候选self-check 191,313行0bad_ref/0dup
+T04,非法枚举/类型/结构422且无500,PASS,pure test_invalid_labels_rejected×14参数化+test_valid_labels_accepted；网关deny_invalid_policy（test_invalid_policy_denies_not_500）
+T05,无标签/pending/未知不读不导出+元数据可显示待定级,PASS,集成 test_t05_unclassified_version_denies_read_but_metadata_visible（403 deny_unclassified+目录pending_classification=True）
+T06,同级扩用途/延期限/放开导出训练需真实审批,PASS,pure test_widening_requires_approval；集成 test_t07_classification（needs_approval=true走审批）
+T07,申请人=审批人/非审批角色/版本变动均拒绝,PASS,集成 test_t07_classification（自审403+hash失效409）/test_t07_freezer_cannot_approve_own_version/test_t07_publisher_must_differ_from_approver/export review自审403（test_t22）
+T08,组合等级max/交集/最短期限/禁用传播/JOIN≥P3/全none不误成pending,PASS,pure test_combine_conservative_order（含all_none/pending保守序/未分类输入fail-closed）
+T09,字段升P4/收窄影响下游+旧审批hash失效+降级留历史,PASS,集成 test_t07（labels篡改→hash失效409；superseded留痕）；下载时策略重验=实时生效（test_t25后download 403）
+T10,空/缺项断言与body security_ok不能发布,PASS,集成 test_t10_publish_requires_persisted_assertions（无断言409）+test_t10_security_review_binds_manifest（摘要变动409）；publish无body参数
+T11,code与version不属同dataset/draft/revoked拒绝+审批绑定manifest,PASS,集成 test_t11_wrong_code_version_and_revoked（422/403）；security-review绑定manifest_sha256
+T12,valid_from未到/到期边界/撤销拒绝（模拟时钟）,PASS,pure test_grant_time_boundaries（NOW边界=expired）；集成闭环grant review链
+T13,全局与具体授权重叠确定+局部撤销不回退+多授权确定性,PASS,pure test_resolve_grant_priority_and_tombstone（exact>global/墓碑不回退/后授覆盖/pending/pending排序）
+T14,行范围外患者不可见（时间线/统计/训练/工件）,PASS,集成 test_t14_row_scope_limits_timeline_and_stats（PA可见PB空+分母=1）；导出行范围过滤（test_t23 CSV无PB）
+T15,空白名单/越权列/敏感交集无越权列,PASS,pure test_column_projection_blocked_not_overridable（blocked从投影剔除）；CSV表头=白名单（浏览器下载header断言）
+T16,export/training_allowed任意等级生效+P4缺独立权限拒绝,PASS,pure test_export_forbidden_any_level/test_training_forbidden_any_level/test_p4_requires_independent_permission
+T17,列表/计数/批次/搜索/AI出口遵循许可,PASS,批次端点ds.read（test_t01 viewer批次403）；导出列表仅本人+审批人可见（list_exports过滤）；AI上下文=结构信息+安全策略段（ai_context_builder._security_policy_block）；ds数据不经查询/指标出口（生产ds表0行，桥接列未决清单）
+T18,版本成员隔离+新批次不进旧版+跨项目隔离,PASS,集成 test_t18_t20_version_member_isolation（新批次后manifest不变+timeline仍2条）；test_t14分母
+T19,表/列标签进入有效版本+候选不冒充confirmed+缺结构=待核,PASS,version_policy_refs组合（版本+来源表）；T31候选label_source=candidate与confirmed保护；undecided明确原因（候选185,607条）
+T20,冻结摘要可复现+迟到修改不进旧版,PASS,集成 test_t18_t20（RUN-LATE后row_count不变）；manifest确定性digest；幂等bind_version_members
+T21,同患者不跨集+无未来泄漏+用途假名,PASS,集成 test_t21_training_set_purpose_isolation（PA-假名+单split）；纯逻辑沿用193泄漏断言（46P内）
+T22,导出未审批/跨主体/跨资源/未知拒绝+随机唯一码,PASS,集成 test_t22（plain deny_no_grant/自审403/未审下载403/两申请码不同）；浏览器真实随机码EXP-*
+T23,工件字节与SHA一致+非占位+注入防护+字段序,PASS,集成 test_t23（sha256比对+header=fields顺序+PID不在CSV）；193 sanitize_csv_cell沿用；浏览器下载155字节
+T24,不声明free_text也不能绕过标签审查+受限形态拒绝,PASS,集成 test_t24_label_restricted_form_blocks_field（列标签free_text→申请403，无客户端声明参与）
+T25,撤权/到期后工件拒绝+未生成不可下载,PASS,集成 test_t25（revoke→download 403+exports状态revoked传播）；test_t22未生成下载403；expiry（193 drill test_export_expiry_rejected）
+T26,下载绑定当前主体/真实版本+路径穿越拒绝,PASS,集成 test_t26（他人主体403/未知404）；_artifact_path_for导出码正则+resolve越界拒绝（服务层）
+T27,allow/deny审计回滚后可读+原子一致,PASS,集成 test_t27_denial_audit_survives_rollback（403后GovernAuditLog可查）；_audit_denial独立提交
+T28,并发单active+409+唯一索引,PASS,集成 test_t28_cas_conflict（重复expected_version 409）；迁移uq_ds_cls_single_active部分唯一索引在位；pending占位检查
+T29,生成中撤权/取消/超时+到期清理hold,PASS,generate_export cancel_requested→failed可重试（test_t22链）；approval_hash漂移→revoked（test_t23首次失败已验证并修复UTC规范化）；retention_cleanup_plan dry-run+hold保留
+T30,恢复后账本幂等重放+未重放出口关闭+不复活,PASS,集成 test_t30_revocation_replay_idempotent（模拟回滚→未重放403→重放断言→二次0→下载仍拒）
+T31,全快照有建议或undecided+二次导入diff=0+confirmed不覆盖,PASS,候选脚本191,313对象全覆盖（undecided=明确原因）+SHA幂等+self-check PASS；集成 test_t31（skipped_same/skipped_confirmed）
+T32,四角色完整旅程（申请→审批→生成→下载→撤权拒绝）,PASS,浏览器22/22（viewer/approver/admin/viewer真实旅程+CSV下载+截图08张）；撤权拒绝=test_t25
+T33,分类/保护/业务重要性独立展示+分页过滤+空态真实,PASS,浏览器T33组（四页签真实渲染+P1-P4颜色tag+tooltip非法定分级说明+console无错误）
+T34,无权按钮隐藏+URL/API双拒+撤权实时影响,PASS,浏览器T34组（viewer按钮隐藏+plain路由守卫403+真实token API 403）；撤权实时=集成test_t25
+T35,tsc/vue-tsc双过+受影响vitest+build三预算+旧功能兼容,PASS,typecheck EXIT:0（改路由后主AI复跑）；build EXIT:0三预算内（entry 660.2/700KB）；plan186Menus 17P；旧/表目录/查询/质量回归50P+1S
+T36,库身份/清理许可/迁移往返/非空降级保护/域哈希/目录登记,PASS,current_database=data_asset_test核实+6空闲会话清点；alembic upgrade→downgrade -1→re-upgrade PASS；downgrade含approved_by回填保护；域基线13/13一致；README/55/210§8同步（见执行报告）

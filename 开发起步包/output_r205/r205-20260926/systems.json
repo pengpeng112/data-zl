@@ -1,0 +1,376 @@
+{
+ "run_id": "r205-20260926",
+ "generated_at": "2026-09-26T09:01:28+08:00",
+ "channel": "SSH->8.83 psql 只读平台库 asset.asset_systems/asset_data_sources/asset_tables/asset_columns",
+ "totals": {
+  "system_rows": 37,
+  "active_systems": 32,
+  "merged_alias_systems": [
+   "EMR",
+   "HIS_SOURCE",
+   "LIS",
+   "PACS",
+   "SM"
+  ],
+  "sources": 40,
+  "physical_instances": 33,
+  "engines": [
+   "cache",
+   "mysql",
+   "oracle",
+   "postgresql",
+   "sqlserver",
+   "vastbase"
+  ]
+ },
+ "diff_vs_r188_20260913": {
+  "systems_then": 36,
+  "sources_then": 39,
+  "added_systems": [
+   "LIS_CACHE"
+  ],
+  "added_sources": [
+   "lis_cache_10_10_10_70"
+  ],
+  "removed": [],
+  "credential_ref_gap_then": "11个B源NULL",
+  "credential_ref_gap_now": [
+   "sddw_oracle_10_10_10_151"
+  ]
+ },
+ "systems": [
+  {
+   "system_code": "ADVERSE_EVENT",
+   "system_name_cn": "医疗安全不良事件(火龙果)",
+   "system_type": "ADVERSE_EVENT",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "623"
+  },
+  {
+   "system_code": "BRONCHOSCOPY",
+   "system_name_cn": "气管镜系统",
+   "system_type": "BRONCHOSCOPY",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "0"
+  },
+  {
+   "system_code": "CORE2DB",
+   "system_name_cn": "门诊病历",
+   "system_type": "OUTPATIENT_EMR",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "568"
+  },
+  {
+   "system_code": "DATA_CENTER",
+   "system_name_cn": "数据中心",
+   "system_type": "ODS",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "6",
+   "table_count": "865"
+  },
+  {
+   "system_code": "DOCARE",
+   "system_name_cn": "Docare手术麻醉",
+   "system_type": "ANESTHESIA",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "646"
+  },
+  {
+   "system_code": "DRG",
+   "system_name_cn": "DRG系统",
+   "system_type": "DRG",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "161"
+  },
+  {
+   "system_code": "ECG",
+   "system_name_cn": "心电系统",
+   "system_type": "business",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "2",
+   "table_count": "65"
+  },
+  {
+   "system_code": "EMERGENCY_CLINIC",
+   "system_name_cn": "急诊系统(麦迪斯顿)",
+   "system_type": "EMERGENCY_CLINIC",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "198"
+  },
+  {
+   "system_code": "EMR",
+   "system_name_cn": "电子病历",
+   "system_type": "EMR",
+   "status": "merged",
+   "canonical_system_code": "JHEMR_VASTBASE",
+   "source_count": "0",
+   "table_count": "0"
+  },
+  {
+   "system_code": "HEARING_TEST",
+   "system_name_cn": "电测听系统",
+   "system_type": "HEARING_TEST",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "155"
+  },
+  {
+   "system_code": "HEMODIALYSIS",
+   "system_name_cn": "血透系统",
+   "system_type": "HEMODIALYSIS",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "183"
+  },
+  {
+   "system_code": "HIS",
+   "system_name_cn": "HIS 业务系统",
+   "system_type": "HIS",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "2",
+   "table_count": "1241"
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "system_name_cn": "HIS",
+   "system_type": "HIS",
+   "status": "merged",
+   "canonical_system_code": "",
+   "source_count": "0",
+   "table_count": "0"
+  },
+  {
+   "system_code": "HRP",
+   "system_name_cn": "HRP",
+   "system_type": "HRP",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "67"
+  },
+  {
+   "system_code": "INFECTION_SURVEILLANCE",
+   "system_name_cn": "医院感染实时监控(杏林)",
+   "system_type": "INFECTION_SURVEILLANCE",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "750"
+  },
+  {
+   "system_code": "INTERCONNECT_PROV",
+   "system_name_cn": "互联互通省平台",
+   "system_type": "INTERCONNECT_PROV",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "1932"
+  },
+  {
+   "system_code": "JHEMR_VASTBASE",
+   "system_name_cn": "嘉和电子病历",
+   "system_type": "EMR",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "1421"
+  },
+  {
+   "system_code": "LIS",
+   "system_name_cn": "检验系统",
+   "system_type": "LIS",
+   "status": "merged",
+   "canonical_system_code": "LIS_SOURCE",
+   "source_count": "0",
+   "table_count": "0"
+  },
+  {
+   "system_code": "LIS_CACHE",
+   "system_name_cn": "老微度LIS(Cache/Ensemble)",
+   "system_type": "LAB_LIS_LEGACY",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "0"
+  },
+  {
+   "system_code": "LIS_SOURCE",
+   "system_name_cn": "LIS",
+   "system_type": "LIS",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "1254"
+  },
+  {
+   "system_code": "MANDALA_EMR",
+   "system_name_cn": "曼陀罗电子病历",
+   "system_type": "EMR",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "1354"
+  },
+  {
+   "system_code": "MEDICAL_RECORD_MGMT",
+   "system_name_cn": "病案管理系统(华健)",
+   "system_type": "MEDICAL_RECORD_MGMT",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "1304"
+  },
+  {
+   "system_code": "MOBILE_NURSING",
+   "system_name_cn": "移动护理",
+   "system_type": "MOBILE_NURSING",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "567"
+  },
+  {
+   "system_code": "OA",
+   "system_name_cn": "OA办公系统",
+   "system_type": "OA",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "1685"
+  },
+  {
+   "system_code": "OCCUPATIONAL_DISEASE",
+   "system_name_cn": "职业病",
+   "system_type": "OCCUPATIONAL",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "291"
+  },
+  {
+   "system_code": "OUTPATIENT_APPT",
+   "system_name_cn": "门诊预约系统",
+   "system_type": "OUTPATIENT_APPT",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "94"
+  },
+  {
+   "system_code": "PACS",
+   "system_name_cn": "影像系统",
+   "system_type": "PACS",
+   "status": "merged",
+   "canonical_system_code": "PACS_SOURCE",
+   "source_count": "0",
+   "table_count": "0"
+  },
+  {
+   "system_code": "PACS_SOURCE",
+   "system_name_cn": "PACS",
+   "system_type": "PACS",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "536"
+  },
+  {
+   "system_code": "PAPERLESS_CDMS",
+   "system_name_cn": "无纸化病案",
+   "system_type": "PAPERLESS",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "349"
+  },
+  {
+   "system_code": "PATHOLOGY",
+   "system_name_cn": "病理",
+   "system_type": "PATHOLOGY",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "294"
+  },
+  {
+   "system_code": "PHYSICAL_EXAM",
+   "system_name_cn": "体检",
+   "system_type": "PHYSICAL_EXAM",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "578"
+  },
+  {
+   "system_code": "QUEUE",
+   "system_name_cn": "门诊叫号系统",
+   "system_type": "QUEUE",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "62"
+  },
+  {
+   "system_code": "RESEARCH_MYSQL",
+   "system_name_cn": "科研系统MySQL",
+   "system_type": "RESEARCH_MYSQL",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "276"
+  },
+  {
+   "system_code": "SDDW_PROD",
+   "system_name_cn": "医保结算系统正式(山大地纬)",
+   "system_type": "SDDW_PROD",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "2",
+   "table_count": "340"
+  },
+  {
+   "system_code": "SM",
+   "system_name_cn": "手麻系统",
+   "system_type": "OTHER",
+   "status": "merged",
+   "canonical_system_code": "DOCARE",
+   "source_count": "0",
+   "table_count": "0"
+  },
+  {
+   "system_code": "TRANSFUSION_NEW",
+   "system_name_cn": "新输血系统(熙恒)",
+   "system_type": "TRANSFUSION_NEW",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "0"
+  },
+  {
+   "system_code": "ULTRASOUND_ENDOSCOPY",
+   "system_name_cn": "超声内镜",
+   "system_type": "ULTRASOUND_ENDOSCOPY",
+   "status": "active",
+   "canonical_system_code": "",
+   "source_count": "1",
+   "table_count": "825"
+  }
+ ]
+}

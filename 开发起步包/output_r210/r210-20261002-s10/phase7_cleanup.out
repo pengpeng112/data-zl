@@ -1,0 +1,17 @@
+
+{
+ "phase": "7_cleanup",
+ "deleted": {
+  "auth_users": 2,
+  "api_keys": 4,
+  "asset_user_roles": 3
+ },
+ "residual": {
+  "auth_users": 0,
+  "api_keys": 0,
+  "asset_user_roles": 0,
+  "active_confirmed_labels": 0,
+  "active_candidate_labels": 270787
+ },
+ "finished_at": "2026-10-02T11:10:40.934012+00:00"
+}

@@ -1,0 +1,88 @@
+{
+ "source_code": "drg_postgresql_10_10_10_107",
+ "system_code": "DRG",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "bus_system",
+   "src_tables": 63,
+   "src_columns": 670,
+   "platform_tables": 63,
+   "platform_col_rows": 670,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "dim",
+   "src_tables": 18,
+   "src_columns": 63,
+   "platform_tables": 18,
+   "platform_col_rows": 63,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "dw",
+   "src_tables": 29,
+   "src_columns": 1741,
+   "platform_tables": 29,
+   "platform_col_rows": 1812,
+   "delta_tables": 0,
+   "delta_columns": -71
+  },
+  {
+   "schema": "dwd",
+   "src_tables": 14,
+   "src_columns": 800,
+   "platform_tables": 14,
+   "platform_col_rows": 800,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "grbac",
+   "src_tables": 13,
+   "src_columns": 103,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 13,
+   "delta_columns": 103
+  },
+  {
+   "schema": "ods",
+   "src_tables": 8,
+   "src_columns": 266,
+   "platform_tables": 8,
+   "platform_col_rows": 266,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "opendata",
+   "src_tables": 28,
+   "src_columns": 729,
+   "platform_tables": 28,
+   "platform_col_rows": 729,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "public",
+   "src_tables": 1,
+   "src_columns": 1,
+   "platform_tables": 1,
+   "platform_col_rows": 1,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "tmp",
+   "src_tables": 17,
+   "src_columns": 610,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 610
+  }
+ ]
+}

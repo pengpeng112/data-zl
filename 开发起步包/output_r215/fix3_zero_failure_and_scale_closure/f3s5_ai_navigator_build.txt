@@ -1,0 +1,9 @@
+{
+  "out_dir": "tools\\.cache\\ai_nav",
+  "routes": 58,
+  "apis": 39,
+  "models": 30,
+  "docs": 250,
+  "pitfalls": 9,
+  "map_md_lines": 135
+}

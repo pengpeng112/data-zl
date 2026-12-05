@@ -1,0 +1,1 @@
+manifest: F:\python\数据资产\tools\.cache\repo_manifest.json | items=627 | sections={'root_routes': 7, 'working_domains': 14, 'kb_md': 165, 'kb_companions': 71, 'archives': 93, 'kb_asset_pkgs': 15, 'kb_output_r': 40, 'tools_py': 49, 'backend_scripts': 131, 'exports_tasks': 43} | sha256[:16]=1fb0672d953bd5cb

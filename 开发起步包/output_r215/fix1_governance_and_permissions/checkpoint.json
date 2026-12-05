@@ -1,0 +1,31 @@
+{
+  "package": "PKG-FIX-1",
+  "title": "驾驶舱与治理快审工作台权限纠偏、竞态根治、冲突证据对比抽屉与视觉体验收口",
+  "status": "LOCAL_VERIFIED",
+  "finished_at": "2026-11-18",
+  "baseline_commit": "927bc7c",
+  "session": "pkg-fix-1 (ZCode / GLM-5.3)",
+  "steps": {
+    "F1-S0_baseline": "DONE: ai_handoff claim pkg-fix-1；13 保护文件+19 待改文件起始 SHA256 → baseline/sha256_start.txt（任务书所指 backend/app/api/v1/cockpit_stats_service.py 实际位于 backend/app/services/，已按真实路径执行）",
+    "F1-S1_permissions_and_links": "DONE: AiGovernancePulseSection 6 处编造权限码+1 处错误路由修复（ai.context.read/asset.quality.ai.view+/asset/ai-quality/asset.graph.view/ds.*/value_domain.*/asset.relation.review）；质量问题待办行挂 quality.issue.read|read_all 并可点跳 /quality/issues；can() 改任一满足语义；cockpit activities 两死链修复（/asset/systems、/metadata/snapshots）+welcome/index.vue 同族 /asset/sources→/asset/systems；standards.ts 工作台路由 auths 扩为三码任一；workbench 三 Tab 按权 v-if+lazy 懒挂载+默认落位首个有权 Tab；RelationRiskWorkbench 批准/拒绝按钮补 v-perms=asset.relation.review",
+    "F1-S2_race_reject_dialog": "DONE: index.vue setup 同步解析 route.query（P1-03 第一层）；三组件全部异步加载函数加递增序号守卫（第二层）；值域聚类新增仅看含冲突字段开关+后端 column-groups conflicted_only HAVING 过滤；?conflicted=true 直达自动开启；【竞态根因最终定位】lay-content 以 fullPath 为 :key——任何 replace 清参触发整页重挂载→新实例空筛选二次全量请求（Day5 遗留竞态真机制，保护文件不可改）→本页取消 URL 清参根治，浏览器实证直达后仅 1 组带筛选请求；rejectRelationReview 签名扩 {note}，onReject 必填校验+trim+try/catch 错误展示；盲裁双重 prompt 升级为多源证据对比 el-dialog（详情接口加载 evidences、证据卡并排、一键采纳、理由必填、pending 提示、syncCurrentGroup 防陈旧冲突计数）",
+    "F1-S3_visual_and_interop": "DONE: 三工作台 Tag 列宽放宽（状态110/来源108/规则命中112/风险桶110/复核状态110/冲突108）+:deep(.el-tag) nowrap；侧栏第8项裁切以菜单合并根治（四字典页收进 /governance-dict 二级子菜单，路径与权限码不变，一级条目8→5，权限过滤自动滤空容器）；数据集目录分类治理页加引导条+【前往分类批量快审工作台】按钮、列表改调分页接口支持翻页（序号守卫）；值域知识库页头加【按字段聚类快审】、关系复核页头加【按风险三桶快审】",
+    "F1-S4_tests": "DONE: 后端 test_fix1_governance_and_cockpit.py 13P（死链白名单/note落库审计/conflicted_only四例/详情证据完整性/resolve理由入版本链）；前端 fix1GovernancePermissionsAndRace.test.ts 17P（4真实角色画像精确显隐/asset_editor零分类请求/v-perms隐藏/慢全量晚到丢弃×2/conflicted_only直达一次请求/拒绝note传递与错误展示/证据对话框采纳提交流+防呆）；welcomeAiGovernancePulseDay5 更新为真实权限码；governanceWorkbenchDay4 裁决流适配新对话框；plan186Menus 叶子口径改递归（页面数43不变）",
+    "F1-S5_build": "DONE: typecheck 双过；vitest 全量 417/417；build 三预算 PASS（main 661.5/700、graph 404.6/430、CSS 107.8/110，未设 BUDGET_*）",
+    "F1-S6_browser_and_regression": "DONE: 隔离库栈（uvicorn:8000+vite preview:8898+Day4/Day2 seed+fix1 seed[3条待审提案+asset-editor账号]）；真实浏览器双视口 9 截图（screenshots/）；浏览器实证：审批员B首页恰3条待办、点击直达仅1组 status=pending_approval 请求（performance entries 取证）、表格仅待审批行、四字标签完整；asset-editor 无403零分类请求自动落值域Tab、证据对话框并排+一键采纳+提交裁决E2E成功（行变'死亡/待确认/冲突解除'）；1366×768 复拍含按权过滤侧栏与字典二级子菜单；后端回归 68P+1F（test_updated_at_changes_on_edit=Day5 已录 PRE_EXISTING 时钟敏感）；OpenAPI 漂移=column-groups +conflicted_only 参数（审阅后已重建基线 431/206，复验零漂移）；迁移链 68 环零新迁移；ruff 净；13 保护文件 13/13 始末一致"
+  },
+  "evidence": {
+    "screenshots": "screenshots/01-09（1600×900×5 + 1366×768×4）",
+    "backend_tests": "tests/test_fix1_governance_and_cockpit.py 13P",
+    "frontend_tests": "tests/fix1GovernancePermissionsAndRace.test.ts 17P；vitest 全量 417/417",
+    "hashes": "baseline/sha256_start.txt、baseline/sha256_end_protected.txt（13/13 SAME）、baseline/sha256_end_modified.txt（19件终态）",
+    "browser_scripts": "browser/seed_fix1_browser.py、browser/start_stack.sh（栈已停止）"
+  },
+  "exceptions": [
+    "test_relation_endpoints_migration::test_updated_at_changes_on_edit 1F：Day5 交接§五已录 PRE_EXISTING（Windows 应用层时钟回拨），非本包引入，本包零改动该域",
+    "开发起步包/output_domain_baseline.txt（2026-10-04）与 lay-content/index.vue 不一致：系 214 包提交 4c5720d（213复拍收口）合法修改早于本会话；本会话始末哈希一致未触碰，基线档属他人域未代改",
+    "IAB 环境 el-button click 超时（Day3/Day4 已知特性）：登录与页内按钮改用页面内 DOM click 完成，功能验证不受影响"
+  ],
+  "open_items": [],
+  "git": "零 commit/零 push（按铁律）；工作区改动待用户审定"
+}

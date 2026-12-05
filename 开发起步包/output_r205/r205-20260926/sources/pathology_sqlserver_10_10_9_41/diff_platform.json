@@ -1,0 +1,43 @@
+{
+ "source_code": "pathology_sqlserver_10_10_9_41",
+ "system_code": "PATHOLOGY",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "PITAYA.DBO",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 205,
+   "platform_col_rows": 3924,
+   "delta_tables": -205,
+   "delta_columns": -3924
+  },
+  {
+   "schema": "QPIS.DBO",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 89,
+   "platform_col_rows": 1242,
+   "delta_tables": -89,
+   "delta_columns": -1242
+  },
+  {
+   "schema": "pitaya.cdc",
+   "src_tables": 15,
+   "src_columns": 415,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 15,
+   "delta_columns": 415
+  },
+  {
+   "schema": "pitaya.dbo",
+   "src_tables": 363,
+   "src_columns": 3928,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 363,
+   "delta_columns": 3928
+  }
+ ]
+}

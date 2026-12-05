@@ -1,0 +1,25 @@
+{
+ "source_code": "core2db_mysql_10_10_8_135",
+ "system_code": "CORE2DB",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "CORE2DB",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 568,
+   "platform_col_rows": 8066,
+   "delta_tables": -568,
+   "delta_columns": -8066
+  },
+  {
+   "schema": "core2db",
+   "src_tables": 570,
+   "src_columns": 7602,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 570,
+   "delta_columns": 7602
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# 207 A1 迁移往返（隔离库 data_asset_test，APP_DB_URL 显式指向隔离库）
+date: 2026-09-28
+
+== upgrade head ==
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+== downgrade -1 ==
+INFO  [alembic.runtime.migration] Running downgrade c4d5e6f7b8a9 -> b3c4d5e6f7a8, 207 A1: 质量治理执行闭环四表 + 清单/台账增量列 + 事件类型约束扩展 + 权限种子。
+== upgrade head (再次，验证幂等往返) ==
+INFO  [alembic.runtime.migration] Running upgrade b3c4d5e6f7a8 -> c4d5e6f7b8a9, 207 A1: 质量治理执行闭环四表 + 清单/台账增量列 + 事件类型约束扩展 + 权限种子。
+== current ==
+c4d5e6f7b8a9 (head)

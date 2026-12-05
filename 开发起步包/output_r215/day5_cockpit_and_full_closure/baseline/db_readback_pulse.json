@@ -1,0 +1,14 @@
+{
+ "ai_sql_generate_rows": 0,
+ "ask_asset_events": 1,
+ "tool_calls_total": 0,
+ "relations_formal": 7,
+ "relations_candidate": 0,
+ "relation_reviews": 5,
+ "vd_conflicted": 1,
+ "vd_total": 11,
+ "cls_active_objects": 36,
+ "cls_pending_approval": 0,
+ "quality_issues_open": 0,
+ "ai_quality_jobs": 0
+}

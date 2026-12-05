@@ -1,0 +1,19 @@
+{
+ "protected_files": "13/13",
+ "changed_files": {
+  "backend/app/services/ai_asset_copilot.py": "b35781e8b8c52a124c5993fddf148f394908560bbaf6e12427be70b85e0454c5",
+  "backend/app/services/ai_tool_dispatcher.py": "de32f7715f276f8cc50446750ba16f439b1d7257818eec479e18d7f39209daa0",
+  "backend/app/api/v1/ai.py": "812a054ba8e93a35cfa096a45703a323caa30972816c108166632a4adaa8da99",
+  "backend/tests/test_fix2_copilot_and_dispatcher.py": "b52c9e728eb93af8ff121d937a177c2c87c1c40f93dfb8b930ee061fa1547cb3",
+  "frontend/src/api/asset.ts": "cb6bc7071828eeb749d1b8a616d3a79c4e5d0fcda46d793cd20dcfe43f7a9b33",
+  "frontend/src/views/asset/ai-sql/index.vue": "fdb7477d212635023c746c3000d9c3cc998c8a66f3da6e622f104c7639abe2e5",
+  "frontend/src/views/asset/ai-sql/components/ReAiCopilotInline.vue": "7ef01282984f4d5bf85194ff501ff35b5e5632a99821c479ab9c3a1f19f35cdf",
+  "frontend/src/views/asset/ai-sql/components/SqlContextInspector.vue": "086fad32f06850849c0790c798bd2d5cea807caf325d8a08a93408dc88b4cf93",
+  "frontend/src/views/asset/tables/index.vue": "e5e3a553fa95df4310f9fa9e1da99810b9f8efb720b864e2a5fb363db4be15ed",
+  "frontend/src/views/asset/table-detail/index.vue": "e43535f4d81392d4f011199ca0e976b82da801753252067baa51d5bde64df787",
+  "frontend/src/views/asset/graph/index.vue": "242089900ae4a70fc1e3969425b8b7491bdc8662bc4ea7680472cdd989394386",
+  "frontend/tests/fix2AiSqlAndCopilot.test.ts": "f399f466bd1012aa2c60775b7eb0445782da3c13561209a9ca71fbaa29c61cb0",
+  "开发起步包/README.md": "f333de378a52371353c7f4cb1e59b69c4d38f4cd763e6935cb6ab49d855ca476",
+  "开发起步包/output_r215/openapi_baseline.json": "e63961ba7162cbb3366f85b341cbb1b00f207e61e4a9e980816c82ea38a79e16"
+ }
+}

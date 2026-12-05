@@ -1,0 +1,29 @@
+{
+ "apply_preview": {
+  "proposals": 321743,
+  "planned": 51090,
+  "skip": {
+   "exists": 270653
+  },
+  "planned_by_type": {
+   "table": 663,
+   "column": 50427
+  },
+  "planned_by_level": {
+   "P4": 51010,
+   "P2": 61,
+   "P3": 19
+  },
+  "existing_rows": 270787,
+  "id_default": "nextval('asset.asset_ds_classifications_id_seq'::regclass)"
+ },
+ "rerun_dryrun_after_apply": {
+  "proposals": 321743,
+  "planned": 0,
+  "skip": {
+   "exists": 321743
+  },
+  "existing_rows": 321877
+ },
+ "note": "apply 前预览与写后复跑实测输出（原文件随 /tmp/r224 清场，此处为实录重建）"
+}

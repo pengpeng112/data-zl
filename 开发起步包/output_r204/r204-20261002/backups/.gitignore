@@ -1,0 +1,178 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+node_modules/
+dist/
+.DS_Store
+*.log
+.idea/
+.vscode/
+.pytest_cache/
+dev.log
+dev.err
+.eslintcache
+# AI 本地状态默认忽略，仅跟踪经审核的仓库级技能。
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/ops-runbook/
+!.agents/skills/ops-runbook/**
+!.agents/skills/ods-readonly-sql/
+!.agents/skills/ods-readonly-sql/**
+!.agents/skills/hisuser-readonly-sql/
+!.agents/skills/hisuser-readonly-sql/**
+!.agents/skills/mobile-nursing-readonly-sql/
+!.agents/skills/mobile-nursing-readonly-sql/**
+!.agents/skills/docare-anesthesia-readonly-sql/
+!.agents/skills/docare-anesthesia-readonly-sql/**
+!.agents/skills/sql-relation-intake/
+!.agents/skills/sql-relation-intake/**
+!.agents/skills/query-governance-intake/
+!.agents/skills/query-governance-intake/**
+!.agents/skills/project-task-resume/
+!.agents/skills/project-task-resume/**
+.agents/skills/**/__pycache__/
+.agents/skills/**/*.pyc
+.ssh/
+.zcode/
+
+# 本地临时探查/运维脚本（常含环境注入默认值，禁止进发布基线）
+backend/scripts/_ro_*.py
+backend/scripts/_apply_*.py
+backend/scripts/_hrp_*.py
+backend/scripts/_readonly_*.py
+backend/scripts/_tmp_*.py
+backend/scripts/_m1m2*
+backend/scripts/*_result.json
+backend/scripts/*_pytest*.txt
+backend/scripts/_chk.py
+backend/scripts/_v.py
+backend/scripts/_ufe.py
+backend/scripts/_seed_remote.py
+backend/scripts/_sync_two.py
+backend/scripts/_post_sync_verify.py
+backend/scripts/_deploy_*.py
+backend/scripts/_rerun_*.py
+backend/scripts/_hotfix_*.py
+backend/scripts/_finish_*.py
+backend/scripts/_fix_*.py
+backend/scripts/_probe_*.py
+backend/scripts/_ready_*.py
+backend/scripts/_reclone_*.py
+backend/scripts/_smoke_*.py
+backend/scripts/_ensure_*.py
+backend/scripts/_upload_*.py
+backend/scripts/_verify_*.py
+backend/scripts/_browser_*.py
+backend/scripts/_debug_*.py
+backend/scripts/_hot_*.py
+backend/scripts/_continue_*.py
+# 111 号 S9：一次性指标 / 推送 / 服务端冒烟验证临时脚本，禁止混入发布提交
+backend/scripts/_metrics_snapshot.py
+backend/scripts/_run_push_tests.py
+backend/scripts/_server_test_medical_push.py
+# 其余单下划线脚本均为本地一次性探查/复现辅助；双下划线包文件不匹配。
+backend/scripts/_[!_]*.py
+
+# 大体积本地缓存/导出 / 离线构建产物（不进 Git，仅随发布包传输）
+*.dump
+wheelhouse/
+**/wheels*/
+**/*wheels*/
+frontend/dist/
+deploy/offline/*.tar.gz
+deploy/offline/*.zip
+deploy/offline/SHA256SUMS
+
+# 126：取数工作区 — 运行缓存不进 Git；模板与入口可进 Git
+/取数/*
+!/取数/START_HERE.md
+!/取数/_query_templates/
+!/取数/_query_templates/**
+# 保留历史项目目录由用户自管；默认忽略其下可能含结果的内容
+/取数/48项目核心制度/
+/取数/exports/
+/取数/_query_inbox/
+/取数/_query_working/
+/取数/_query_outbox/
+/取数/_query_synced/
+/取数/_query_quarantine/
+/取数/_query_results/
+/取数/_query_context/
+/取数/.query_state/
+/2026高次次-病历首页数据表样*.xlsx
+/临床诊断字典与国标版本映射关系*.xlsx
+/**/*病历*.xlsx
+
+# 123 offline artifacts (never commit)
+_offline_build_123/
+offline/wheels/
+offline/pnpm-store/
+
+
+backend/identity_unit_test.db
+backend/identity_test.db
+
+# 本地备份副本和用户另行保存的上报材料不属于代码发布基线
+*.bak.*
+/材料上报/
+/开发起步包/_archive/临时命令输出_*
+
+# GitHub 100MB limit: keep HRP bulk columns out of git
+开发起步包/数据资产_HRP源端资产包/hrp_source_columns.csv
+backend/var/*.py
+backend/var/*.txt
+backend/var/*.sh
+backend/var/.*
+
+# 截图/网络抓包/临时二进制
+开发起步包/截图/
+*.har
+
+# 会话临时脚本/发布包（可能含凭据，永不入库）
+/_tmp_*
+/*.tar
+
+# plan139: 四业务源库表结构/元数据大块仅保留本地与服务器证据目录，不进 Git（2026-08-22 用户指令）
+backend/_plan139_work/*_snapshot.json
+backend/_plan139_work/platform_assets_export.json
+开发起步包/数据资产_四系统源端资产包/
+backend/_oa_work/
+开发起步包/数据资产_OA源端资产包/
+
+# 150: 七系统源库表结构/元数据大块仅保留本地与服务器证据目录，不进 Git
+开发起步包/数据资产_七系统源端资产包/
+
+# 171 R1④ 仓库卫生（round-7 D5 裁决：本地保留+gitignore；*.log 已有全局规则覆盖，此处补目录/锁文件）
+开发起步包/docs/
+~$*
+.release_*/
+backend/_r163_work/
+
+# 173: 一次性全栈模拟测试工装目录（只测不修，产物在 开发起步包/output_r173/）
+backend/_r173_work/
+
+# 172/175 一次性工作目录（同 _r163_work 口径）
+backend/_r172_work/
+backend/_r175_work/
+
+# 186/round-10 文件规范化（2026-09-11）：根目录净化归拢区
+/_scratch/
+/artifacts/
+/repo_manifest.json
+/tools/.cache/
+/review/adhoc/*.raw
+/review/adhoc/*.err
+
+# 188: 未探索业务库只读探索机器包（大块元数据不入 Git，沿 plan139/159 惯例；报告 md 可后续单独登记）
+/开发起步包/output_r188/exploration/*/sources/
+/开发起步包/output_r188/exploration/*/logs/
+
+# 197: 历史SQL关系核验——解包成员含患者条件值原文，禁止入库（结构化产物不受限）
+/开发起步包/output_r197/**/_archive_members/
+
+# 测试遗留 SQLite 不入库
+/backend/unused_test_guard*.db

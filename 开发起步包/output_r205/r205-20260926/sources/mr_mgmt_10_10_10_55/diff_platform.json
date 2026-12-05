@@ -1,0 +1,79 @@
+{
+ "source_code": "mr_mgmt_10_10_10_55",
+ "system_code": "MEDICAL_RECORD_MGMT",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "HR",
+   "src_tables": 7,
+   "src_columns": 35,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 7,
+   "delta_columns": 35
+  },
+  {
+   "schema": "IX",
+   "src_tables": 17,
+   "src_columns": 171,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 171
+  },
+  {
+   "schema": "MEDICALRECORD",
+   "src_tables": 111,
+   "src_columns": 1639,
+   "platform_tables": 116,
+   "platform_col_rows": 1639,
+   "delta_tables": -5,
+   "delta_columns": 0
+  },
+  {
+   "schema": "OE",
+   "src_tables": 10,
+   "src_columns": 53,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 10,
+   "delta_columns": 53
+  },
+  {
+   "schema": "PM",
+   "src_tables": 2,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 2,
+   "delta_columns": 18
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  },
+  {
+   "schema": "SH",
+   "src_tables": 17,
+   "src_columns": 171,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 171
+  },
+  {
+   "schema": "YCYL",
+   "src_tables": 1122,
+   "src_columns": 21515,
+   "platform_tables": 1188,
+   "platform_col_rows": 21515,
+   "delta_tables": -66,
+   "delta_columns": 0
+  }
+ ]
+}

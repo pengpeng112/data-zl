@@ -1,0 +1,169 @@
+[
+  {
+    "old_path": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+    "new_path": "开发起步包/_archive/plan_history_20261002-b2/179_G13分域提交与G1G3生产发布runbook.md",
+    "sha256": "bb16e811c69429cfea84af16d1f799a6ff1222105bcbaebeb89a8a02e4ed15ef",
+    "redirect_sha256": "973e9bf764c280f266b8893e05f2d8fcd9c461d7720a41d09e7ccdefbba0c09e",
+    "owner": "历史179计划家族",
+    "reason": "历史发布预案跳转",
+    "replacement": "180执行版及报告；当前55/203；发布流程ops-runbook",
+    "retained": "旧G2/D2/push权限仅作当时记录；不授权当前外部动作",
+    "references": [
+      {
+        "target": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+        "referrer": "开发起步包/180_G13分域提交与G1G3生产发布一次性执行计划.md",
+        "line": 5,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+        "referrer": "开发起步包/README.md",
+        "line": 82,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+        "referrer": "开发起步包/README.md",
+        "line": 228,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+        "referrer": "开发起步包/_archive/startup_history_20260925/55_整理前历史快照_20260925.md",
+        "line": 98,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+        "referrer": "开发起步包/output_r180/workspace_snapshot.txt",
+        "line": 99,
+        "match_kind": "literal_name"
+      }
+    ],
+    "preserved_heading_anchors": [
+      "179--g13-分域提交与-g1g3-生产发布-runbook",
+      "0-用途与授权门槛",
+      "1-当前漂移盘点2026-09-05-快照发布动机",
+      "2-a-段--g13-分域提交方案默认不-push",
+      "21-提交组10-组按此序",
+      "22-混合-hunk-拆分2-个文件",
+      "23-禁入清单任何组都不许出现",
+      "24-提交后门禁",
+      "3-b-段--g1g3-后端发布镜像重建--f-2-上产--max_new-回落",
+      "30-前置探查只读发布第一步",
+      "31-db-备份保险虽无迁移",
+      "32-镜像构建与重建",
+      "33-g3-env-回落两步走每步回读",
+      "34-g2-可选追加与-g3-同窗执行最省",
+      "35-发布后验证关键收口",
+      "36-回滚链",
+      "4-c-段--前端-r178-原子切换",
+      "5-红线重申执行-ai-侧",
+      "6-执行日志"
+    ],
+    "rollback": "比对跳转页哈希且确认无并发编辑后，将归档原文移回原路径；仅撤销本批目录登记，保留其他改动"
+  },
+  {
+    "old_path": "开发起步包/183_AI协作指令收敛与重复流程自动化开发计划.md",
+    "new_path": "开发起步包/_archive/plan_history_20261002-b2/183_AI协作指令收敛与重复流程自动化开发计划.md",
+    "sha256": "dc7f2ab58682112ab285abfbd9af012e32dad912ef70ea4b67f936a5ae53adfb",
+    "redirect_sha256": "6e80a7e4784d0504a1147b0b7790278f75297b3d847f3822fd55765ca006db1e",
+    "owner": "历史183计划家族",
+    "reason": "历史自动化开发任务跳转",
+    "replacement": "185执行报告§2/§4/§10/§11；工具和技能实体；204当前维护",
+    "retained": "S1-S5后续交付与接线有证据；S6仅盘点/建议，未证明Codex全局技能迁移，不按已完成开发恢复",
+    "references": [
+      {
+        "target": "开发起步包/183_AI协作指令收敛与重复流程自动化开发计划.md",
+        "referrer": "开发起步包/185_AI协作收敛剩余任务一次性执行计划.md",
+        "line": 5,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/183_AI协作指令收敛与重复流程自动化开发计划.md",
+        "referrer": "开发起步包/README.md",
+        "line": 77,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/183_AI协作指令收敛与重复流程自动化开发计划.md",
+        "referrer": "开发起步包/_archive/startup_history_20260925/55_整理前历史快照_20260925.md",
+        "line": 84,
+        "match_kind": "literal_name"
+      }
+    ],
+    "preserved_heading_anchors": [
+      "ai-协作指令收敛与重复流程自动化开发计划",
+      "1-目标",
+      "2-已完成的指令层修订",
+      "3-开发批次",
+      "s1跨会话接手-skill",
+      "s2目录与编号只读检查器",
+      "s3测试环境预检器",
+      "s4多-ai-证据流程脚本化",
+      "s5提示词和指令漂移检查",
+      "s6同名全局-skill-收敛",
+      "4-实施顺序与文件隔离",
+      "5-回归门禁",
+      "6-明确保留的批准要求"
+    ],
+    "rollback": "比对跳转页哈希且确认无并发编辑后，将归档原文移回原路径；仅撤销本批目录登记，保留其他改动"
+  },
+  {
+    "old_path": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+    "new_path": "开发起步包/_archive/plan_history_20261002-b2/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+    "sha256": "f3e7780716b6a4eeb0a4422c3075e06c255c505a5797720db6c851087b555699",
+    "redirect_sha256": "db92d1036a29d293e9faebdb5c3632f85f46e86331bd3c59afcb6bc555091ffd",
+    "owner": "历史202计划家族",
+    "reason": "历史独立复核和D2报告跳转",
+    "replacement": "203 L1/L2/L3/L5完成史；208/55当前编排；200/195原验收证据",
+    "retained": "保留34+2 PARTIAL→v2 36/36演进；189缺证/第二夜等待被后续证据纠偏，人工自然键去重仍未关闭",
+    "references": [
+      {
+        "target": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+        "referrer": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+        "line": 157,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+        "referrer": "开发起步包/README.md",
+        "line": 208,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+        "referrer": "开发起步包/output_r200/r200-20260922-remediation/cases_recheck_20260923.json",
+        "line": 3,
+        "match_kind": "literal_name"
+      },
+      {
+        "target": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+        "referrer": "开发起步包/output_r200/r200-20260922-remediation/执行报告.md",
+        "line": 113,
+        "match_kind": "literal_name"
+      }
+    ],
+    "preserved_heading_anchors": [
+      "202-201连续执行第一日独立复核与第二日开发执行计划",
+      "0-复核结论",
+      "1-必须先修的真实性问题",
+      "11-普通计划缺逐条业务预览",
+      "12-浏览器脚本存在弱断言",
+      "13-189-mtl-数量口径",
+      "2-需要确定事项与建议默认值",
+      "3-第二日连续开发任务卡",
+      "d2-0-状态纠偏与文件域冻结",
+      "d2-1-pushwizard-业务预览与单元测试",
+      "d2-2-t27t28-浏览器重新验收",
+      "d2-3-195-缺陷修复补强",
+      "d2-4-治理与工单材料补齐",
+      "d2-5-199-第二夜只读晨检",
+      "d2-6-形成发布候选包后停止",
+      "4-验收命令与完成定义",
+      "5-可直接交给下一位-ai-的执行提示词",
+      "6-d2-执行记录2026-09-23exec-d2"
+    ],
+    "rollback": "比对跳转页哈希且确认无并发编辑后，将归档原文移回原路径；仅撤销本批目录登记，保留其他改动"
+  }
+]

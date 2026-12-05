@@ -1,0 +1,205 @@
+{
+ "batch": "R2",
+ "started_at": "2026-12-05T09:20:00+08:00",
+ "finished_at": "2026-12-05T10:05:00+08:00",
+ "operator": "zcode-r223-R2-20261205 (ZCode/GLM, ai_handoff claimed scope=开发起步包/output_r223)",
+ "approvals": [
+  "Q6_R2_night_collect",
+  "用户2026-12-05即时授权免夜间窗口"
+ ],
+ "backup": {
+  "file": "/opt/data-asset/backup/data_asset_pre_r223_r2_20261205_0942.dump",
+  "bytes": 1823411200,
+  "sha256_16": "71d84ca972761750",
+  "chmod600": true,
+  "second_backup_pre_enrich": {
+   "file": "/opt/data-asset/backup/data_asset_pre_r223_r2enrich_20261205_0951.dump",
+   "bytes": 1823411200,
+   "sha256_16": "8de10c6b7bd65e9e"
+  }
+ },
+ "commands": [
+  {
+   "step": "S2.1-upload",
+   "cmd": "scp collect_vd_safe.py import_vd_safe.py candidates_*.json -> /tmp/r223 -> docker cp",
+   "exit_code": 0,
+   "elapsed_s": 60,
+   "summary": "脚本+候选就位（候选须放 out-dir）"
+  },
+  {
+   "step": "S2.1-collect-TRANSFUSION_NEW",
+   "cmd": "collect_vd_safe.py --source TRANSFUSION_NEW --budget-queries 80 --budget-seconds 60",
+   "exit_code": 0,
+   "elapsed_s": 5,
+   "summary": "ok=22 skip=2(pii_suspect_discarded) err=0 queries=28"
+  },
+  {
+   "step": "S2.1-collect-CORE2DB",
+   "cmd": "collect_vd_safe.py --source CORE2DB",
+   "exit_code": 0,
+   "elapsed_s": 2,
+   "summary": "ok=0 skip=45 全部 table_permission_denied(1142 asset_core2_ro@10.10.8.83) 外部阻塞"
+  },
+  {
+   "step": "S2.2-dryrun",
+   "cmd": "import_vd_safe.py --mode dry-run ×2",
+   "exit_code": 0,
+   "elapsed_s": 10,
+   "summary": "TRANSFUSION planned=37 skip={null_or_empty:12}；CORE2DB planned=0"
+  },
+  {
+   "step": "S2.2-pgdump",
+   "cmd": "pg_dump -Fc data_asset",
+   "exit_code": 0,
+   "elapsed_s": 150,
+   "summary": "1.7G sha16=71d84ca972761750"
+  },
+  {
+   "step": "S2.2-apply",
+   "cmd": "import_vd_safe.py --mode apply --confirm-token 2026-11-23用户批复Q6",
+   "exit_code": 0,
+   "elapsed_s": 10,
+   "summary": "插入 37 行 pending + 证据 + 审计；CORE2DB 0 行"
+  },
+  {
+   "step": "S2.2-verify",
+   "cmd": "复跑 dry-run ×2",
+   "exit_code": 0,
+   "elapsed_s": 10,
+   "summary": "planned=0（dup_existing=37）归零"
+  },
+  {
+   "step": "S2.3-probe",
+   "cmd": "占位摸底 + L1注释正则 + ODS CDA 探针",
+   "exit_code": 0,
+   "elapsed_s": 60,
+   "summary": "占位2,344（JHEMR 904无注释）；L1注释枚举8行；CDA 81,525行(字典名称/院标编码/院标名称)"
+  },
+  {
+   "step": "S2.3-enrich-dryrun",
+   "cmd": "r2_vd_enrich.py --mode dry-run（4次脚本修正：row_count_stats文本转型、top_n_q优先级bug、L1截断、临时目录）",
+   "exit_code": 0,
+   "elapsed_s": 300,
+   "summary": "最终 L1=3 L2=0 L3=0；skip_log 112（ambiguous 48 MOBILE、query_fail 64 PACS=已修复bug）"
+  },
+  {
+   "step": "S2.3-pgdump",
+   "cmd": "pg_dump（补义写前）",
+   "exit_code": 0,
+   "elapsed_s": 150,
+   "summary": "1.7G sha16=8de10c6b7bd65e9e"
+  },
+  {
+   "step": "S2.3-apply",
+   "cmd": "r2_vd_enrich.py --mode apply",
+   "exit_code": 0,
+   "elapsed_s": 8,
+   "summary": "UPDATE 3 行 meaning（status保持pending）+ 3 evidences + 审计"
+  },
+  {
+   "step": "S2.3-verify",
+   "cmd": "复跑 dry-run",
+   "exit_code": 0,
+   "elapsed_s": 240,
+   "summary": "candidates=0 归零"
+  },
+  {
+   "step": "S2.3-revert-9",
+   "cmd": "复核发现TRANSFUSION 9行跨字典污染（血型字典→手术等级/状态列）→ 回退占位+删证据+审计",
+   "exit_code": 0,
+   "elapsed_s": 15,
+   "summary": "REVERT-OK meaning=9 evidence=9；import dry-run复跑 planned=0 dup=37"
+  }
+ ],
+ "db_delta": {
+  "vd_rows": {
+   "before": 3292,
+   "after": 3328,
+   "net": "+37 TRANSFUSION pending"
+  },
+  "placeholder_meanings": {
+   "after_import": 2344,
+   "before_import": null,
+   "after": 2350,
+   "note": "2026-12-05 勘误：before=2344 实为导入后的摸底值，导入前基线当时未单独实测；2,344 → 2,350 = -3 L1 补义 +9 回退为占位"
+  },
+  "evidences": {
+   "before": 3430,
+   "after": 3461,
+   "note": "2026-12-05 勘误：原写 3,433；3,430 +37 导入 -9 回退 +3 补义 = 3,461（12-05 11:37 库内实测）"
+  },
+  "enrich_applied": 3,
+  "reverted_ids": [
+   3430,
+   3435,
+   3440,
+   3441,
+   3446,
+   3447,
+   3451,
+   3457,
+   3459
+  ],
+  "audit_rows": 4,
+  "audit_operators": [
+   "r223-r2-vd",
+   "r223-r2-vd-enrich"
+  ]
+ },
+ "skipped_or_blocked": [
+  {
+   "source": "CORE2DB",
+   "reason": "table_permission_denied",
+   "detail": "45列全1142（asset_core2_ro@10.10.8.83 无SELECT）→ 真实外部阻塞，未绕过，列入R5外部工单"
+  },
+  {
+   "source": "TRANSFUSION_NEW",
+   "reason": "pii_suspect_discarded",
+   "detail": "Lis_ResultRef.Type、Yy_MedRecords.Sex 2列PII防线弃收"
+  },
+  {
+   "layer": "L2",
+   "reason": "no_anchor",
+   "detail": "JHEMR占位904行全在原生表无列注释，CDA锚定0命中"
+  },
+  {
+   "layer": "L3",
+   "reason": "ambiguous_names",
+   "detail": "MOBILE_NURSING 48条多字典名称冲突（VITALSIGN_TYPE×36/TYPE_CODE×12），留人工"
+  },
+  {
+   "layer": "L3",
+   "reason": "script_bug_fixed",
+   "detail": "top_n_q MySQL分支优先级bug致PACS 64查询失败，修复后PACS实测4张OID注册表非枚举字典（合法0候选）"
+  }
+ ],
+ "verify_checks": {
+  "transfusion_dry_run_planned_zero": true,
+  "core2db_dry_run_planned_zero": true,
+  "enrich_dry_run_candidates_zero_after_apply": true,
+  "status_all_pending_no_confirmed": true,
+  "cross_dict_contamination_reverted": true,
+  "budget_queries_within_80": true
+ },
+ "incidents": [
+  "collect候选JSON须放out-dir（首误in-dir，usage报错即改）",
+  "CORE2DB全1142外部权限阻塞（如实记，未绕过）",
+  "TRANSFUSION 9行跨字典污染含义——复核自查发现并回退+审计",
+  "top_n_q MySQL优先级bug——修复后PACS重跑（OID注册表非枚举，合法0）",
+  "row_count_stats为文本列需正则+转型过滤"
+ ],
+ "corrections_20261205": {
+  "by": "R2b 复核（zcode-r223-R2bR3-20261205）",
+  "items": [
+   "占位与证据行数两处数字不自洽，已按库内实测更正（见 db_delta.note）",
+   "TRANSFUSION 37 行在本批结束时全部为占位：28 行导入即占位，9 行被错配字典含义后回退",
+   "9 行错配的根因是 collect_vd_safe.py 第 371-380 行的通用缺陷，同批另有 253 行错配已在 R2b 回退",
+   "本地并未保留 vd_enrichment_candidates.csv（原文误列）",
+   "决策包已由 r2b_vd_followup/人工决策包_A_v3.md 取代"
+  ],
+  "unaffected": [
+   "写入本身（37 行入库、3 行 L1 补义、9 行回退）无误",
+   "备份文件名与 sha16 无误"
+  ]
+ }
+}

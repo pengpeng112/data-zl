@@ -1,0 +1,25 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "dialysis_postgresql_10_10_10_88",
+ "engine": "postgresql",
+ "note": "R3 pilot: postgresql 复证（真实 PG 14.8）；运行须加 --limit-schemas public",
+ "budget": {
+  "batch_objects": 10,
+  "row_cap": 500,
+  "statement_timeout_ms": 10000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 1000,
+  "pause_seconds": 0,
+  "max_statements_per_source": 14,
+  "max_db_seconds_per_source": 60.0,
+  "max_wall_seconds_per_source": 300.0,
+  "definition_max_bytes": 65536,
+  "max_space_objects": 5,
+  "max_definitions": 1
+ },
+ "host": "10.10.10.88",
+ "port": 5432,
+ "database": "dialysis",
+ "_limit_schemas": "public"
+}

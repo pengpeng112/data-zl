@@ -1,0 +1,20 @@
+{
+ "started_at": "2026-11-22T08:48:28.959510+00:00",
+ "sections": {
+  "systems_matrix": "ok",
+  "tables_without_columns": "ok rows=13938",
+  "column_count_drift": "ok rows=10326",
+  "null_system_relations_map": {
+   "total": 774,
+   "deterministic_exact": 759,
+   "ambiguous_or_cross": 10,
+   "unmapped": 5
+  },
+  "his_split_inventory": "ok",
+  "local_vs_server_diff": "ok",
+  "vd_raw": "ok pending=1564 conflicts=4",
+  "relation_raw": "ok reviews=948 formals=1413"
+ },
+ "finished_at": "2026-11-22T08:48:33.711662+00:00",
+ "run_hint": "out_files=['_audit_report.json', 'column_count_drift.csv', 'his_split_inventory.json', 'local_vs_server_diff.json', 'null_system_relations_map.json', 'raw_domain_evidences.csv', 'raw_formal_relations.json', 'raw_pending_value_domains.csv', 'raw_relation_reviews.json', 'raw_value_domain_conflicts.json', 'systems_matrix.json', 'systems_matrix.md', 'tables_without_columns.csv']"
+}

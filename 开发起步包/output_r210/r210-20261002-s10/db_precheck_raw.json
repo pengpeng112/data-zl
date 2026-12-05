@@ -1,0 +1,66 @@
+
+{
+ "target": [
+  "data_asset",
+  "postgres"
+ ],
+ "ok": true,
+ "checks": {
+  "asset_tables_count": 126,
+  "ds_table_presence": {
+   "asset_ds_classifications": true,
+   "asset_ds_grants": true,
+   "asset_ds_datasets": true,
+   "asset_ds_dataset_versions": true,
+   "asset_ds_facts": true,
+   "asset_ds_exports": true,
+   "asset_ds_batches": true,
+   "asset_ds_identity_maps": true,
+   "asset_ds_quality_assertions": true,
+   "asset_ds_version_members": false,
+   "asset_ds_revocation_ledger": false
+  },
+  "ds_table_counts": {
+   "asset_ds_classifications": 0,
+   "asset_ds_grants": 0,
+   "asset_ds_datasets": 0,
+   "asset_ds_dataset_versions": 0,
+   "asset_ds_facts": 0,
+   "asset_ds_exports": 0,
+   "asset_ds_batches": 0,
+   "asset_ds_identity_maps": 0,
+   "asset_ds_quality_assertions": 0
+  },
+  "permission_resource_counts": {
+   "ds.%": 0,
+   "quality.%": 15,
+   "dataset%": 0
+  },
+  "pending_migration_objects": {
+   "index:uq_ds_cls_single_active": false,
+   "index:ix_ds_vm_version": false,
+   "index:ix_ds_revocation_target": false,
+   "index:ix_ds_revocation_pending": false,
+   "col:asset_ds_classifications.schema_version": false,
+   "col:asset_ds_classifications.label_source": false,
+   "col:asset_ds_classifications.proposal_hash": false,
+   "col:asset_ds_grants.requested_by": false,
+   "col:asset_ds_grants.project_code": false,
+   "col:asset_ds_dataset_versions.frozen_by": false,
+   "col:asset_ds_exports.approved_by": false,
+   "col:asset_ds_exports.approval_hash": false,
+   "col:asset_ds_exports.artifact_uri": false,
+   "col:asset_quality_issues.merged_into": false,
+   "col:asset_quality_controls.last_run_at": false,
+   "table:asset_quality_control_revisions": false,
+   "table:asset_quality_runs": false,
+   "table:asset_quality_vendors": false,
+   "table:asset_quality_notifications": false
+  },
+  "ds_grants_approved_by_nullable": "NO",
+  "platform_metadata": {
+   "asset_tables": 18684,
+   "asset_columns": 252104
+  }
+ }
+}

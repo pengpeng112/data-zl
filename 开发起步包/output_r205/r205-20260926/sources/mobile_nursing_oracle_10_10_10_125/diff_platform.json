@@ -1,0 +1,25 @@
+{
+ "source_code": "mobile_nursing_oracle_10_10_10_125",
+ "system_code": "MOBILE_NURSING",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "LUNA_MCS_SDSEY",
+   "src_tables": 509,
+   "src_columns": 7679,
+   "platform_tables": 567,
+   "platform_col_rows": 7619,
+   "delta_tables": -58,
+   "delta_columns": 60
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  }
+ ]
+}

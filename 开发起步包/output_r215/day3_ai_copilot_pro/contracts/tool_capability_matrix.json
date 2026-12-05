@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-15",
+ "package": "PKG-DAY3-PRO",
+ "readonly_dispatchable_count": 11,
+ "rejected_execution_count": 4,
+ "tools": [
+  {
+   "tool_name": "search_tables",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:search_tables",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "get_table_schema",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:get_table_schema",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "get_relations",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:get_relations",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "get_path",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:get_path",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "search_columns",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:search_columns",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "get_graph",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:get_graph",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "get_graph_neighbors",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:get_graph_neighbors",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "get_system_context",
+   "readonly_dispatchable": true,
+   "permission": "ai.context.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:get_system_context",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "list_value_domains",
+   "readonly_dispatchable": true,
+   "permission": "value_domain.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:list_value_domains",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "search_value_domains",
+   "readonly_dispatchable": true,
+   "permission": "value_domain.read",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:search_value_domains",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "search_recipes",
+   "readonly_dispatchable": true,
+   "permission": "query.view",
+   "data_access": "metadata_only",
+   "audit_event": "ai_tool_dispatch:search_recipes",
+   "rejection_reason": null
+  },
+  {
+   "tool_name": "propose_sql",
+   "readonly_dispatchable": false,
+   "permission": null,
+   "data_access": null,
+   "audit_event": null,
+   "rejection_reason": "写入类：请走专用端点 POST /api/v1/ai/propose-sql（人工审批流程）"
+  },
+  {
+   "tool_name": "submit_feedback",
+   "readonly_dispatchable": false,
+   "permission": null,
+   "data_access": null,
+   "audit_event": null,
+   "rejection_reason": "写入类：请走专用端点 POST /api/v1/ai/feedback"
+  },
+  {
+   "tool_name": "execute_approved_sql",
+   "readonly_dispatchable": false,
+   "permission": null,
+   "data_access": null,
+   "audit_event": null,
+   "rejection_reason": "执行类：须 ai.sql.execute 权限并经审批，不在只读分发器开放"
+  },
+  {
+   "tool_name": "execute_data_product",
+   "readonly_dispatchable": false,
+   "permission": null,
+   "data_access": null,
+   "audit_event": null,
+   "rejection_reason": "执行类：请走专用端点（参数化执行，含独立权限与审计）"
+  }
+ ],
+ "notes": [
+  "executed=true 仅表示元数据读取成功，data_access=metadata_only，与 SQL 执行含义区分",
+  "propose_sql/submit_feedback/execute_approved_sql/execute_data_product 不在只读分发器开放",
+  "ai.context.read 不等于查询资产/指标全文权限：search_recipes 只回 sha+元数据，不回 SQL 全文",
+  "对象可见性：先按平台目录可读策略构造，再 filter_ai_readable；无旗标 fail-closed"
+ ]
+}

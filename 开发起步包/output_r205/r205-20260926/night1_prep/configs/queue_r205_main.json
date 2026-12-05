@@ -1,0 +1,258 @@
+{
+ "schema_version": "r188-queue/1.0",
+ "night": "r205-main",
+ "night_plan": "205 R4 全源主队列：R5 波次序（W2 JHEMR 缺口核实优先 → W1 HIS → W2/W3/W4 A类新鲜度 → W5 B类差量）。driver 逐夜重跑同文件即可续（per-source ckpt done 即跳过）。前置：R3 五引擎 manual pilot 通过（pilot_r205_*.json，不走 driver）。；oa_sqlserver_10_10_10_69 移出本队列（TDS 7.0 专用通道单独执行：docker exec -e TDSVER=7.0）。",
+ "window_guard": "执行 AI 必须在已批准夜窗内启动（默认参考 22:00–01:30）；本队列不设 window 键，改以 max_wall_seconds_per_night=12600s(3.5h) 兜底——22:00 启动自然收在 01:30 前后；01:30 前人工确认 driver finished。",
+ "max_physical_dbs_per_night": 40,
+ "max_wall_seconds_per_night": 12600,
+ "sources": [
+  {
+   "order": 1,
+   "source_code": "jhemr_vastbase_10_10_8_177",
+   "engine": "postgresql",
+   "credential_file": "/etc/data-asset/credentials/jhemr_vastbase_10_10_8_177.readonly",
+   "physical_db_key": "10.10.8.177:5432",
+   "note": "W2 12,903 列缺口核实（最高优先；vastbase 经 PGEngine，方言失败落 dialect_errors）"
+  },
+  {
+   "order": 2,
+   "source_code": "his_source_10_10_10_15",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/his_source_10_10_10_15",
+   "physical_db_key": "10.10.10.15:1521",
+   "note": "W1 5,918 缺口抽核 + FXHIS/HISUSER 新鲜度"
+  },
+  {
+   "order": 3,
+   "source_code": "hisbase_oracle_10_10_10_14",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/hisbase_oracle_10_10_10_14.readonly",
+   "physical_db_key": "10.10.10.14:1521",
+   "note": "W1 HIS 基本信息库新鲜度"
+  },
+  {
+   "order": 4,
+   "source_code": "ods_8_216",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/ods_8_216",
+   "physical_db_key": "10.10.8.216:1521",
+   "note": "W1 DATA_CENTER 物理主通道（6 逻辑源一并覆盖；服务名 orcl）"
+  },
+  {
+   "order": 5,
+   "source_code": "docare_oracle_10_10_10_68",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/docare_oracle_10_10_10_68.readonly",
+   "physical_db_key": "10.10.10.68:1521",
+   "note": "W2 手麻；freshness 2026-07-15 >90d"
+  },
+  {
+   "order": 6,
+   "source_code": "mobile_nursing_oracle_10_10_10_125",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/mobile_nursing_oracle_10_10_10_125.readonly",
+   "physical_db_key": "10.10.10.125:1521",
+   "note": "W2 移动护理；freshness 2026-07-15"
+  },
+  {
+   "order": 7,
+   "source_code": "paperless_cdms_oracle_10_10_10_93",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/paperless_cdms_oracle_10_10_10_93.readonly",
+   "physical_db_key": "10.10.10.93:1521",
+   "note": "W2 无纸化 CDMS"
+  },
+  {
+   "order": 8,
+   "source_code": "lis_sqlserver_10_10_10_73",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/lis_sqlserver_10_10_10_73.readonly",
+   "physical_db_key": "10.10.10.73:1433",
+   "note": "W3 LIS；freshness 2026-07-15"
+  },
+  {
+   "order": 9,
+   "source_code": "pacs_mysql_10_10_10_191",
+   "engine": "mysql",
+   "credential_file": "/etc/data-asset/credentials/pacs_mysql_10_10_10_191.readonly",
+   "physical_db_key": "10.10.10.191:3306",
+   "note": "W3 PACS；freshness 2026-07-15"
+  },
+  {
+   "order": 10,
+   "source_code": "cardionet_sqlserver_10_10_10_80",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/ecg_sqlserver_10_10_10_80.readonly",
+   "physical_db_key": "10.10.10.80:1433",
+   "note": "W3 心电接口库（P07 同实例先采 cardioNet）"
+  },
+  {
+   "order": 11,
+   "source_code": "ecg_sqlserver_10_10_10_80",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/ecg_sqlserver_10_10_10_80.readonly",
+   "physical_db_key": "10.10.10.80:1433",
+   "note": "W3 心电主库 EDSChinaDB"
+  },
+  {
+   "order": 12,
+   "source_code": "pathology_sqlserver_10_10_9_41",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/pathology_sqlserver_10_10_9_41.readonly",
+   "physical_db_key": "10.10.9.41:1433",
+   "note": "W3 病理"
+  },
+  {
+   "order": 13,
+   "source_code": "ultrasound_endoscopy_sqlserver_10_10_10_161",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/ultrasound_endoscopy_sqlserver_10_10_10_161.readonly",
+   "physical_db_key": "10.10.10.161:1433",
+   "note": "W3 超声内镜"
+  },
+  {
+   "order": 14,
+   "source_code": "hrp_10_10_10_23",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/hrp_10_10_10_23.readonly",
+   "physical_db_key": "10.10.10.23:1521",
+   "note": "W4 HRP；freshness 2026-07-14 >90d"
+  },
+  {
+   "order": 16,
+   "source_code": "occupational_disease_sqlserver_10_10_8_96",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/occupational_disease_sqlserver_10_10_8_96.readonly",
+   "physical_db_key": "10.10.8.96:1433",
+   "note": "W4 职业病"
+  },
+  {
+   "order": 17,
+   "source_code": "physical_exam_sqlserver_10_10_10_96",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/physical_exam_sqlserver_10_10_10_96.readonly",
+   "physical_db_key": "10.10.10.96:1433",
+   "note": "W4 体检三库"
+  },
+  {
+   "order": 18,
+   "source_code": "core2db_mysql_10_10_8_135",
+   "engine": "mysql",
+   "credential_file": "/etc/data-asset/credentials/core2db_mysql_10_10_8_135.readonly",
+   "physical_db_key": "10.10.8.135:3306",
+   "note": "W4 门诊病历 MySQL"
+  },
+  {
+   "order": 19,
+   "source_code": "mandala_emr_oracle_10_10_10_177",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/mandala_emr_oracle_10_10_10_177.readonly",
+   "physical_db_key": "10.10.10.177:1521",
+   "note": "W4 曼陀罗EMR；freshness unknown"
+  },
+  {
+   "order": 20,
+   "source_code": "drg_postgresql_10_10_10_107",
+   "engine": "postgresql",
+   "credential_file": "/etc/data-asset/credentials/drg_postgresql_10_10_10_107.readonly",
+   "physical_db_key": "10.10.10.107:5836",
+   "note": "W4 DRG 数仓；cc_drift +71 随采核对"
+  },
+  {
+   "order": 21,
+   "source_code": "emergency_clinic_10_10_10_120",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/emergency_clinic_oracle_10_10_10_120.readonly",
+   "physical_db_key": "10.10.10.120:1521",
+   "note": "W5 B类差量（188 快照 diff）"
+  },
+  {
+   "order": 22,
+   "source_code": "mr_mgmt_10_10_10_55",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/mr_mgmt_oracle_10_10_10_55.readonly",
+   "physical_db_key": "10.10.10.55:1521",
+   "note": "W5 B类差量"
+  },
+  {
+   "order": 23,
+   "source_code": "interconnect_10_10_10_5",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/interconnect_oracle_10_10_10_5.readonly",
+   "physical_db_key": "10.10.10.5:1521",
+   "note": "W5 B类差量"
+  },
+  {
+   "order": 24,
+   "source_code": "sddw_oracle_10_10_10_152",
+   "engine": "oracle",
+   "credential_file": "/etc/data-asset/credentials/sddw_oracle_10_10_10_152.readonly",
+   "physical_db_key": "10.10.10.151-152:orcl(RAC)",
+   "note": "W5 B类差量（152 活节点）"
+  },
+  {
+   "order": 25,
+   "source_code": "hearing_test_postgresql_10_10_9_187",
+   "engine": "postgresql",
+   "credential_file": "/etc/data-asset/credentials/hearing_test_postgresql_10_10_9_187.readonly",
+   "physical_db_key": "10.10.9.187:15432",
+   "note": "W5 B类差量（HuaChainSQL 容错）"
+  },
+  {
+   "order": 26,
+   "source_code": "dialysis_postgresql_10_10_10_88",
+   "engine": "postgresql",
+   "credential_file": "/etc/data-asset/credentials/dialysis_postgresql_10_10_10_88.readonly",
+   "physical_db_key": "10.10.10.88:5432",
+   "note": "W5 B类差量"
+  },
+  {
+   "order": 27,
+   "source_code": "outpatient_mysql_10_10_8_161",
+   "engine": "mysql",
+   "credential_file": "/etc/data-asset/credentials/outpatient_mysql_10_10_8_161.readonly",
+   "physical_db_key": "10.10.8.161:3306",
+   "note": "W5 B类差量"
+  },
+  {
+   "order": 28,
+   "source_code": "queue_mysql_10_10_8_163",
+   "engine": "mysql",
+   "credential_file": "/etc/data-asset/credentials/queue_mysql_10_10_8_163.readonly",
+   "physical_db_key": "10.10.8.163:3306",
+   "note": "W5 B类差量（R3 pilot 同源）"
+  },
+  {
+   "order": 29,
+   "source_code": "adverse_event_10_10_10_50",
+   "engine": "mysql",
+   "credential_file": "/etc/data-asset/credentials/adverse_event_mysql_10_10_10_50.readonly",
+   "physical_db_key": "10.10.10.50:3306",
+   "note": "W5 B类差量（MariaDB 混合字符集）"
+  },
+  {
+   "order": 30,
+   "source_code": "research_mysql_10_10_8_200",
+   "engine": "mysql",
+   "credential_file": "/etc/data-asset/credentials/research_mysql_10_10_8_200.readonly",
+   "physical_db_key": "10.10.8.200:4306",
+   "note": "W5 B类差量"
+  },
+  {
+   "order": 31,
+   "source_code": "bloodnew_sqlserver_10_10_8_7",
+   "engine": "sqlserver",
+   "credential_file": "/etc/data-asset/credentials/bloodnew_sqlserver_10_10_8_7.readonly",
+   "physical_db_key": "10.10.8.7:1433",
+   "note": "W5 B类差量（仅 XH_BIS_4.0 可见；XH_BIS/HyAppFrame 待熙恒 DBA）"
+  }
+ ],
+ "excluded_with_reason": {
+  "bronchoscopy_postgresql_10_10_8_240": "BLOCKED_NETWORK（188 单次探针已试；待网络科，不重试不硬试）",
+  "infection_10_10_9_45": "表结构已采；NIS5/NIS6 列补采 ORA-03156 待 DBA 确认小批次",
+  "sddw_oracle_10_10_10_151": "RAC 备节点无 credential_ref，只采 152",
+  "lis_cache_10_10_10_70": "采集器无 CacheEngine；R3 走 190 JDBC 通道人工试点（cache_probe_plan.md）",
+  "ods_emr/ods_lis/ods_pacs/ods_sm/ods_ydhl": "DATA_CENTER 逻辑别名，随 ods_8_216 物理采集，不重复扫描"
+ },
+ "tds_note": "TDS 兼容：OA=2008R2 仅接受 TDS 7.0（2026-09-27 R3 实证，7.1-7.4 与默认均 20002）；主队列其余 sqlserver 源默认 TDS，遇 20002 类登录失败时按同法单源 TDSVER=7.0 重试。"
+}

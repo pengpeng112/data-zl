@@ -1,0 +1,8 @@
+﻿source_kind,schema,table,owned_by
+fancyhis,FXJCPT,CDA_DICTIONARY,DATA_CENTER
+r205:jhemr_vastbase_10_10_8_177,jhemr,dept_dict,DATA_CENTER
+r205:jhemr_vastbase_10_10_8_177,jhemr,first_page_costs,DATA_CENTER
+r205:jhemr_vastbase_10_10_8_177,jhemr,jhmr_file_visit_type_vs_dg,DATA_CENTER
+r205:jhemr_vastbase_10_10_8_177,jhemr,jhmr_templet_class,DATA_CENTER
+r205:jhemr_vastbase_10_10_8_177,jhemr,jhms_stat_templet,DATA_CENTER
+r205:jhemr_vastbase_10_10_8_177,jhemr,pat_diagnosis,DATA_CENTER

@@ -1,0 +1,62 @@
+{
+ "package_id": "PKG-DAY2-PRO",
+ "contract_version": "v2.0-20261113",
+ "run_id": "day2_run_20261114",
+ "stage": "S0",
+ "status": "PASS",
+ "started_at": "2026-11-14T08:00:00Z",
+ "finished_at": "2026-11-14T08:16:00Z",
+ "baseline_commit": "927bc7ced3344dc683439dac49f9d6500d8858e2",
+ "done": [
+  "handoff claim pkg-day2-pro（scope 12 项）",
+  "13 保护文件 SHA256 冻结（baseline/protected_files_sha256.json）",
+  "目录检查基线 4E+5W 实测确认（doc_index_S0_before.json）",
+  "216/220/221 类别首行前置（body 逐字节一致复核）",
+  "check_doc_index.py 新增 MIGRATED_EXTERNAL_WHITELIST(88/189/191/218) + migrated_external 顶层输出 + verify_status 三态",
+  "INDEX.md 195/191 断链两行改外迁描述（反引号仅指仓内 AGENTS.md）",
+  "复跑目录检查：error=0 warn=0（info 29→33 为 4 条外迁登记），无新增 error/warn",
+  "ai_navigator.py 新增 --pack（归一变体/首段模块规则/联动 API/实扫测试/坑位/64KB 预算截断）",
+  "新增测试 8 项：外迁白名单 4 + pack 3 + 既有 24 回归（31+12 全过）"
+ ],
+ "waiting": [],
+ "evidence": [
+  "baseline/doc_index_S0_before.json / doc_index_S0_after_fix.json",
+  "baseline/protected_files_sha256.json",
+  "tools/tests/test_check_doc_index_ext.py TestMigratedExternalWhitelist(4)",
+  "backend/tests/test_ai_navigator.py TestPackKeyword(3)"
+ ],
+ "next": "S1 ai_sql_enhancer 后端能力与安全契约",
+ "stages": [
+  {
+   "stage": "S1+S3",
+   "status": "PASS",
+   "finished_at": "2026-11-14T09:20:00Z",
+   "done": [
+    "ai_sql_enhancer.py 新服务：系统方言解析(四方言别名+无源default+未知fail-closed)/作用域元数据索引(多源歧义显式)/resolve_selected_tables(裸名/二段名/同key多源歧义)/scan_sql_risk_pro(旧flags+risk_items+AST写语法+顶层只读断言+字符串字面量剥离+方言限量+大表AST+恒真不冒充)/build_ai_sql_context_pro(中文标签/一跳闭包/组合键按就诊粒度不误杀EXAM_NO/预算裁剪四段防死循环)/recommend_tables(中文业务词+同义词小词表+桥接关系+可追溯match_reasons)/build_sql_skeleton(TODO+missing_requirements)",
+    "ai.py 接线：generate 增强(多系统/可选source/空选表自动Top5/解析歧义422/context_details+auto_selected+dialect_origin)/新增 recommend-tables 与 preview-context 端点(ai.context.read+审计)/sql-risk-scan 可选 dialect/system/source",
+    "S3 真实PG测试 25/25 过（24 场景+骨架）：含修复过程=裁剪死循环(labels零进展)/relations tuple未格式化/端点未解析字符串选表/多源歧义未检/嵌套LIMIT冒充外层/MSSQL缺ORDER BY"
+   ],
+   "evidence": [
+    "backend/tests/test_ai_sql_pro_day2.py 25P",
+    "回归 test_ai_sql_generate+context+navigator+value_domain_injection 27P",
+    "ruff 全净"
+   ]
+  },
+  {
+   "stage": "S2+S4+S5+S6",
+   "status": "PASS",
+   "finished_at": "2026-11-14T18:10:00Z",
+   "done": [
+    "S2 前端: asset.ts 类型/新端点; index.vue 编排(系统源下拉/竞态序号/芯片/三按钮/编辑复检/历史列/交接实际源); 3 新组件; typecheck 过",
+    "S4: vitest 372/372(含新8项); build 三预算 PASS(CSS 余0.3KiB 提示); 浏览器双视口4截图; 503负例预览保留; console/溢出零"
+   ]
+  }
+ ],
+ "current_wait": [
+  "Day3 依赖本包身份/方言/上下文契约"
+ ],
+ "package_status": "LOCAL_VERIFIED_WITH_EXCEPTIONS",
+ "exceptions": [
+  "生成成功链路的浏览器级验证待院内 LLM 在线（not_configured→503 负例已验，预览保留实证）"
+ ]
+}

@@ -1,0 +1,298 @@
+• The user wants a read-only review of review/round-11/方案.md against the user requirement 开发起步包/214_系统人工复核与未完成工作核查报告.md. Let me read both files first.
+
+• The task: review the 方案.md (which is essentially a copy of the 214 report with a preamble) for:
+  1. Coverage/fidelity to user requirement (does it cover "multi-AI review + improve the plan so another AI can execute it one-shot"?)
+  2. Any problems I find (technical/security/feasibility/consistency).
+
+  Key observation: the user requirement asks to "核查并完善这个计划" — the 待审方案 is supposed to be a plan that will be handed to an execution AI for one-shot development execution. But the 方案.md just embeds the 214 report verbatim with no improvement. The 214 report itself is a "核查报告" (evidence/audit report), NOT an executable plan. That's the biggest gap: the report lacks task definitions, acceptance criteria, execution boundaries, concrete file scopes, commands, etc. needed for "一次性开发执行".
+
+  Let me do some verification of factual claims in the report. I should check a few key claims:
+  - §2 claims about 213, 210, etc.
+  - Number consistency: 262,841 undecided + others = 270,787 total? 270,787 - 262,841 = 7,946 with suggestions.
+  - §3.6: 114 = 31 + 83 ✓.
+  - §3.9: 50 谓词行, 49改/1HOLD → 49+1=50 ✓.
+
+  Also check referenced files exist (relative links from 开发起步包/). And check the "用户需求" section: does 方案.md capture the original request? The original request also said "请再次让多方ai进行核查并完善这个计划" — the 方案 is the thing to be reviewed, but as a 待审方案 it's supposed to be the improved plan? Actually the framing: "待审方案：review/round-11/方案.md（首节内嵌该需求原文，并注明：该报告将完善后交给另一个执行AI一次性开发执行）". So 方案.md is the candidate plan to be reviewed. It currently contains the 214 report verbatim — meaning no 完善 (improvement) has been done. The core review finding: it fails the "完善后交给执行AI一次性开发执行" requirement because:
+
+  1. It's a point-in-time audit report (类别：证据), explicitly not a todo list, with no executable task breakdown.
+  2. Many items require human input (人工需要确定) — an execution AI cannot "一次性完成" those; the plan doesn't specify what the execution AI should do when human inputs are missing.
+  3. No task list with owners, file scopes, acceptance criteria, commands, budgets.
+  4. Contradiction: report says many things need human decisions (分类定级责任人 etc.), yet user wants "一次性完成" — the plan must define scope limited to what an AI can do autonomously, or stage gates.
+
+  Also factual consistency issues I can check:
+  - 方案.md line 16: links to `55_系统未完成事项统一执行计划.md` and `README.md` — but 方案.md lives in review/round-11/, so relative links `(55_系统未完成事项统一执行计划.md)` would resolve to review/round-11/55_... which doesn't exist. The report was written for 开发起步包/ where those files exist. This is a real defect: copied verbatim into review/round-11 breaks all relative links.
+  - §5.3 links `../取数/exports/...` — from 开发起步包 that resolves to 数据资产/取数/... correct; from review/round-11 it resolves to review/取数/... broken.
+
+  - §1 says "210 发布已应用207/208迁移、修正前端回滚指针" — I could verify against output_r210 report. Let me spot check a few evidence files exist.
+
+  Also "213复核报告§7" link text vs file: `(output_r213/执行报告.md)` — from 开发起步包 fine.
+
+  Let me verify a few referenced files exist and spot-check a couple of factual claims. Also check whether there's a 211/212 plan file and whether 214 is registered in README (§8 claims "目录登记" completed).
+
+  Also check: does the 方案 duplicate content? The 方案.md is byte-identical copy of 214? Lines 11-252 of 方案 match lines 1-242 of the report. It says "214 号原文完整副本" — should verify identical. Quick diff.
+
+  Also check README registration of 214 and whether review/round-11 has other files (like previous review rounds structure) — the user said "多方ai进行核查" and there might be other reviewers' outputs expected in review/round-11/. Let me look at review/round-11 directory.
+
+  Also verify claim in §2: "质量治理四角色已通过隔离环境真实浏览器测试" — check output_r207/screenshots/T34 file exists.
+
+  And §4 "目录检查 error 0 / warn 1" — there's a tool check_doc_index mentioned in AGENTS. Not necessary to run (read-only anyway; running a read-only check is allowed but might modify? check_doc_index likely read-only). Could skip.
+
+  Let me also check 55 and README quickly for the claimed contradictions (§4: "55同时保留213'整改待执行'和'代码已改'的摘要"). That's a claim about doc inconsistency — spot check via grep.
+
+  Plan for verification (all read-only):
+  1. diff 方案.md vs 214 report (should differ only by header).
+  2. ls review/round-11/.
+  3. Check existence of key referenced evidence files (a handful).
+  4. Grep README for 214 registration.
+  5. Spot-check one factual claim, e.g. output_r210 report mentions 270,787 and 262,841.
+
+  Let me run these in parallel.
+
+19c19
+< 以下数量均来自标明日期的现有证据，本次没有重新查询生产现状。归档原文、备份和旧评审中的"待执行"，不直接算作当前待办。
+---
+> 以下数量均来自标明日期的现有证据，本次没有重新查询生产现状。归档原文、备份和旧评审中的“待执行”，不直接算作当前待办。
+25c25
+< | 213代码已改，但页面验收未通过 | 正确。后续复核明确否定"T01—T18全过"的截图证据，提交说明不能代替验收 | 保留有依据的代码改动，补普通浏览器与构建预览验收 |
+---
+> | 213代码已改，但页面验收未通过 | 正确。后续复核明确否定“T01—T18全过”的截图证据，提交说明不能代替验收 | 保留有依据的代码改动，补普通浏览器与构建预览验收 |
+70c70
+< **建议：** 先一条单源规则，再一条跨源规则，完成"检测→分派→整改→复测→人工关闭"。当前主要是协作取消，缺少可靠停止源端SQL的实证；自动运行范围继续受控，稳定后再扩大。
+---
+> **建议：** 先一条单源规则，再一条跨源规则，完成“检测→分派→整改→复测→人工关闭”。当前主要是协作取消，缺少可靠停止源端SQL的实证；自动运行范围继续受控，稳定后再扩大。
+84c84
+< 证据：[210生产执行报告"待人工"](output_r210/r210-20261002-s10/执行报告.md)、[210分类与用途计划](210_数据资产安全分类分级功能核查与完善改进执行计划.md)。
+---
+> 证据：[210生产执行报告“待人工”](output_r210/r210-20261002-s10/执行报告.md)、[210分类与用途计划](210_数据资产安全分类分级功能核查与完善改进执行计划.md)。
+144c144
+< 依据：[203计划§10](203_系统真实剩余工作与长周期执行计划.md)、[189工单重建说明](output_r189/批次工单重建说明_20260925.md)、[189执行计划](189_三甲复审上报视图2025年扩窗与JHEMR衔接整改计划.md)。
+---
+> 依据：[203计划§10](203_系统真实剩余工作与长周期连续执行计划.md)、[189工单重建说明](output_r189/批次工单重建说明_20260925.md)、[189执行计划](189_三甲复审上报视图2025年扩窗与JHEMR衔接整改计划.md)。
+169c169
+< 本次生成前的目录检查为**error 0 / warn 1**；警告是55首行类别声明位置不符合体例。更影响判断的是：55同时保留213"整改待执行"和"代码已改"的摘要；部分README条目仍沿用已被后续报告更新的"待发布"结论。它们属于待纠偏的文档状态，不直接证明产品仍未实现。
+---
+> 本次生成前的目录检查为**error 0 / warn 1**；警告是55首行类别声明位置不符合体例。更影响判断的是：55同时保留213“整改待执行”和“代码已改”的摘要；部分README条目仍沿用已被后续报告更新的“待发布”结论。它们属于待纠偏的文档状态，不直接证明产品仍未实现。
+185c185
+< 用户可以指定负责人、工单号和预计回执时间；不能以"已请求"记为完成。本次没有核验这些条件是否在外部已经变化。
+---
+> 用户可以指定负责人、工单号和预计回执时间；不能以“已请求”记为完成。本次没有核验这些条件是否在外部已经变化。
+214c214
+< 本表便于准备业务答复，不是批准单。暂时不知道的内容写"待提供"；具体发布、源端执行和治理终态批准，应引用最终对象清单或冻结包。
+---
+> 本表便于准备业务答复，不是批准单。暂时不知道的内容写“待提供”；具体发布、源端执行和治理终态批准，应引用最终对象清单或冻结包。
+DIFFERS
+manifest.json
+哈希.md
+审查_grok.err
+审查_grok.raw
+审查_kimi.err
+审查_kimi.raw
+审查_zcode.md
+方案.md
+检查_codex.err
+检查_codex.md
+• Findings so far:
+  1. 方案.md is NOT a verbatim identical copy — the diff shows quote normalization (curly → straight quotes) AND one substantive difference: line 144 "203_系统真实剩余工作与长周期执行计划" in 方案 vs "203_系统真实剩余工作与长周期连续执行计划" in original. The 方案's link text/filename differs — need to check which filename actually exists.
+
+  2. review/round-11 already has 审查_zcode.md, 审查_kimi.raw etc. — other reviewers exist. I should check what review protocol exists (maybe manifest.json) and possibly read 审查_zcode.md to avoid duplicating? The user asked for MY independent conclusion, so I don't need to read others', but glancing at 审查_kimi.raw might reveal this exact task was attempted before by me (kimi)? 审查_kimi.err/.raw exist — perhaps a previous kimi review attempt that errored. My job is independent conclusion anyway; I can note existence. Actually the user said "给出你的独立结论" — independent. I could quickly peek at 审查_zcode.md to see format expectations? Not necessary. But manifest.json might define the round-11 protocol — worth a quick read.
+
+  3. Check which 203 filename exists.
+
+  4. Check README registration of 214 (Grep showed README contains "214" — good).
+
+  Next: verify the 203 filename, check manifest.json, and spot-check key evidence files and factual claims (270,787 / 262,841 in output_r210 report; T34 file; 213 执行报告§7).203_系统真实剩余工作与长周期连续执行计划.md
+OK  output_r213/执行报告.md
+OK  output_r210/r210-20261002-s10/执行报告.md
+OK  output_r209/r209-20260929-1218/测试报告.md
+OK  output_r193/B01/B01_试点契约.md
+OK  output_r207/release_pack/发布就绪包_B6.md
+OK  output_r207/screenshots/T34_浏览器四角色链路_208A执行记录.md
+OK  output_r203/l4_治理第一批_20260925.md
+OK  output_r195/r195-20260919-084932/195_人工治理批次清单说明.md
+OK  output_r198/r198-20260922-remediation/执行报告.md
+OK  output_r205/r205-20260926/analysis/R05R06R07_对象列一致性复核_208B.md
+OK  output_r200/r200-20260922-remediation/待批准清单_剩余项_20260923.md
+OK  output_r189/批次工单重建说明_20260925.md
+OK  output_r204/r204-20261002-b2/历史待办映射.md
+OK  211_系统需求任务偏离核查与架构完善改进执行计划.md
+OK  212_整改后前后端全栈与判断准确性详细测试执行计划.md
+OK  196_HIS传染病诊断名称专项同步实现与验收.md
+OK  210_数据资产安全分类分级功能核查与完善改进执行计划.md
+OK  205_全系统数据库只读再探索与差量分析长任务计划.md
+OK  144_系统整体评估与多AI精准取数持续改进一次性执行计划.md
+OK  187_多任务取数会话纪要与挂起事项.md
+OK  ../取数/exports/10、规培基地数据提取/README.md
+OK  ../取数/exports/13、心衰PLOS研究数据提取/README.md
+Verified:
+  - All evidence links exist (from 开发起步包 base). Good.
+  - The 方案's 203 link uses wrong filename ("长周期执行计划" without 连续) — actual file is "203_系统真实剩余工作与长周期连续执行计划.md". That's a broken link introduced by the copy. Also quote normalization broke "完整副本" claim.
+
+  Now spot-check key factual claims:
+  1. 210 report numbers 270,787 / 262,841 — grep found output_r210/执行报告.md matches, need content.
+  2. 213 执行报告§7 claims.
+  3. T34 四角色 claim.
+  4. 55/README state claims (§4 contradiction claim).
+  5. README registration of 214.
+  6. 114=31+83 (195).
+
+  Also check the "用户原始需求" fidelity: user requirement says "让多方ai进行核查并完善这个计划...一次性完成这个任务计划" — the 方案 is just the report copy; the round-11 dir already has 审查_zcode.md and raw kimi/codex files — meaning multi-AI review is the process. The 方案 itself is the object under review. My review should evaluate: (a) fidelity — the 方案 embeds the original request, notes purpose; but does the 方案 as "完善后的计划" suffice for one-shot execution? No — it's an audit report, not an executable plan. That's the key finding on dimension ①: the 方案 does not yet fulfill "完善" — but wait, re-read: the user's request to me is to review the 方案; the 方案 is the candidate to be perfected. The flow: 多方AI核查 → 完善 → 交给执行AI. So the 方案 being the unmodified report is arguably fine as the review object; my job is to point out what must be perfected. The "①覆盖度与忠实度" question is about whether the 方案 covers the user's need. The 方案's first section says the goal is "多方 AI 互查该报告→完善它→之后交给另一个执行 AI 一次性开发执行" and asks reviewers to evaluate whether the report suffices as a one-shot execution plan. So coverage of the user's request is OK in framing.
+
+  Let me spot-check facts now.
+
+5:> 结论（2026-10-04 复核后修订）：代码改动大部分方向正确，但 **不能按原报告记为 T01—T18 全过**。`screenshots-fixed/` 里多数“通过”图的内容区是空白；T09 文件名是数据集，画面却是工作台，页签已经切到「数据集目录」。这是路由 `out-in` + 透明度过渡把新页面停在不可见，或截图落在切换中途。已去掉默认页面过渡、修正退出登录时的路由包装，并清掉通知铃铛里的模板假数据。页面是否稳定可见，要以重新截图为准，本次没有重开浏览器。
+15:| UI-05 | 时间列绑既有 `formatTime`（未新增函数）；值码列未动（复核确认无空值判断，横线系视觉歧义且新截图中 '一/一 /CT/0' 全可读） | views/asset/value-domains/index.vue |
+23:| UI-13 | 复核确认页头已是标准 el-alert（v1.0 误判方向；截图观感问题无代码缺陷）→ **SKIP** | — |
+24:| UI-14 | 权限文案两处改"需全院总览权限"；**1366 实测：7 按钮单行不折行**（截图为证）→ 按钮收纳 SKIP | views/quality/issues/index.vue |
+29:| UI-20 | 登录页已登录态被守卫跳转、无法静态量化；截图视觉可读、无明确不达标证据 → **SKIP**（未调色） | — |
+31:## 2. 验收证据（T01—T18）
+33:截图证据：`output_r213/screenshots-fixed/`（15 张，Txx 前缀命名）；整改前对照在同目录上级 `screenshots/`。
+37:| T01 | ✅ | T01 截图整页无 `//` 文本；grep `DEF-08` 仅命中 css 注释与 script |
+39:| T03 | ✅ | 截图：种子行单行表名、操作 3 项单行、7 页签原样 |
+40:| T04 | ✅ | 截图：三列有值（补种子）、知识型 2 行置灰/ready 2 行可点、操作收纳、页头原样 |
+41:| T05 | ✅ | 截图：时间 `2026-10-04 19:39`；值码 一/一 /CT/0 全可读 |
+42:| T06 | ✅ | 截图：2 节点居中完整可见 |
+43:| T07 | ✅ | 截图：徽标列表、无等高空白 |
+44:| T08 | ✅ | 截图：操作单行（连接/编辑/⋯） |
+45:| T09 | ✅ | 截图：四列中文、无 193/210/B07、批次轻提示 |
+48:| T12 | ✅ | 截图：三卡图标渲染；"当前页"口径核实保留 |
+50:| T14 | ✅ | 1366 截图单行不折行 → 按钮收纳 SKIP；权限文案已改 |
+53:| T17 | ✅ | 截图：六卡真实数据（3/8/24/4）；无物理表名 |
+54:| T18 | ✅ | typecheck exit 0（tsc+vue-tsc）；build exit 0（预算内）；vitest **52 文件/332 用例全过**；domain-check 13 文件一致 |
+80:## 7. 复核修订（对照截图与源码，2026-10-04）
+82:对照 `screenshots-fixed/` 与当前源码后，原 §1–§2 的「全过」不成立。页面功能改动里，下面这些可以保留：
+84:- 登录模板注释已删除（源码成立）。T01 图不是登录页，只有黑底上的骨架条，不能当登录验收。
+98:尚未在浏览器里复拍。`screenshots-fixed/` 不能继续当作 T01—T18 通过证据。复拍前先等页面正文出现，再截；页签名称和正文标题必须是同一个页面。
+• Key facts verified:
+  - 270,787 / 262,841 / confirmed=0: confirmed in 55 line 18 and output_r210 report — consistent. ✓
+  - 213 report §7 exists and supports the claim (screenshots-fixed not valid evidence). ✓ Note: interesting — the 213 report itself contains both "T01—T18 ✅" table (§2) and §7 retraction. 214's claim is accurate.
+  - 203 filename: actual file is `203_系统真实剩余工作与长周期连续执行计划.md`. The original 214 §3.9 cites the correct name; the 方案 copy cites `203_系统真实剩余工作与长周期执行计划.md` (missing 连续) — a broken link introduced in the copy. Note also §3.3/§3.10 cite "203计划§12" without filename, fine.
+  - 方案 copy normalized quotes ( curly → straight) — contradicts "214 号原文完整副本" claim.
+
+  Now remaining checks:
+  1. Relative link breakage: 方案.md is in review/round-11/ but contains links like `(55_系统未完成事项统一执行计划.md)`, `(README.md)`, `(output_r213/执行报告.md)`, `(../取数/exports/...)` — all relative to 开发起步包. From review/round-11 these are broken. Real issue for an execution AI reading the 方案 from review/round-11.
+
+  2. Check round-11 protocol: look at earlier rounds (round-1 etc.) for structure; also check whether there's a 审查_kimi.raw error meaning kimi review missing. 审查_kimi.err / .raw exist — maybe kimi failed. Also 审查_grok.raw/.err, 检查_codex.err/.md. My review is the "kimi" one presumably? The user asked me directly. I should note in my conclusion that manifest has empty ais and kimi review files are raw/err — but that's meta, not my concern to fix (read-only).
+
+  Actually wait — should I check what 审查_kimi.err contains? It might be from a previous kimi attempt at this exact task. Not necessary; the user wants my independent conclusion. But a quick peek could inform. It's cheap. Also 审查_zcode.md exists — a completed zcode review. I shouldn't copy it, but knowing it exists doesn't bias; I'll skip reading it to keep independence? Actually reading other reviews could help me avoid missing things, but user asked "独立结论...结论必须自有依据". I'll keep it independent — I've already gathered own evidence.
+
+  3. Check the §4 claim about 55 contradictions: "55同时保留213'整改待执行'和'代码已改'的摘要" — grep 55 for 213.
+
+  4. Check README registration of 214 (grep showed README contains 214; verify it's registered properly). Quick grep with context.
+
+  5. Verify §3.6 numbers: 195的114条 = 31关系+83配方. Check output_r195 file.
+
+  6. Verify 193 试点契约 §11 claim about confirmed principles (心内科、I50.x). Quick grep.
+
+  7. Check §3.9 claim "44对象、50谓词行、49改/1HOLD" — internal consistency 49+1=50 ✓.
+
+  8. 612 files / 25 backups / 159 numbered — can't easily verify, not critical.
+
+  9. Bigger-picture assessment for dimension ①: the user wants the report perfected into an executable plan for one-shot execution by another AI. Key gaps:
+     - It's a 时点核查报告 (类别：证据), explicitly "不建立另一份实时待办总表" — it is not a task plan. No task IDs, no file scopes, no acceptance commands, no execution budget, no ordering with dependencies (only §7 rough order), no definition of which items the execution AI may do autonomously vs which are blocked on human input.
+     - "一次性完成这个任务计划" conflicts with report content: most sections list "人工需要确定" items (business decisions, production approvals) that an execution AI cannot complete. A one-shot execution plan must carve out the AI-executable subset and define blocked-item handling. The report doesn't define deliverable boundaries for the executor.
+     - Missing: which documents the executor should update (55/README/checkpoint), git policy, test commands, environment prerequisites (e.g., pnpm, venv), and stop conditions.
+     - §7 ordering: item 3 "人工先落实负责人和首批范围" — if human input is prerequisite, "一次性" execution is impossible for those; the plan must state what executor does when inputs absent (mark 待输入, continue independent work) — actually AGENTS.md already has this rule, but the plan should state it.
+     - Coverage of the user request: the 方案's first section faithfully embeds the request. But the 方案 title says "完善前版本" — fine.
+     
+  10. Consistency issues within the report:
+      - §1 says "不建立另一份实时待办总表" yet §6 provides "人工输入建议" table — fine, not a todo table.
+      - §2 row "210生产记录共有270,787个候选" vs "262,841 undecided" — implies 7,946 have suggestions; consistent with §3.4. ✓
+      - §3.6: "195的114条草稿应按31条关系、83条配方分别审核" 31+83=114 ✓. But says "旧57份视图级配方" — need verify? Minor.
+      - §3.5 says "2020起始、首批心内科等已确认原则不重复决策" but §3.5 已具备 lists "近12个月" — "2020起始" vs "近12个月" might be inconsistent? Possibly: 2020起始 for 历史回填 vs 近12个月 for 首批试点. Could be consistent but ambiguous — worth flagging as needs clarification. Let me check 193 doc quickly.
+      - §4 "目录检查 error 0 / warn 1" — point-in-time claim, fine.
+      - §5.2 "150课题已有用户结束记录" fine.
+
+  11. Security/procedural: the 方案 embeds full report in review/round-11 — no credentials. OK.
+
+  12. One more check: does the 方案 instruct the multi-AI review process itself? The user's requirement "让多方ai进行核查并完善" — the 方案 is the object; review files 审查_zcode.md etc. exist. manifest ais empty — but that's file-registration, maybe pending. I can mention: manifest.json ais is empty though review files exist (zcode md, kimi/codex/grok raw/err) — evidence registration incomplete; also 审查_kimi only .raw/.err, no final .md — meaning kimi's review isn't finalized (that's presumably me/this task). Good observation for the round coordinator.
+
+  Let me do the remaining spot-checks: 55 re 213 lines, README 214 line, 195 114=31+83, 193 契约 2020/近12个月. Then write the conclusion.
+
+1:> 📌 2026-10-04 晚 **213 号复核：代码已改，页面验收未通过**。第一次执行的功能改动大多保留，但 screenshots-fixed 不能证明页面已画出来（多数内容区空白；名为数据集的 T09 实际是工作台，页签已切走）。已去掉内容区默认透明度过渡，并修正 resetRouter 对异步路由的重复包装。通知铃铛的模板假数据已清空。剩余：用构建预览复拍，页签与正文必须一致后才能记通过。证据与修订说明：output_r213/执行报告.md §7。未 push
+2:> 📌 2026-10-04 **新增 213 号：前端界面核查完成，整改待执行**：16 页实拍确认 20 项缺陷——P0：登录页泄漏开发注释文本（login/index.vue:247）、全站路由切换长驻半透明/白屏+瞬态乱码面包屑；P1：关系复核列表双行重复表名与操作列拥挤、关系配方名称三列空+双空态+知识型SQL预览未置灰、值域中文值码显示—+ISO时间截断、图谱初始节点出画布+build徽标常驻、工作台最近访问卡无表头、系统卡操作拥挤、数据集英文枚举直出；P2×7/P3×4；另 BD-01（platform_admin 非隐式全码，新部署会无菜单）登记后端工单。经第二轮源码级复核出 v1.1（撤销4条误判根因、收窄8条、修文本错误；暂缓清单5项）；整改按 213 §4 第一/二批顺序执行、§5 T01—T18 验收；§8 有一次复制提示词。证据 output_r213/screenshots/ 24 图
+135:| `214_系统人工复核与未完成工作核查报告.md` | 证据（2026-10-06 文档复核） | 按功能说明人工待定、未完成、外部依赖与历史待核实；纠正213/207/210等旧清单判断；时点报告，实时任务仍从55进入 |
+299:- 2026-10-06 | 新增214号系统人工复核与未完成工作核查报告 | 保存未归档Markdown范围检索及重点证据复核结论，区分人工决策、执行待办、外部依赖与历史线索；登记证据链并同步55证据入口和INDEX路由。仅文档生成，未执行系统整改、数据库连接或生产动作
+359:| 2026-09-21 | **197 S3+S4 执行完成（r197-20260921-s1，同会话两段）** | S3 收费/结算/医保/绩效链：1904 行闭合（1878 唯一+26 重复行全解释），74 新族（existing 9/candidate 28/partial 15/D 类 18/**负例 2**：治疗结果字典误当离院方式字典、UNITS 伪边；9 个别名判读族含 ID_NO PPI 高风险）+43 个 S2 族补挂；8 条费用配方候选（原口径/建议口径分列：三表复合键/退费对账/防放大先聚合/价表时间窗/结算医保/预交金三键/OPER_CODE 分流/医保目录映射）；S3-P001…P008 探针（守恒+键唯一+分流）。S4 诊断/手术/病种/质量链：345 行闭合（330 唯一），11 新族+18 补挂；核心负例=OPERATION↔OPERATION_MASTER 住院键直连放大（19 语句，195 号同日多手术先例）、术式名称 JOIN 负例（9 语句）；**214/214 模板五要素指标台账**（人群→关系→去重→分子分母→值域，患者数/台次/术式三口径逐条区分）；S4-P001…P006。平台只读刷新恢复（值域 26 当日/正式 1329 无漂移/补 28 条/草稿 44 命中——修正 S1 快照 targeted_reviews=0 口径）；查重升级三段名取列对。脱敏规范三模式 19 产物 0 命中（1 处 S2 期样例串真阳性已掩，S2 报告同步勘误）。业务源库连接 0/生产写 0/Git 提交 0 |
+3:> 数据源：`import_payload_reviews.json`（r195-20260919-084932，114 条 r195_intake 草稿=平台 reviews ID 561–674，全 draft）。
+11:| recipe_candidate | 83 | 配方类：保持 draft/inactive；满足结构化输入、SQL 可生成、危险 SQL 拒绝、负例测试后逐条 activate（高价值优先：能解释多表聚合/防放大/切换期者） |
+24:| cohort_code | 队列编码（如 SYN-PILOT-2020） |
+33:### 1.2 试点合成队列 SYN-PILOT-2020（原则已确认，具体输入待补）
+35:- 时间窗：**2020-01-01 00:00:00 起，至版本冻结时刻止**（对应 U03"20年到现在"的暂定理解，193 §1.1）。
+39:- 队列统计不因来源系统切换分段：患者维度贯通 2020—至今；来源维度分段见 §5 矩阵。
+71:三类首发产品均基于 SYN-PILOT-2020 合成队列；真实产品【待确认：业务方确认指标与用途】。
+107:| business_time | 业务发生时间（采样/手术/文书签署） | 2020-01-03 08:00 采样 |
+108:| available_time | 结果对临床可用的最早时间（审核/签发时刻） | 2020-01-06 14:00 审核 |
+109:| platform_time | 平台抽取/加工入库时间 | 2020-01-07 02:00 批次 |
+223:| U03 | 2020 至今抽独立库 | §1.2 时间窗假设；§5 矩阵与批准范围列；§4.3 水位 | B01 定契约→B03/B07/B18 |
+236:| BC-01 | 2020-01-01 起；首试近12个月，通过后按年回填 | 各源水位/冻结时刻 | CONFIRMED_POLICY |
+237:| BC-02 | 心内科 I50.x，100—300 次住院 | 有效科室编码、I50.x 纳入规则 | CONFIRMED_POLICY / PENDING_INPUT |
+• Verified:
+  - 55 lines 1-2 indeed contain both "整改待执行" (line 2, older) and "代码已改，页面验收未通过" (line 1) summaries — supports 214 §4 claim. ✓
+  - README registers 214 (line 135) and update record (line 299). ✓
+  - 195: 114 草稿 = 31 relations? The file says "recipe_candidate | 83". 114-83=31 — consistent. ✓
+  - 193 契约: BC-01 "2020-01-01 起；首试近12个月，通过后按年回填" — so 2020起始 AND 近12个月 are both confirmed (first-trial 12 months within 2020-start cohort). So 214 §3.5 is consistent, though phrasing "已确认...近12个月" + "2020起始...已确认原则" is accurate per BC-01. OK.
+
+  Now I have enough evidence. Remaining things I could check but have enough: DEF-01 (209 defects), T34 四角色 (file exists, title confirms). 701 FK candidates (55 line 31 confirms "R6定向FK候选701条" ✓). 
+
+  One more quick check worth doing: whether 方案's 首节 claim "13+ 项待答复清单" matches — that's background, not critical.
+
+  Also check the 方案 heading: "# 待审方案：214 系统人工复核与未完成工作核查报告（完善前版本）" — honest.
+
+  Also verify broken relative links claim: 方案.md at review/round-11/ contains links like `(55_系统未完成事项统一执行计划.md)` — resolves to review/round-11/55_... which doesn't exist. And `../取数/exports/...` resolves to review/取数/... nonexistent. True defect. But note: the 方案 is a review copy; if it's meant to be finalized back into 开发起步包/214, links would work there. Still, as it stands in review/round-11, an execution AI opening the 方案 there hits broken links; and the one filename difference (203 长周期执行计划 vs 长周期连续执行计划) is broken even in 开发起步包.
+
+  Also the "完整副本" claim is false due to quote normalization + the 203 filename change — the quote change also subtly altered content (e.g., "待执行" quotes). Minor but should be flagged since an execution AI may diff/verify.
+
+  Also: 方案 lacks any instructions to the reviewing AIs beyond the intro paragraph — e.g., output format, where to write reviews. But round-11 dir already has conventions (manifest, 哈希.md). Let me quickly peek at 哈希.md to see the round protocol? Not essential. I'll mention manifest ais empty.
+
+  Actually one more important dimension: 用户需求 says "请再次让多方ai进行核查并完善这个计划" — the 方案 only packages the report for review; the "完善" step (consolidating review findings into a revised plan) has no defined owner/process in the 方案. And "交给另一个执行AI一次性开发执行" — the 214 report itself declares "不建立另一份实时待办总表" and explicitly disclaims being an execution plan; if the executor is told "execute 214 one-shot", it faces: no task decomposition, no acceptance commands, human-input blockers in nearly every section, and a §7 ordering whose step 3 requires human input first. That's the central feasibility finding.
+
+  Also factual check on §2 row 1: "213代码已改，但页面验收未通过" — matches 55 line 1. ✓
+
+  §2 row 5: "有建议的候选同样需审核，不能作为数据读取许可" — consistent with 210 plan. ✓
+
+  One inconsistency to note: 214 §3.4 says "正式confirmed全程为0" for 210 分类 — but 值域 confirmed 26/77 exist (different domain, 149/151). Not contradictory (different asset type: classification labels vs value domains), but an execution AI could confuse "confirmed全程0" with value domains. Minor ambiguity worth flagging.
+
+  Also §3.6 "686/711/721系统归属" — these look like system codes; fine.
+
+  Also check: does 214 report have `> 类别：证据` as first line — yes ✓ (per AGENTS 体例). In the 方案 copy, the 类别 line appears at line 11 inside the embedded copy — the 方案.md itself as a document in review/round-11 lacks its own 类别 declaration. But review/round-* files may not need 开发起步包 registration. Fine, minor.
+
+  Check INDEX.md mention of 214? README update record says "同步55证据入口和INDEX路由" — grep showed INDEX.md contains "214" (from earlier grep for "214": INDEX.md matched). Good.
+
+  Enough. Now write the independent conclusion in Chinese, structured: ①覆盖度/忠实度结论, ②自发发现问题逐条 with 理由/风险/引用. Cite 方案 line numbers (方案.md line numbers, since user reads that file) — e.g., 方案.md:144 (203 link), 方案.md:9 (完整副本 claim), 方案.md:19-28 (复核结论), etc.
+
+  Let me compose findings:
+
+  **① 覆盖度与忠实度**
+  - 忠实度：首节逐字引述需求原文 ✓；补充背景转述合理（标注了"忠实要点转述"）✓。
+  - 覆盖度缺口（关键）：用户需求是"核查并完善这个计划…交给另一个执行AI一次性开发执行"。方案只完成了"打包待审"，未覆盖"完善"环节的定义：谁负责汇总多方意见、如何裁决分歧、完善后的产物形态。且核心问题是 214 本身是"时点核查报告"（类别：证据，方案.md:16 自述"不建立另一份实时待办总表"），不是可执行计划。以它直接作为"一次性开发执行"的任务计划，缺口：无任务分解/文件范围/验收命令/执行边界/阻断处理规则；几乎每个功能点都挂着"人工需要确定"（§3.1—§3.10），与"一次性完成"存在结构性冲突。完善时必须把报告转成"AI 可执行子集 + 人工依赖项显式挂起"的执行计划，否则执行AI要么停工等问题，要么越权替用户做业务裁决。
+  - 无私自加戏：方案未新增超出需求的内容；"补充背景"段是合理转述且明确标注。但需警惕方案首节第7行给核查方布置了额外评估维度（"是否足够作为一次性执行的任务计划"）——这其实是忠实转述用户意图（用户确实说了要交执行AI），不算加戏。
+
+  **② 自发发现的问题**
+
+  P1-1（副本不实）：方案.md:9 宣称"214 号原文完整副本"，实测 diff 有 8 处差异：7 处弯引号被改成直引号，1 处实质性改动——方案.md:144 的 203 文件名 `203_系统真实剩余工作与长周期执行计划.md` 与原文（及磁盘真实文件）`203_系统真实剩余工作与长周期连续执行计划.md` 不一致（缺"连续"二字）。风险：该链接即使放回 开发起步包/ 也是死链；"完整副本"声明不实会误导后续以副本为准做哈希校验或引用核对的 AI（round-11 目录里恰恰有 哈希.md/manifest.json 证据登记机制）。
+
+  P1-2（相对链接整体失效）：方案位于 review/round-11/，但内嵌副本的全部相对链接（`(55_系统未完成事项统一执行计划.md)`、`(README.md)`、`(output_r213/执行报告.md)` 等 20+ 处，以及 `../取数/exports/...` 两处）均以 开发起步包/ 为基准。从 review/round-11/ 打开全部为死链。我实测从 开发起步包/ 为基准验证过全部 22 个引用文件存在且可开。风险：执行 AI 若拿到的是 review/round-11/方案.md，所有证据链一跳就断。完善方案时应改为相对仓库根的路径或注明基准目录。
+
+  P1-3（"一次性执行"与人工依赖冲突，见①）。这是最大可行性风险。
+
+  P2-1（术语歧义）：§3.4/§2 反复说"正式确认标签全程为0"（方案.md:29,88），指分类分级 confirmed 标签；但同仓库 149/151 值域 confirmed 已有 26 条（README:516）、关系也有 approved 3 条（output_r197 S7）。未加限定词的"confirmed 全程 0"易被执行 AI 误读为全平台无 confirmed 资产。实测 210 报告原文有限定（分类语境），214 的压缩转述丢了限定。风险等级低但会在执行阶段造成口径混淆。
+
+  P2-2（§3.5 数字口径需澄清）：方案.md:92 "2020起始、首批心内科等已确认原则不重复决策" 与同节:88 "近12个月" 并列，表面矛盾。实测 B01 契约 BC-01："2020-01-01 起；首试近12个月，通过后按年回填"（CONFIRMED_POLICY）——两者可兼容（队列窗 vs 首试窗），但 214 未说明两层窗口的关系，执行 AI 可能只取其一。建议完善时显式引用 BC-01 原文。
+
+  P2-3（§4 目录检查结论有时效风险）：方案.md:179 "目录检查 error 0 / warn 1" 是 2026-10-06 时点值；我本次只读核实：55 第 1、2 行确实并存"代码已改，页面验收未通过"与旧"整改待执行"两条摘要，支持 214 的判断 ✓；README:135/299 已登记 214 ✓。但若完善周期拖长，执行 AI 不应把该 error/warn 计数当前提，应重跑检查器。
+
+  P2-4（213 证据内部矛盾需提示执行者）：213 执行报告 §2 仍保留 T01—T18 全 ✅ 表格，§7 又整体否定截图证据（我实测 output_r213/执行报告.md:31-54 vs :80-98 确实如此）。214 正确引用了 §7 结论，但未提示"同一份报告内 §2 与 §7 冲突"。执行 AI 若只读到 §2 会误判验收已通过。完善时应注明"以 §7 为准"。
+
+  P2-5（round-11 证据登记不同步）：manifest.json 的 ais 为空 {}，但目录已有 审查_zcode.md、审查_kimi.raw/.err、审查_grok.raw/.err、检查_codex.md/.err。若本机制依赖 manifest 登记在席/缺席，当前状态无法区分"kimi/grok 是缺席还是仅有原始回显未成形"（kimi 只有 .raw/.err 无 .md 成品）。这影响"多方核查"是否齐套的判定。
+
+  P3-1（数字内部一致性我抽查均自洽）：31+83=114（195 清单文件实测 recipe_candidate 83 ✓）；49改+1HOLD=50 谓词行 ✓；270,787−262,841=7,946 有建议候选，与"有建议的候选同样需审核"自洽 ✓；701 条 FK 候选与 55:31 一致 ✓。
+
+  P3-2（安全/边界）：214 本身边界声明严谨（方案.md:251 不修复/不连库/不发布/不 Git），与 AGENTS.md 授权门禁一致，未发现越权指令。风险点在转移：完善后的执行计划必须显式继承这些边界，尤其"治理终态留人工""生产动作逐批批准"，否则"一次性完成"的措辞可能诱导执行 AI 把"完成"理解为包含人工终态。
+
+  总体结论建议：方案作为"待审对象"打包基本忠实，但事实副本声明不实、链接基准断裂两处必须先修；更关键的是完善阶段必须把核查报告改造成真正的执行计划（任务卡+验收命令+人工依赖挂起规则+授权边界继承），否则"一次性开发执行"不可行。
+
+  Also should I mention: 用户原需求说"请再次让多方ai进行核查并完善" — "再次" implies a previous round; round-11 exists with prior artifacts. Fine.
+
+  Length: keep reasonably concise but complete. Chinese.
+
+To resume this session: kimi -r session_0603ed13-548e-465d-8672-6740769130d4

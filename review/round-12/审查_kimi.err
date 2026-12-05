@@ -1,0 +1,461 @@
+• The user wants a read-only review of a proposal at review/round-12/方案.md. Let me read it first.I need to independently review this proposal. Let me explore the repo to verify key claims. This is a review task — read-only. I should verify factual assertions in the proposal: counts (42 route files, 112 services, 31 models, 64 migrations, ~69k lines, 419 API paths, 1992 test cases, frontend budgets, 246 vue/ts files), claims about conftest TRUNCATE, ai/context/resolve sync, notifications endpoint, quality worker, git uncommitted migrations, etc.
+
+  Let me delegate some verification to explore agents in parallel, but I can also do quick checks myself. Given the size, I'll spawn explore agents for verification of specific claims. Actually, I can do many quick checks myself with Bash/Glob/Grep. Let me do a mix: quick bash counts.
+
+  Key checks:
+  1. Git status — uncommitted files, untracked migrations (c4d5e6f7b8a9 etc.)
+  2. backend counts: routes, services, models, alembic versions, line count
+  3. conftest TRUNCATE autouse fixture
+  4. ai/context/resolve sync implementation, snapshot TTL
+  5. quality-notifications endpoint exists, frontend not wired
+  6. quality_worker_207.py script-style worker
+  7. AI comment suggestion endpoint returns empty
+  8. graph_sync UnavailableGraphAdapter default
+  9. health check shallow
+  10. review/round-12/审查_zcode.md referenced — does it exist?
+  11. 211/212 run artifacts referenced
+
+  Let me run these in parallel via bash/grep myself — many are quick. Start with git status and counts.
+
+133
+21edde1 fix(214 E-A1): 登录页加固——品牌区内容占位+1366视口断点
+?? backend/alembic/versions/a9b8c7d6e5f4_detector_kind_value_domain_208a.py
+?? backend/alembic/versions/c0d1e2f3a4b5_dataset_security_closed_loop_210.py
+?? backend/alembic/versions/c4d5e6f7b8a9_quality_execution_closed_loop_207.py
+41
+110
+30
+63
+manifest.json
+哈希.md
+审查_grok.err
+审查_grok.raw
+审查_kimi.err
+审查_kimi.raw
+审查_zcode.md
+方案.md
+adhoc
+round-0-legacy-20260823
+round-1
+round-10
+round-10-exec
+round-11
+round-12
+round-2
+round-3
+round-4
+round-5
+round-6
+round-7
+round-8
+round-9
+• Interesting: proposal says "42 route files / 112 services / 31 models / 64 migrations" but current counts are 41/110/30/63. Proposal also says HEAD 14f1f6f but current HEAD is 21edde1 (214 E-A1). The proposal is dated "2026-10-08" analysis; today is 2026-10-13. So the counts may have drifted, or the proposal's counts are wrong. Wait — the proposal says analysis target is "当前工作区候选（2026-10-08，HEAD 14f1f6f + 工作区）". The counts may be as of 2026-10-08. But user's demand says "当前系统" — reviewing "当前". The gap between 10-08 and 10-13 is small; the drift of 1 file each suggests the proposal's baseline is slightly stale, not fabricated. But worth flagging: proposal should state counts are as-of date, and numbers differ from today.
+
+  Also: 133 uncommitted files (~120 claimed) ✓ roughly. Three untracked migrations ✓ verified exactly (a9b8c7d6e5f4, c0d1e2f3a4b5, c4d5e6f7b8a9). 
+
+  审查_zcode.md exists ✓.
+
+  Now check more claims: conftest TRUNCATE, ai/context/resolve, quality-notifications frontend wiring, quality_worker_207.py, AI comment suggestion empty endpoint, graph_sync UnavailableGraphAdapter, health check, OpenAPI 419 paths, test counts 1992/1991P, frontend budgets, 246 vue/ts files, 9 roles × 133 resource codes, 31 sources.
+
+  Let me batch checks.363:            db.execute(text(f"TRUNCATE TABLE {quoted_tables} RESTART IDENTITY CASCADE"))
+backend/tests/conftest.py
+backend/scripts/quality_worker_207.py
+backend/app/services/dict_sync_worker.py
+backend/scripts/quality_worker_207.py
+backend/scripts/run_dict_sync_worker.py
+conftest.py TRUNCATE at backend/tests/conftest.py:363 ✓ (proposal says "根 conftest 的 autouse fixture" — actually it's backend/tests/conftest.py; is there a root conftest? find -maxdepth 2 only found backend/tests/conftest.py. AGENTS says "根级 pytest 的 autouse fixture" too. Minor.
+
+  quality-notifications exists in frontend/src/api/quality.ts — so the API wrapper exists; proposal says "后端已有+前端API封装已存在，差最后一公里接线" — need to check if lay-notice uses it. Let me check.backend/app/api/v1/health.py
+backend/app/core/auth.py
+backend/app/core/rate_limit.py
+backend/app/main.py
+---
+backend/app/api/v1/health.py:31:@router.get("/health/live", summary="存活检查（liveness，不依赖数据库）")
+backend/app/api/v1/health.py:33:def health_live() -> ApiResponse[dict]:
+backend/app/api/v1/health.py:38:@router.get("/health", summary="就绪检查（readiness，依赖数据库）")
+backend/app/api/v1/health.py:40:def health(db: Session = Depends(get_db), response: Response = None) -> ApiResponse[dict]:
+backend/app/services/graph_sync.py:136:    def health(self) -> bool:
+backend/app/services/graph_sync.py:147:    def health(self) -> bool:
+backend/app/services/graph_sync.py:236:    def health(self) -> bool:
+Verified: lay-notice uses static noticesData ✓ (R4 claim accurate). ai/context/resolve sync build ✓. Health: there IS a /health readiness check that depends on DB — proposal R7 says "健康检查仅浅层". Need to check what health.py's /health does — if it checks DB, the "仅浅层" claim is partially wrong. Let me read health.py.
+
+  Also verify: OpenAPI 419 paths — could check quickly by counting routes? Hard without running. Check frontend budgets in build script, test counts maybe from artifacts. Check "9内置角色×133资源码". Check AI注释建议端点返回空. Check snapshot TTL field. Check R2 env pollution claim (plan144 conftest os.environ). Check number of sources 31.
+
+  Let me read health.py and a few others.Health check: proposal R7 says "健康检查仅浅层" — actually /health does check DB (SELECT 1) with 503 on failure. But it doesn't check migration version or worker heartbeat. So "仅浅层" is partially inaccurate — there is a DB readiness check, but no migration-version/worker-heartbeat depth. The suggestion (#7) asks for "DB+迁移版本+worker心跳" — DB is already covered. So the suggestion's premise is partly wrong: DB check exists. Worth flagging.
+
+  R3 claims "快照表有 TTL 字段但无过期清理任务证据" — check ai context snapshot model. models/dataset.py:338 expires_at? Which model is the AI context snapshot? Let me check ai_collab.py:58 or others. Also verify "无同参数短期缓存" — check ai_context_builder.
+
+  Also R2 env pollution claim verified: plan144/conftest.py writes os.environ at module level ✓.
+
+  Now verify some numbers: 419 unique API paths / 477 operations — proposal cites "OpenAPI 实测". Could verify by running but that would import app — read-only is fine, running a python one-liner to count routes is read-only-ish (imports app, may connect DB? FastAPI route count doesn't need DB). But .venv exists. It might be heavy; alternatively trust the 211 run artifacts. Let me check review/round-11 for the matrix/artifacts. Actually the user allows free reading. The key point of my review: coverage of user需求, fidelity, and self-found issues. Let me check the 211/212 evidence existence briefly and 55 for current pending items, plus whether proposal misses major aspects (e.g., 取数 module, tools/, docs — but demand says "当前系统" which proposal scopes to backend/frontend/deploy — reasonable).
+
+  Things to check:
+  - Whether proposal missed notable gaps: e.g., no CI at all (GitHub workflows? .husky exists locally). Check for CI config. This is a big "扩展/灵活/便捷" gap — proposal mentions "纳入 CI" in suggestions but doesn't list "无 CI" as a risk. Check .github/workflows.
+  - Secrets/config management: backend/.env usage.
+  - API versioning: all under /api/v1 ✓.
+  - Frontend: 16 API modules, typecheck. 
+  - Docker: deploy/docker contents.
+  - Backup/restore exists (O06).
+  - i18n? pure-admin has i18n — maybe disabled.
+  - Monitoring: no metrics — covered by R7.
+
+  Check CI presence and whether proposal mentions it.__pycache__
+ensure_oracle_ro_runtime.sh
+release_frontend.sh
+release_manifest.py
+rollback_frontend.sh
+run_data_asset_api.sh
+sync_local_to_server.py
+No CI (.github etc. absent) — confirmed. Proposal's suggestions mention "纳入 CI" and "在 CI 加 OpenAPI 快照 diff" but never lists "完全没有 CI" as a risk — a notable omission given "便于后期扩展" demand. Actually suggestion 1 says "随后在 CI/工具加一条检查" and suggestion 6 "先在 CI 加 OpenAPI 快照 diff" — these presuppose CI that doesn't exist. That's an inconsistency/feasibility issue worth flagging.
+
+  AI context snapshot: expires_at TTL exists (DEFAULT_TTL_HOURS), expired flag computed on load. Need to check whether a cleanup task exists — grep for deletion of snapshots. Also check whether repeated resolve with same params reuses snapshot. Look at resolve_context flow in ai.py around line 1135-1170.Confirmed: resolve_context always builds fresh (no same-param cache) ✓ R3. No deletion/cleanup task for context snapshots found ✓ (TTL exists, expired flagged, but no cleanup — R3 accurate).
+
+  Now check a few more: 
+  - AI注释建议端点返回空 (R6) — find it.
+  - 9 roles × 133 resource codes.
+  - 31 sources 0 orphans.
+  - 701 FK candidates.
+  - Frontend budgets in build config.
+  - 246 vue/ts files, 12 view modules, 16 API modules, 13 router modules.
+  - ~69k Python lines.
+  - Test counts (1992 collected / 1991P).
+  - 419 paths / 477 ops.
+
+  Some of these come from 211/212 run artifacts — check review/round-11 or wherever the runs are. Let me check what evidence exists. Where are 211/212 runs? Probably in review/round-12 or _scratch. Proposal references "211 核查 run" and "212 独立测试 run". Let me look for them.__init__.py
+__pycache__
+auth.py
+config.py
+database_guard.py
+db.py
+exceptions.py
+logging_config.py
+rate_limit.py
+security.py
+startup_check.py
+R6 AI注释占位 verified ✓ (tables.py:618).
+
+  Now, where's the resource code count? Let me search permissions. And check 211/212 run artifacts. Also check frontend budgets and counts. Let me delegate remaining verification to an explore agent to save context, while I check a few things myself. Actually I have good progress; let me do targeted checks.246
+16
+13
+13
+ 107184 total
+Frontend counts: 246 vue/ts ✓ exactly, 16 API modules ✓, 13 router modules ✓, views = 13 entries (proposal says 12 视图模块 — views dir has 13 entries; some might be files? Let me check). Backend Python lines 107k total (app+tests), proposal says "约6.9万行 Python" — if that refers to app only, let me check app alone.  69217 total
+asset
+datasets
+dict
+error
+identity
+login
+metadata-changes
+ops
+permission
+quality
+query-center
+welcome
+workbench
+cdn.ts
+check-bundle-budget.mjs
+compress.ts
+info.ts
+optimize.ts
+plugins.ts
+utils.ts
+Backend app = 69,217 lines ≈ 6.9万 ✓ exact. Views = 13 dirs (proposal says 12个视图模块 — 13 dirs exist; maybe proposal counts excluding login/error/welcome/workbench? Minor discrepancy worth noting or maybe 12 business modules. Let me not over-check.
+
+  Check bundle budgets file.25:  // 主入口 gzip 上限（字节）。2026-08-03 基线 ~671KB。
+26:  mainJsGz: 700 * 1024,
+27:  // 图谱 async 包（G6 引擎那页）gzip 上限。基线 ~413KB。
+28:  graphJsGz: 430 * 1024,
+29:  // 全部 CSS 的 gzip 合计上限。基线 ~96KB。
+30:  cssGz: 110 * 1024
+124:      `  ${ok ? "PASS" : "FAIL"}  ${label.padEnd(16)} gz=${(value / 1024).toFixed(1).padStart(8)} KB  budget<=${(budget / 1024).toFixed(1).padStart(8)} KB`
+4:backend/alembic/versions/b0c1d2e3f4a5_add_value_domain_knowledge_base_149.py:9:AI 协作角色 ai_user 仅授予 read+submit，绝不授予 confirm（AI 不得自行确认值域）。
+5:backend/alembic/versions/b0c1d2e3f4a5_add_value_domain_knowledge_base_149.py:34:    # ai_user 是 AI 协作角色：仅可提交 pending，禁止 confirm
+12:backend/alembic/versions/c4d5e6f7b8a9_quality_execution_closed_loop_207.py:359:    # 权限种子回收（对称；不触碰其他角色自定义授权）
+18:backend/alembic/versions/u7b8c9d0e1f2_add_permission_profile_scopes.py:79:    op.alter_column("asset_user_roles", "source", nullable=False, server_default="direct", schema=schema)
+backend/app/core/security.py
+backend/app/core/__pycache__/security.cpython-314.pyc
+backend/app/core/config.py:5:    model_config = SettingsConfigDict(env_file=".env", env_prefix="APP_", extra="ignore")
+backend/app/core/database_guard.py:31:    return any(name == "pytest" or name == "_pytest" or name.startswith("_pytest.")
+backend/app/core/logging_config.py:19:    logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
+backend/app/core/logging_config.py:20:    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
+backend/app/core/security.py:48:    normalized = resource.replace(".", ":").replace("/", ":")
+Budgets verified ✓ exactly (700/430/110 gzip).
+
+  Now: 9 roles × 133 resource codes — let me quickly count resource codes. Maybe in a seed migration. And 419/477 OpenAPI paths — can I verify cheaply? Running python to count routes: need to import app, which requires deps in .venv. Try it quickly in background? It may take ~10s. Let me try.
+
+  Also check 55's current open items to see if the proposal's "剩余" column matches, and whether major missing topics exist. Also check 审查_zcode.md (the proposal references its 自评节). Actually I'm the reviewer; 审查_zcode.md is zcode's review — the proposal says "与用户需求对照：见审查_zcode.md 自评节" — hmm, that references another reviewer's file which may be circular. Check it exists and has 自评节 (exists, yes).
+
+  Let me count OpenAPI routes.6 6
+Only 6 routes? Probably routers are included conditionally or app import with env... Maybe app.main includes routers but startup checks. 6 routes = health only? Perhaps router inclusion depends on settings. Let me check main.py include_router.40
+731:app.include_router(auth.router)
+732:app.include_router(graph.router)
+733:app.include_router(graph_analysis.router)
+734:app.include_router(health.router)
+735:app.include_router(tables.router)
+40 include_router calls, but my import only found 6 routes — strange. Maybe route counting code wrong: APIRoute objects have .methods including HEAD etc. Actually app.routes should include all. 6 seems wrong — maybe exception during import silently? The output was just "6 6" with stderr tail. Perhaps importing app.main triggers settings validation that failed and partial... no, it printed. Hmm, maybe include_router happens but app.routes dedupe? No. Let me retry with full stderr.total routes: 46
+unique paths: 6 ops: 6
+Only 46 route objects? That can't be right if 40 routers with hundreds of endpoints are included. Unless the include_router lines are inside a conditional... or the import of app.main differs — maybe there are two main.py? Or maybe routes get registered in lifespan? Let me check line 731 context — maybe inside a function or if block.Routers are included at module level. So importing app.main should register hundreds of routes. My count showed 46. Maybe... the python process imported a stale/cached app? Or perhaps the venv python imported `app` from a different location? Let me print one router's routes count, e.g., len(tables.router.routes). Possibly there's an `if TYPE_CHECKING` guard? No.
+
+  Wait — maybe app.include_router with `app = FastAPI(...)` created inside lifespan... Let me just debug: print len of auth.router.routes after import.auth routes: 9
+tables routes: 13
+app routes: 46
+Counter({'_IncludedRouter': 40, 'Route': 4, 'APIRoute': 2})
+`_IncludedRouter` — a lazy wrapper? Some custom FastAPI subclass that defers router materialization (maybe to avoid heavy imports at startup?). Interesting design. So the OpenAPI 419/477 count likely comes from materializing these. Let me check what _IncludedRouter is.fastapi.routing (<class 'fastapi.routing._IncludedRouter'>, <class 'starlette.routing.BaseRoute'>, <class 'object'>)
+find: ‘backend/.venv/Lib/site-packages’: No such file or directory
+
+It's a FastAPI internal — newer FastAPI defers router materialization (`_IncludedRouter`). So route counting needs materialization; OpenAPI generation would materialize. Let me count via app.openapi() or by calling the materialize. Try len(app.openapi()['paths']) — that forces materialization. But DB startup? openapi() doesn't need DB. Try.openapi unique paths: 419 ops: 477
+419/477 exactly verified ✓. 
+
+  Remaining checks (quick):
+  - 9 roles × 133 resource codes
+  - 31 sources
+  - test count 1992/1991P (probably from 212 run log; running full pytest takes long — skip, cite as unverified but plausible; or run --collect-only quickly? That may take a minute or two. Maybe worth it: pytest --collect-only -q | tail. Could be slow (2k tests, maybe 1-3 min). Let me run in background while doing other checks. Actually, running pytest --collect-only triggers conftest which TRUNCATEs? The autouse fixture runs per test, not at collection. But db_guard may require APP_TEST_DB_URL. Risky-ish: collection only imports modules; plan144 conftest sets env vars. It shouldn't touch DB. But AGENTS warns about root pytest fixture truncation — that happens at test run, not collection. I'll try collect-only with a timeout.
+  - 审查_zcode.md 自评节 existence.
+  - 55's open items for coverage cross-check — skim headings.
+  - Frontend vitest 52 files/332 cases — check via config? Skip, cite as from run log.
+
+  Also coverage analysis: does the proposal miss things like:
+  1. No CI — big omission (I verified no .github/.gitlab-ci). Proposal's suggestions assume CI exists.
+  2. Testing: backend tests exist; coverage metrics? Not mentioned. Minor.
+  3. Docs/onboarding: README/55 governance covered.
+  4. Dependency/security updates: no mention of dependency scanning (pip audit, Dependabot). Could be a gap worth mentioning as my own finding.
+  5. Backup scheduling: O06 restore drill done but automated backup schedule? Proposal mentions recovery ability; automated pg_dump cron — ops-runbook skill mentions pg_dump. Not covered in risks? R7 partially.
+  6. Frontend: mock/ dir exists in repo — production build excludes? minor.
+  7. Python version 3.14 (pycache showed cpython-314). Fine.
+  8. Rate limiting exists (slowapi). Security headers? not checked.
+  9. Multi-tenancy/scaling: single worker? uvicorn workers? Not covered — horizontal scalability not discussed. For "扩展" the proposal explicitly says don't split microservices; but doesn't discuss horizontal scale (stateless? sessions in DB? rate limiter in-memory — slowapi in-memory won't work multi-process; APScheduler BackgroundScheduler in-process means single-instance only — a real scalability constraint worth noting!). That's a genuinely good independent finding: in-process scheduler + in-memory rate limiter block horizontal scaling / multi-worker deployment. Let me verify: main.py line 38 BackgroundScheduler; rate_limit.py uses slowapi default in-memory storage? Check.
+  10. The proposal's numbers: route files 42 vs actual 41, services 112 vs 110, models 31 vs 30, migrations 64 vs 63 — all off by 1 (or 2). Baseline stated as 2026-10-08 HEAD 14f1f6f, but current HEAD is 21edde1 (10-13, 214 E-A1) and file counts differ. Since the user demand says "当前系统", using a 5-day-old baseline without flagging drift is a fidelity issue. But maybe the review pack was prepared at 10-08. Also counts differ from today's workspace by small amounts — did files get added since 10-08? HEAD changed to 21edde1 which is 214 login page fix (frontend). Backend route file count changed 42→41? Hard to know; maybe the proposal counted differently (e.g., included __init__.py). Let me check: ls api/v1/*.py includes __init__.py? ls showed 41 files including maybe __init__.py. Actually `ls backend/app/api/v1/*.py | wc -l` = 41 which includes __init__.py → 40 router modules, matching 40 include_router. So proposal's "42个路由文件" is off by 2 (or counts differently). services 110 incl __init__ → 109. models 30 incl __init__ → 29 + maybe models in subdirs? models/ flat 30 files. Proposal says 31. These are minor inaccuracies to flag.
+
+  Let me verify rate limiter storage and scheduler, check 审查_zcode.md self-assessment section, and skim 55 headings.
+
+tests\conftest.py:56: in <module>
+    pytest.exit(
+E   _pytest.outcomes.Exit: APP_TEST_DB_URL is required and must identify a test database; refusing to use APP_DB_URL
+1:from slowapi import Limiter
+14:limiter = Limiter(
+38:        from apscheduler.schedulers.background import BackgroundScheduler
+43:            scheduler = BackgroundScheduler(timezone=settings.scheduler_timezone)
+58:                    scheduler.add_job(
+65:                    scheduler.add_job(
+95:                scheduler.add_job(
+116:                    scheduler.add_job(
+130:                scheduler.add_job(
+6:## 一、需求覆盖度自评（对照方案 §0 用户原话）
+10:| 用户要求 | 方案落点 | 自评 |
+19:自评结论：**覆盖完整、无私自加戏**（§5"明确不建议做的"是回答"如何扩展"的必要反面，非加戏）。
+> 类别：待办
+
+# 55 系统未完成事项统一执行计划
+
+> 更新：2026-10-02（新增211/212执行合同；既有专项状态保留其证据时点）。这里是唯一未完成事项入口；历史执行记录已经归档，旧章节链接在文末保留跳转。
+> 本轮按208完成本地证据复核、计划修订及209测试合同编写，没有重新生产核验或全栈测试；下列历史完成事实依据报告和checkpoint，执行前核实后续变动。
+
+> 2026-10-01增量：210完成安全分类分级历史要求/代码核查、平台元数据只读聚合及无库行为复现；同日夜间完成S0—S9一次性软件整改（run r210-20261001-2153，LOCAL_VERIFIED）。原208/209记录保留其历史范围。
+> 2026-10-02增量：210 S10生产落地经用户点名批准后执行完成（run r210-20261002-s10，PROD_VERIFIED）：迁移/seed/候选导入/前后端发布/真实负例全过，confirmed零写入；剩余人工治理队列见210工作线。
+
+## 当前批次与下一动作
+
+| 工作线 | 当前结论与剩余项 | 执行依据 |
+|---|---|---|
+| 211 核查整改 / 212独立测试 | **批次B已执行完成（2026-10-08，LOCAL_VERIFIED_WITH_EXCEPTIONS）**：211（run r211-20261008-zcode-r214b）完成A0—A7——需求矩阵30条（27 ACTIVE/3 NEEDS_CONFIRMATION）、分母重建（API 419路径/477操作、UI 74路由）、211 §4全11条线索核清、FIX-211-01（P1：AI上下文`_security_policy_block`缺select导入致全量500=批次A登记的4既有失败根因，修后AI族全绿）、FIX-211-02（55行207纠偏）、候选c211-20261008-r39ca60d+fix01冻结交付212。212（run r212-20261008-zcode-r214b）独立验收S0—S6——七oracle契约冻结；全量pytest单进程**1991P/0F/1S**；前端typecheck/vitest 332/332/build三预算全绿；S3真实Chrome 10/10页+B07浏览器级403信封五字段精确命中+404不重塑+viewer按钮隐藏负例；敏感性检查过；O01七端点5xx=0并**发现+修复DEF212-002**（P2：ai/context/resolve并发撞context_id唯一约束→500；微秒时间戳+重试，三层复验）；O06真数据备份恢复对账全等；O10 error0。**缺陷全闭环（未关闭P0/P1=0）**；执行事故DEF212-001（双pytest进程并发，单进程重跑关闭）如实登记。**剩余**：O07待干净Linux（BLOCKED_ENV）；启发式阈值/指标口径等待输入；生产/源端/治理终态全程未触碰 | 211/212计划；output_r211/r211-20261008-zcode-r214b/（执行报告/candidate_manifest/交接给212.md）；output_r212/r212-20261008-zcode-r214b/（测试报告/缺陷与受阻清单/cases.jsonl/defects.json） |
+| 213 前端界面整改（终态，原顶部两条📌合并） | **整改与复拍已收口（2026-10-07）**：20 项缺陷整改（F01—F06）+ 10-04 复核修订（去内容区透明过渡、resetRouter 重复包装修复、铃铛模板假数据清空）后，经 214 批次A E-A1 用普通 Chrome（1600×900、生产构建 preview）复拍 **18/18 页通过**（页签名与正文同页、内容非空；截图 output_r214/screenshots/ 20 张，screenshots-fixed 不再作证据）；**DEF-02（SPA 导航不重渲染）真实 Chrome 三轮切换（逐页 hash / 连续快速 / 侧边栏菜单点击）不复现，按约关闭**；vitest 52 文件/332 用例全过。遗留登记：BD-01（platform_admin 非隐式全码）后端工单、通知中心接真实后端为产品待办 | 213 号计划 v1.1 + output_r213/（核查与执行报告）；output_r214/e_a1_results.json |
+| 214 批次A（E-A1—E-A5） | **本地子集已完成（2026-10-07）**：E-A1 复拍 18/18 页+DEF-02 关闭（见上行）；E-A2 DEF-01 统一全站 403 信封（兼容清单先行，契约测试固定，dict_medical 失败用例自然转绿、断言未改）；E-A3 前端发布脚本 previous 锚点维护修复（cp -d + mv 缺 -T 两处叠加缺陷，真软链干跑全场景通过，未实际发布）；E-A4 本文件与 README 状态纠偏（检查器 error 0/warn 0）；E-A5 203 L4 行防误用登记。门禁：vitest 332/332、typecheck 双过、build 三预算、dict_medical 18/18；全量 pytest 1987P/**4F**/1S——4F 经 stash-bisect 证实为**工作区既有**（AI 上下文族，见下"受阻"），非批次A引入。**等待**：批次B（211→212 按各自计划）；AI 上下文族 4 失败归其 WIP 归属批次处理；生产/源端/治理终态均不在批次A | 214 §7；output_r214/（DEF-01_兼容性清单.md、EA3_发布脚本演练记录.md、screenshots/、e_a1_results.json、执行报告.md） |
+| 210 安全分类分级完善 | **S10 生产落地完成（PROD_VERIFIED 2026-10-02 run r210-20261002-s10）**：生产库迁移至c0d1e2f3a4b5（207A1/208A3/210三迁移，双演练PASS后执行）、权限seed 13资源四角色回读全绿、候选270,787对象（生产分母18,684/252,104重测）55批导入rejected=0+幂等复验过、前后端r210-20261002-s10发布、真实负例全过（403矩阵/真实候选对象deny_unclassified/deny_purpose/自审403+拒绝审计落库/浏览器14/14）、临时身份全删残留0、**confirmed全程0条**。**剩余=人工治理**：候选→confirmed定级（undecided 262,841队列，需ds.classification.manage提案+review审批职责分离）、APP_DS_EXPORT_ARTIFACTS_DIR部署配置（真实导出启用前）、AI出口桥接待真实数据、B18真实试点原条件不变；193旧合成验收与本轮验收并存不混淆 | 210计划v1.2 §8；output_r210/r210-20261002-s10/（执行报告/prod_readback.json/截图/SHA256SUMS） |
+| 208 长任务修订 / 209独立测试 | **A包已收口（09-29）**：T08值域执行器/U04浏览器证据/T34四身份链路/plan186Menus/174回填兼容全过（后端56+3+20+62、前端332/332、build三预算、迁移a9b8c7d6e5f4往返）；浏览器实测修复5项缺陷（含207链PG观测CHECK既有缺陷）。**B包核心完成**：205 R05闭合（31源0孤儿+VIEW对象3569补齐）、R06对账关闭、R07定量+flush补丁、R6候选701条；B剩余=195/198队列自然键去重、R9隔离预演、深度R6。**C包(209独立验收)已执行（09-29，output_r209/r209-20260929-1218）**：LOCAL_VERIFIED_WITH_EXCEPTIONS——S0-S6完成，1933P/1F(DEF-01既有信封漂移,拒绝行为正确)/1S、vitest 332/332、build三预算、迁移往返+非空拒绝全过、**T34四角色九步全链真实浏览器复验PASS（复发链/职责分离/范围隔离负例全过）**、57路由扫描0意外错误、205/189离线独立复算一致；P0/P1=0，P2=2（DEF-01 + DEF-02 SPA导航疑似IAB环境待复现）。待输入：DEF-01拍板、DEF-02普通浏览器复现结论、修复授权；O07/O10 NOT_RUN、O09 BLOCKED(无干净Linux)、S7未执行（无批准）。剩余=B续跑项或修复轮 | 209测试run：output_r209/r209-20260929-1218/测试报告.md；208 A/B执行记录：output_r207/{case_results,release_pack,screenshots} 与 output_r205/r205-20260926/analysis/R05R06R07_对象列一致性复核_208B.md |
+| 207 质量治理闭环 | **208A后细项全收口**：T08=PASS（value_domain执行器+迁移）、U04=浏览器证据收口、T34=浏览器四身份LOCAL_DONE、vitest=332/332、A5回填兼容=3/3。发布就绪包§10已修订（迁移链含a9b8c7d6e5f4+取消/预算能力表+候选哈希）。**生产迁移与代码已随 210 S10 发布落地（2026-10-02）；209 独立验收已执行（09-29）**（211 FIX-211-02 纠偏旧表述）。剩余=**专项生产验收**（旧记录盘点回填、真实规则试跑、worker 运行配置、完整调度周期、真实整改复测）+试点+T35（H01/H02批准后） | 207_质量治理闭环开发_结果.json（208A修订）；output_r207/release_pack/发布就绪包_B6.md §10；output_r207/screenshots/T34_浏览器四角色链路_208A执行记录.md；output_r210/r210-20261002-s10/ |
+| 203 L0/L1/L2/L3/L5 | 记录已完成第二夜STABLE_2_OF_2、189恢复82文件及离线工单重建、A/B发布r203-20260925；不要重做。2026-09-28已按现存证据消除checkpoint中同项旧待批/缺证，保留历史记录 | output_r203/checkpoint.json、release_execution_prod_20260925.json、output_r199/晨检_20260924_第二夜full.md；204 D1 |
+| 203 L4 | 第一批198 A1 20项approve已完成；approve不等于formal。**防误用登记（2026-10-07，214 E-A5，文档级不动平台记录）**：20项中5条探针终判非pass——711/721/729/817=两端键重复(dup_both_sides)、766=零样本(zero_sample)，聚合用途不安全，**待核前禁止转正为formal**；686/711/721来源登记偏差待核；后续A3/A4/B/C/D及195队列继续按实际live状态去重 | output_r203/l4_治理第一批_20260925.md；203 §21授权边界；证据：output_r198/r198-20260922-remediation/b7_p2a_verdicts.json、output_r203/l4_batch1_a1_approve.py |
+| 189/191 | 44对象50谓词行离线重建，49改/1 HOLD；EXAM_IMAGE_PATH活库无日期谓词待复核；live/DDL/MTL-JHEMR/DataX未据此完成 | 189/191当前专项与output_r189；严守只读和逐例写批准 |
+| 角色/196 | 缺四身份真实账号；缺1—3编码、当前值、目标值和执行器/时段 | 203 H203-02/03/04；创建和审批职责分离 |
+| 193 B18 | 旧口径合成闭环已有；2026-10-01新增安全控制缺口由210承接。真实小试点仍缺科室/规则/目标资源/三责任人/保留制度，启用真实患者数据前需通过210相关安全门禁 | 193与203 L7、210；不改用生产库承载试点 |
+| 165/144/20指标 | finding责任人及终态、黄金种子/G5、核心指标业务定义仍需逐项闭环 | 203 L8及各专项 |
+| 外部依赖 | 血透业务源、JHEMR列权限、输血、气管镜/院感、Cache/MIC3仍按责任方回执处理 | 203 L9；205只读复验不等于自动解锁 |
+| 运维与技术债 | previous 回滚锚点：值已修正（r210 人工回指 r203），切换脚本维护缺陷已修（2026-10-07 214 E-A3：cp -d 与 mv 缺 -T 两处叠加导致第二次发布起 previous 永不更新；改 readlink+mv -Tf+切换后校验，真软链干跑全场景通过）——剩余=下次发布前确认服务器脚本副本同步；离线部署演练、plan139独立WIP、Git分域收口 | 203发布报告和L10、output_r214/EA3_发布脚本演练记录.md；push/tag不自动授权 |
+| 204 文档整理 | D0/D1及第一批跨AI协议已收口；10-02第二批完成九份计划角色/替代映射、限预算引用盘点和179/183/202原文归档（原路径/锚点保留），历史条目退出当前入口。D2为静态覆盖、D3为指定家族、D4为三份小批；剩余=D6检查器增强、各客户端实机验证、未检查范围/动态生成器与其他家族后续调查 | 204 §8/§9；output_r204/r204-20261002-b2/核查与整理报告.md、supersedes.json与verification.json |
+| 历史线索待核实（不恢复旧任务） | 177旧G7/G8/G11/G12/G16/G17、185 docare根治三选及Codex S6仅有历史线索，本轮未找到足以关闭或恢复执行的当前证据。归入待核实，既不记完成也不自动沿用旧授权；150课题已按README用户结束记录排除 | output_r204/r204-20261002-b2/历史待办映射.md；原177等待域/185报告§4/§11；需核后续专项与责任方回执 |
+• Key findings so far:
+
+  1. pytest collection refused without APP_TEST_DB_URL — consistent with db_guard (R2 related). Can't easily verify 1992 count without env. 212 run says 1991P/0F/1S — plausible; 55 confirms. OK.
+
+  2. Rate limiter: slowapi Limiter — check storage. Line 14 `limiter = Limiter(`. In-memory by default → multi-worker issue. And BackgroundScheduler in-process (main.py:38) with jobs from DB — in-process scheduler means single-instance constraint. Neither mentioned in the proposal. This is my independent finding: horizontal scalability limits — relevant to "便于后期扩展". Check rate_limit.py storage_uri.
+
+  3. 55's "运维与技术债" already lists "Git分域收口" — so R1 aligns with 55 ✓ (good consistency). Notification bell: 55 says "通知中心接真实后端为产品待办" ✓ consistent with R4.
+
+  4. 审查_zcode.md has 自评节 claiming "覆盖完整、无私自加戏" — as reviewer I should independently assess.
+
+  Coverage check against user demand:
+  - 架构 ✓ (§2)
+  - 功能分析 ✓ (§3)
+  - 代码情况 ✓ (§4)
+  - 缺失与不足 ✓ (§4.2 R1-R8)
+  - 便于后期扩展/灵活/便捷的建议 ✓ (§5)
+  Coverage looks good. Possible gaps:
+    a) No mention of CI absence (inconsistent with suggestions that say "纳入 CI"—presupposes CI).
+    b) No discussion of horizontal scaling / multi-worker (in-process APScheduler, in-memory rate limiter, in-process worker) — a real "扩展" dimension missed. But one could argue platform scale doesn't need it; still, "扩展" demand... worth flagging as partial omission.
+    c) Dependency management/security updates not mentioned (no Dependabot/pip-audit; frontend node_modules huge; vuln scanning). Minor.
+    d) Test coverage measurement absent (no coverage % tracked).
+    e) Docs/onboarding covered via 文档治理 row.
+    f) Deployment: no rollback for backend? deploy/scripts has rollback_frontend.sh but backend rollback is via previous image? Not discussed. 55 mentions previous anchor for frontend. Backend rollback covered by image tags presumably.
+    g) Monitoring/alerting — covered by R7 partially.
+    h) The proposal's own §6 references "审查_zcode.md 自评节" — self-assessment in another AI's review doc; as evidence basis that's circular-ish but it's just a pointer.
+
+  Factual inaccuracies found:
+  1. Counts stale/off-by-small: routes 42→41 files (incl __init__ 41; 40 actual routers), services 112→110 files, models 31→30 files, migrations 64→63 files. HEAD 14f1f6f vs current 21edde1. Baseline 2026-10-08 vs "当前系统" demand on 2026-10-13. Should flag as baseline drift; numbers off by 1-2 each. Wait — maybe between 10-08 and 10-13 files were removed? 214 E-A1 was frontend login fix; unlikely to remove backend files. But possible. Either way, current workspace ≠ stated counts. Let me check if the diff is real: e.g., `git log --oneline 14f1f6f..HEAD --stat`? HEAD is 21edde1 which is one commit (login fix, frontend). Working tree has 133 uncommitted files. Maybe the proposal counted at its preparation time. Let me quickly check whether counts were ever 42/112/31/64 — check git for recently deleted files? Untracked files could add: are there untracked new api files? git status showed only 3 alembic in that grep. Hmm 64 vs 63: 3 untracked + 60 tracked = 63 now. If proposal says 64 with head=c0d1e2f3a4b5... Maybe one migration was deleted after 10-08? Let me not dig too deep; flag as "minor numeric drift vs current workspace (all counts off by 1–2), likely baseline-date effect, but should be re-verified before delivery".
+
+  Actually let me quickly check alembic history: were there files deleted since 14f1f6f? `git log --oneline --diff-filter=D 14f1f6f..HEAD -- backend/` — but only 1 commit. And untracked files wouldn't be deleted. So how could counts drop? Maybe the proposal counted wrong, or counted files in a different way (e.g., including subdirectories). services/ may have subdirs! My `ls backend/app/services/*.py` = 110 top-level only. Proposal's 112 might include subdir files. Similarly models maybe has subdirs. Let me check with find.41
+110
+30
+63
+Confirmed: slowapi Limiter with default in-memory storage (no storage_uri) → per-process rate limiting; multi-worker deployment would multiply limits. And BackgroundScheduler runs in-process. Both are horizontal-scaling constraints absent from the proposal.
+
+  Counts: 41/110/30/63 (including __init__.py presumably) vs proposal 42/112/31/64. All off by 1–2. Whether the proposal counted differently (e.g., excluding __init__ differently or counting at 10-08), current workspace disagrees. Let me quickly check if any files changed since 10-08 in those dirs: git status untracked/modified in backend/app? The 133 uncommitted files — check which dirs.     26 backend/app
+     12 backend/tests
+      9 frontend/src
+      5 backend/scripts
+      4 "\345\274\200\345\217\221\350\265\267\346\255\245\345\214\205/_archive
+      3 tools/tests
+      3 backend/alembic
+      3 "\345\274\200\345\217\221\350\265\267\346\255\245\345\214\205/output_r213
+      3 "\345\274\200\345\217\221\350\265\267\346\255\245\345\214\205/\346\225\260\346\215\256\350\265\204\344\272\247_\350\265\204\344\272\247\345\214\205
+      2 "\345\274\200\345\217\221\350\265\267\346\255\245\345\214\205/output_r193
+      1 tools/build_repo_manifest.py
+      1 tools/audit_doc_references.py
+      1 tools/ai_handoff.py
+      1 review/round-12
+      1 review/round-11
+26 uncommitted files under backend/app — so workspace has WIP across modules; the proposal's "~120 未提交文件" (actual 133) is fine as approximation.
+
+  The count discrepancies (42 vs 41 etc.) — maybe the proposal counted at 10-08 with different WIP set. Given 26 uncommitted backend/app files (modified or untracked), file counts may have changed. This is minor; I'll flag as "数字与当前工作区存在 1–2 的偏差，建议以当日实测为准或注明口径".
+
+  Now let me check a few remaining proposal claims:
+  - "9内置角色×133资源码" — find seed. Search for resource codes count.
+  - "31源0孤儿" — from 205 R05, consistent with 55 text ✓.
+  - "701条FK候选" — 55 says R6候选701条 ✓.
+  - "confirmed=0" classification — 55 210 line confirms undecided 262,841 queue, confirmed 0 ✓.
+  - Frontend 74 routes/72 paths — plausible from 211 run.
+  - O01 performance numbers — from run logs, can't verify cheaply; trust cited evidence.
+
+  Check roles/resource codes quickly.0
+backend/alembic/versions/b0c1d2e3f4a5_add_value_domain_knowledge_base_149.py
+backend/alembic/versions/c1d2e3f4a5b6_add_probe_tables_165.py
+backend/alembic/versions/c4d5e6f7b8a9_quality_execution_closed_loop_207.py
+backend/alembic/versions/d5e6f7a8b9c0_add_quality_governance_ledger_174.py
+backend/alembic/versions/e8f9a0b1c2d3_identity_action_governance.py
+Roles are seeded probably via SQL in a migration. Counting "9内置角色×133资源码" would need DB or deeper dig. I'll treat it as cited-from-run evidence (211/212), not independently verified. Good enough.
+
+  Now check 55 for items the proposal's risk list might have missed that bear on "扩展/灵活/便捷":
+  - 55 运维与技术债 mentions "离线部署演练、plan139独立WIP、Git分域收口" — proposal covers Git 收口 (R1), mentions 干净Linux离线演练 in §3 table. plan139 WIP not mentioned — minor.
+  - O07 待干净Linux BLOCKED_ENV — mentioned in §3 (干净Linux离线演练).
+
+  Proposal §5 suggestion 9 "配置 profile 化：dev_env.sh 模式推广" — check dev_env.sh exists. 
+
+  One more important independent check: the proposal's claim in §5 suggestion 1 that CI exists — verified no CI config. Also suggestion wording "纳入 check 工具族" is fine locally, but "CI/工具" presupposes CI.
+
+  Also check: does proposal address 前端 mock/ directory and dist_prev/dist_stash clutter in repo (frontend/dist_prev_20260920, dist_stash_ui4 committed?). That relates to "代码情况" cleanliness. Are dist dirs git-tracked? Check quickly.frontend/dist_prev_20260920/static/css/OverviewPanel-DUNJPwuJ.css
+frontend/dist_prev_20260920/static/css/PushWizard-DjmyVQpd.css
+frontend/dist_prev_20260920/static/css/RelationGraph-ccTFCQ7n.css
+frontend/dist_prev_20260920/static/css/RunProvenancePanel-C-D5UlZu.css
+frontend/dist_prev_20260920/static/css/index-C_gvE4pZ.css
+frontend/dist
+85:frontend/dist/
+Interesting findings:
+  - `frontend/dist_prev_20260920` and `frontend/dist_stash_ui4` are git-tracked (built artifacts committed to repo!) while `frontend/dist/` is gitignored. Committing stale build outputs into git is repo hygiene bloat — proposal's R1 mentions Git 基线收口 for backend WIP but doesn't mention committed build artifacts. That's an independent finding (repository hygiene / repo size).
+  - No dev_env.sh at backend/ root? The find printed nothing for backend/*.sh and ls backend/dev_env.sh failed silently. But project-task-resume skill mentions dev_env.sh. Let me find it../tools/dev_env.sh
+133
+184
+5.0M	frontend/dist_prev_20260920
+5.6M	frontend/dist_stash_ui4
+Confirmed: ~317 built-artifact files (~10.6MB) committed in git under frontend/dist_prev_20260920 and dist_stash_ui4. dev_env.sh exists at tools/dev_env.sh ✓ (proposal's suggestion 9 reference valid).
+
+  I think I have enough for a solid review. Let me also quickly sanity-check the proposal's §3 "剩余" claims against 55 (already cross-checked several — consistent). And verify claim "6.9万行" ✓ exact. "246 vue/ts" ✓. "16 API modules" ✓. "13 router modules" ✓. Views: 13 dirs vs "12个视图模块" — dirs include login/error/welcome/workbench; business modules ~9-12 depending on counting. Minor.
+
+  Also the proposal claims "64个手写双向迁移，当前 head=c0d1e2f3a4b5" — actual 63 files. And 42 vs 41, 112 vs 110, 31 vs 30. Systematically +1/+2 — likely the proposal counted at a moment with more WIP files or counted differently. Note: untracked new files (26 in backend/app) might include new service files... actually if there are untracked NEW files, counts would be higher now, not lower. So proposal's numbers being higher suggests either miscount or files since removed. Either way, flag as numeric drift to re-verify.
+
+  Wait — maybe the proposal counted files excluding __init__.py but including some other dir, or counted test services. Whatever — off-by-1-2, minor.
+
+  One more coverage item: user asked "代码情况" — proposal covers testing, security coding, migration discipline. Missing: code duplication/complexity metrics, dead code, type coverage (mypy?), lint config. Check if backend has ruff/flake8/mypy config — quick check.frontend/eslint.config.js
+AGENTS.md
+README.md
+__pycache__
+_mverify_backend.log
+_oa_work
+_plan139_work
+_r163_work
+_r172_work
+_r173_work
+_r175_work
+alembic
+alembic.ini
+app
+docs
+ds_export_artifacts
+encoding_check.txt
+pure_logic_test.db
+requirements-dev.txt
+requirements.lock
+requirements.txt
+scripts
+seed
+tests
+unused_test_guard.db
+unused_test_guard3.db
+var
+---
+backend/alembic.ini
+---
+Backend has no pyproject.toml/ruff/mypy config — no static lint/type tooling configured for backend (frontend has eslint + typecheck). That's a real gap in "代码情况" the proposal didn't mention: backend lacks linter/type checker gates. Check requirements-dev.txt for lint tools quickly. Also noticed stray files at backend root: `pure_logic_test.db`, `unused_test_guard.db`, `unused_test_guard3.db`, `_mverify_backend.log`, `encoding_check.txt` — clutter, likely untracked test residue. That's a minor repo-hygiene finding.
+
+  Let me check requirements-dev for lint.# ============================================
+# 开发与测试依赖（不进生产 wheelhouse）
+# 安装：pip install -r requirements-dev.txt（会同时装 requirements.txt）
+# ============================================
+-r requirements.txt
+
+pytest>=8.0
+httpx>=0.27
+===
+backend/unused_test_guard.db
+backend/_mverify_backend.log
+ignore-check-done
+Confirmed:
+  - backend dev deps = only pytest+httpx. No ruff/mypy/black — no static analysis/lint gate for backend. Proposal doesn't mention this. Frontend has eslint+stylelint+prettier+typecheck (pure-admin template). Asymmetry worth flagging as my own finding.
+  - `backend/pure_logic_test.db` and `backend/encoding_check.txt` are NOT gitignored (check-ignore returned nothing for them) — wait, output shows only 2 lines matched (unused_test_guard.db, _mverify_backend.log) then "ignore-check-done". git check-ignore prints only ignored ones. So pure_logic_test.db and encoding_check.txt are not ignored → potential accidental commit. Are they tracked? Probably untracked-unignored residue. Minor.
+
+  I now have ample material. Time to write the review. Structure:
+
+  一、覆盖度与忠实度结论（对照 §0 原话）
+  - 覆盖：架构✓功能✓代码✓缺失不足✓建议✓，忠实度高，无私自加戏（"明确不建议做的"切题）。
+  - 覆盖缺口（我的发现）：
+    1. 无 CI 事实未作为风险登记，但 §5 建议 1/6 却写"在 CI 加检查"——前后不一致，且 CI 缺失本身是"扩展/便捷"维度的重要不足。
+    2. 横向扩展约束未分析：in-process APScheduler（main.py:38 BackgroundScheduler）、slowapi 默认内存存储限流（rate_limit.py:14 无 storage_uri）、脚本式 worker —— 多实例/多 worker 部署会出问题（限流翻倍、调度重复执行）。用户明确要"便于后期扩展"，这是该维度最大遗漏。方案 §5 建议 4 提"轻量调度器（cron 表驱动）"但没点明 in-process 调度与多实例冲突。
+    3. 后端无静态检查门禁（无 ruff/mypy/flake8 配置，requirements-dev 仅 pytest+httpx），与前端 eslint+双 typecheck 不对称；"代码情况"分析未覆盖。
+    4. 仓库卫生：frontend/dist_prev_20260920（133文件）与 dist_stash_ui4（184文件）构建产物已提交进 git（~10.6MB），而 dist/ 本身被 gitignore——R1 只讲未提交，没讲"不该提交的已提交"。backend 根有 pure_logic_test.db/encoding_check.txt 等未忽略残留。
+
+  二、事实核验结果（抽样）
+  - 精确命中：OpenAPI 419路径/477操作（我实测 app.openapi()）；后端 69,217 行≈6.9万；前端 246 vue/ts、16 API、13 路由模块；三预算 700/430/110 gzip（check-bundle-budget.mjs:26-30）；133 未提交文件（方案说~120，可接受）；三条生产迁移未跟踪（R1 核心事实，精确命中：c4d5e6f7b8a9/a9b8c7d6e5f4/c0d1e2f3a4b5）；lay-notice 静态 data.ts（R4✓）；resolve_context 每次全新构建、无同参缓存、无快照清理任务（R3✓，ai.py:1139-1159 + 全库无删除任务）；plan144 conftest os.environ 全局写（R2✓，conftest.py:18-20）；TRUNCATE fixture（backend/tests/conftest.py:363✓）；AI注释占位（tables.py:618✓）。
+  - 有偏差/需修正：
+    a) 计数漂移：路由文件 42→实测 41（含 __init__.py；实际 router 40 个=40 处 include_router）、services 112→110、models 31→30、迁移 64→63。方案自报基线 2026-10-08/HEAD 14f1f6f，而当前 HEAD=21edde1（10-13）。用户需求是"当前系统"，建议交付前以当日实测刷新或注明口径。偏差小但 §6 自称"各数字可复核"，这批数字复核不过。
+    b) R7"健康检查仅浅层"不准确：/health 已做 DB SELECT 1 + 503 语义 + build_id/git_sha（health.py:38-67）。缺的是迁移版本/worker 心跳，不是"仅浅层"。建议 7 的"DB+"部分已存在。
+    c) "12个视图模块" vs views/ 13 目录（含 login/error/welcome/workbench）——口径应注明。
+    d) §2.1 "alembic 当前 head=c0d1e2f3a4b5" 与该文件未跟踪并存，表述没问题，但 64→63。
+  - 未独立核实（依赖 211/212 run 产物，我抽查了 55 交叉一致）：1991P/0F/1S、332 vitest、74/72 UI 路由、9角色×133资源码、31源0孤儿、701 FK 候选、confirmed=0、性能 p50 数字。55 的相关行与方案一致（210/211/212/213 行）。
+
+  三、可行性/一致性评估
+  - 建议 1（Git 收口）方向正确，且 55"运维与技术债"已列"Git分域收口"，一致；但"三条生产迁移未跟踪"这个表述我验证为真，风险判断成立。
+  - 建议 2 测试隔离：方向对；注意 AGENTS 已警告根级 TRUNCATE，方案的 advisory lock/fail-fast 是低成本可行项。
+  - 建议 3 缓存：resolve 的 ContextResolveRequest 含 question_summary 自由文本，同 manifest_hash+参数缓存命中率取决于参数归一化；5分钟 TTL 回读可行但收益预估"<100ms"合理（回读快照即 load_context_snapshot）。注意并发撞 context_id 唯一约束刚修过（DEF212-002），加缓存层要回归该修复。
+  - 建议 6 "在 CI 加 OpenAPI 快照 diff"——无 CI，需先立 CI 或改为本地 pre-commit/工具脚本。
+  - "明确不建议做的"三条与 AGENTS/55 治理口径一致，合理。
+  - §6 引用"审查_zcode.md 自评节"作为对照——该文件存在且含自评表，但它自评"覆盖完整、无私自加戏"是待审方自证，不能替代独立评审；我本轮即独立评审。
+
+  四、结论
+  方案整体忠实、证据扎实、风险分级合理，主结论（无漏实现级缺失、缺口在人工治理/运营条件/接线）与 55 交叉一致，可采信。需修正：①计数刷新；②R7 健康检查表述；③补 CI 缺失、横向扩展约束、后端静态门禁、已入库构建产物四个遗漏点；④建议 6 的 CI 前提。
+
+  Also minor: 方案 §1 边界说"只读分析，不改任何产品代码"——好。建议不构成实施批准——好。
+
+  One more check I could do: 9 roles × 133 resource codes. Skip; mark as unverified-but-consistent.
+
+  Write the final review in Chinese, structured, citing sections.
+
+To resume this session: kimi -r session_4c34b6cd-7f64-4c44-981a-41415869dec7

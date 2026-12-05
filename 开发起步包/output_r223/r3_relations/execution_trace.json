@@ -1,0 +1,93 @@
+{
+ "batch": "R3",
+ "status": "DONE",
+ "completed_steps": ["S3.1", "S3.2", "S3.3", "S3.4"],
+ "started_at": "2026-12-05T12:01:00+08:00",
+ "finished_at": "2026-12-05T12:50:00+08:00",
+ "operator": "zcode-r223-R3-20261205 (ZCode/GLM-5.4, ai_handoff claimed scope=开发起步包/output_r223；S3.1 在 zcode-r223-R2bR3-20261205 下完成)",
+ "authorization": [
+  "Q6_R3_light_dict_and_probe（严禁触碰 HRP）",
+  "用户2026-12-05：其他的继续",
+  "用户2026-12-05 约12:30 回复 AI 的窗口询问：不用夜间"
+ ],
+ "backup": {
+  "file": "/opt/data-asset/backup/data_asset_pre_r223_r3_2t_20261205_1246.dump",
+  "bytes": 278196,
+  "sha256_16": "9d1f144c3552ac2e",
+  "chmod600": true,
+  "tables": ["asset.asset_relation_reviews", "asset.asset_govern_audit_logs"],
+  "note": "两表表级 pg_dump 代替整库：备份盘 90% 仅剩 6.8GB，且本批写入只涉及这两张表"
+ },
+ "commands": [
+  {"step": "S3.1-export-snapshots", "cmd": "容器内 t1b_dump_keys.py / t5b_dump_pk_types.py / r3_s1_export_relations.py（只读）", "exit_code": 0, "elapsed_s": 20, "summary": "12:01 导出：表 19347、列键 17336、草稿 948、正式关系 1413"},
+  {"step": "S3.1-t5-offline", "cmd": "t5_ingest_fk_and_discover.py --s1-out r3_relations/in --t2-out r1_rework/out --out-dir r3_relations", "exit_code": 0, "elapsed_s": 60, "summary": "kept=143 unresolved=350 dropped=208 col_missing=6；结构候选 105；草稿体检 1151"},
+  {"step": "S3.2-run-1", "cmd": "r3_s51b_fk_parent_cols.py --mode run --allow-daytime …", "exit_code": 1, "elapsed_s": 5, "summary": "首个 owner 查询后取键报错（Oracle 返回键大写），耗 1 条查询无产物"},
+  {"step": "S3.2-run-2", "cmd": "同上（修正后）", "exit_code": 0, "elapsed_s": 15, "summary": "8 owner 各 1 条；resolved=350 skip={}"},
+  {"step": "S3.3-run-1", "cmd": "r3_s54_struct_probe.py --mode run --max-candidates 5 --allow-daytime …", "exit_code": 0, "elapsed_s": 7, "summary": "5 条均 insufficient_sample"},
+  {"step": "S3.3-run-2", "cmd": "--resume --max-candidates 80", "exit_code": 0, "elapsed_s": 38, "summary": "33 条：急诊 15 完成（2 verified/3 dropped/10 insufficient）；6 系统报错熔断，67 跳过"},
+  {"step": "S3.3-run-3", "cmd": "修正方言后续跑 --resume --max-candidates 70 --max-distinct 80", "exit_code": 0, "elapsed_s": 62, "summary": "47 条：不良事件 7 / 科研 20 / ECG 14 完成；队列 3+听力 3 真实报错熔断"},
+  {"step": "S3.4-dryrun-1", "cmd": "r3_apply_drafts.py --mode dry-run", "exit_code": 0, "elapsed_s": 8, "summary": "to_insert=119（10 条应剔除的被误计入，写入前发现）"},
+  {"step": "S3.4-dryrun-2", "cmd": "同上（修正剔除逻辑）", "exit_code": 0, "elapsed_s": 8, "summary": "to_insert=109"},
+  {"step": "pgdump-2t", "cmd": "pg_dump -Fc -t asset_relation_reviews -t asset_govern_audit_logs", "exit_code": 0, "elapsed_s": 3, "summary": "278196B sha16=9d1f144c3552ac2e"},
+  {"step": "S3.4-apply", "cmd": "r3_apply_drafts.py --mode apply（写前实算与预览计数核对一致）", "exit_code": 0, "elapsed_s": 6, "summary": "inserted=109；审计 3823"},
+  {"step": "S3.4-rerun-dryrun", "cmd": "r3_apply_drafts.py --mode dry-run", "exit_code": 0, "elapsed_s": 8, "summary": "首次拟写入为空时抛异常（修正后重跑）；to_insert=0"},
+  {"step": "cleanup", "cmd": "docker exec rm -rf /tmp/r223；rm -rf /tmp/r223", "exit_code": 0, "elapsed_s": 3, "summary": "宿主机与容器均已清场；容器 healthy"}
+ ],
+ "db_delta": {
+  "asset_relation_reviews": {"before": 948, "after": 1057, "net": "+109"},
+  "asset_relations_formal": {"before": 1413, "after": 1413},
+  "audit_max_id": {"before": 3822, "after": 3823},
+  "inserted_by_scope_confidence_validation": {
+   "r223_t5_declared_fk|A|declared_fk": 18, "r223_t5_declared_fk|C|inferred_parent_col": 2,
+   "r223_t5_struct_cand|B|sample_verified": 2, "r223_t5_struct_cand|C|probe_insufficient_sample": 45,
+   "r223_t5_struct_cand|C|probe_blocked": 38, "r223_t5_struct_cand|C|probe_unverified": 4},
+  "inserted_by_system": {"HIS": 2, "DATA_CENTER": 1, "MEDICAL_RECORD_MGMT": 17, "EMERGENCY_CLINIC": 17, "SDDW_PROD": 4, "ADVERSE_EVENT": 7, "RESEARCH_MYSQL": 17, "QUEUE": 14, "HEARING_TEST": 20, "ECG": 10},
+  "non_draft_new_rows": 0
+ },
+ "bucket_outcome": {
+  "declared_fk_total": 493,
+  "A_DECLARED": 18, "B_INFERRED": 2, "C_DUP_FORMAL": 164, "C_SELF_JOIN": 13, "C_DUP_DRAFT_existing": 302,
+  "struct_total": 105, "B_STRUCT": 89, "C_PROBE_REJECTED_LT5PCT": 10, "struct_dup_existing": 6,
+  "audit_v2_rows": 1501, "A_total": 30, "B_total": 902, "C_total": 569
+ },
+ "probe": {
+  "candidates": 105, "probed_rows": 67, "settled_non_error": 61, "not_probed": 38,
+  "verdicts": {"verified": 2, "dropped_lt5pct": 10, "unverified_ratio": 4, "insufficient_sample": 45, "error": 6},
+  "verified": ["EMERGENCY_CLINIC MED_CLINIC_CHECK_MASTER.KNOWLEDGE_ID -> MED_CLINIC_KNOWLEDGE.KNOWLEDGE_ID (220/220)", "EMERGENCY_CLINIC MED_CLINIC_CURE_NODE_TIME.PATH_ID -> MED_CLINIC_PATH_LIST.PATH_ID (501/501)"],
+  "not_probed_reason": {"SDDW_PROD": "平台凭据 unconfigured（4）", "QUEUE": "Unknown database 'SDSR_QUEUE_JAVA'，同源熔断（17）", "HEARING_TEST": "只读账号对表 permission denied，同源熔断（17）"}
+ },
+ "source_access": {"S3.2": {"queries": 9, "form": "all_constraints/all_cons_columns by owner", "owners": 8}, "S3.3": {"queries_approx": 99, "form": "≤10000 行早停抽样 + ≤500 键绑定参数 COUNT DISTINCT，timeout 10s"}},
+ "skipped_or_blocked": [
+  {"scope": "declared_fk", "reason": "dup_existing_draft", "rows": 296, "detail": "平台已有同键候选草稿（scope candidate，父列一致），未写、未改"},
+  {"scope": "declared_fk", "reason": "self_join_rule", "rows": 13, "detail": "数据字典确认的自引用外键，被 t5 自连接规则拦下，待用户裁定"},
+  {"scope": "declared_fk", "reason": "dup_formal", "rows": 164, "detail": "已是正式关系"},
+  {"scope": "struct", "reason": "probe_rejected_lt5pct", "rows": 10, "detail": "命中率 <5% 剔除未写"},
+  {"scope": "struct", "reason": "probe_blocked", "rows": 38, "detail": "SDDW 凭据未配置 / 队列库名不符 / 听力库无表权限；已按 C 级草稿写入"},
+  {"scope": "external", "reason": "new_blocks", "detail": "QUEUE Unknown database SDSR_QUEUE_JAVA；HEARING_TEST permission denied for table；SDDW_PROD credential unconfigured；RESEARCH_MYSQL 瞬时连接被拒（后恢复）"}
+ ],
+ "verify_checks": {
+  "hrp_touched": false,
+  "formal_table_written": false,
+  "new_rows_all_draft": true,
+  "apply_matches_preview_109": true,
+  "rerun_dry_run_to_insert_zero": true,
+  "audit_3823_present": true,
+  "probe_outputs_contain_key_values": false,
+  "server_tmp_cleaned": true,
+  "container_healthy": true
+ },
+ "incidents": [
+  "S3.2 脚本取键大小写报错一次（多耗 1 条查询）",
+  "S3.3 脚本三处方言错误（MySQL 引号、PG 大小写、SQL Server TOP/DISTINCT），致 9 条失败查询与一轮返跑",
+  "S3.4 首次干跑把 10 条应剔除候选计入拟写入，写入前发现并修正；写后复跑空集报错，修正后 to_insert=0",
+  "首次快照导出误取容器残留的 11-23 旧文件，发现后重导未使用"
+ ],
+ "outputs": {
+  "record": "output_r223/r3_relations/执行记录_R3.md",
+  "review_pack": "output_r223/r3_relations/一页纸关系复核总包_v2.md",
+  "plan_109": "output_r223/r3_relations/r3_drafts_plan.csv",
+  "audit_v2": "output_r223/r3_relations/all_drafts_dedup_audit_v2.csv",
+  "probe_result": "output_r223/r3_relations/s54_probe_result.csv",
+  "recovered_fk": "output_r223/r3_relations/r3_declared_fk_final.csv"
+ }
+}

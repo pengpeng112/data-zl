@@ -1,0 +1,97 @@
+{
+  "run_id": "r205-20260926",
+  "scope_hash": "096ad6ee4d9f58c32d766e29e02a6cc5c1a9b96b5258897ce9889368a45452a2",
+  "last_success_key": "day2-live-final：his/hisbase 恢复完成(v8修复+dedupe)+pass2 七源全部 done；29/31 源结构完整",
+  "budget_cumulative": {
+    "sql_source_side": 13774,
+    "db_seconds_source_side": 1865.5,
+    "wall_minutes": 780.0,
+    "note": "全日志汇总至 pass2 结束(2026-09-27 20:35)；含 R3 pilot+R4 pass1+8 blocked 修复+his/hisbase 恢复链+pass2"
+  },
+  "state": "R3_DONE_R4_29OF31_STRUCT_COMPLETE",
+  "cancellation_confirmed": true,
+  "collector_version": {
+    "r205_sha256_16": "294d0f9be9a0f9e1",
+    "changes": "vastbase行键小写/三引擎渐进落盘/stages_done断点跳过/mysql_ssl_disabled/PG显式AS",
+    "known_defect": "resume不回灌旧快照数据且续采快照覆盖旧快照（his_source/hisbase因此重采中）；R9候选",
+    "sides": "本地repo(未commit)/8.83 r205 scripts/容器/tmp/r205 三侧一致"
+  },
+  "r4_status": {
+    "struct_complete_29": [
+      "jhemr_vastbase",
+      "ods_8_216",
+      "docare",
+      "mobile_nursing",
+      "paperless_cdms",
+      "lis_sqlserver",
+      "pacs_mysql",
+      "emergency_clinic",
+      "mandala",
+      "mr_mgmt",
+      "interconnect",
+      "sddw_152",
+      "oa",
+      "core2db",
+      "drg",
+      "cardionet",
+      "ecg",
+      "pathology",
+      "occupational_disease",
+      "physical_exam",
+      "ultrasound_endoscopy",
+      "adverse_event",
+      "queue_mysql",
+      "research_mysql",
+      "bloodnew_xh40",
+      "his_source",
+      "hisbase",
+      "hearing_test",
+      "dialysis"
+    ],
+    "partial_limited": {
+      "hrp_10_10_10_23": "PARTIAL_BUDGET_SLOW_CATALOG 4/19 owner；ALL_CONSTRAINTS 13.4s/条(源端无统计)"
+    },
+    "blocked_network": {
+      "outpatient_mysql_10_10_8_161": "Connection refused(与188一致，该MySQL可能已停)",
+      "lis_cache_10_10_10_70": "BLOCKED_NETWORK(190通道断,待网络科)",
+      "bronchoscopy": "188遗留",
+      "transfusion XH_BIS/HyAppFrame": "待熙恒DBA",
+      "infection NIS5/NIS6列": "待DBA(ORA-03156)",
+      "sddw_151": "RAC备节点"
+    },
+    "tds70_family": [
+      "oa",
+      "cardionet",
+      "ecg",
+      "pathology",
+      "ultrasound_endoscopy",
+      "occupational_disease",
+      "physical_exam"
+    ]
+  },
+  "approval_context": "用户2026-09-27授权当前(白天)执行；源级预算未放宽；生产apply/发布/权限/Git仍需点名",
+  "next_safe_action": "R6/R7 离线分析（29源结构可用）→ R9 import_preview 预演 → R10 验收；hrp/outpatient/cache/气管镜/输血/院感列 维持受限登记",
+  "collector": {
+    "final_sha256_16": "7e47b6f3bb4ac8be",
+    "version": "v8",
+    "patches": [
+      "vastbase行键小写",
+      "三引擎渐进累积落盘(非覆盖)",
+      "stages_done断点跳过",
+      "resume-rehydrate回灌",
+      "stage末合并赋值",
+      "mysql_ssl_disabled",
+      "PG显式AS"
+    ],
+    "sides": "本地repo(未commit)/8.83 r205 scripts/容器/tmp/r205 三侧一致",
+    "known_residual": "渐进累积 flush 在同次运行内按 owner 重复累积（dedupe 后真实数=his_source 4775表/51373列, hisbase 425/4296）；R9 改进候选：stage 内按 owner 分桶去重后再 flush"
+  },
+  "208b_pass": {
+    "executed_at": "2026-09-29",
+    "summary": "R05 闭合（bloodnew 0对象根因=采集器不落sys.views原始行+产物views分支空转；产物脚本修复+31源重生成，全源列孤儿=0，VIEW对象补齐3569）；R06 闭合（血透/JHEMR最终快照结构完整；cc漂移12,903/5,918离线关闭3项：大小写三视图源端真实、confirmed_empty表源端有结构=平台入库路径缺口、样本核毕）；R07 定量（his_source 快照冗余29.1万表行/307.9万列行=累积flush缺陷；_flush_partial改replace-by-key+离线三案例验证）；R6 定向（FK候选701条去重落盘）；R10 事实结论见 analysis/R05R06R07_对象列一致性复核_208B.md",
+    "products_changed": "sources/*/objects.csv（31源）+ analysis/r6_fk_relation_candidates_208B.csv",
+    "code_changed": "backend/scripts/harvest_r188_lowload.py(_flush_partial replace-by-key) + _scratch/r205_source_products.py(views/系统对象派生) + _scratch/r205_flush_repro_208B.py",
+    "r8": "NOT_RUN/WAITING_APPROVAL",
+    "r9": "未开始（差异包候选已备料）"
+  }
+}

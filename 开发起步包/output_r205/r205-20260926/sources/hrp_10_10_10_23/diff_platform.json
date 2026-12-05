@@ -1,0 +1,16 @@
+{
+ "source_code": "hrp_10_10_10_23",
+ "system_code": "HRP",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "HRPSEY656",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 67,
+   "platform_col_rows": 748,
+   "delta_tables": -67,
+   "delta_columns": -748
+  }
+ ]
+}

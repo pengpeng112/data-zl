@@ -1,0 +1,1394 @@
+{
+ "meta": {
+  "date": "2026-10-28",
+  "channel": "sjzc live 受控连接器 his_source(READY_HIS) 白天只读用户批准",
+  "modes": {
+   "groupby": "全表GROUP BY",
+   "sampled": "10万行样本(旧行段)",
+   "view_sampled": "视图10万行样本"
+  },
+  "notes": [
+   "sampled observed=0 多为列后加旧行段全空,不构成证伪",
+   "新增观测值无含义不入库(防猜测)"
+  ]
+ },
+ "stats": {
+  "pending_rows": 409,
+  "pending_columns": 156,
+  "live_checked_columns": 81,
+  "code_hit_evidence_appended": 114,
+  "code_unobserved_noted": 110,
+  "new_observed_values_no_meaning": 30,
+  "conflict_dict_evidence": 3
+ },
+ "compare_details": [
+  {
+   "key": "COMM.BILL_PATTERN_MASTER.TEMPLATE_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "0"
+   ],
+   "miss": [
+    "2"
+   ],
+   "new": [
+    "1",
+    "3"
+   ],
+   "observed_count": 3
+  },
+  {
+   "key": "COMM.CHARGE_TYPE_DICT.INSURANCE_TYPE_INQ",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 3
+  },
+  {
+   "key": "COMM.CLINIC_ITEM_DICT.PART_SELECTED",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "COMM.DIAGNOSIS_DICT.MENTAL_ILLNESS",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "COMM.DOCTOR_LEVEL_VS_PRICE.CONSULTATION_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "5",
+    "6"
+   ],
+   "miss": [],
+   "new": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "observed_count": 6
+  },
+  {
+   "key": "CP.CP_DICT_EVALUE_RULE.RULE_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2"
+   ],
+   "miss": [
+    "3"
+   ],
+   "new": [
+    "0"
+   ],
+   "observed_count": 3
+  },
+  {
+   "key": "CP.CP_DICT_VARIATION_REASON.TYPE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [
+    "0",
+    "2"
+   ],
+   "observed_count": 3
+  },
+  {
+   "key": "CP.CP_PATHWAY.CHINESE_WEST",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [
+    "2"
+   ],
+   "new": [
+    "0"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "CP.CP_PATHWAY_ADVICE.ADVICE_TERM",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [
+    "0"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "CP.CP_PATHWAY_VER.CHINESE_WEST",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [
+    "2"
+   ],
+   "new": [
+    "0"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "CP.CP_PATIENT_ADVICE.ADVICE_TERM",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [
+    "0"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "EXAM.EXAM_APPOINTS.BILLING_INDICATOR",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [
+    "-1",
+    "2"
+   ],
+   "observed_count": 4
+  },
+  {
+   "key": "EXAM.EXAM_APPOINTS.SETTLE_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08"
+   ],
+   "miss": [
+    "09"
+   ],
+   "new": [],
+   "observed_count": 8
+  },
+  {
+   "key": "EXAM.EXAM_APPOINTS.SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [
+    "0"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "EXAM.EXAM_MASTER.CHARGE_INDICATOR",
+   "mode": "sampled",
+   "hit": [
+    "1"
+   ],
+   "miss": [
+    "0",
+    "2"
+   ],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.DISPOSAL_LOG.STATUS",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "FXHIS.FX_TREAT_PROJECT_MASTER.SCENE_FLAG",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2",
+    "3"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 3
+  },
+  {
+   "key": "FXHIS.OPS_HERB_PRESC_DIAG.SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.PRINT_RECORD.IS_PRINT",
+   "mode": "sampled",
+   "hit": [
+    "1"
+   ],
+   "miss": [
+    "0"
+   ],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.PRINT_RECORD.PRINT_TYPE",
+   "mode": "sampled",
+   "hit": [
+    "0",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "FXHIS.PUB_CRITICAL_VALUE_RECORD.PAT_TYPE_CODE",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "3"
+   ],
+   "miss": [],
+   "new": [
+    "null"
+   ],
+   "observed_count": 3
+  },
+  {
+   "key": "FXHIS.PUB_PATIENTINFO_INSURE.MULTISBJ",
+   "mode": "groupby",
+   "hit": [
+    "0"
+   ],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.SECURE_CORE.SECURE_STATE",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 3
+  },
+  {
+   "key": "FXHIS.SYS_NOTICE.NOTICE_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "2"
+   ],
+   "miss": [
+    "1",
+    "3"
+   ],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.SYS_ROLE.STATUS",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "FXHIS.SYS_USER.STATUS",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [
+    "2",
+    "3"
+   ],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "FXHIS.SYS_USER.TYPE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [
+    "0",
+    "10"
+   ],
+   "new": [
+    "100"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "FXHIS.TENCENT_PRE_REPORT.AGE",
+   "mode": "groupby",
+   "hit": [],
+   "miss": [
+    "1",
+    "2"
+   ],
+   "new": [
+    "77"
+   ],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.TENCENT_PRE_REPORT.IDENTITY",
+   "mode": "groupby",
+   "hit": [],
+   "miss": [
+    "0",
+    "1"
+   ],
+   "new": [
+    "-1"
+   ],
+   "observed_count": 1
+  },
+  {
+   "key": "FXHIS.TENCENT_PRE_REPORT.SEX",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "HISUSER.PLATE_EMR_PDF.PDFFL",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1",
+    "2"
+   ],
+   "miss": [
+    "3"
+   ],
+   "new": [],
+   "observed_count": 3
+  },
+  {
+   "key": "INPADM.BED_TRANS_LOG.WRITE_SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "INPADM.ORDERS_GROUP_REC.WRITE_SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "INPADM.PATS_IN_HOSPITAL.PDF_LOCK",
+   "mode": "groupby",
+   "hit": [
+    "0"
+   ],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "INPADM.PATS_IN_TRANSFERRING.WRITE_SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "INPBILL.DISPENSE_MEDICINE_APPLICATION.STATE",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "INPBILL.INP_BILL_DETAIL.DISCHARGE_TAKING_INDICATOR",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "9"
+   ],
+   "new": [
+    "0"
+   ],
+   "observed_count": 1
+  },
+  {
+   "key": "INPBILL.INP_BILL_DETAIL.WRITE_SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2",
+    "3"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "INSURANCE.INSUR_VSH_CENTER_ITEM_NEW.INSUR_CLASS",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [
+    "3",
+    "4",
+    "5"
+   ],
+   "observed_count": 6
+  },
+  {
+   "key": "LAB.LAB_TEST_MASTER.SETTLE_TYPE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "LAB.LAB_TEST_MASTER.SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "MEDREC.DIAGNOSIS.MR_STATUS",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "0"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "MEDREC.PAT_MASTER_INDEX.YFRYLB",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2",
+    "3"
+   ],
+   "miss": [],
+   "new": [
+    "0"
+   ],
+   "observed_count": 4
+  },
+  {
+   "key": "MEDREC.PAT_VISIT.NURS_STAS",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "MEDREC.PAT_VISIT.PRG_STAS",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "MEDREC.PAT_VISIT.SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [
+    "0"
+   ],
+   "observed_count": 2
+  },
+  {
+   "key": "MEDREC.TRANSFER.WRITE_SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 4
+  },
+  {
+   "key": "MEDREC.WARD_TRANSFER.WRITE_SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "ORDADM.CONSULTATION_DOCTOR_MASTER.CONSULTATION_TYPE",
+   "mode": "groupby",
+   "hit": [],
+   "miss": [
+    "5"
+   ],
+   "new": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "observed_count": 4
+  },
+  {
+   "key": "ORDADM.CONSULTATION_DOCTOR_RECORD.TYPE",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2",
+    "4"
+   ],
+   "miss": [
+    "3"
+   ],
+   "new": [],
+   "observed_count": 3
+  },
+  {
+   "key": "ORDADM.ORDERS.LIMIT_CLASS",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2",
+    "3"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "ORDADM.ORDERS.PIVAS_AUDIT_STATUS",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "ORDADM.ORDERS_EXECUTE_DETAILS.ISPACK",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "0",
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "ORDADM.PUB_IPM_BILL.BILLCARDTYPE",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "ORDADM.PUB_IPM_BILL.BILL_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "OUTPADM.CLINIC_MASTER.DISABLED_FLAG",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPADM.CLINIC_MASTER.REFERRAL_FLAG",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPADM.CLINIC_MASTER.REGISTTYPE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "4",
+    "5",
+    "7"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPADM.CLINIC_MASTER.SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPADM.CLINIC_MASTER.VISIT_SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPBILL.OUTP_RCPT_MASTER.CHARGE_CHANNEL",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPBILL.OUTP_RCPT_MASTER.SETTLE_TYPE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_MR_DIAG_DESC.SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_ORDERS_COSTS.CHARGE_CHANNEL",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2",
+    "3"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_ORDERS_COSTS.SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_PRESC.AUDIT_FLAG",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "0",
+    "1",
+    "2"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_PRESC.SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_TREAT_REC.SETTLE_TYPE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.OUTP_TREAT_REC.SOURCE",
+   "mode": "sampled",
+   "hit": [],
+   "miss": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "new": [],
+   "observed_count": 0
+  },
+  {
+   "key": "OUTPDOCT.PAT_SOMA_CHARACTER.SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [
+    "2"
+   ],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "PHARMACY.BINDING_PRESC_MASTER.PERMISSION",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 3
+  },
+  {
+   "key": "PHARMACY.BINDING_PRESC_MASTER.PRESC_TYPE",
+   "mode": "groupby",
+   "hit": [
+    "0",
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  },
+  {
+   "key": "PHARMACY.DOCT_DRUG_PRESC_MASTER.DISCHARGE_BILLING",
+   "mode": "groupby",
+   "hit": [
+    "1"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 1
+  },
+  {
+   "key": "PHARMACY.DOCT_DRUG_PRESC_MASTER.DRUG_SOURCE",
+   "mode": "groupby",
+   "hit": [
+    "1",
+    "2"
+   ],
+   "miss": [],
+   "new": [],
+   "observed_count": 2
+  }
+ ],
+ "emr_shouye_view_columns": [
+  {
+   "key": "FXJCPT.EMR_SHOUYE.CYFS",
+   "hit": [
+    "1",
+    "2",
+    "3"
+   ],
+   "miss": [],
+   "observed": {
+    "1": 97043,
+    "2": 2359,
+    "3": 394
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  },
+  {
+   "key": "FXJCPT.EMR_SHOUYE.HYZK",
+   "hit": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "9"
+   ],
+   "miss": [],
+   "observed": {
+    "2": 86904,
+    "1": 9995,
+    "3": 1290,
+    "4": 336,
+    "9": 117,
+    "离异": 30,
+    "5": 3
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  },
+  {
+   "key": "FXJCPT.EMR_SHOUYE.LYFS",
+   "hit": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "9"
+   ],
+   "miss": [
+    "3"
+   ],
+   "observed": {
+    "1": 96022,
+    "4": 2359,
+    "5": 648,
+    "2": 394,
+    "9": 373
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  },
+  {
+   "key": "FXJCPT.EMR_SHOUYE.RYLX",
+   "hit": [
+    "1",
+    "2",
+    "3",
+    "9"
+   ],
+   "miss": [],
+   "observed": {
+    "1": 79747,
+    "2": 18163,
+    "9": 2085,
+    "3": 5
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  },
+  {
+   "key": "FXJCPT.EMR_SHOUYE.RYQK",
+   "hit": [
+    "1",
+    "3"
+   ],
+   "miss": [
+    "2",
+    "9"
+   ],
+   "observed": {
+    "3": 84578,
+    "1": 13516
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  },
+  {
+   "key": "FXJCPT.EMR_SHOUYE.XB",
+   "hit": [
+    "1",
+    "2"
+   ],
+   "miss": [
+    "9"
+   ],
+   "observed": {
+    "1": 51414,
+    "2": 48586
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  },
+  {
+   "key": "FXJCPT.EMR_SHOUYE.YLFFFS",
+   "hit": [
+    "01",
+    "02",
+    "07",
+    "08"
+   ],
+   "miss": [
+    "03",
+    "04",
+    "05",
+    "06",
+    "99"
+   ],
+   "observed": {
+    "01": 47498,
+    "02": 34358,
+    "07": 18026,
+    "08": 118
+   },
+   "note": "EMR_SHOUYE实为FXJCPT视图"
+  }
+ ],
+ "dict_diagnosis_type_live": [
+  [
+   "1",
+   "门诊诊断",
+   ""
+  ],
+  [
+   "2",
+   "入院初诊",
+   ""
+  ],
+  [
+   "3",
+   "出院诊断",
+   ""
+  ],
+  [
+   "4",
+   "手术并发症",
+   ""
+  ],
+  [
+   "5",
+   "并发症",
+   ""
+  ],
+  [
+   "6",
+   "院内感染",
+   ""
+  ],
+  [
+   "7",
+   "损伤和中毒的外部原因",
+   ""
+  ],
+  [
+   "8",
+   "病理诊断",
+   ""
+  ],
+  [
+   "9",
+   "死亡根本原因",
+   ""
+  ],
+  [
+   "A",
+   "中医门诊诊断",
+   ""
+  ],
+  [
+   "B",
+   "中医入院诊断",
+   ""
+  ],
+  [
+   "C",
+   "中医出院诊断",
+   ""
+  ]
+ ],
+ "dict_clinic_type_live_names": [
+  [
+   "便民",
+   "None",
+   ""
+  ],
+  [
+   "测试号",
+   "None",
+   ""
+  ],
+  [
+   "测试号",
+   "None",
+   ""
+  ],
+  [
+   "高端门诊",
+   "None",
+   ""
+  ],
+  [
+   "高端门诊",
+   "None",
+   ""
+  ],
+  [
+   "核酸检测",
+   "None",
+   ""
+  ],
+  [
+   "急诊号",
+   "None",
+   ""
+  ],
+  [
+   "急诊绿通",
+   "None",
+   ""
+  ],
+  [
+   "留观",
+   "None",
+   ""
+  ],
+  [
+   "留观二",
+   "None",
+   ""
+  ],
+  [
+   "免费号",
+   "None",
+   ""
+  ],
+  [
+   "普通二",
+   "None",
+   ""
+  ],
+  [
+   "普通号",
+   "None",
+   ""
+  ],
+  [
+   "普通号中",
+   "None",
+   ""
+  ],
+  [
+   "义诊号",
+   "None",
+   ""
+  ],
+  [
+   "优抚",
+   "None",
+   ""
+  ],
+  [
+   "知名专二",
+   "None",
+   ""
+  ],
+  [
+   "知名专二",
+   "None",
+   ""
+  ],
+  [
+   "知名专三",
+   "None",
+   ""
+  ],
+  [
+   "知名专三",
+   "None",
+   ""
+  ],
+  [
+   "知名专四",
+   "None",
+   ""
+  ],
+  [
+   "知名专四",
+   "None",
+   ""
+  ],
+  [
+   "知名专五",
+   "None",
+   ""
+  ],
+  [
+   "知名专五",
+   "None",
+   ""
+  ],
+  [
+   "知名专一",
+   "None",
+   ""
+  ],
+  [
+   "知名专一",
+   "None",
+   ""
+  ],
+  [
+   "专家副二",
+   "None",
+   ""
+  ],
+  [
+   "专家副药",
+   "None",
+   ""
+  ],
+  [
+   "专家副药",
+   "None",
+   ""
+  ],
+  [
+   "专家副中",
+   "None",
+   ""
+  ],
+  [
+   "专家副中",
+   "None",
+   ""
+  ],
+  [
+   "专家号副",
+   "None",
+   ""
+  ],
+  [
+   "专家号副",
+   "None",
+   ""
+  ],
+  [
+   "专家号主",
+   "None",
+   ""
+  ],
+  [
+   "专家号主",
+   "None",
+   ""
+  ],
+  [
+   "专家主二",
+   "None",
+   ""
+  ],
+  [
+   "专家主中",
+   "None",
+   ""
+  ],
+  [
+   "专家主中",
+   "None",
+   ""
+  ]
+ ],
+ "undeployed_were_views": [
+  [
+   "FXJCPT",
+   "EMR_SHOUYE",
+   "VIEW"
+  ],
+  [
+   "COMM",
+   "INPUT_DRUG_LISTS",
+   "VIEW"
+  ],
+  [
+   "COMM",
+   "INPUT_DRUG_LISTS_FOR_PRE",
+   "VIEW"
+  ]
+ ],
+ "diagnosis_type_live_sample": [
+  [
+   "3",
+   "153638",
+   ""
+  ],
+  [
+   "1",
+   "36693",
+   ""
+  ],
+  [
+   "2",
+   "6136",
+   ""
+  ],
+  [
+   "7",
+   "1969",
+   ""
+  ],
+  [
+   "8",
+   "1560",
+   ""
+  ],
+  [
+   "4",
+   "1",
+   ""
+  ],
+  [
+   "5",
+   "1",
+   ""
+  ],
+  [
+   "9",
+   "1",
+   ""
+  ],
+  [
+   "6",
+   "1",
+   ""
+  ]
+ ]
+}

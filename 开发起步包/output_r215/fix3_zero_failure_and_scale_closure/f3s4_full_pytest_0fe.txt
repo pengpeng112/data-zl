@@ -1,0 +1,27 @@
+PKG-FIX-3 S4：全仓单进程 pytest 零失败清零回执
+日期：2026-11-19
+
+三轮闭环：
+- R1（run_in_background）：跑到 ~89% 时 SSH 隧道（15432）中断 → 47 个 setup ERROR 连坐 +
+  76% 处 3F（identity 域），进程异常终止无汇总行。隧道重建后复跑
+  tests/test_identity_sync_122_unit.py + tests/test_identity_sync.py = 101 passed 全绿，
+  证实 F/E 全部为环境连坐（隧道断），非代码缺陷。
+- R2（脱离会话进程，防中断）：2719 passed / 4 failed / 3 skipped（59:44，完整落盘）。
+  4F 根因=测试自身 cwd 相对路径缺陷（从仓库根启动时 alembic/versions/... 与
+  app/services/... 解析失败）：
+  · test_identity_sync.py::TestMigrationStructure 3 例
+  · test_service_split_day5.py::test_line_budgets_day5 1 例（FileNotFoundError）
+  修复：两处均改 __file__ 锚定 backend 根（断言零弱化）；仓库根口径单跑 4/4 passed。
+- R3（终跑，脱离会话进程）：**2723 passed / 3 skipped / 0 failed / 0 errors（1:02:36）**
+
+日志：full_pytest.log（8555 字节完整 stdout，--durations=15 含最慢 15 项）+
+      full_pytest.stderr.log（0 字节）；FAILED/ERROR 汇总行数=0。
+3 skipped 为既有 Windows ACL 平台项（test_maintenance_adapters ×2）+ 平台约定项，
+Day5 以来口径一致。
+
+种子恢复（pytest 后隔离库回到浏览器演示就绪，APP_TEST_DB_URL+APP_DB_URL 同源显式）：
+- seed_platform_rbac.py → seed_ok roles=9 permissions=268 catalog=133
+- seed_day2_browser.py → ok=true systems=2 tables_R1=6 relations=6 value_domains=6
+- seed_day4_browser.py → seed_day4_ok classifications=36 value_domains=5
+  relation_objects=6 approver_b=gov-approver-b
+（三回执与 Day5 验收时逐字一致）

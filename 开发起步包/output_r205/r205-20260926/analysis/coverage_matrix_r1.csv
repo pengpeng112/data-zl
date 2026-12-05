@@ -1,0 +1,41 @@
+﻿system_code,source_code,category,rep_of_system,platform_tables_now,platform_tables_188baseline,delta_tables,platform_columns_now,platform_columns_188baseline,delta_columns,schemas_now,cc_drift_colrows_minus_ccsum,b188_snapshot,freshness,access_status,next_action
+ADVERSE_EVENT,adverse_event_10_10_10_50,188已采,Y,623,0,623,6174,0,6174,9,6174,adverse_event_10_10_10_50.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+BRONCHOSCOPY,bronchoscopy_postgresql_10_10_8_240,188已采,Y,0,0,0,0,0,0,0,,bronchoscopy_postgresql_10_10_8_240.snapshot.json,2026-09-17 09:50:42.610532+08,BLOCKED_NETWORK,对照平台现值差量；结构变化走 R4 夜窗复采
+CORE2DB,core2db_mysql_10_10_8_135,A类平台复用,Y,568,568,0,8066,8066,0,1,8066,,2026-08-22 09:57:47.140101+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+DATA_CENTER,ods_8_216,A类平台复用,Y,865,865,0,26894,26894,0,30,0,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+DATA_CENTER,ods_emr,同物理库逻辑通道,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,随 ods_8_216 一并复用，不重复扫描
+DATA_CENTER,ods_lis,同物理库逻辑通道,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,随 ods_8_216 一并复用，不重复扫描
+DATA_CENTER,ods_pacs,同物理库逻辑通道,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,随 ods_8_216 一并复用，不重复扫描
+DATA_CENTER,ods_sm,同物理库逻辑通道,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,随 ods_8_216 一并复用，不重复扫描
+DATA_CENTER,ods_ydhl,同物理库逻辑通道,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,随 ods_8_216 一并复用，不重复扫描
+DOCARE,docare_oracle_10_10_10_68,A类平台复用,Y,646,646,0,4627,4627,0,3,4627,,2026-07-15 07:28:21.646151+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+DRG,drg_postgresql_10_10_10_107,A类平台复用,Y,161,161,0,4341,4341,0,7,71,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+ECG,cardionet_sqlserver_10_10_10_80,A类平台复用,Y,65,65,0,1119,1119,0,1,1119,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+ECG,ecg_sqlserver_10_10_10_80,A类平台复用,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+EMERGENCY_CLINIC,emergency_clinic_10_10_10_120,188已采,Y,198,0,198,1707,0,1707,1,1707,emergency_clinic_10_10_10_120.r2.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+HEARING_TEST,hearing_test_postgresql_10_10_9_187,188已采,Y,155,0,155,2024,0,2024,2,2024,hearing_test_postgresql_10_10_9_187.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+HEMODIALYSIS,dialysis_postgresql_10_10_10_88,188已采,Y,183,0,183,2047,0,2047,1,2047,dialysis_postgresql_10_10_10_88.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+HIS,hisbase_oracle_10_10_10_14,A类平台复用,Y,1241,1241,0,14024,14024,0,14,-5918,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+HIS,his_source_10_10_10_15,A类平台复用,,,,,,,,,,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+HRP,hrp_10_10_10_23,A类平台复用,Y,67,67,0,748,748,0,1,748,,2026-07-14 18:38:50.745872+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+INFECTION_SURVEILLANCE,infection_10_10_9_45,188已采,Y,750,0,750,53,0,53,4,53,infection_10_10_9_45.snapshot.json,2026-09-17 09:50:42.610532+08,PARTIAL_ORA03156_COLUMNS_PENDING_DBA,对照平台现值差量；结构变化走 R4 夜窗复采
+INTERCONNECT_PROV,interconnect_10_10_10_5,188已采,Y,1932,0,1932,24872,0,24872,12,24872,interconnect_10_10_10_5.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+JHEMR_VASTBASE,jhemr_vastbase_10_10_8_177,A类平台复用,Y,1421,1421,0,11928,11928,0,6,-12903,,2026-07-14 19:21:58.671425+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+LIS_CACHE,lis_cache_10_10_10_70,新源(未探),Y,0,0,0,0,0,0,0,,,unknown,NEW_SOURCE_PROBED_190,R3 Cache 能力试点→R4 采集（190 受控通道或 BLOCKED_CAPABILITY）
+LIS_SOURCE,lis_sqlserver_10_10_10_73,A类平台复用,Y,1254,1254,0,9031,9031,0,1,9031,,2026-07-15 07:28:21.646151+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+MANDALA_EMR,mandala_emr_oracle_10_10_10_177,A类平台复用,Y,1354,1354,0,29269,29269,0,1,0,,unknown,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+MEDICAL_RECORD_MGMT,mr_mgmt_10_10_10_55,188已采,Y,1304,0,1304,23154,0,23154,2,23154,mr_mgmt_10_10_10_55.r2.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+MOBILE_NURSING,mobile_nursing_oracle_10_10_10_125,A类平台复用,Y,567,567,0,7619,7619,0,1,7619,,2026-07-15 11:19:27.563242+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+OA,oa_sqlserver_10_10_10_69,A类平台复用,Y,1685,1685,0,29956,29956,0,2,29956,,2026-08-22 15:53:48.576337+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+OCCUPATIONAL_DISEASE,occupational_disease_sqlserver_10_10_8_96,A类平台复用,Y,291,291,0,3205,3205,0,1,3205,,2026-08-22 09:57:47.140101+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+OUTPATIENT_APPT,outpatient_mysql_10_10_8_161,188已采,Y,94,0,94,1829,0,1829,1,1829,outpatient_mysql_10_10_8_161.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+PACS_SOURCE,pacs_mysql_10_10_10_191,A类平台复用,Y,536,536,0,4027,4027,0,10,4027,,2026-07-15 07:28:21.646151+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+PAPERLESS_CDMS,paperless_cdms_oracle_10_10_10_93,A类平台复用,Y,349,349,0,3097,3097,0,1,3097,,2026-07-15 07:28:21.646151+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+PATHOLOGY,pathology_sqlserver_10_10_9_41,A类平台复用,Y,294,294,0,5166,5166,0,2,5166,,2026-08-22 09:57:47.140101+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+PHYSICAL_EXAM,physical_exam_sqlserver_10_10_10_96,A类平台复用,Y,578,578,0,7584,7584,0,3,7584,,2026-08-22 09:57:47.140101+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）
+QUEUE,queue_mysql_10_10_8_163,188已采,Y,62,0,62,750,0,750,1,750,queue_mysql_10_10_8_163.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+RESEARCH_MYSQL,research_mysql_10_10_8_200,188已采,Y,276,0,276,5687,0,5687,1,5687,research_mysql_10_10_8_200.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+SDDW_PROD,sddw_oracle_10_10_10_151,A类平台复用,Y,340,0,340,5126,0,5126,7,5126,,unknown,RAC_STANDBY_NODE_USE_152,抽核元数据新鲜度（freshness 列）
+SDDW_PROD,sddw_oracle_10_10_10_152,188已采,,,,,,,,,,sddw_oracle_10_10_10_152.snapshot.json,2026-09-17 09:50:42.610532+08,OK_EVIDENCE_188,对照平台现值差量；结构变化走 R4 夜窗复采
+TRANSFUSION_NEW,bloodnew_sqlserver_10_10_8_7,188已采,Y,0,0,0,0,0,0,0,,bloodnew_sqlserver_10_10_8_7.xh40.snapshot.json,2026-09-17 09:50:42.610532+08,PARTIAL_PRIVILEGE,对照平台现值差量；结构变化走 R4 夜窗复采
+ULTRASOUND_ENDOSCOPY,ultrasound_endoscopy_sqlserver_10_10_10_161,A类平台复用,Y,825,825,0,7846,7846,0,12,7846,,2026-07-15 07:28:21.646151+08,OK_PLATFORM_REUSE,抽核元数据新鲜度（freshness 列）

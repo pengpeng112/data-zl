@@ -1,0 +1,31 @@
+{
+ "vd_key_overlap": 0,
+ "assert_ok": true,
+ "his_vd_keys": 561,
+ "his_source_vd_keys": 0,
+ "plan_a": {
+  "desc": "HIS_SOURCE 数据并入 HIS + canonical=HIS；现有代码按 system_code='HIS' 即可查全",
+  "update_rows": {
+   "asset_column_value_domains": 0,
+   "asset_relations(from)": 0,
+   "asset_relations(to)": 0,
+   "asset_relation_reviews(from)": 0,
+   "asset_relation_reviews(to)": 0,
+   "asset_data_sources": 0
+  },
+  "update_rows_total": 0,
+  "set_canonical_rows": 1,
+  "doc_sync_list": [
+   ".agents/skills/hisuser-readonly-sql/SKILL.md",
+   "取数/_query_context/context_his_source.json",
+   "开发起步包/216_数据库连接说明_AI工具与项目通用.md",
+   "全局 sjzc 技能（C:/Users/Administrator/.zcode/skills/sjzc/SKILL.md）同类描述",
+   "开发起步包/数据资产_资产包/value_domains.json（重导后 system_code 随之变化）"
+  ]
+ },
+ "plan_b": {
+  "desc": "仅设 HIS_SOURCE.canonical_system_code='HIS'，数据不动",
+  "update_rows": 1,
+  "note": "生产代码按 system_code 精确匹配，方案乙单独执行不改善 AI 查询，须另做代码发版"
+ }
+}

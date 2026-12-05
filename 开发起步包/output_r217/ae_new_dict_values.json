@@ -1,0 +1,181 @@
+{
+ "pre_verify": {
+  "flownode.previousstepid->stepnode.stepcode": {
+   "distinct_vals": 12,
+   "matched": 12,
+   "rate": 1.0
+  },
+  "sys_role_menu.role_id->sys_role.role_id": {
+   "distinct_vals": 9,
+   "matched": 9,
+   "rate": 1.0
+  },
+  "sys_role_menu.menu_id->sys_menu.menu_id": {
+   "distinct_vals": 67,
+   "matched": 66,
+   "rate": 0.9851
+  },
+  "sys_user_post.user_id->sys_user.user_id": {
+   "distinct_vals": 1,
+   "matched": 1,
+   "rate": 1.0
+  },
+  "sys_user_post.post_id->sys_post.post_id": {
+   "distinct_vals": 1,
+   "matched": 1,
+   "rate": 1.0
+  },
+  "sys_role_dept.role_id->sys_role.role_id": {
+   "distinct_vals": 0,
+   "matched": 0,
+   "rate": null
+  },
+  "sys_role_dept.dept_id->sys_dept.dept_id": {
+   "distinct_vals": 0,
+   "matched": 0,
+   "rate": null
+  }
+ },
+ "dict_values": [
+  {
+   "dict_type": "gradeinfo",
+   "dict_value": "100",
+   "dict_label": "Ⅰ类事件（警告事件）：发生不良事件，造成患者死亡"
+  },
+  {
+   "dict_type": "gradeinfo",
+   "dict_value": "101",
+   "dict_label": "Ⅱ类事件（有后果事件）：发生不良事件，且造成患者伤害"
+  },
+  {
+   "dict_type": "gradeinfo",
+   "dict_value": "102",
+   "dict_label": "Ⅲ类事件（无后果事件）：发生不良事件，但未造成患者伤害"
+  },
+  {
+   "dict_type": "gradeinfo",
+   "dict_value": "103",
+   "dict_label": "Ⅳ类事件（隐患事件）：未发生不良事件"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "a",
+   "dict_label": "医生"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "b",
+   "dict_label": "护理"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "c",
+   "dict_label": "药学"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "d",
+   "dict_label": "医技"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "e",
+   "dict_label": "行政管理人员"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "f",
+   "dict_label": "后勤"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "g",
+   "dict_label": "第三方服务人员"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "oth",
+   "dict_label": "其他"
+  },
+  {
+   "dict_type": "post",
+   "dict_value": "UTD",
+   "dict_label": "不确定或不清楚"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "101",
+   "dict_label": "A级  客观环境或条件可能引发不良事件（不良事件隐患）"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "102",
+   "dict_label": "B级  不良事件发生但未累及患者"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "103",
+   "dict_label": "C级  不良事件累及到患者但没有造成伤害"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "104",
+   "dict_label": "D级  不良事件累及到患者需要进行监测以确保患者不被伤害，或需通过干预阻止伤害发生"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "105",
+   "dict_label": "E级  不良事件造成患者暂时性伤害并需要进行治疗或干预"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "106",
+   "dict_label": "F级  不良事件造成患者暂时性伤害并需要住院或延长住院时间"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "107",
+   "dict_label": "G级  不良事件造成患者永久性伤害,但不需要治疗挽救生命"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "108",
+   "dict_label": "H级  不良事件发生并导致患者需要治疗挽救生命"
+  },
+  {
+   "dict_type": "severity",
+   "dict_value": "109",
+   "dict_label": "I级  不良事件发生导致患者死亡"
+  },
+  {
+   "dict_type": "title",
+   "dict_value": "a",
+   "dict_label": "正高职称"
+  },
+  {
+   "dict_type": "title",
+   "dict_value": "b",
+   "dict_label": "副高职称"
+  },
+  {
+   "dict_type": "title",
+   "dict_value": "c",
+   "dict_label": "中级职称"
+  },
+  {
+   "dict_type": "title",
+   "dict_value": "d",
+   "dict_label": "初级职称"
+  },
+  {
+   "dict_type": "title",
+   "dict_value": "oth",
+   "dict_label": "其他"
+  },
+  {
+   "dict_type": "title",
+   "dict_value": "UTD",
+   "dict_label": "不确定或不清楚"
+  }
+ ]
+}

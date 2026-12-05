@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-02T07:21:30.503864+00:00",
+  "git_head": "77eee5dcc6b3c91dd14dfec4177c3e7030109469",
+  "files": {
+    "AGENTS.md": "f4213d99663da4ddc3e016e22f13303a3f5f1ba4d6d198559e9fb4bac1b5d34c",
+    "CLAUDE.md": "26ff5d5f91b3a1e21e2747954bfac7faf9067192a8c14e348c90c67281ab04cd",
+    "INDEX.md": "bd4d345d006e1b94a58050730b04f3f940d5537d7c3bf0dcb94cc34ef9507729",
+    "开发起步包/README.md": "24f80e4b58d5b65897508f8e9cf6556b9a7ebb03bb881b08d3d904566dc9db74",
+    "开发起步包/55_系统未完成事项统一执行计划.md": "32de647a1b6cdf6a759b068c46a0b54e22a2d146ac42f334c8c6ca9a1e8b4e86",
+    "开发起步包/204_启动入口与文档分层整理及持续维护执行计划.md": "eb84bbea5fa7c2b43cb26ebfc90c22b1dabc386cc4bbc543b0db122f09da0a64",
+    "三仓库检查处理提示词-数据资产.md": "7a74dffae7ef4021e35b1fcf2744386ce1e3fb7abae10dd72ea55dde11a8c533",
+    "三仓库问题清单与评审提示词.md": "6533a73b8e016d109f0fc834116be4bf916dd509935324527b0300ba9ec57b51",
+    "三仓库互通地图.md": "be674f0b0bdba2c10dabe899aa269f3ed1a8ae30b163363065eac5a685868ca3",
+    "tools/build_repo_manifest.py": "5351df0947719036927bc76966dff8f8779a5c649ff37d8a255764801a6d8eaf",
+    "tools/check_doc_index.py": "1b57feabd5aede0a30a90c8aebf1177b9dff1a409ff348e162ff85e7b97172c3",
+    ".gitignore": "4482b4214c855edee85844e334798573b3533a2361ca6f45b66c790b607488cc"
+  },
+  "protected_files": {
+    "frontend/src/layout/index.vue": "5989bf82003ea2c76abe04fc5a141171992570c2df0b69d59ec629a1a0be971b",
+    "frontend/src/layout/components/lay-content/index.vue": "c67d56db1e33b56d898c363eb08afcb7324b466cbfcb1a45cf64f906483e1024",
+    "frontend/src/layout/components/lay-setting/index.vue": "eaaa242cc38978b5da0228f38ec00bfa1c2d8177d13376db7519b21536149ed0",
+    "frontend/src/layout/hooks/useDataThemeChange.ts": "288048786cf11fbe004901e60ad76e7ec86299e140f89b42902a00ca83202b7f",
+    "frontend/src/layout/hooks/useTag.ts": "ef84b3675eda7b06eec3a613e5bfa77a63282661f68ac80e29957dd3e4165bf3",
+    "frontend/src/store/modules/app.ts": "006e20b88f5f0a6d20b9304140270f0b50f06153672ee325ce07fc3e87ff19f6",
+    "frontend/src/layout/captureMode.ts": "51dc7e1929159c5246ecbb07543a875ef9e30869247b2c57675908ad31c5b442",
+    "frontend/tests/competitionCaptureMode.test.ts": "e1d397bfc6770771f969cb5109b072cd1ddd2cb5a40459942a7f9d767aaa2cd5",
+    "tools/capture_ai_patrol_gif.py": "6e53fee5632c867e4c612188267c1350fa79364186d32d6491efec1288b8c8eb",
+    "tools/capture_competition_ai_demos.py": "45cd936bd718a67dd842f0dc332fe78b1a133f540ffddfa7e1226f1b767652cb",
+    "tools/capture_competition_screens.py": "7a36e217703fe244121e55a6e4193d5e7a23ff47f5c8c450714cfae4d1af33cc",
+    "tools/capture_four_governance_screens.py": "c60bd95d22b05a0174b5db4f12aacfc253d1291539957e40a9fab7ebb60fe41a",
+    "tools/capture_governance_gifs.py": "4d0cb6b9b05e5b3310abd9d7c26a3cf2ed8439f69016ef86a80e72945ae39f82"
+  }
+}

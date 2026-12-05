@@ -1,0 +1,26 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "cardionet_sqlserver_10_10_10_80",
+ "engine": "sqlserver",
+ "budget": {
+  "batch_objects": 50,
+  "row_cap": 2000,
+  "statement_timeout_ms": 15000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 50,
+  "pause_seconds": 60.0,
+  "max_statements_per_source": 500,
+  "max_db_seconds_per_source": 600.0,
+  "max_wall_seconds_per_source": 2700.0,
+  "definition_max_bytes": 262144,
+  "max_space_objects": 400,
+  "max_definitions": 200
+ },
+ "note": "W3 心电接口库（P07 同实例先采 cardioNet）",
+ "host": "10.10.10.80",
+ "port": 1433,
+ "databases": [
+  "cardioNet"
+ ]
+}

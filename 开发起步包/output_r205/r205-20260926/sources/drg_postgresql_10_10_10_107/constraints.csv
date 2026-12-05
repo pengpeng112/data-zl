@@ -1,0 +1,117 @@
+﻿schema,table_name,constraint_name,type,definition
+bus_system,basic_ccmcc,ccmcc_pkey,p,PRIMARY KEY (id)
+bus_system,basic_ccmcc_exclusion,basic_ccmcc_exclusion_pkey,p,PRIMARY KEY (id)
+bus_system,basic_coder_code,basic_coder_code_pkey,p,PRIMARY KEY (id)
+bus_system,basic_diag_trea_code,basic_diag_trea_code_pkey,p,PRIMARY KEY (id)
+bus_system,basic_diagnosis_code,basic_diagnosis_code_pkey,p,PRIMARY KEY (id)
+bus_system,basic_diagnosis_code_copy1,basic_diagnosis_code_copy1_pkey,p,PRIMARY KEY (id)
+bus_system,basic_disease_encyclopedia,basic_disease_encyclopedia_pkey,p,PRIMARY KEY (id)
+bus_system,basic_mdc_adrg,basic_mdcadrg_pkey,p,PRIMARY KEY (id)
+bus_system,basic_operation_code,basic_operation_code_pkey,p,PRIMARY KEY (id)
+bus_system,basic_operation_code_copy1,basic_operation_code_copy1_pkey,p,PRIMARY KEY (id)
+bus_system,config_quadrant,config_quadrant_pkey,p,PRIMARY KEY (id)
+bus_system,coordination_area_info,coordination_area_info_pkey,p,PRIMARY KEY (id)
+bus_system,department_group_relation,department_group_relation_pkey,p,PRIMARY KEY (id)
+bus_system,diagnosis_clinical_pathway,diagnosis_clinical_pathway_pkey,p,PRIMARY KEY (id)
+bus_system,diagnosis_clinical_pathway,uniq_diagnosis_code_diagnosis_name,u,"UNIQUE (diagnosis_code, diagnosis_name)"
+bus_system,diseases_related_group,diseases_related_group_pkey,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_0318,diseases_related_group_copy3_pkey,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_0704,diseases_related_group_copy3_pkey1,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_0909,diseases_related_group_copy4_pkey,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_copy,diseases_related_group_copy2_pkey,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_copy1,diseases_related_group_copy1_pkey,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_copy2,diseases_related_group_copy2_pkey1,p,PRIMARY KEY (id)
+bus_system,diseases_related_group_copy3,diseases_related_group_copy3_pkey2,p,PRIMARY KEY (id)
+bus_system,drg_department_info,drg_department_info_pkey,p,PRIMARY KEY (id)
+bus_system,drg_hospital_doctor_therapy,drg_hospital_doctor_therapy_pkey,p,PRIMARY KEY (id)
+bus_system,drg_hospital_info,drg_hospital_info_pkey,p,PRIMARY KEY (id)
+bus_system,express_config,express_config_pkey,p,PRIMARY KEY (id)
+bus_system,group_device,group_device_pkey,p,PRIMARY KEY (id)
+bus_system,group_device_detail,group_device_detail_pkey,p,PRIMARY KEY (id)
+bus_system,group_diagnosis_operation,group_diagnosis_operation_pkey,p,PRIMARY KEY (id)
+bus_system,group_operation_diagnosis,group_orperation_diagnosis_pkey,p,PRIMARY KEY (id)
+bus_system,hospital_info,hospital_info_pkey,p,PRIMARY KEY (id)
+bus_system,last_operating_disease_group,last_operating_disease_group_pkey,p,PRIMARY KEY (id)
+bus_system,medical_service_package,medical_service_package_pkey,p,PRIMARY KEY (id)
+bus_system,plugins_details,plugins_details_pkey,p,PRIMARY KEY (id)
+bus_system,plugins_details_copy1,plugins_details_copy1_pkey,p,PRIMARY KEY (id)
+bus_system,ql_express,ql_express_pkey,p,PRIMARY KEY (id)
+bus_system,report_record,report_record_pkey,p,PRIMARY KEY (id)
+bus_system,rule,rules_pkey,p,PRIMARY KEY (id)
+bus_system,rule_directed_rel,rule_directed_rel_pkey,p,PRIMARY KEY (id)
+bus_system,std_dict,std_dict_pkey,p,PRIMARY KEY (id)
+bus_system,sys_operation_log,sys_operation_log_pkey,p,PRIMARY KEY (id)
+bus_system,sys_org_dataaccess_mapping,sys_org_dataaccess_mapping_pkey,p,PRIMARY KEY (id)
+bus_system,sys_organize,sys_organize_pkey,p,PRIMARY KEY (id)
+bus_system,sys_organize_permission_mapping,sys_organize_permission_mapping_pkey,p,PRIMARY KEY (id)
+bus_system,sys_organize_role_mapping,sys_organize_role_mapping_pkey,p,PRIMARY KEY (id)
+bus_system,sys_organize_user_mapping,sys_organize_user_mapping_pkey,p,PRIMARY KEY (id)
+bus_system,sys_permission,sys_permission_pkey,p,PRIMARY KEY (id)
+bus_system,sys_permission_group,sys_permission_group_pkey,p,PRIMARY KEY (id)
+bus_system,sys_permission_group_mapping,sys_permission_group_mapping_pkey,p,PRIMARY KEY (id)
+bus_system,sys_role,sys_role_pkey,p,PRIMARY KEY (id)
+bus_system,sys_role_permisson_mapping,sys_role_permisson_mapping_pkey,p,PRIMARY KEY (id)
+bus_system,sys_user,sys_user_pkey,p,"PRIMARY KEY (id, is_admin)"
+bus_system,sys_user_role_mapping,sys_user_role_mapping_pkey,p,PRIMARY KEY (id)
+dw,balance_statistics_halfyear_di,pk_balance_statistics_halfyear_di,p,"PRIMARY KEY (dept_code, doc_group_code, doctor_code, group_code, halfyear_id, insued_type)"
+dw,balance_statistics_month_di,pk_balance_statistics_month_di,p,"PRIMARY KEY (dept_code, doc_group_code, doctor_code, group_code, month_id, insued_type)"
+dw,balance_statistics_season_di,pk_balance_statistics_season_di,p,"PRIMARY KEY (dept_code, doc_group_code, doctor_code, group_code, season_id, insued_type)"
+dw,balance_statistics_year_di,pk_balance_statistics_year_di,p,"PRIMARY KEY (dept_code, doc_group_code, doctor_code, group_code, year_id, insued_type)"
+dw,case_again_in_hospital_di,pk_case_again_in_hospital_di,p,PRIMARY KEY (settle_id)
+dw,case_base_df,pk_case_base,p,PRIMARY KEY (settle_id)
+dw,case_base_df_21_22,case_base_df_copy1_pkey,p,PRIMARY KEY (settle_id)
+dw,case_base_group_df,pk_case_base_group,p,PRIMARY KEY (settle_id)
+dw,case_base_group_df_2025-01-17,case_base_group_df_copy2_pkey,p,PRIMARY KEY (settle_id)
+dw,case_base_group_df_copy1,case_base_group_df_copy1_pkey,p,PRIMARY KEY (settle_id)
+dw,case_base_review_rules_detail_df,pk_case_base_review_rules_detail_df,p,"PRIMARY KEY (settle_id, rules_id, code_id)"
+dw,case_base_review_rules_di,pk_case_base_review_rules1_di,p,"PRIMARY KEY (settle_id, rules_id, code_id, create_time)"
+dw,case_contrast_analysis_di,pk_case_contrast_analysis_di,p,PRIMARY KEY (settle_id)
+dw,case_insurance_return_df,pk_case_insurance_return_df,p,PRIMARY KEY (settle_id)
+dw,high_low_rate_mapping_df,high_low_rate_mapping_df_pk,u,UNIQUE (settle_id)
+dw,temp_settleid,temp_settleid_pkey,p,PRIMARY KEY (settle_id)
+dwd,case_group_result_di,pk_case_group_result_di,p,PRIMARY KEY (settle_id)
+grbac,sys_operation_log,sys_operation_log_pkey,p,PRIMARY KEY (id)
+grbac,sys_org_dataaccess_mapping,sys_org_dataaccess_mapping_pkey,p,PRIMARY KEY (id)
+grbac,sys_organize,sys_organize_pkey,p,PRIMARY KEY (id)
+grbac,sys_organize_permission_mapping,sys_organize_permission_mapping_pkey,p,PRIMARY KEY (id)
+grbac,sys_organize_role_mapping,sys_organize_role_mapping_pkey,p,PRIMARY KEY (id)
+grbac,sys_organize_user_mapping,sys_organize_user_mapping_pkey,p,PRIMARY KEY (id)
+grbac,sys_permission,sys_permission_pkey,p,PRIMARY KEY (id)
+grbac,sys_permission_group,sys_permission_group_pkey,p,PRIMARY KEY (id)
+grbac,sys_permission_group_mapping,sys_permission_group_mapping_pkey,p,PRIMARY KEY (id)
+grbac,sys_role,sys_role_pkey,p,PRIMARY KEY (id)
+grbac,sys_role_permisson_mapping,sys_role_permisson_mapping_pkey,p,PRIMARY KEY (id)
+grbac,sys_user,sys_user_pkey,p,"PRIMARY KEY (id, is_admin)"
+grbac,sys_user_role_mapping,sys_user_role_mapping_pkey,p,PRIMARY KEY (id)
+ods,case_group_result_inc,pk_case_group_result_inc,p,PRIMARY KEY (settle_id)
+ods,case_group_result_inc_copy1,case_group_result_inc_copy1_pkey,p,PRIMARY KEY (settle_id)
+ods,case_group_result_inc_old,case_group_result_inc_copy2_pkey,p,PRIMARY KEY (settle_id)
+ods,case_group_result_inc_sec,case_group_result_inc_copy2_pkey1,p,PRIMARY KEY (settle_id)
+opendata,case_abnormal_month_di,pk_case_abnormal_month_di,p,"PRIMARY KEY (dept_code, doc_group_code, doctor_code, rules_id, month_id)"
+opendata,case_contrast_report_month_di,pk_case_contrast_report_month_di,p,"PRIMARY KEY (attending_doc_code, doc_group_code, out_dept_code, month_id)"
+opendata,case_perf_report_month_di,pk_case_perf_report_month_di,p,"PRIMARY KEY (org_name, out_dept_code, doc_group_code, attending_doc_code, month_id)"
+opendata,case_statistics_report_halfyear_di,pk_case_statistics_report_halfyear_di,p,"PRIMARY KEY (halfyear_id, insued_type)"
+opendata,case_statistics_report_month_di,pk_case_statistics_report_month_di,p,"PRIMARY KEY (month_id, insued_type)"
+opendata,case_statistics_report_season_di,pk_case_statistics_report_season_di,p,"PRIMARY KEY (season_id, insued_type)"
+opendata,case_statistics_report_year_di,pk_case_statistics_report_year_di,p,"PRIMARY KEY (year_di, insued_type)"
+opendata,dept_high_low_case_month_di,pk_dept_high_low_case_month_di,p,"PRIMARY KEY (dept_code, month_id, high_low_ratio)"
+opendata,dept_statistics_report_halfyear_di,pk_dept_statistics_report_halfyear_di,p,"PRIMARY KEY (dept_code, halfyear_id)"
+opendata,dept_statistics_report_month_di,pk_dept_statistics_report_month_di,p,"PRIMARY KEY (dept_code, month_id)"
+opendata,dept_statistics_report_season_di,pk_dept_statistics_report_season_di,p,"PRIMARY KEY (dept_code, season_id)"
+opendata,dept_statistics_report_year_di,pk_dept_statistics_report_year_di,p,"PRIMARY KEY (dept_code, year_id)"
+opendata,doctor_group_statistics_report_halfyear_di,pk_doctor_group_statistics_report_halfyear_di,p,"PRIMARY KEY (doc_group_code, halfyear_id)"
+opendata,doctor_group_statistics_report_month_di,pk_doctor_group_statistics_report_month_di,p,"PRIMARY KEY (doc_group_code, month_id)"
+opendata,doctor_group_statistics_report_season_di,pk_doctor_group_statistics_report_season_di,p,"PRIMARY KEY (doc_group_code, season_id)"
+opendata,doctor_group_statistics_report_year_di,pk_doctor_group_statistics_report_year_di,p,"PRIMARY KEY (doc_group_code, year_di)"
+opendata,doctor_statistics_report_halfyear_di,pk_doctor_statistics_report_halfyear_di,p,"PRIMARY KEY (doctor_code, dept_code, halfyear_id)"
+opendata,doctor_statistics_report_month_di,pk_doctor_statistics_report_month_di,p,"PRIMARY KEY (doctor_code, dept_code, month_id)"
+opendata,doctor_statistics_report_season_di,pk_doctor_statistics_report_season_di,p,"PRIMARY KEY (doctor_code, dept_code, season_id)"
+opendata,doctor_statistics_report_year_di,pk_doctor_statistics_report_year_di,p,"PRIMARY KEY (doctor_code, dept_code, year_id)"
+opendata,group_rw_statistics_report_halfyear_di,pk_group_rw_statistics_report_halfyear_di,p,"PRIMARY KEY (group_code, halfyear_id)"
+opendata,group_rw_statistics_report_month_di,pk_group_rw_statistics_report_month_di,p,"PRIMARY KEY (group_code, month_id)"
+opendata,group_rw_statistics_report_season_di,pk_group_rw_statistics_report_season_di,p,"PRIMARY KEY (group_code, season_id)"
+opendata,group_rw_statistics_report_year_di,pk_group_rw_statistics_report_year_di,p,"PRIMARY KEY (group_code, year_id)"
+opendata,mdc_adrg_statistics_report_halfyear_di,pk_mdc_adrg_statistics_report_halfyear_di,p,"PRIMARY KEY (type_code, data_type, halfyear_id)"
+opendata,mdc_adrg_statistics_report_month_di,pk_mdc_adrg_statistics_report_month_di,p,"PRIMARY KEY (type_code, data_type, month_id)"
+opendata,mdc_adrg_statistics_report_season_di,pk_mdc_adrg_statistics_report_season_di,p,"PRIMARY KEY (type_code, data_type, season_id)"
+opendata,mdc_adrg_statistics_report_year_di,pk_mdc_adrg_statistics_report_year_di,p,"PRIMARY KEY (type_code, data_type, year_id)"

@@ -1,0 +1,219 @@
+{
+  "run_id": "r204-20261002-b2",
+  "generated_at": "2026-10-02T14:11:46.203351+00:00",
+  "scope": "local documentation and tools only",
+  "checks": [
+    {
+      "name": "preserve_other_dirty_and_protected_files",
+      "passed": true,
+      "detail": {
+        "count": 71,
+        "changed": []
+      }
+    },
+    {
+      "name": "archive_batch_size",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "original_bytes:179_G13分域提交与G1G3生产发布runbook.md",
+      "passed": true,
+      "detail": "开发起步包/_archive/plan_history_20261002-b2/179_G13分域提交与G1G3生产发布runbook.md"
+    },
+    {
+      "name": "redirect_integrity:179_G13分域提交与G1G3生产发布runbook.md",
+      "passed": true,
+      "detail": "开发起步包/179_G13分域提交与G1G3生产发布runbook.md"
+    },
+    {
+      "name": "heading_anchors_preserved:179_G13分域提交与G1G3生产发布runbook.md",
+      "passed": true,
+      "detail": {
+        "count": 19
+      }
+    },
+    {
+      "name": "original_bytes:183_AI协作指令收敛与重复流程自动化开发计划.md",
+      "passed": true,
+      "detail": "开发起步包/_archive/plan_history_20261002-b2/183_AI协作指令收敛与重复流程自动化开发计划.md"
+    },
+    {
+      "name": "redirect_integrity:183_AI协作指令收敛与重复流程自动化开发计划.md",
+      "passed": true,
+      "detail": "开发起步包/183_AI协作指令收敛与重复流程自动化开发计划.md"
+    },
+    {
+      "name": "heading_anchors_preserved:183_AI协作指令收敛与重复流程自动化开发计划.md",
+      "passed": true,
+      "detail": {
+        "count": 13
+      }
+    },
+    {
+      "name": "original_bytes:202_201连续执行第一日独立复核与第二日开发执行计划.md",
+      "passed": true,
+      "detail": "开发起步包/_archive/plan_history_20261002-b2/202_201连续执行第一日独立复核与第二日开发执行计划.md"
+    },
+    {
+      "name": "redirect_integrity:202_201连续执行第一日独立复核与第二日开发执行计划.md",
+      "passed": true,
+      "detail": "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md"
+    },
+    {
+      "name": "heading_anchors_preserved:202_201连续执行第一日独立复核与第二日开发执行计划.md",
+      "passed": true,
+      "detail": {
+        "count": 18
+      }
+    },
+    {
+      "name": "explicit_local_links:179_G13分域提交与G1G3生产发布runbook.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "explicit_local_links:183_AI协作指令收敛与重复流程自动化开发计划.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "explicit_local_links:202_201连续执行第一日独立复核与第二日开发执行计划.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "explicit_local_links:核查与整理报告.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "explicit_local_links:历史待办映射.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "explicit_local_links:交接.md",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "historical_plans_exit:当前入口",
+      "passed": true,
+      "detail": "historical family listings moved to the dedicated role group"
+    },
+    {
+      "name": "historical_plans_exit:当前模块计划",
+      "passed": true,
+      "detail": "historical family listings moved to the dedicated role group"
+    },
+    {
+      "name": "current_specialist_plan_retained",
+      "passed": true,
+      "detail": "203 unchanged; 201 principles retained with updated entry"
+    },
+    {
+      "name": "reference_scope_disclosed",
+      "passed": true,
+      "detail": {
+        "phase": "before archive",
+        "targets": 275,
+        "files_scanned": 2850,
+        "literal_references": 2985,
+        "uninspected_entries": 182
+      }
+    },
+    {
+      "name": "doc_index",
+      "passed": true,
+      "detail": {
+        "command": [
+          "C:\\Users\\Administrator\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "tools/check_doc_index.py",
+          "--check"
+        ],
+        "exit_code": 0,
+        "log": "doc_index.log"
+      }
+    },
+    {
+      "name": "manifest_build",
+      "passed": true,
+      "detail": {
+        "command": [
+          "C:\\Users\\Administrator\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "tools/build_repo_manifest.py"
+        ],
+        "exit_code": 0,
+        "log": "manifest_build.log"
+      }
+    },
+    {
+      "name": "tool_tests",
+      "passed": true,
+      "detail": {
+        "command": [
+          "F:\\python\\数据资产\\backend\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tools/tests/test_audit_doc_references.py",
+          "tools/tests/test_ai_handoff.py",
+          "tools/tests/test_build_repo_manifest.py",
+          "tools/tests/test_check_doc_index.py",
+          "tools/tests/test_check_doc_index_ext.py",
+          "-q"
+        ],
+        "exit_code": 0,
+        "log": "tool_tests.log"
+      }
+    },
+    {
+      "name": "diff_whitespace",
+      "passed": true,
+      "detail": {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "--",
+          "INDEX.md",
+          "开发起步包/README.md",
+          "开发起步包/55_系统未完成事项统一执行计划.md",
+          "开发起步包/204_启动入口与文档分层整理及持续维护执行计划.md",
+          "开发起步包/_archive/README.md",
+          "开发起步包/177_全仓真实未完成项一次性执行计划.md",
+          "开发起步包/178_177收口后可执行改进一次性执行计划.md",
+          "开发起步包/179_G13分域提交与G1G3生产发布runbook.md",
+          "开发起步包/180_G13分域提交与G1G3生产发布一次性执行计划.md",
+          "开发起步包/183_AI协作指令收敛与重复流程自动化开发计划.md",
+          "开发起步包/185_AI协作收敛剩余任务一次性执行计划.md",
+          "开发起步包/201_系统剩余计划人工决策与连续执行总方案.md",
+          "开发起步包/202_201连续执行第一日独立复核与第二日开发执行计划.md",
+          "tools/audit_doc_references.py",
+          "tools/tests/test_audit_doc_references.py"
+        ],
+        "exit_code": 0,
+        "log": "diff_whitespace.log"
+      }
+    },
+    {
+      "name": "handoff_status",
+      "passed": true,
+      "detail": {
+        "command": [
+          "C:\\Users\\Administrator\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "tools/ai_handoff.py",
+          "status"
+        ],
+        "exit_code": 0,
+        "log": "handoff_status.log"
+      }
+    }
+  ],
+  "passed": true,
+  "not_run": [
+    "database and production actions",
+    "client startup in each actual tool",
+    "private/patient/large data domains and dynamic-consumer exhaustiveness"
+  ]
+}

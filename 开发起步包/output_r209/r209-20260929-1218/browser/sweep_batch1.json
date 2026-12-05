@@ -1,0 +1,122 @@
+[
+ {
+  "path": "/workbench",
+  "denied": false,
+  "errs": [],
+  "head": "日常工作台"
+ },
+ {
+  "path": "/welcome",
+  "denied": false,
+  "errs": [],
+  "head": "数据资产指挥中心"
+ },
+ {
+  "path": "/asset/system-map",
+  "denied": false,
+  "errs": [],
+  "head": "数据资产系统图"
+ },
+ {
+  "path": "/asset/systems",
+  "denied": false,
+  "errs": [],
+  "head": "业务系统与数据资源"
+ },
+ {
+  "path": "/asset/tables",
+  "denied": false,
+  "errs": [],
+  "head": "资产表目录"
+ },
+ {
+  "path": "/asset/graph",
+  "denied": false,
+  "errs": [],
+  "head": "关系图谱"
+ },
+ {
+  "path": "/metadata/changes",
+  "denied": false,
+  "errs": [],
+  "head": "元数据变更事件"
+ },
+ {
+  "path": "/datasets",
+  "denied": false,
+  "errs": [],
+  "head": "数据集目录"
+ },
+ {
+  "path": "/asset/sources",
+  "denied": false,
+  "errs": [],
+  "head": "业务系统与数据资源"
+ },
+ {
+  "path": "/asset/candidates",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/metadata/diff",
+  "denied": false,
+  "errs": [],
+  "head": "快照对比"
+ },
+ {
+  "path": "/standards",
+  "denied": false,
+  "errs": [],
+  "head": "值域知识库"
+ },
+ {
+  "path": "/dict/medical",
+  "denied": false,
+  "errs": [],
+  "head": "字典总览"
+ },
+ {
+  "path": "/dict/general",
+  "denied": false,
+  "errs": [],
+  "head": "通用字典管理"
+ },
+ {
+  "path": "/dict/mappings",
+  "denied": false,
+  "errs": [],
+  "head": "诊断手术映射维护"
+ },
+ {
+  "path": "/dict/sync-diffs",
+  "denied": false,
+  "errs": [],
+  "head": "医学编码同步差异"
+ },
+ {
+  "path": "/asset/relation-review",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/asset/relation-recipes",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/asset/quality",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/asset/ai-quality",
+  "denied": false,
+  "errs": [],
+  "head": "AI 质控分析"
+ }
+]

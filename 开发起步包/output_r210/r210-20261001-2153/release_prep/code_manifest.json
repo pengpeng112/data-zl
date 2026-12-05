@@ -1,0 +1,24 @@
+{
+ "generated_at": "2026-10-01T23:59:00+08:00",
+ "task": "210",
+ "files": {
+  "backend/app/models/dataset.py": "574451b9ab4e4e8d3bdd1bb829ceb80d6397108bb157353fd4141838223d57fd",
+  "backend/alembic/versions/c0d1e2f3a4b5_dataset_security_closed_loop_210.py": "3f74f3b5d1fb6c5660ae9dd2d5e44c45ca6253dc7af05857a0986582d4d0261c",
+  "backend/app/services/dataset_security.py": "7df582e99ef8d7c91fe4470a9f27b2f86e8c80eb48baedf8bc25413e8476072a",
+  "backend/app/services/dataset_pipeline.py": "8b8254d40f9dbac2c587977d8695001a0b4319ccbb184886d5bb480b35b1218f",
+  "backend/app/services/dataset_products.py": "95f553e96b1410d1f5b1e33fa04f3ad24a6ae3899d6561854fc78e22834afa2f",
+  "backend/app/api/v1/datasets.py": "7e219eab182c0e64fe802dd5a517da12ffa1cde64551bb99b378088c81755cc6",
+  "backend/app/api/v1/permissions.py": "800131c004014d8208f04dd323ea3eff43edab86163ed6e21b63ff920668762d",
+  "backend/app/services/ai_context_builder.py": "c5a4ffac59547c640d1606403fb32e5e3865156692e7061ce4936620bfde4efd",
+  "backend/scripts/build_security_classification_candidates.py": "0d9fc6ce92368c3e39852976ddba23767d4ded9f46a1079ca5a8cc8b927d74f4",
+  "backend/tests/plan193/test_dataset_security_policy_210.py": "90f071d369b0d2de6f7bb8e652165ac060767e46ec71cdb81cab73f7ad24c223",
+  "backend/tests/plan193_db/test_dataset_security_api_210.py": "e6c8fe8251ac31a952a7455aea3ba39c8fb8e83242022e4de11a9bd8665376bb",
+  "backend/tests/plan193_db/test_dataset_closed_loop.py": "b572fef83cabcf6bb2fa19dd6c61b3cf159d4d7191bd0e46c76d9debd3e6c2ef",
+  "backend/tests/plan193_db/test_dataset_fault_drills.py": "0387dbcbe6be6a0f1c86da49b33fba3bb946bb817d55e10be07e76d2e9006b45",
+  "backend/tests/plan193_db/test_perf_benchmark.py": "20adae4640e8f4c6da708d18434812f5327750d7d54e26d80e960a9d414e5851",
+  "backend/app/models/__init__.py": "4dc0a72ccd7a0084d196ae9a9e25e0b0a0745a4a2c29ff901d85c04794fa6abc",
+  "frontend/src/api/datasets.ts": "097afcb80143161eb4870b309619d932e8ca051b592db8dee6b7620ef060e59e",
+  "frontend/src/views/datasets/catalog/index.vue": "364008cb5a51eb3fc8e909f28f219a6509bd61b1e043ab71fd9de8ee2b23531d",
+  "frontend/src/router/modules/\\catalog.ts": "b95e746efabcf1645d9c41609ccc92cd7454deb5b7d375bbf9c99e16e26685d2"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "source_code": "research_mysql_10_10_8_200",
+ "system_code": "RESEARCH_MYSQL",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "labsop",
+   "src_tables": 276,
+   "src_columns": 5687,
+   "platform_tables": 276,
+   "platform_col_rows": 5687,
+   "delta_tables": 0,
+   "delta_columns": 0
+  }
+ ]
+}

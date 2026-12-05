@@ -1,0 +1,32 @@
+{
+  "scope": "filesystem_readonly_no_database",
+  "captured_utc": "2026-10-17T13:03:09.480783+00:00",
+  "executor": "10.10.8.53:40022",
+  "script_path": "/home/datax/job/sanjia/mn_py_rerun2.py",
+  "script_sha256": "e886c51bdfdc0513114be5131296cbdd5e5c34ea9be30f997c839b7346c2b85f",
+  "delete_calls": [
+    {
+      "line": 167,
+      "function": "run_window",
+      "conditions": [],
+      "call_source": "tcur.execute('DELETE FROM %s WHERE %s' % (\n            view['table'], time_pred(view['time_column'], tgt_time_dtype if tgt_time_dtype.upper() not in ('VARCHAR2','CHAR','NVARCHAR2','NCHAR') else 'VARCHAR2', start_date, end_date)))"
+    },
+    {
+      "line": 164,
+      "function": "run_window",
+      "conditions": [
+        "args.supersede"
+      ],
+      "call_source": "tcur.execute('DELETE FROM %s WHERE ID IN (%s)' % (view['table'], binds), chunk)"
+    }
+  ],
+  "running_allowlisted_processes": [
+    {
+      "pid": 1659985,
+      "script": "mn_py_rerun2.py",
+      "tables": [
+        "EMR_DISCHARGE_RECORD"
+      ]
+    }
+  ]
+}

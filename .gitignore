@@ -11,6 +11,7 @@ dist/
 .idea/
 .vscode/
 .pytest_cache/
+.ruff_cache/
 dev.log
 dev.err
 .eslintcache
@@ -195,6 +196,7 @@ backend/_r175_work/
 /.v2c/
 /.video_agent/
 /.workbuddy/
+/.opencode/memory/
 
 # 本地数据集导出单测产物与已清理旧发布压缩包（不入 Git）
 /ds_export_artifacts/

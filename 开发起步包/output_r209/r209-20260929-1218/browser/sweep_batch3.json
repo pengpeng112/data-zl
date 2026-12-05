@@ -1,0 +1,122 @@
+[
+ {
+  "path": "/ops",
+  "denied": false,
+  "errs": [],
+  "head": "运维执行申请"
+ },
+ {
+  "path": "/ops/runs",
+  "denied": false,
+  "errs": [],
+  "head": "运维执行申请"
+ },
+ {
+  "path": "/ops/sql-workbench",
+  "denied": false,
+  "errs": [],
+  "head": "SQL 工作台"
+ },
+ {
+  "path": "/ops/tools",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/ops/audit",
+  "denied": false,
+  "errs": [],
+  "head": "运维审计日志"
+ },
+ {
+  "path": "/asset/ai-tools",
+  "denied": false,
+  "errs": [],
+  "head": "AI 工具与协作"
+ },
+ {
+  "path": "/asset/ai-sql",
+  "denied": false,
+  "errs": [],
+  "head": "AI 写 SQL"
+ },
+ {
+  "path": "/asset/queries",
+  "denied": false,
+  "errs": [],
+  "head": "查询与指标中心"
+ },
+ {
+  "path": "/asset/queries/accuracy",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/query",
+  "denied": false,
+  "errs": [],
+  "head": "查询与指标中心"
+ },
+ {
+  "path": "/dict",
+  "denied": false,
+  "errs": [],
+  "head": "字典总览"
+ },
+ {
+  "path": "/metadata",
+  "denied": false,
+  "errs": [],
+  "head": "元数据变更事件"
+ },
+ {
+  "path": "/governance",
+  "denied": false,
+  "errs": [],
+  "head": "值域知识库"
+ },
+ {
+  "path": "/asset/tables/HIS/PAT_VISIT",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/quality/issues/2",
+  "denied": false,
+  "errs": [],
+  "head": "r209值域核验：离院方式非法码"
+ },
+ {
+  "path": "/error/403",
+  "denied": true,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/error/404",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/error/500",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/access-denied",
+  "denied": true,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/server-error",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ }
+]

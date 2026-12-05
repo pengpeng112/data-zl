@@ -1,0 +1,104 @@
+[
+ {
+  "path": "/quality-hub",
+  "denied": false,
+  "errs": [],
+  "head": "质量台账"
+ },
+ {
+  "path": "/quality/issues",
+  "denied": false,
+  "errs": [],
+  "head": "质量台账"
+ },
+ {
+  "path": "/quality/issues/mine",
+  "denied": false,
+  "errs": [],
+  "head": "我的任务"
+ },
+ {
+  "path": "/quality/issues/department",
+  "denied": false,
+  "errs": [],
+  "head": "科室任务"
+ },
+ {
+  "path": "/quality/controls",
+  "denied": false,
+  "errs": [],
+  "head": "质控清单"
+ },
+ {
+  "path": "/quality/observations",
+  "denied": false,
+  "errs": [],
+  "head": "观测记录"
+ },
+ {
+  "path": "/probe-findings",
+  "denied": false,
+  "errs": [],
+  "head": "探查发现"
+ },
+ {
+  "path": "/identity",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/identity/persons",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/identity/departments",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/identity/accounts",
+  "denied": false,
+  "errs": [],
+  "head": "跨系统账号"
+ },
+ {
+  "path": "/identity/local-accounts",
+  "denied": false,
+  "errs": [],
+  "head": "本地账号管理"
+ },
+ {
+  "path": "/identity/sync-diffs",
+  "denied": false,
+  "errs": [],
+  "head": "人员同步差异"
+ },
+ {
+  "path": "/identity/sync-logs",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/identity/roles",
+  "denied": false,
+  "errs": [],
+  "head": "角色权限"
+ },
+ {
+  "path": "/identity/authorizations",
+  "denied": false,
+  "errs": [],
+  "head": ""
+ },
+ {
+  "path": "/identity/permission-requests",
+  "denied": false,
+  "errs": [],
+  "head": "权限申请审批"
+ }
+]

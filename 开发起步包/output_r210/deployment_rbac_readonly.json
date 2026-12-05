@@ -1,0 +1,66 @@
+{
+  "main_sha256": "0eeff1e91d51884a7f031317cc5562c09fdfd51a9c4d584c07e1ca81eb3fe5bf",
+  "maps": {
+    "ROLE_REQUIRED": {
+      "ops": [
+        "ops_admin",
+        "platform_admin"
+      ],
+      "identity": [
+        "identity_admin",
+        "platform_admin"
+      ],
+      "permissions": [
+        "identity_admin",
+        "platform_admin"
+      ],
+      "dictionaries": [
+        "platform_admin",
+        "dict_admin"
+      ],
+      "govern": [
+        "platform_admin",
+        "approver"
+      ],
+      "admin": [
+        "platform_admin"
+      ],
+      "quality": [
+        "quality_admin",
+        "platform_admin"
+      ],
+      "relations": [
+        "platform_admin",
+        "approver"
+      ],
+      "recipes": [
+        "asset_editor",
+        "platform_admin"
+      ],
+      "ai": [
+        "platform_admin",
+        "quality_admin"
+      ],
+      "auth": [
+        "platform_admin",
+        "identity_admin"
+      ]
+    },
+    "ROLE_PATH_MAP": {
+      "ops": "/api/v1/ops",
+      "identity": "/api/v1/identity",
+      "permissions": "/api/v1/permissions",
+      "dictionaries": "/api/v1/dictionaries",
+      "govern": "/api/v1/govern",
+      "admin": "/api/v1/admin",
+      "quality": "/api/v1/quality",
+      "relations": "/api/v1/relations",
+      "recipes": "/api/v1/recipes",
+      "ai": "/api/v1/ai",
+      "auth": "/api/v1/auth"
+    }
+  },
+  "rbac_function_sha256": "5d127ef50cc8afbdb42e50a9855c520edf3c29bd5b30656fc4702f583d3124f4",
+  "dataset_in_required_maps": false,
+  "same_rbac_function": false
+}

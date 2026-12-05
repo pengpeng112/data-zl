@@ -1,0 +1,372 @@
+{
+  "目录检查": {
+    "command": [
+      "tools/check_doc_index.py",
+      "--check",
+      "--json"
+    ],
+    "exit_code": 1,
+    "result": {
+      "package": "F:\\python\\数据资产\\开发起步包",
+      "stats": {
+        "body_numbers": 140,
+        "companion_numbers": 60,
+        "outdirs": 39,
+        "archived_numbers": 71,
+        "readme_covered_numbers": 171,
+        "findings": {
+          "error": 4,
+          "warn": 5,
+          "info": 29
+        }
+      },
+      "findings": [
+        {
+          "severity": "error",
+          "code": "ghost",
+          "num": 88,
+          "detail": "README 登记编号 88（range:87-89），主目录与 _archive 均无文件"
+        },
+        {
+          "severity": "error",
+          "code": "ghost",
+          "num": 189,
+          "detail": "README 登记编号 189（file），主目录与 _archive 均无文件"
+        },
+        {
+          "severity": "error",
+          "code": "ghost",
+          "num": 191,
+          "detail": "README 登记编号 191（file），主目录与 _archive 均无文件"
+        },
+        {
+          "severity": "error",
+          "code": "ghost",
+          "num": 218,
+          "detail": "README 登记编号 218（file），主目录与 _archive 均无文件"
+        },
+        {
+          "severity": "warn",
+          "code": "index_broken_link",
+          "num": 0,
+          "detail": "INDEX.md 指向不存在：开发起步包/195_三甲历史表结构与视图关系再核验及平台入库执行计划.md"
+        },
+        {
+          "severity": "warn",
+          "code": "index_broken_link",
+          "num": 0,
+          "detail": "INDEX.md 指向不存在：开发起步包/191_三甲复审2025扩窗与JHEMR视图交接.md"
+        },
+        {
+          "severity": "warn",
+          "code": "missing_category",
+          "num": 216,
+          "detail": "216_数据库连接说明_AI工具与项目通用.md 首行缺 `> 类别：`（体例第 3 步）"
+        },
+        {
+          "severity": "warn",
+          "code": "missing_category",
+          "num": 220,
+          "detail": "220_新输血系统XH_BIS_4.0纳入与表关系沉淀记录.md 首行缺 `> 类别：`（体例第 3 步）"
+        },
+        {
+          "severity": "warn",
+          "code": "missing_category",
+          "num": 221,
+          "detail": "221_嘉和电子病历值域活源采集记录.md 首行缺 `> 类别：`（体例第 3 步）"
+        },
+        {
+          "severity": "info",
+          "code": "archive_subdir",
+          "num": 0,
+          "detail": "_archive/ 含子目录 _decompile_tmp/（归档证据目录，目录级登记）"
+        },
+        {
+          "severity": "info",
+          "code": "archive_subdir",
+          "num": 0,
+          "detail": "_archive/ 含子目录 completed_plan_snapshots_20260704/（归档证据目录，目录级登记）"
+        },
+        {
+          "severity": "info",
+          "code": "archive_subdir",
+          "num": 0,
+          "detail": "_archive/ 含子目录 cross_repo_prompts_20261002/（归档证据目录，目录级登记）"
+        },
+        {
+          "severity": "info",
+          "code": "archive_subdir",
+          "num": 0,
+          "detail": "_archive/ 含子目录 plan_history_20261002-b2/（归档证据目录，目录级登记）"
+        },
+        {
+          "severity": "info",
+          "code": "archive_subdir",
+          "num": 0,
+          "detail": "_archive/ 含子目录 startup_history_20260925/（归档证据目录，目录级登记）"
+        },
+        {
+          "severity": "info",
+          "code": "exports_gap",
+          "num": 3,
+          "detail": "exports 编号 3 前存在空号 2（历史空号合法，仅提示）"
+        },
+        {
+          "severity": "info",
+          "code": "exports_gap",
+          "num": 9,
+          "detail": "exports 编号 9 前存在空号 8（历史空号合法，仅提示）"
+        },
+        {
+          "severity": "info",
+          "code": "exports_gap",
+          "num": 24,
+          "detail": "exports 编号 24 前存在空号 23（历史空号合法，仅提示）"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 125,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['125_H7夜间观察记录.md', '125_HIS签名同步时区故障与150像素整改交接说明.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 149,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['149_字段值域知识库与AI自动注入执行计划.md', '149_曼陀罗EMR与HIS值域分析报告.md']"
+        },
+        {
+          "severity": "info",
+          "code": "ghost_whitelisted",
+          "num": 150,
+          "detail": "150 登记无文件（白名单：已删仍登记：用户确认课题结束（2026-09-05），README 行保留作历史说明）"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 153,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['153_平台一次性完善与bug修复_执行报告.md', '153_平台一次性完善与bug修复执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 161,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['161_平台升级核查缺陷修复_执行报告.md', '161_平台升级核查缺陷修复一次性执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 164,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['164_163合并升级_执行报告.md', '164_163合并升级_测试任务与值域界面与跨系统数据质控专项计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 165,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['165_数据问题AI探查与入库_执行报告.md', '165_数据问题AI探查与入库执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 166,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['166_值域与探查问题展示导出_执行报告.md', '166_值域与探查问题展示导出功能开发计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 167,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['167_AI巡查演示界面与AI写SQL工作台_执行报告.md', '167_AI巡查演示界面与AI写SQL工作台开发计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 169,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['169_关系图谱叠加与首屏不可用修复执行计划.md', '169_图谱叠加与首屏不可用修复_执行报告.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 171,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['171_系统前后端全面修复与测试_执行报告.md', '171_系统前后端全面修复与测试一次性执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 173,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['173_全栈一次性模拟测试问题发现计划.md', '173_全栈模拟测试_问题清单.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 174,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['174_CDMS无纸化赋权未成功_交付说明.md', '174_数据质量主动治理台账_执行报告.md', '174_数据质量主动治理台账方案.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 177,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['177_全仓真实未完成项_执行报告.md', '177_全仓真实未完成项一次性执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 178,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['178_177收口后可执行改进_执行报告.md', '178_177收口后可执行改进一次性执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 180,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['180_G13分域提交与G1G3生产发布一次性执行计划.md', '180_G13提交与G1G3发布_执行报告.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 185,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['185_AI协作收敛剩余任务一次性执行计划.md', '185_执行报告.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 186,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['186_服务器清单数据库连通性排查与新系统纳入记录.md', '186_系统功能与菜单体验重构_执行报告.md', '186_系统功能与菜单体验重构一次性执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 187,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['187_多任务取数会话纪要与挂起事项.md', '187_平台各系统数据探索情况总说明.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 188,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['188_平台专用只读数据库账号建设记录.md', '188_未探索业务数据库只读探索执行计划.md']"
+        },
+        {
+          "severity": "info",
+          "code": "multi_form_registered",
+          "num": 207,
+          "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['207_质量治理台账与质控清单核查及两批闭环开发执行计划.md', '207_质量治理闭环开发_执行报告.md']"
+        }
+      ],
+      "extensions_note": "exports 联检仅本机工作区有效（取数/ 为 gitignored）"
+    }
+  },
+  "测试环境": {
+    "command": [
+      "tools/check_test_environment.py",
+      "--json"
+    ],
+    "exit_code": 0,
+    "result": {
+      "state": "pure_logic_ready",
+      "reasons": [
+        "未配置 APP_TEST_DB_URL：数据库测试不可跑，仅纯逻辑测试可跑"
+      ],
+      "warns": [],
+      "mask_url": null,
+      "commands": [
+        "backend/.venv/Scripts/python.exe -m pytest backend/tests/db_guard backend/tests/alembic_env -q",
+        "建隧道+推导 URL：source tools/dev_env.sh"
+      ]
+    }
+  },
+  "工作区": {
+    "status_entries_approx": 839,
+    "porcelain_sha256": "8ac350996a92eaf60280843c6ee96d5a8ac3e4c0922a95a7f03ed882dd707544",
+    "note": "既有大量未提交修改；本轮不更改代码、不运行数据库测试。"
+  },
+  "源码基线": [
+    {
+      "path": "backend/app/api/v1/ai.py",
+      "lines": 1179,
+      "sha256": "4193f1e021faf3ac8175f7fadb0f81348ef69fd83f96bd11a8cd4b9c5a304fd2"
+    },
+    {
+      "path": "backend/app/services/ai_context_builder.py",
+      "lines": 456,
+      "sha256": "926be9541f51cb72d396c5cf2c77341fb6b5c22677d9a045e76244c2aa9654f1"
+    },
+    {
+      "path": "tools/ai_navigator.py",
+      "lines": 725,
+      "sha256": "aae335f38245e5cbf22dd627959eba35edfb572be80f48b34eb1170f00a884c3"
+    },
+    {
+      "path": "tools/check_doc_index.py",
+      "lines": 567,
+      "sha256": "1b57feabd5aede0a30a90c8aebf1177b9dff1a409ff348e162ff85e7b97172c3"
+    },
+    {
+      "path": "backend/app/api/v1/datasets.py",
+      "lines": 944,
+      "sha256": "a8e7ef4225103e28448de0685b382f4e5bdecc611aa65fa1e76b4b4add354813"
+    },
+    {
+      "path": "backend/app/api/v1/value_domains.py",
+      "lines": 657,
+      "sha256": "5d8c03f05422d3a0a118de94ab11dea59c9518a2c743db9bbd63969653509b91"
+    },
+    {
+      "path": "backend/app/api/v1/relation_reviews.py",
+      "lines": 268,
+      "sha256": "56f29dbbbc72eb875d959ab1c6ae5a62616fe517cbb8a67c069ab9e10a5e8669"
+    },
+    {
+      "path": "backend/app/api/v1/tables.py",
+      "lines": 625,
+      "sha256": "b7a03be4fa9c128b97a209a05ff159d95520f4744e46341fe75f0cbf013e34de"
+    },
+    {
+      "path": "backend/app/services/quality_execution_service.py",
+      "lines": 1534,
+      "sha256": "a9284f147ded09b5341f7b5b6ffb9f5ab0b04c678abdc6dabed459aec6d0c98a"
+    },
+    {
+      "path": "backend/app/services/jhemr_identity_adapter.py",
+      "lines": 1729,
+      "sha256": "893c59393ba39246bb996d6632f4f6437665bfb518eb83111c50f41fe47ddb98"
+    },
+    {
+      "path": "backend/app/services/identity_sync_orchestrator.py",
+      "lines": 2437,
+      "sha256": "8592024812f99c072113a6752b079d99c74d16dfbe5037130b27f02f91bac31f"
+    },
+    {
+      "path": "frontend/src/views/asset/ai-sql/index.vue",
+      "lines": 120,
+      "sha256": "db2139ade162ca47fe7f51e25e1021fda0fba7b55305823de5ef751e8462ccc4"
+    },
+    {
+      "path": "frontend/src/store/modules/queryDraftHandoff.ts",
+      "lines": 75,
+      "sha256": "9ccbc843984241da31fda236ab6f85146389a86eaff63bf285789461838b166a"
+    },
+    {
+      "path": "frontend/src/views/welcome/index.vue",
+      "lines": 694,
+      "sha256": "756a00fb3c782b8feea599b53ee2bcfc7f2fe7ba96b9a6aeec40f2069fb561a3"
+    }
+  ],
+  "原计划": {
+    "path": "D:\\Users\\Administrator\\Desktop\\新文件1.txt",
+    "bytes": 42641,
+    "sha256": "c6b2a44ca3df0042fc5edcff0a75e38b03b2d1555e6fd9e2c53e58b3c3ba079d",
+    "packages": [
+      "PKG-DAY2-PRO",
+      "PKG-DAY3-PRO",
+      "PKG-DAY4-PRO",
+      "PKG-DAY5-PRO"
+    ],
+    "note": "文件起始缺失红线前段，由本次用户聊天补齐。"
+  },
+  "声明": {
+    "date": "2026-11-13",
+    "type": "PLAN_REVIEW_ONLY",
+    "production_access": false,
+    "database_tests_run": false,
+    "browser_acceptance_run": false,
+    "previous_test_counts": "仅引用 Day1 报告，不作本轮验收通过数"
+  }
+}

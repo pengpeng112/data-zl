@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-10-12T03:05:23.939Z",
-  "visible_leaf_count": 41,
-  "total_leaf_count": 52,
+  "generated_at": "2026-12-05T23:06:52.933Z",
+  "visible_leaf_count": 40,
+  "total_leaf_count": 51,
   "visible_by_parent": {
     "/": 4,
     "/catalog": 6,
-    "/standards": 7,
+    "/standards": 5,
     "/quality-hub": 6,
     "/query": 3,
     "/identity": 9,
-    "/ops": 6
+    "/ops": 7
   },
   "remaining_routes": [
     {
@@ -232,51 +232,12 @@
     {
       "parent": "/standards",
       "parentTitle": "标准与关系",
-      "path": "/dict/medical",
-      "name": "DictMedical",
-      "title": "诊断手术字典",
+      "path": "/governance-dict",
+      "name": "GovernanceDict",
+      "title": "字典维护",
       "showLink": true,
-      "auths": [
-        "dict.medical.view"
-      ],
-      "hasComponent": true
-    },
-    {
-      "parent": "/standards",
-      "parentTitle": "标准与关系",
-      "path": "/dict/general",
-      "name": "DictGeneral",
-      "title": "通用字典",
-      "showLink": true,
-      "auths": [
-        "dict.general.view"
-      ],
-      "hasComponent": true
-    },
-    {
-      "parent": "/standards",
-      "parentTitle": "标准与关系",
-      "path": "/dict/mappings",
-      "name": "DictMappings",
-      "title": "编码映射",
-      "showLink": true,
-      "auths": [
-        "dict.mapping.view",
-        "dict.medical.view"
-      ],
-      "hasComponent": true
-    },
-    {
-      "parent": "/standards",
-      "parentTitle": "标准与关系",
-      "path": "/dict/sync-diffs",
-      "name": "DictSyncDiffs",
-      "title": "字典同步差异",
-      "showLink": true,
-      "auths": [
-        "dict.sync_diff.view"
-      ],
-      "hasComponent": true
+      "redirect": "/dict/medical",
+      "hasComponent": false
     },
     {
       "parent": "/standards",
@@ -299,6 +260,20 @@
       "showLink": true,
       "auths": [
         "asset.recipe.view"
+      ],
+      "hasComponent": true
+    },
+    {
+      "parent": "/standards",
+      "parentTitle": "标准与关系",
+      "path": "/asset/governance-workbench",
+      "name": "AssetGovernanceWorkbench",
+      "title": "治理快审工作台",
+      "showLink": true,
+      "auths": [
+        "ds.read",
+        "value_domain.read",
+        "asset.relation.review"
       ],
       "hasComponent": true
     },
@@ -642,6 +617,18 @@
       "showLink": true,
       "auths": [
         "ops.audit.view"
+      ],
+      "hasComponent": true
+    },
+    {
+      "parent": "/ops",
+      "parentTitle": "平台运维",
+      "path": "/ops/scheduler-board",
+      "name": "OpsSchedulerBoard",
+      "title": "调度看板",
+      "showLink": true,
+      "auths": [
+        "govern.executor.manage"
       ],
       "hasComponent": true
     },

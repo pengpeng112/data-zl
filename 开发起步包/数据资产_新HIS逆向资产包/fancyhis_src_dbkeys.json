@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "source": "E:/嘉和/fancyhis/省二HIS 源码 appconfig.Prod.json/dbconfig(publish)/DbKeys.cs 静态解密",
+  "date": "2026-10-28",
+  "note": "AES key='his'(空格垫32)/IV=AreyoumySnowman? 仅解密判指向，凭据一律不入档"
+ },
+ "default_db": {
+  "key": "admindb(AppDb)",
+  "engine": "Oracle",
+  "identity": "hisuser@10.10.10.14:1521 SERVICE=his",
+  "note": "FreeSqlCloud 默认库=老HIS Oracle RAC 集群 HISUSER 身份；OwnerHISUSER 无快照表→新表为部署后新建"
+ },
+ "dbs": [
+  {
+   "key": "admindb(AppDb)",
+   "engine": "Oracle",
+   "identity": "10.10.10.14:1521/his user=hisuser",
+   "role": "默认/主库=hisuser"
+  },
+  {
+   "key": "HisRead",
+   "engine": "Oracle",
+   "identity": "10.10.10.14:1521/his user=hisuser",
+   "role": "his只读路由(与admindb同库)"
+  },
+  {
+   "key": "HISLOG",
+   "engine": "Oracle",
+   "identity": "10.10.10.14:1521/his user=hisuser",
+   "role": "HIS日志(与admindb同库)"
+  },
+  {
+   "key": "JHOpen",
+   "engine": "Oracle",
+   "identity": "120.221.183.227:1521 user=hisuser(公网通道)",
+   "role": "HIS对接嘉和中间库(公网)"
+  },
+  {
+   "key": "HisV2Open",
+   "engine": "Oracle",
+   "identity": "192.168.101.230:1521 user=his",
+   "role": "HIS对接中间库(OPEN_*表族)"
+  },
+  {
+   "key": "ODS",
+   "engine": "Oracle",
+   "identity": "10.10.8.216:1521 user=ods",
+   "role": "数据中心库(=平台ods_8_216)"
+  },
+  {
+   "key": "SM",
+   "engine": "Oracle",
+   "identity": "10.10.10.68:1521 user=system",
+   "role": "手麻系统(=平台DOCARE)"
+  },
+  {
+   "key": "bloodSystem",
+   "engine": "Oracle",
+   "identity": "10.10.10.67:1521 user=BIS",
+   "role": "输血系统(BLDBANK)"
+  },
+  {
+   "key": "Jhemr",
+   "engine": "PostgreSQL",
+   "identity": "10.10.8.177:5432/jhemr user=v_birth",
+   "role": "嘉和生育结算病历(=平台JHEMR_VASTBASE)"
+  },
+  {
+   "key": "HRP",
+   "engine": "Oracle",
+   "identity": "10.10.10.23:1521 user=hrp_his",
+   "role": "HRP耗材对接(HRPSEY656)"
+  },
+  {
+   "key": "JZST",
+   "engine": "Oracle",
+   "identity": "10.10.10.120:1521 user=jzuser",
+   "role": "急诊视图"
+  },
+  {
+   "key": "GW",
+   "engine": "SqlServer",
+   "identity": "10.10.10.86 PHSIL_SLXY user=hisuser",
+   "role": "公卫数据库(传染病报告卡数据源)"
+  },
+  {
+   "key": "ListeningReport",
+   "engine": "PostgreSQL",
+   "identity": "10.10.9.187:15432/report user=report_4_paperless",
+   "role": "听力报告"
+  },
+  {
+   "key": "ipcpivasdb",
+   "engine": "SqlServer",
+   "identity": "192.168.100.115,1214 PIVAS_V5 user=his",
+   "role": "住院静配"
+  },
+  {
+   "key": "ipcicudb",
+   "engine": "SqlServer",
+   "identity": "192.168.100.46 DYRM_ICU user=sa",
+   "role": "住院综合重症ICU"
+  },
+  {
+   "key": "ipceicudb",
+   "engine": "SqlServer",
+   "identity": "192.168.100.46 DYRM_EICU user=sa",
+   "role": "住院急诊重症EICU"
+  }
+ ],
+ "round2_verification": {
+  "date": "2026-10-28",
+  "identity": "his集群 DB_NAME=his 实例his1@hisdb01(会话用户READY_HIS)；.14/.15同库定案(新HIS昨夜写入表在.15会话可见)",
+  "product_schema_model": "新HIS已部署产品表=FXHIS owner(his集群)+PUBLIC同义词(133条)裸名访问；HISUSER owner 392表=帆软FINE_*/SMP_*/QRTZ工具表非新HIS业务表；TASK_*在TASK owner；未部署模块158表无表无同义词",
+  "correction_to_158": "158号\"裸SYS_EMPLOYEE应落masterdb镜像\"应勘误为FXHIS.SYS_EMPLOYEE(PUBLIC同义词)"
+ }
+}

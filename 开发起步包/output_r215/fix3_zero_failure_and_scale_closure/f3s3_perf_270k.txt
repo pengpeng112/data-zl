@@ -1,0 +1,73 @@
+PKG-FIX-3 S3：27 万级安全分类存量分页/聚合性能实测报告（消解 Day4 例外留账 #3）
+日期：2026-11-19
+隔离库：data_asset_test（SSH 隧道 15432，脚本硬断言 APP_TEST_DB_URL 指向隔离库且 APP_DB_URL 同源）
+压测脚本：bench_270k_classifications.py（同目录；INSERT...SELECT generate_series 灌数 + ANALYZE
+         + 进程内 TestClient 全链计时（SQL+序列化，不含网络）+ before_cursor_execute 捕获实际
+         SQL 逐条 EXPLAIN (ANALYZE, BUFFERS) + 结束只清 f3s3bench: 标记行）
+数据分布（模拟真实生产）：undecided 262,841 + rule_matched 6,424 + unknown 880 + confirmed 400
+         + pending_approval 242 = 270,787 行；分布自检 SQL 与服务层口径同构，实测三桶命中预期。
+
+一、实测结果（p50/p95，单位 ms；before=优化前 run2，after=优化后 run4 终版）
+┌───────────────────────────────┬───────────────┬──────────────┬──────────────┐
+│ 场景                          │ before p50/p95 │ after p50/p95 │ 判定         │
+├───────────────────────────────┼───────────────┼──────────────┼──────────────┤
+│ GET /datasets/classifications/summary       │ 4678 / 4742   │ 707 / 753    │ ✅ <1.5s    │
+│ GET /datasets/classifications?match_mode=rule_matched&limit=50&offset=0 │ 624/675 → 637/662 │ ✅ │
+│ 深翻页 match_mode=undecided&offset=250000   │ 922 / 1004    │ 772 / 874    │ ✅ <1.5s    │
+│ keyword=COL_123 搜索          │ 1247 / 1279   │ 1245 / 1320  │ ✅ <1.5s（贴线）│
+│ GET /dashboard/summary（含 ai_governance_pulse）│ 4743 / 4838 │ 740 / 846 │ ✅ <1.5s │
+└───────────────────────────────┴───────────────┴──────────────┴──────────────┘
+日志：f3s3_bench_run2.log（优化前完整）、f3s3_bench_run4_final.log（终版）、
+      f3s3_perf_270k.json（终版结构化数据含逐条 EXPLAIN 计划）。
+
+二、瓶颈定位（EXPLAIN ANALYZE，优化前）
+1. summary/dashboard 主聚合查询 4166ms：单次 Seq Scan 仅 ~50ms，耗时全在 Aggregate——
+   ① 3 个 FILTER 聚合各自重复计算 classification_match_mode_expr（多层 jsonb_typeof/->>/btrim
+   CASE），27 万行 ×3 遍 JSONB 计算；② count(distinct concat_ws('\x1f',...)) 哈希/排序在
+   work_mem=4MB 下 temp 溢出（read 1146/written 1150 页 ≈9MB）。
+2. 中间修订（剥离 JSONB 后）主查询仍 2970ms——纯 distinct concat_ws 段。
+3. dashboard 4.7s 与 summary 同源（ai_governance_pulse.governance_progress 调同一 summary）。
+
+三、优化（零迁移、零 DDL、纯服务层 SQL 写法；未删任何测试、未弱化任何断言）
+1. backend/app/services/governance_workbench_service.py classification_summary：
+   a. 主查询剥离全部 JSONB CASE 计算（rule_matched/undecided/unknown_candidates 三计数改由
+      既有 by_match 分组查询产出——active+candidate 口径与原 FILTER 完全一致）；
+   b. 对象去重 count(distinct concat_ws) 改写为子查询 DISTINCT (object_type, object_ref)：
+      两列均 NOT NULL 且值域不含分隔符 \x1f，计数严格等价；命中 uq_ds_cls_object_version
+      唯一索引 index-only 扫描 + Unique 节点，免 concat/排序溢出（该段 2970ms → 224ms）。
+2. backend/app/api/v1/datasets.py list_classifications paged total：由"全实体列+ORDER BY 的
+   subquery count"改为"同 WHERE 裸 count"，深翻页 total 段 375ms → 171ms。
+3. 回归：test_governance_workbench_pro_day4.py 31 passed；test_cockpit_pro_day5.py 14 passed
+   （Day4 350 行口径断言全部保持）。
+
+四、生产维护窗口可采纳的 DDL 建议（本任务未执行，供后续批准）
+1. keyword 场景 1.25s 贴线的根因是 5 路 ilike '%%kw%%' 顺序扫描，建议：
+   CREATE EXTENSION IF NOT EXISTS pg_trgm;
+   CREATE INDEX ix_ds_cls_object_ref_trgm ON asset.asset_ds_classifications
+     USING gin (object_ref gin_trgm_ops);
+   CREATE INDEX ix_ds_cls_phys_key_trgm ON asset.asset_ds_classifications
+     USING gin ((((object_physical_key ->> 'table_name'::text))::text) gin_trgm_ops);
+   CREATE INDEX ix_ds_cls_phys_col_trgm ON asset.asset_ds_classifications
+     USING gin ((((object_physical_key ->> 'column_name'::text))::text) gin_trgm_ops);
+2. match_mode 过滤（列表 0.64-0.77s 主因）如需再压，可建函数索引（表达式与服务层
+   classification_match_mode_expr 逐字一致）：
+   CREATE INDEX ix_ds_cls_match_mode ON asset.asset_ds_classifications (
+     CASE WHEN evidence IS NULL THEN 'unknown'::text
+          WHEN jsonb_typeof(evidence) <> 'object'::text THEN 'unknown'::text
+          WHEN ((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::jsonb_type
+                 AND (evidence ->> 'name_signal'::text) = 'true'::text)
+             OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::jsonb_type
+                 AND btrim(coalesce(evidence ->> 'domain'::text, ''::text)) <> ''::text)
+             OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::jsonb_type
+                 AND btrim(coalesce(evidence ->> 'comment'::text, ''::text)) <> ''::text)
+          THEN 'rule_matched'::text
+          WHEN ((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::jsonb_type
+                 AND (evidence ->> 'no_rule_hit'::text) = 'true'::text)
+             OR (evidence ->> 'suggestion_level'::text) = 'undecided'::text
+          THEN 'undecided'::text
+          ELSE 'unknown'::text END) WHERE status = 'active';
+   （表达式索引属 DDL，按红线须逐例批准后在生产维护窗口执行；隔离库已用纯写法达标。）
+
+五、清理回执
+每轮压测结束 DELETE ... WHERE object_ref LIKE 'f3s3bench:%'，终版回执：已清理 270,787 行
+（断言 deleted == 灌入数；种子/演示数据未动）。ANALYZE 后统计信息保留，不影响后续测试。

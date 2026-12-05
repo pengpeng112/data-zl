@@ -1,0 +1,31 @@
+{
+  "run_id": "r209-20260929-1218",
+  "updated_at": "2026-09-29T15:12:00+08:00",
+  "stage": "S0-S6完成(S7未执行按边界)",
+  "done": [
+    "S0 环境/冻结/预检/库身份/盘点(410API+74路由) 全部完成",
+    "S1 纯逻辑15P/1S+56P; typecheck双过; vitest 332/332; build三预算PASS",
+    "S2 全量pytest 1933P/1F(DEF-01既有信封漂移)/1S; alembic单head一致",
+    "S2b D12/D13迁移往返+非空拒绝全PASS(独立库已DROP清理)",
+    "S3 T34四角色九步全链PASS(真实浏览器+真实worker); API负例401/403/403; 57路由扫描0意外错误0个5xx",
+    "S4 离线复算: 205(31源0孤儿/40-33-31-6分母)/189(44/50/49+1HOLD)/值域pending语义 全PASS",
+    "S5 O01扫描0命中; O11工具43P/2S; O13域13文件两查一致; O09 BLOCKED(无干净Linux)",
+    "S6 defects/cases/coverage/requirements/SHA256SUMS(49)/测试报告 全部落盘; 55与README已同步"
+  ],
+  "in_progress": [],
+  "waiting_input": [
+    "DEF-01处置拍板(统一信封 vs 修断言)",
+    "DEF-02普通浏览器复现结论(能/不能)",
+    "修复授权(如需本轮外修复+回归)"
+  ],
+  "waiting_approval": ["S7生产/真实源各项(H01/H02)"],
+  "blocked": [
+    "O09离线部署演练: 需干净隔离Linux+已备wheelhouse/pnpm store(历史2026-08-11为historical)"
+  ],
+  "not_run": [
+    "O07隔离负载(容量优先;不得称性能达标)",
+    "O10备份恢复演练(S7前建议)",
+    "S7全部(无批准)"
+  ],
+  "next": "人工答复五问(测试报告§五)后: 修复轮(授权后)+影响范围回归+O07/O10补测; 或转S7批准流程"
+}

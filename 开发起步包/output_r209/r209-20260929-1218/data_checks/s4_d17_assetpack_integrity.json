@@ -1,0 +1,141 @@
+tables.csv rows=12767  columns.csv rows=178547
+tables header=['schema', 'table', 'comment', 'row_count_stats', 'column_count', 'domain', 'grain', 'pk', 'confidence', 'note', 'source']
+columns header=['schema', 'table', 'column_id', 'column', 'data_type', 'length', 'nullable', 'comment']
+{
+ "tables_rows": 12767,
+ "columns_rows": 178547,
+ "unique_table_keys": 12767,
+ "unique_column_keys": 9245,
+ "column_keys_without_table": 71,
+ "column_rows_without_table": 1663,
+ "tables_without_columns": 3526,
+ "per_source_tables": {
+  "curated": 44,
+  "metadata": 821,
+  "platform": 11902
+ },
+ "top_orphan_keys_sample": [
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ],
+  [
+   "dw",
+   "pl_drgfzjgb"
+  ]
+ ],
+ "tables_without_columns_sample": [
+  [
+   "jhemr",
+   "jhdr_vs_operation"
+  ],
+  [
+   "jhnis",
+   "jhnism_work_plan_operation"
+  ],
+  [
+   "AnyImageSLES.v5",
+   "AFavoriteExDisplayFields"
+  ],
+  [
+   "dbo",
+   "req_sampleflow_req_item"
+  ],
+  [
+   "gecris",
+   "xds_folder"
+  ],
+  [
+   "dbo",
+   "eval_result_rule"
+  ],
+  [
+   "MEDICU",
+   "MED_IN_OR_OUT_REC"
+  ],
+  [
+   "MEDCOMM",
+   "MED_ANESTHETIC_CLASS_DICT"
+  ],
+  [
+   "jhemr",
+   "jhvte_pesi_assess"
+  ],
+  [
+   "jhnis",
+   "jhnis_satisfaction_config"
+  ],
+  [
+   "LAB",
+   "IMM_DEF1"
+  ],
+  [
+   "jhnis",
+   "jhnis_vte_ca_info"
+  ],
+  [
+   "jhemr",
+   "jhlog_login_detail_log"
+  ],
+  [
+   "dbo",
+   "cdc_request_token"
+  ],
+  [
+   "jhnis",
+   "jhnism_quality_improve"
+  ]
+ ]
+}

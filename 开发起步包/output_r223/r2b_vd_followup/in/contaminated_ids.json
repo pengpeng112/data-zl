@@ -1,0 +1,2279 @@
+[
+{
+"id": 1994,
+"system_code": "DOCARE",
+"schema_name": "MEDCOMM",
+"table_name": "MED_PAT_MASTER_INDEX",
+"column_name": "VIP_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 1995,
+"system_code": "DOCARE",
+"schema_name": "MEDCOMM",
+"table_name": "MED_PAT_VISIT",
+"column_name": "AUTOPSY_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 1996,
+"system_code": "DOCARE",
+"schema_name": "MEDCOMM",
+"table_name": "MED_PAT_VISIT",
+"column_name": "FIRST_LEVEL_NURS_DAYS",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 1997,
+"system_code": "DOCARE",
+"schema_name": "MEDCOMM",
+"table_name": "MED_PAT_VISIT",
+"column_name": "FOLLOW_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 1998,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "DURATIVE_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 1999,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "DURATIVE_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2000,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2001,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "C",
+"meaning": "化验"
+},
+{
+"id": 2002,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "2",
+"meaning": "好"
+},
+{
+"id": 2003,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "3",
+"meaning": "无异常"
+},
+{
+"id": 2005,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "B",
+"meaning": "中药"
+},
+{
+"id": 2006,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "Z",
+"meaning": "其他"
+},
+{
+"id": 2007,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "7",
+"meaning": "疼痛"
+},
+{
+"id": 2008,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "8",
+"meaning": "不红肿"
+},
+{
+"id": 2009,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "D",
+"meaning": "检查"
+},
+{
+"id": 2010,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "4",
+"meaning": "241231"
+},
+{
+"id": 2011,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "9",
+"meaning": "成功"
+},
+{
+"id": 2012,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT_OPEN",
+"column_name": "ITEM_CLASS",
+"code": "A",
+"meaning": "241231"
+},
+{
+"id": 2014,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATING_ROOM",
+"column_name": "BED_TYPE",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2015,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATING_ROOM",
+"column_name": "BED_TYPE",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2016,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATING_ROOM",
+"column_name": "STATUS",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2020,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "END_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2021,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "HEPATITIS_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2022,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "ISOLATION_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2023,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "ISOLATION_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2024,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "ISOLATION_INDICATOR",
+"code": "3",
+"meaning": "无异常"
+},
+{
+"id": 2025,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "ISOLATION_INDICATOR",
+"code": "2",
+"meaning": "好"
+},
+{
+"id": 2027,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "NURSE_SHIFT_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2028,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "OPERATION_CLASS",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2029,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_MASTER",
+"column_name": "OPERATION_EQUIP_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2031,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "ACK_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2032,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "ACK_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2033,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "EMERGENCY_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2034,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "EMERGENCY_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2035,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "HEPATITIS_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2036,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "ISOLATION_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2037,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "ISOLATION_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2038,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "ISOLATION_INDICATOR",
+"code": "3",
+"meaning": "无异常"
+},
+{
+"id": 2039,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "ISOLATION_INDICATOR",
+"code": "2",
+"meaning": "好"
+},
+{
+"id": 2041,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "STATE",
+"code": "3",
+"meaning": "无异常"
+},
+{
+"id": 2042,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "STATE",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2043,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "STATE",
+"code": "2",
+"meaning": "好"
+},
+{
+"id": 2045,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_OPERATION_SCHEDULE",
+"column_name": "STATE",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2046,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_PAT_MONITOR_DATA_EXT",
+"column_name": "NURSE_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2047,
+"system_code": "DOCARE",
+"schema_name": "MEDCOMM",
+"table_name": "MED_LAB_TEST_MASTER",
+"column_name": "BILLING_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2048,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "DURATIVE_INDICATOR",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2049,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "DURATIVE_INDICATOR",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2050,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "2",
+"meaning": "好"
+},
+{
+"id": 2051,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "C",
+"meaning": "化验"
+},
+{
+"id": 2052,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "1",
+"meaning": "基础+局麻"
+},
+{
+"id": 2053,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "3",
+"meaning": "无异常"
+},
+{
+"id": 2054,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "4",
+"meaning": "241231"
+},
+{
+"id": 2055,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "7",
+"meaning": "疼痛"
+},
+{
+"id": 2056,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "8",
+"meaning": "不红肿"
+},
+{
+"id": 2057,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "B",
+"meaning": "中药"
+},
+{
+"id": 2058,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "A",
+"meaning": "241231"
+},
+{
+"id": 2060,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "9",
+"meaning": "成功"
+},
+{
+"id": 2061,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "D",
+"meaning": "检查"
+},
+{
+"id": 2062,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_ANESTHESIA_EVENT",
+"column_name": "ITEM_CLASS",
+"code": "Z",
+"meaning": "其他"
+},
+{
+"id": 2063,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_PAT_MONITOR_DATA",
+"column_name": "DATA_TYPE",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2064,
+"system_code": "DOCARE",
+"schema_name": "MEDSURGERY",
+"table_name": "MED_PAT_MONITOR_DATA_HISTORY",
+"column_name": "DATA_TYPE",
+"code": "0",
+"meaning": "复苏监护仪"
+},
+{
+"id": 2082,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_CONNECTION_DETAILS",
+"column_name": "MODE_ID",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2085,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_CONNECTION_DETAILS",
+"column_name": "MODE_ID",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2090,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_CONNECTION_DETAILS",
+"column_name": "MODE_ID",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2093,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_INFO_SYN_BASE_CONF",
+"column_name": "CONNECTION_MODE_ID",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2094,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_INFO_SYN_BASE_CONF",
+"column_name": "CONNECTION_MODE_ID",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2099,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_INFO_SYN_BASE_CONF",
+"column_name": "CONNECTION_MODE_ID",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2102,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "CT_INFO_SYN_BASE_CONF",
+"column_name": "DATA_ACQUIRE_TYPE",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2201,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DEPTS",
+"column_name": "CLINIC_DEPT_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2202,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DEPTS",
+"column_name": "INVALID_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2203,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DEPTS",
+"column_name": "MS_DEPT_FLAG",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2204,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DEPTS",
+"column_name": "MS_DEPT_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2207,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DEPTS",
+"column_name": "OI_DEPT_FLAG",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2208,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DEPTS",
+"column_name": "OI_DEPT_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2227,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_CA_AUTHENTICATE_USER",
+"column_name": "SIGN_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2228,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_CA_AUTHENTICATE_USER",
+"column_name": "SIGN_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2236,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_CDSS_PLAN_POSITIVE",
+"column_name": "COMPARE_TYPE",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2237,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_CDSS_PLAN_POSITIVE",
+"column_name": "TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2238,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_CDSS_PLAN_POSITIVE",
+"column_name": "TYPE",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2240,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_CDSS_PLAN_POSITIVE",
+"column_name": "TYPE",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2241,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ACCOUNT",
+"column_name": "MANUAL_BASE_UPDATE_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2242,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ACCOUNT",
+"column_name": "MANUAL_BASE_UPDATE_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2243,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ACCOUNT",
+"column_name": "MANUAL_EXIST_UPDATE_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2244,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ACCOUNT",
+"column_name": "MANUAL_EXIST_UPDATE_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2245,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ITEMS",
+"column_name": "SEQ_TYPE",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2248,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ITEM_TEMPLATE",
+"column_name": "BASE_NUM_DISPLAY_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2249,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DAILY_SETTLE_ITEM_TEMPLATE",
+"column_name": "EXIST_NUM_DISPLAY_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2250,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DICT_INOUT",
+"column_name": "TYPE",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2251,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DICT_INOUT",
+"column_name": "TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2254,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DICT_INOUT",
+"column_name": "TYPE",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2255,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DICT_NURS_RECORD_T_TREE",
+"column_name": "NODE_TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2256,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DICT_NURS_RECORD_T_TREE",
+"column_name": "NODE_TYPE",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2257,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DOC_NODES",
+"column_name": "SIGNATURE_TYPE",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2258,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DOC_NODES855",
+"column_name": "SIGNATURE_TYPE",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2259,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DOC_TEMPLATE",
+"column_name": "SYNC_ASSESS_T_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2260,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_DOC_TEMPLATE",
+"column_name": "SYNC_ASSESS_T_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2274,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MENU",
+"column_name": "CLIENT_TYPE",
+"code": "PC",
+"meaning": "分诊急诊抢救工作报表"
+},
+{
+"id": 2275,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MENU",
+"column_name": "CLIENT_TYPE",
+"code": "Android",
+"meaning": "告知书"
+},
+{
+"id": 2276,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MENU",
+"column_name": "CLIENT_TYPE",
+"code": "Web",
+"meaning": "整体评估"
+},
+{
+"id": 2277,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MSYS_CA_WARD",
+"column_name": "CA_TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2279,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MSYS_INIT",
+"column_name": "CONF_TYPE_SEQ",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2280,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MSYS_INIT",
+"column_name": "CONF_TYPE_SEQ",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2281,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_MSYS_INIT",
+"column_name": "CONF_TYPE_SEQ",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2297,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE24520",
+"column_name": "FLAG",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2298,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE24520",
+"column_name": "FLAG",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2299,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE24520",
+"column_name": "PRINT_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2300,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE2577",
+"column_name": "PRINT_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2301,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE_HL",
+"column_name": "PRINT_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2303,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE_ORAL_DEL",
+"column_name": "PRINT_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2305,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE_YP",
+"column_name": "PRINT_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2322,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PATIENT_REMINDER",
+"column_name": "TYPE",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2323,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_BASEROLE_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "PC",
+"meaning": "分诊急诊抢救工作报表"
+},
+{
+"id": 2324,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_BASEROLE_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "Android",
+"meaning": "告知书"
+},
+{
+"id": 2325,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_BASEROLE_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "Web",
+"meaning": "整体评估"
+},
+{
+"id": 2326,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_ORGAN_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "PC",
+"meaning": "分诊急诊抢救工作报表"
+},
+{
+"id": 2327,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_ORGAN_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "Android",
+"meaning": "告知书"
+},
+{
+"id": 2328,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_ORGAN_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "Web",
+"meaning": "整体评估"
+},
+{
+"id": 2329,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_ROLE_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "PC",
+"meaning": "分诊急诊抢救工作报表"
+},
+{
+"id": 2330,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_PMS_ROLE_POINT",
+"column_name": "CLIENT_TYPE",
+"code": "Android",
+"meaning": "告知书"
+},
+{
+"id": 2331,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_SCAN_TURNINOUT",
+"column_name": "TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2333,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_SCAN_TURNINOUT",
+"column_name": "TYPE",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2361,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_WARD_REPORT_SPECIAL",
+"column_name": "TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2462,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "WARDS",
+"column_name": "INVALID_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2463,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "WARDS",
+"column_name": "INVALID_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2464,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DIAGNOSIS_BASY",
+"column_name": "DIAGNOSIS_TYPE",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2465,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DIAGNOSIS_BASY",
+"column_name": "DIAGNOSIS_TYPE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2468,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DIAGNOSIS_BASY",
+"column_name": "DIAGNOSIS_TYPE",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2469,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DIAGNOSIS_BASY",
+"column_name": "MR_STATUS",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2472,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DIAGNOSIS_BASY",
+"column_name": "TREAT_RESULT",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2474,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "DIAGNOSIS_BASY",
+"column_name": "TREAT_RESULT",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2475,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "ARREAR_FLAG",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2476,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "ARREAR_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2491,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "NURSING_CLASS",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2492,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "NURSING_CLASS",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2493,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "NURSING_CLASS",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2494,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "NURSING_CLASS",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2495,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "NURSING_CLASS_SORT",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2496,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "PHYSI_SEX_CODE",
+"code": "1",
+"meaning": "15686FF3EE4F4EBA8A7AA3BB0200BA20"
+},
+{
+"id": 2497,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "PHYSI_SEX_CODE",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2498,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "INPATIENTS",
+"column_name": "SEX_SORT",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2517,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE_YF",
+"column_name": "FLAG",
+"code": "2",
+"meaning": "ece37c47-b9c3-49ea-be16-80b5f43a9c49"
+},
+{
+"id": 2518,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE_YF",
+"column_name": "FLAG",
+"code": "3",
+"meaning": "fb02eed7-8a67-4f71-99f5-c42ca354363b"
+},
+{
+"id": 2519,
+"system_code": "MOBILE_NURSING",
+"schema_name": "LUNA_MCS_SDSEY",
+"table_name": "MCS_ORDER_SCHEDULE_YF",
+"column_name": "PRINT_FLAG",
+"code": "0",
+"meaning": "26b2124d-988811452445d04ca82282"
+},
+{
+"id": 2531,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_CURE_TEMPLET",
+"column_name": "CURE_LEVEL",
+"code": "6",
+"meaning": "备注"
+},
+{
+"id": 2532,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_CURE_TEMPLET",
+"column_name": "CURE_LEVEL",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2533,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_CURE_TEMPLET",
+"column_name": "CURE_LEVEL",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2543,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_KNOWLEDGE_CATEGORY",
+"column_name": "MEDICINE_TYPE",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2544,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_KNOWLEDGE_CATEGORY",
+"column_name": "MEDICINE_TYPE",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2545,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_FAST",
+"column_name": "MEDICINE_TYPE",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2546,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_FAST",
+"column_name": "MEDICINE_TYPE",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2547,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_FAST",
+"column_name": "TRIAGE_LEVEL",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2548,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_FAST",
+"column_name": "TRIAGE_LEVEL",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2593,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_WRONG",
+"column_name": "ERR_TYPE",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2594,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_WRONG",
+"column_name": "ERR_TYPE",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2595,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_TRIAGE_WRONG",
+"column_name": "ERR_TYPE",
+"code": "0",
+"meaning": "数字"
+},
+{
+"id": 2596,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "DEGREE_RESULT",
+"code": "0",
+"meaning": "数字"
+},
+{
+"id": 2597,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "DEGREE_RESULT",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2598,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "DEGREE_RESULT",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2601,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "DEGREE_RESULT",
+"code": "5",
+"meaning": "护理界面A"
+},
+{
+"id": 2602,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "DEGREE_RESULT",
+"code": "6",
+"meaning": "备注"
+},
+{
+"id": 2614,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "VULNUS_TYPE",
+"code": "6",
+"meaning": "备注"
+},
+{
+"id": 2615,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_VULNUS_DEGREE",
+"column_name": "VULNUS_TYPE",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2618,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_EMR_EDITOR_SYMBOLS",
+"column_name": "STATUS",
+"code": "0",
+"meaning": "数字"
+},
+{
+"id": 2619,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_EMR_EDITOR_SYMBOLS",
+"column_name": "STATUS",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2621,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "PARM_CLASS",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2622,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "PARM_CLASS",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2623,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "PARM_CLASS",
+"code": "5",
+"meaning": "护理界面A"
+},
+{
+"id": 2626,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "PARM_CLASS",
+"code": "6",
+"meaning": "备注"
+},
+{
+"id": 2627,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "USE_FLAG",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2628,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "VALUE_TYPE",
+"code": "0",
+"meaning": "数字"
+},
+{
+"id": 2629,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "VALUE_TYPE",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2630,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "VALUE_TYPE",
+"code": "5",
+"meaning": "护理界面A"
+},
+{
+"id": 2631,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_MONITOR_FUNCTION_CODE",
+"column_name": "WARD_TYPE",
+"code": "2",
+"meaning": "下拉多选框"
+},
+{
+"id": 2635,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_CHECK_MASTER",
+"column_name": "CLINIC_STATUS",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 2641,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_CHECK_MASTER",
+"column_name": "EMR_STATUS",
+"code": "0",
+"meaning": "数字"
+},
+{
+"id": 2642,
+"system_code": "EMERGENCY_CLINIC",
+"schema_name": "CLINIC",
+"table_name": "MED_CLINIC_CHECK_MASTER",
+"column_name": "ORDERS_EXEC_STATUS",
+"code": "1",
+"meaning": "字符"
+},
+{
+"id": 3203,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_eval",
+"column_name": "redo_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3204,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_medresult",
+"column_name": "redo_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3219,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "alter_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3220,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "alter_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3222,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "charge_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3223,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "charge_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3224,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3225,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "emer_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3226,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "encrypt_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3227,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "germ_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3228,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "germ_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3230,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "pat_sex",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3231,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "pat_sex",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3232,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample",
+"column_name": "stat_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3233,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "alter_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3234,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "alter_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3235,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "charge_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3236,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "charge_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3237,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3238,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "encrypt_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3239,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "germ_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3240,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "germ_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3241,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "pat_sex",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3242,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "pat_sex",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3243,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_history",
+"column_name": "stat_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3244,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_smearresult",
+"column_name": "modify_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3289,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "CDR_INSPECTION_REPORT",
+"column_name": "SEX_CODE",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3290,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "CDR_INSPECTION_REPORT",
+"column_name": "SEX_CODE",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3299,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "alter_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3300,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "alter_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3302,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "charge_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3303,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "charge_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3304,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3305,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "emer_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3306,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "encrypt_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3307,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "germ_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3308,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "germ_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3310,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "pat_sex",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3311,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "pat_sex",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3312,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "bact_sample_all",
+"column_name": "stat_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3319,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "alter_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3320,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3321,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "encrypt_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3322,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "germ_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3323,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "germ_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3324,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "pat_sex",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3325,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "pat_sex",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3326,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "redo_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3327,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "redo_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3328,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_report",
+"column_name": "stat_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3329,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "alter_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3330,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3331,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "encrypt_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3332,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "germ_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3333,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "germ_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3334,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "pat_sex",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3335,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "pat_sex",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3336,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "redo_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3337,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "redo_flag",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3338,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "lab_reportshow",
+"column_name": "stat_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3339,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_detail",
+"column_name": "charge_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3340,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_detail",
+"column_name": "charge_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3341,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_detail",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3342,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_detail",
+"column_name": "emer_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3343,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_detail",
+"column_name": "status",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3344,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "alter_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3345,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "charge_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3347,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "charge_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3348,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "flag_cy",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3349,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "flag_cy",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3350,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "flag_fh",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3351,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "flag_sc",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3352,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master",
+"column_name": "flag_sc",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3353,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master_pat",
+"column_name": "emer_flag",
+"code": "0",
+"meaning": "250403090-10"
+},
+{
+"id": 3354,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master_pat",
+"column_name": "emer_flag",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+},
+{
+"id": 3355,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master_pat",
+"column_name": "pat_sex",
+"code": "2",
+"meaning": "250403090-10"
+},
+{
+"id": 3356,
+"system_code": "LIS_SOURCE",
+"schema_name": "dbo",
+"table_name": "req_master_pat",
+"column_name": "pat_sex",
+"code": "1",
+"meaning": "周一三五当天采血当天出报告，周二四采血次日出报告，周六日采血下周一出报告"
+}
+]

@@ -1,0 +1,214 @@
+{
+ "generated_at": "2026-11-22T08:48:28.959510+00:00",
+ "columns_with_his_values": [
+  {
+   "table": "asset_change_rules",
+   "column": "system_code",
+   "his_rows": 0,
+   "his_source_rows": 1,
+   "total_rows": 1
+  },
+  {
+   "table": "asset_column_value_domain_evidences",
+   "column": "source_system",
+   "his_rows": 0,
+   "his_source_rows": 598,
+   "total_rows": 1729
+  },
+  {
+   "table": "asset_column_value_domains",
+   "column": "system_code",
+   "his_rows": 37,
+   "his_source_rows": 488,
+   "total_rows": 1590
+  },
+  {
+   "table": "asset_columns",
+   "column": "system_code",
+   "his_rows": 14024,
+   "his_source_rows": 0,
+   "total_rows": 255726
+  },
+  {
+   "table": "asset_data_sources",
+   "column": "system_code",
+   "his_rows": 2,
+   "his_source_rows": 0,
+   "total_rows": 41
+  },
+  {
+   "table": "asset_dict_medical_push_actions",
+   "column": "target_system",
+   "his_rows": 0,
+   "his_source_rows": 41,
+   "total_rows": 82
+  },
+  {
+   "table": "asset_dict_medical_push_runs",
+   "column": "target_system",
+   "his_rows": 0,
+   "his_source_rows": 13,
+   "total_rows": 25
+  },
+  {
+   "table": "asset_dict_sync_outbox",
+   "column": "target_system",
+   "his_rows": 0,
+   "his_source_rows": 6,
+   "total_rows": 12
+  },
+  {
+   "table": "asset_identity_departments",
+   "column": "source_system",
+   "his_rows": 824,
+   "his_source_rows": 0,
+   "total_rows": 824
+  },
+  {
+   "table": "asset_identity_person_sources",
+   "column": "source_system",
+   "his_rows": 8875,
+   "his_source_rows": 0,
+   "total_rows": 8875
+  },
+  {
+   "table": "asset_identity_persons",
+   "column": "primary_source_system",
+   "his_rows": 4333,
+   "his_source_rows": 0,
+   "total_rows": 4333
+  },
+  {
+   "table": "asset_identity_persons",
+   "column": "source_system",
+   "his_rows": 4333,
+   "his_source_rows": 0,
+   "total_rows": 4333
+  },
+  {
+   "table": "asset_identity_sync_diffs",
+   "column": "source_system",
+   "his_rows": 2326,
+   "his_source_rows": 0,
+   "total_rows": 2326
+  },
+  {
+   "table": "asset_metadata_column_snapshots",
+   "column": "system_code",
+   "his_rows": 0,
+   "his_source_rows": 19912,
+   "total_rows": 55332
+  },
+  {
+   "table": "asset_quality_controls",
+   "column": "primary_system_code",
+   "his_rows": 14,
+   "his_source_rows": 0,
+   "total_rows": 17
+  },
+  {
+   "table": "asset_quality_findings",
+   "column": "system_code",
+   "his_rows": 497,
+   "his_source_rows": 1236,
+   "total_rows": 21230
+  },
+  {
+   "table": "asset_quality_issues",
+   "column": "primary_system_code",
+   "his_rows": 9,
+   "his_source_rows": 0,
+   "total_rows": 12
+  },
+  {
+   "table": "asset_quality_rules",
+   "column": "system_code",
+   "his_rows": 212,
+   "his_source_rows": 7,
+   "total_rows": 422
+  },
+  {
+   "table": "asset_relation_recipes",
+   "column": "source_system",
+   "his_rows": 0,
+   "his_source_rows": 36,
+   "total_rows": 78
+  },
+  {
+   "table": "asset_relation_reviews",
+   "column": "from_system_code",
+   "his_rows": 157,
+   "his_source_rows": 128,
+   "total_rows": 948
+  },
+  {
+   "table": "asset_relation_reviews",
+   "column": "to_system_code",
+   "his_rows": 151,
+   "his_source_rows": 128,
+   "total_rows": 948
+  },
+  {
+   "table": "asset_relations",
+   "column": "from_system_code",
+   "his_rows": 0,
+   "his_source_rows": 38,
+   "total_rows": 1413
+  },
+  {
+   "table": "asset_relations",
+   "column": "to_system_code",
+   "his_rows": 0,
+   "his_source_rows": 37,
+   "total_rows": 1413
+  },
+  {
+   "table": "asset_relations_bak129",
+   "column": "from_system_code",
+   "his_rows": 0,
+   "his_source_rows": 38,
+   "total_rows": 537
+  },
+  {
+   "table": "asset_relations_bak129",
+   "column": "to_system_code",
+   "his_rows": 0,
+   "his_source_rows": 37,
+   "total_rows": 537
+  },
+  {
+   "table": "asset_systems",
+   "column": "system_code",
+   "his_rows": 1,
+   "his_source_rows": 1,
+   "total_rows": 38
+  },
+  {
+   "table": "asset_systems",
+   "column": "system_name_cn",
+   "his_rows": 1,
+   "his_source_rows": 0,
+   "total_rows": 38
+  },
+  {
+   "table": "asset_systems",
+   "column": "system_type",
+   "his_rows": 2,
+   "his_source_rows": 0,
+   "total_rows": 38
+  },
+  {
+   "table": "asset_tables",
+   "column": "system_code",
+   "his_rows": 1241,
+   "his_source_rows": 0,
+   "total_rows": 18897
+  }
+ ],
+ "vd_key_overlap": {
+  "his_keys": 37,
+  "his_source_keys": 488,
+  "overlap": 0,
+  "overlap_samples": []
+ }
+}

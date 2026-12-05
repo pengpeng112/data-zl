@@ -1,0 +1,4 @@
+13保护文件SHA256终检补充取证（PKG-FIX-3 S5）
+旧基线(2026-10-04, HEAD=5b92ae7)对比：12/13 一致，1 差异=frontend/src/layout/components/lay-content/index.vue
+差异取证：git status 工作区干净；来源=已提交 4c5720d feat(214) E-A1 213复拍收口（提交说明自证'随证据提交213中途修正三文件(lay-content/lay-notice/router)'），先于 Day1~Fix3 周期。
+结论：Day1~Fix3 全周期零触碰他人域；基线已按 dev_env.sh 规则刷新至当前状态。

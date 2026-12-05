@@ -1,0 +1,91 @@
+{
+ "executed_at": "2026-11-22T20:11-20:40+08:00",
+ "approval": "用户回复'批准'，按审批清单默认（HIS 方案甲）",
+ "backup": {
+  "file": "data_asset_pre_r222_t2_20261122_2011.dump",
+  "size_bytes": 1205262322,
+  "sha256_16": "c53e73704be63b04"
+ },
+ "phases": {
+  "his_plan_a": {
+   "rows_total": 1514,
+   "detail": {
+    "vd": 488,
+    "rel_from": 38,
+    "rel_to": 37,
+    "rev_from": 128,
+    "rev_to": 128,
+    "recipes": 36,
+    "vd_evidences": 598,
+    "push_actions": 41,
+    "push_runs": 13,
+    "sync_outbox": 6,
+    "data_sources": 0,
+    "canonical": 1
+   }
+  },
+  "null_relations": {
+   "rows": 759,
+   "platform_null_now": 15
+  },
+  "meta": {
+   "tx_count": 13,
+   "new_table_rows": 246,
+   "column_rows": 23032,
+   "per_tx": {
+    "pkg": "7/342",
+    "fancyhis": "173/3943",
+    "r205:his_source": "24/6727",
+    "r205:docare": "0/5902",
+    "r205:mobile_nursing": "1/2436",
+    "r205:oa": "10/350",
+    "r205:ods_8_216": "22/489",
+    "r205:paperless": "3/1787",
+    "其余": "6/44"
+   }
+  },
+  "column_count_recalc": {
+   "rows": 11473,
+   "note": "四键版；>dry-run 10326 因含本次新列，方向正确"
+  }
+ },
+ "verify": {
+  "his_plan_a_rows": 0,
+  "fill_columns": 0,
+  "null_platform_now": 15,
+  "recipes_his_source_residual": 0,
+  "residual_round2": {
+   "new_tables": 184,
+   "new_columns": 2686,
+   "cause": "pkg 来源引入 INSURANCE/SURGERY schema 后 r205 同 schema 映射解锁（分批收敛效应）",
+   "disposition": "不写入（超本次批准的 dry-run 数字范围）；清单 t2_residual_round2.csv 待用户裁决",
+   "rows": 2870
+  }
+ },
+ "s2_6_repackage": {
+  "platform_now": {
+   "tables": 19143,
+   "columns": 278758,
+   "relationships": 1413
+  },
+  "local_package": {
+   "tables": 19143,
+   "columns": 278758,
+   "relationships": 1413,
+   "local_extra_tables": 0,
+   "local_extra_columns": 0
+  },
+  "parity": "双端 0 差异 ✓",
+  "manifest": "regenerated: files=8 pii_hits=[] verify ok:true",
+  "value_domains_json": "regenerated: confirmed 22 条（HIS 20 + 其他 2），HIS_SOURCE=0",
+  "catalog_note": "已注明早期 45 表速查子集，未重建"
+ },
+ "doc_sync_plan_a": {
+  "hisuser_skill": "system_code 语义引用已改 HIS（保留 APP_HIS_SOURCE_* 环境变量名与历史注记）",
+  "context_his_source_json": "system_code=HIS + note",
+  "216": "无 HIS_SOURCE 语义引用（凭据文件名不变），无需改",
+  "sjzc_global": "grep 0 命中，无需改",
+  "value_domains_json": "已重导（第 5 项）"
+ },
+ "audit": "每事务一条 asset_govern_audit_logs operator=r222-t2-sync"
+}

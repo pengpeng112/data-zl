@@ -1,0 +1,23 @@
+{
+ "rule_version": "cand_r1",
+ "tables_total": 12767,
+ "columns_total": 178546,
+ "by_level": {
+  "P2": 1159,
+  "P3": 217,
+  "P4": 4330,
+  "undecided": 185607
+ },
+ "by_personal_info": {
+  "none": 1159,
+  "pending": 187531,
+  "personal": 2294,
+  "sensitive_personal": 329
+ },
+ "name_signal_columns": 2365,
+ "parse_errors": 1,
+ "limit_used": 0,
+ "source_filter": "",
+ "cancelled": false,
+ "generated_at": "2026-08-31T23:57:25.137774+00:00"
+}

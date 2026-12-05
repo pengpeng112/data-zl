@@ -1,0 +1,25 @@
+{
+ "source_code": "hearing_test_postgresql_10_10_9_187",
+ "system_code": "HEARING_TEST",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "public",
+   "src_tables": 28,
+   "src_columns": 308,
+   "platform_tables": 28,
+   "platform_col_rows": 308,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "report",
+   "src_tables": 123,
+   "src_columns": 1716,
+   "platform_tables": 127,
+   "platform_col_rows": 1716,
+   "delta_tables": -4,
+   "delta_columns": 0
+  }
+ ]
+}

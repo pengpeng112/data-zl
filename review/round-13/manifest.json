@@ -1,0 +1,44 @@
+{
+  "round": 13,
+  "created_at": "2026-10-15 22:48:19",
+  "tool": "tools/multi_ai_evidence.py",
+  "ais": {
+    "kimi": {
+      "status": "present",
+      "files": [
+        {
+          "file": "审查_kimi.raw",
+          "normalized_to": "审查_kimi",
+          "sha256_raw": "302272df65bf77ed69ec29f27c5b2764dba67a61ce0267723c2b1216ea7d1d42",
+          "bytes": 7912
+        }
+      ],
+      "reason": ""
+    },
+    "grok": {
+      "status": "present",
+      "files": [
+        {
+          "file": "审查_grok.raw",
+          "normalized_to": "审查_grok",
+          "sha256_raw": "18a56dd30b257d2a9672cd9dd5d7fcb5b1d9185eca3553d95f8dd6badf11618e",
+          "bytes": 16056
+        }
+      ],
+      "reason": ""
+    },
+    "codex": {
+      "status": "present",
+      "files": [
+        {
+          "file": "检查_codex.md",
+          "normalized_to": "检查_codex_normalized.md",
+          "sha256_raw": "930592401e545630240789c0213248a766498c1d9a3363c23abeecd7dcc8e4a3",
+          "bytes": 12313
+        }
+      ],
+      "reason": ""
+    }
+  },
+  "note": "本 manifest 只登记文件级证据（哈希/在席/缺席），不载结论；终审归人工。"
+}

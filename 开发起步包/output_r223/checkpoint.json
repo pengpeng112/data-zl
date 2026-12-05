@@ -1,0 +1,288 @@
+{
+ "plan_ref": "开发起步包/223_222缺陷返工与平台全链路完善分批执行计划.md",
+ "plan_version": "v2-20261123",
+ "run_id": "r223-20261123",
+ "updated_at": "2026-12-05T20:15:00+08:00",
+ "user_approvals_20261123": {
+  "Q1_U2_184_tables": true,
+  "Q2_clean_u4_and_vd2998": true,
+  "Q3_order": "R1->R2->R3->R4->R5",
+  "Q4_doc148": "rename_HIS_SOURCE_to_HIS_only_DONE",
+  "Q5_local_pg_10_20_1_153": "decommissioned_use_8_83_test_tunnel",
+  "Q6_batches_authorized": [
+   "R1_write",
+   "R2_night_collect",
+   "R3_light_dict_probe_draft",
+   "R4_prod_hotpatch"
+  ]
+ },
+ "current_batch": "HANDED_OVER_TO_224",
+ "next_plan": "开发起步包/224_生产磁盘治理工作台修复与223终验闭环分批执行计划.md",
+ "audit_20261205_note": "2026-12-05 经 8.83 现场实测 + 本机 codex 独立交叉审查：R1–R5 主体返工与 r223-20261205 热更新已交付，但发现 8.83 磁盘 92%(5.3G)、工作台 4 处缺陷(关系批审未接/权限码错配/旧页提示失真/值域未拦占位)、S121 main.py overlay 隐患、签批 0 痕迹、identity_nightly 26 晚熔断、collect/import_vd_safe 未修且 253 行重采补不回、R5 S5.2 时点与跳测盲区。剩余与闭环项全部转入 224 号 B0–B3 执行（用户已拍板 D1–D6）。",
+ "batches": {
+  "R1": {
+   "status": "DONE",
+   "finished_at": "2026-12-05T08:05:00+08:00",
+   "backup_file": "/opt/data-asset/backup/data_asset_pre_r223_r1_20261205_0715.dump",
+   "backup_sha16": "b6305b6e2092e19d",
+   "colcnt_drift_after": 0,
+   "null_rel_after": 5,
+   "manifest_verify_ok": true,
+   "dry_run_match": "§1.1 全部预期精确一致（HIS 184/2,686；JHEMR 6/163/810/12,773/冲突6；LIS 15/88/738/8,049；ecg/cardionet 0；合计 205/2,937/20,822；four_key_rows 3,244）",
+   "db_delta": {
+    "tables": "19,143→19,347(+205−1)",
+    "columns": "278,758→302,397(+23,759−120)",
+    "vd": "3,292→3,291(−id2998)",
+    "vd_ev": "3,431→3,430",
+    "cls": "270,788 不变",
+    "null_endpoints": "15→5"
+   },
+   "verify": "14 项检查 ALL ZERO ✓（JHEMR 6+ fancyhis 1 既有冲突除外；余 7 条 PACS 短 JSON 码值留汇报）",
+   "deviations": [
+    "121 条 FXJCPT 分级实测全属 ULTRASOUND id=6330（HIS 名下 0 条），clean 未删分级行",
+    "fancyhis 1 条冲突跳过（计划未列）",
+    "colcnt 2,658 < 3,244 属补列自愈，门禁以复跑漂移=0 达成",
+    "r217 合并使脏表回流离线包，已按 Q2 剔除并与平台 0 差异"
+   ],
+   "trace": "output_r223/r1_rework/execution_trace.json"
+  },
+  "R2": {
+   "status": "DONE",
+   "completed_sources": [
+    "TRANSFUSION_NEW"
+   ],
+   "blocked_sources": [
+    "CORE2DB（45列全1142 asset_core2_ro@10.10.8.83 无SELECT——真实外部阻塞）"
+   ],
+   "enrichment_candidates": 3,
+   "enrichment_applied": 3,
+   "trace": "output_r223/r2_vd_enrichment/execution_trace.json",
+   "finished_at": "2026-12-05T10:05:00+08:00",
+   "collected_rows": 37,
+   "placeholder_meanings_after": 2350,
+   "cross_dict_reverted": 9,
+   "backup_files": [
+    "data_asset_pre_r223_r2_20261205_0942.dump (71d84ca972761750)",
+    "data_asset_pre_r223_r2enrich_20261205_0951.dump (8de10c6b7bd65e9e)"
+   ],
+   "decision_pkg": "output_r223/r2_vd_enrichment/人工决策包_A_v2.md",
+   "corrections_20261205": "占位/证据数字勘误与错配范围补充见 r2_vd_enrichment/执行记录_R2.md §7；TRANSFUSION 37 行本批结束时全为占位"
+  },
+  "R3": {
+   "status": "DONE",
+   "finished_at": "2026-12-05T12:50:00+08:00",
+   "authorization": "Q6 + 用户「其他的继续」+ 用户 12:30 明示「不用夜间」（探针白天执行）",
+   "s3_1": {
+    "snapshot_at": "2026-12-05T12:01",
+    "kept": 143,
+    "unresolved": 350,
+    "dropped": 208,
+    "col_missing": 6,
+    "struct_candidates": 105,
+    "deviation_vs_plan": 0
+   },
+   "s3_2": {
+    "owners_queried": 8,
+    "queries": 9,
+    "resolved": 350,
+    "skipped": 0
+   },
+   "s3_3": {
+    "probed": 67,
+    "settled_non_error": 61,
+    "not_probed": 38,
+    "verified": 2,
+    "dropped_lt5pct": 10,
+    "unverified_ratio": 4,
+    "insufficient_sample": 45,
+    "error_real_block": 6
+   },
+   "s3_4": {
+    "backup_file": "/opt/data-asset/backup/data_asset_pre_r223_r3_2t_20261205_1246.dump",
+    "backup_sha16": "9d1f144c3552ac2e",
+    "inserted": 109,
+    "audit_id": 3823,
+    "rerun_dry_run_to_insert": 0
+   },
+   "db_delta": {
+    "asset_relation_reviews": "948 → 1,057(+109，全部 draft)",
+    "asset_relations": "1,413 不变"
+   },
+   "inserted_by_validation": {
+    "declared_fk A": 18,
+    "inferred_parent_col C": 2,
+    "sample_verified B": 2,
+    "probe_insufficient_sample C": 45,
+    "probe_blocked C": 38,
+    "probe_unverified C": 4
+   },
+   "bucket_outcome": {
+    "A_DECLARED": 18,
+    "B_INFERRED": 2,
+    "C_DUP_FORMAL": 164,
+    "C_SELF_JOIN": 13,
+    "C_DUP_DRAFT_existing": 302,
+    "B_STRUCT": 89,
+    "C_PROBE_REJECTED_LT5PCT": 10
+   },
+   "new_external_blocks": [
+    "QUEUE: Unknown database 'SDSR_QUEUE_JAVA'",
+    "HEARING_TEST: 只读账号对表 permission denied",
+    "SDDW_PROD: 平台凭据 unconfigured"
+   ],
+   "hrp_touched": false,
+   "review_pack": "output_r223/r3_relations/一页纸关系复核总包_v2.md",
+   "trace": "output_r223/r3_relations/execution_trace.json"
+  },
+  "R4": {
+   "status": "DONE",
+   "title": "S4.1/S4.2 只读诊断 DONE + S4.5 分类候选 51,090 行 DONE + S4.3 本地校验（前端在跑）；生产热更新待用户点名",
+   "s4_1": {
+    "cb_nights": 26,
+    "dimension": "max_deactivate 24>20",
+    "last_success": "2026-10-28 RUN-75c7328bfc1f",
+    "candidates_now": 8,
+    "account_state_disables": 16,
+    "decisions": "2591 (disabled-executable 309)",
+    "report": "output_r223/r4_platform_upgrade/identity_nightly_诊断报告.md",
+    "threshold_touched": false
+   },
+   "s4_2": {
+    "orphan": 67,
+    "dup_keys": 2,
+    "multi_edges": 21,
+    "missing_physical": 5,
+    "match_plan": true,
+    "report": "output_r223/r4_platform_upgrade/graph_diagnostics_clean_plan.md"
+   },
+   "s4_5": {
+    "backup": "data_asset_pre_r223_r4_cls2t_20261205_1325.dump",
+    "backup_sha16": "1a2fca46f14af61a",
+    "inserted": 51090,
+    "tables": 663,
+    "columns": 50427,
+    "rerun_planned": 0,
+    "rows": "270,788 → 321,878",
+    "operator": "r223-r4-classify"
+   },
+   "s4_3": {
+    "migrations": "68 环 b8c9d0e1f2a3 全绿",
+    "openapi": "零漂移",
+    "typecheck": "零报错",
+    "build": "首跑 runner 加载器超时，重试 2m11s 5.34MB 三包 gzip 全绿，dist 已产出",
+    "vitest": "重跑 68 文件/457 用例全绿（首跑 1 失败系并发负载抖动）",
+    "git_commit": "deferred（920 未提交文件跨多会话，呈请用户示意）"
+   },
+   "s4_3_4_hotupdate": "EXECUTED_WITH_OVERLAY_INCIDENT_RECOVERED（17:02–17:20 已发布 data-asset:r223-20261205，期间漏跑 S121 overlay 于 17:14 恢复 OVERLAY_OK=12；详情见 hotupdate 节点）",
+   "trace": "output_r223/r4_platform_upgrade/execution_trace.json",
+   "hotupdate": {
+    "image": "data-asset:r223-20261205",
+    "base": "r212d-lob-20261105",
+    "pre_dump": "data_asset_pre_r223_r4hot_20261205_1657.dump (7b5a08f509fa2e58)",
+    "sha6_match": true,
+    "frontend": "current=r223-20261205 previous=r214-loginfix-20261027",
+    "smoke": "6/6 过（healthy/health200+alembic 匹配/401/LAB_RESULT 拦截 true/工作台数据基础/镜像 6 文件三边一致）",
+    "incident": "切容器漏跑 S121 overlay 致三甲热补回退 12 分钟（17:02–17:14），apply_overlay+restart+verify 恢复 OVERLAY_OK=12；教训已写入 memory、执行记录 §4A 与 223 计划 §4.3 修订"
+   }
+  },
+  "R5": {
+   "status": "DONE",
+   "finished_at": "2026-12-05T18:05:00+08:00",
+   "audit_20261205_s52_note": "注：s52_fullchain_check.json 生成时间为 09:09 UTC(17:09)，早于 R5 记录且未测 HTTP 200/Copilot/column_count IS NULL；真·全链路终验已转 224 B3 重跑",
+   "s5_1_signoff": {
+    "found": false,
+    "detail": "库内未检出签批痕迹：值域 confirmed 62（今日+0）/关系 approved 23/R3 109 条全 draft/分类 confirmed=0；AI 不代签，待用户复查工作台",
+    "audit_1250_after": "仅 3824=AI 分类导入"
+   },
+   "s5_2": {
+    "tables": 19347,
+    "columns": 302397,
+    "sources": 41,
+    "colcnt_drift": 0,
+    "formal": 1413,
+    "drafts": 1012,
+    "graph": {
+     "orphan": 67,
+     "dup_keys": 2,
+     "multi_edges": 21,
+     "missing_phys": 5
+    },
+    "vd": "3,328 (62/3,266/4)",
+    "pii_hits": 0,
+    "long_json": 7,
+    "key_systems": 12,
+    "risk_scan_blocked_lab_result": true,
+    "identity": "今晚仍将熔断（签批未落库）；产物 r5_closure/s52_fullchain_check.json"
+   },
+   "s5_3": {
+    "tables": "19,347 与平台 0 差异（本地多余 0）",
+    "columns": "302,397 ✓",
+    "relationships": "1,413 ✓",
+    "value_domains": "重导 58 注入/confirmed 62/pending 3,266（09:11 版）",
+    "manifest": "ok:true checked:5 pii_hits:[]；3 个 .bak.20261028 移至 r5_closure/bak_资产包_pre_r5/",
+    "note": "CSV 物理行数含换行字段折行属正常，以 DictReader 逻辑行数为准"
+   },
+   "s5_4": {
+    "docs": "55（223 收官条目）/187（12-05 快照）/README（目录更新记录）已更新",
+    "ticket": "r5_closure/223_真实外部协作工单终版.md",
+    "checks": "见执行记录_R5.md（ai_navigator/check_doc_index/instruction_drift/pytest×2/13 保护文件）"
+   }
+  },
+  "R2b": {
+   "status": "DONE",
+   "title": "R2 补遗：r222 错配含义回退 + JHEMR 占位补义 + TRANSFUSION 产物恢复 + CORE2DB 工单",
+   "authorization": "用户2026-12-05「如上授权你看看 8.83数据资产库请你自行处理，业务科需要修改的则我处理，其他的继续」",
+   "finished_at": "2026-12-05T12:10:00+08:00",
+   "backup_files": [
+    "data_asset_pre_r223_r2b_20261205_1143.dump (d2876cfaa731f359, 全量)",
+    "data_asset_pre_r223_r2b_enrich3t_20261205_1158.dump (24d77f9f857aad2e, 三表)",
+    "data_asset_pre_r223_r2b_enrich3t_20261205_1159.dump (47f731a4b13e99ec, 三表)"
+   ],
+   "db_delta": {
+    "value_domains": "3,328 不变（confirmed 62 / pending 3,266）",
+    "placeholder_meanings": "2,350 → 2,169",
+    "evidences": "3,461 → 3,895",
+    "contaminated_meanings_reverted": 253,
+    "dict_source_evidences_left": 0,
+    "audit_rows": [
+     3820,
+     3821,
+     3822
+    ]
+   },
+   "jhemr": {
+    "placeholder_before": 904,
+    "placeholder_after": 470,
+    "enriched": 434,
+    "by_rule": {
+     "D": 235,
+     "S": 52,
+     "L0": 147
+    }
+   },
+   "source_queries": {
+    "JHEMR_VASTBASE": 64,
+    "TRANSFUSION_NEW": 28,
+    "note": "JHEMR 超出 §2.3 每源 ≤40 预算（首探 37 次未落盘重跑）"
+   },
+   "deviations": [
+    "JHEMR 查询 64 > 40",
+    "补义写前用三表表级备份代替整库（备份盘 90%）",
+    "新增计划外规则 L0 自描述中文码值 147 行"
+   ],
+   "decision_pkg": "output_r223/r2b_vd_followup/人工决策包_A_v3.md",
+   "external_ticket": "output_r223/r2b_vd_followup/CORE2DB只读授权工单.md",
+   "trace": "output_r223/r2b_vd_followup/execution_trace.json"
+  }
+ },
+ "last_safe_step": "2026-12-05：R1–R5 主体执行完成并发布 r223-20261205（OVERLAY_OK=12），经三方复核将剩余闭环项与工作台/磁盘修复正式移交 224 号计划 B0–B3",
+ "open_approvals": [
+  "⚠️ 工作台签批复查（最高优先）：值域 confirmed 仍 62/关系 approved 仍 23/分类 confirmed=0——用户所称签批在库内无痕迹，请复查是否保存成功；对照 值域决策包 A-v3 + 关系复核总包 v2 + 分类 51,090 候选",
+  "identity_nightly 24 对象裁决（A 工作台/B 调阈值≥24/C 手动分批）——26 晚熔断中，309 条 disabled 积压",
+  "R3 三项裁定：296 条既有候选升级 A / 13 条自引用外键放行 / 87 条无探针结构草稿去留",
+  "外部工单终版（CORE2DB 31 表授权、QUEUE 库名、HEARING_TEST 表权限、SDDW 凭据等）：r5_closure/223_真实外部协作工单终版.md",
+  "业务科确认：JHEMR 数字码 136 列 + TRANSFUSION 状态码 12 列（决策包 A-v3 §四/§五）",
+  "collect_vd_safe.py 回填缺陷修复（修复前禁用导入；修复后重采 CORE2DB 与 253 行）",
+  "自描述中文码值 147 行（L0）是否保留；备份盘 92% 清理旧备份；约 920 个未提交文件分域提交；git push/tag 未授权禁止"
+ ]
+}

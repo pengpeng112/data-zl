@@ -1,0 +1,27 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "oa_sqlserver_10_10_10_69",
+ "engine": "sqlserver",
+ "note": "R3 pilot: sqlserver 复证 + A 类新鲜度一举两得；运行须加 --limit-schemas oa",
+ "budget": {
+  "batch_objects": 10,
+  "row_cap": 500,
+  "statement_timeout_ms": 10000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 1000,
+  "pause_seconds": 0,
+  "max_statements_per_source": 14,
+  "max_db_seconds_per_source": 60.0,
+  "max_wall_seconds_per_source": 300.0,
+  "definition_max_bytes": 65536,
+  "max_space_objects": 5,
+  "max_definitions": 1
+ },
+ "host": "10.10.10.69",
+ "port": 1433,
+ "databases": [
+  "oa"
+ ],
+ "_limit_schemas": "oa"
+}

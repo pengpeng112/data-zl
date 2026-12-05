@@ -1,0 +1,61 @@
+{
+ "source_code": "physical_exam_sqlserver_10_10_10_96",
+ "system_code": "PHYSICAL_EXAM",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "EIS.DBO",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 136,
+   "platform_col_rows": 1847,
+   "delta_tables": -136,
+   "delta_columns": -1847
+  },
+  {
+   "schema": "EIS.dbo",
+   "src_tables": 259,
+   "src_columns": 1854,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 259,
+   "delta_columns": 1854
+  },
+  {
+   "schema": "JZCIS.DBO",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 317,
+   "platform_col_rows": 4362,
+   "delta_tables": -317,
+   "delta_columns": -4362
+  },
+  {
+   "schema": "JZCIS.dbo",
+   "src_tables": 563,
+   "src_columns": 4369,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 563,
+   "delta_columns": 4369
+  },
+  {
+   "schema": "ZONEKINGNET.DBO",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 125,
+   "platform_col_rows": 1375,
+   "delta_tables": -125,
+   "delta_columns": -1375
+  },
+  {
+   "schema": "ZONEKINGNET.dbo",
+   "src_tables": 183,
+   "src_columns": 1382,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 183,
+   "delta_columns": 1382
+  }
+ ]
+}

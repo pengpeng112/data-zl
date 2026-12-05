@@ -1,0 +1,230 @@
+{
+ "meta": {
+  "generated_at": "2026-10-28",
+  "purpose": "三甲输血4表抽取源切换裁定证据：旧库(10.10.10.67 BIS/ERM) vs 新库(10.10.8.7 XH_BIS_4.0)",
+  "old_lib": {
+   "dsn": "10.10.10.67:1521/ORCLBIS",
+   "views": "BIS×3 + ERM×1（v2 整改版，均 VALID）"
+  },
+  "new_lib": {
+   "dsn": "10.10.8.7:1433/XH_BIS_4.0",
+   "views": "厂商原生版"
+  }
+ },
+ "coverage": {
+  "APPLY": {
+   "old": [
+    26079,
+    "2021-01-01 08:11",
+    "2026-08-01 18:28"
+   ],
+   "new": [
+    1653,
+    "2026-07-03 10:17",
+    "2026-10-28 09:42"
+   ]
+  },
+  "ITEM": {
+   "old": [
+    38031,
+    "SYSTEM_TIME=sysdate 无业务窗",
+    ""
+   ],
+   "new": [
+    2327,
+    "2026-07-03",
+    "2026-10-28"
+   ]
+  },
+  "TRANS": {
+   "old": [
+    37876,
+    "2020-01-01",
+    "2026-07-07"
+   ],
+   "new": [
+    2437,
+    "2026-07-03",
+    "2026-10-28(含脏时间 max2027-07)"
+   ]
+  },
+  "DESTROY": {
+   "old": [
+    35216,
+    "2019-07-24",
+    "2026-04-07"
+   ],
+   "new": [
+    2291,
+    "2026-07-03",
+    "2026-10-28"
+   ]
+  }
+ },
+ "old_monthly_recent": {
+  "APPLY": {
+   "2026-05": 424,
+   "2026-03": 429,
+   "2026-04": 470,
+   "2026-06": 479,
+   "2026-07": 89,
+   "2026-08": 4
+  },
+  "ITEM": {
+   "2026-10": 38031
+  },
+  "TRANS": {
+   "2026-05": 634,
+   "2026-03": 561,
+   "2026-04": 719,
+   "2026-06": 717,
+   "2026-07": 86
+  }
+ },
+ "old_destroy_agg": [
+  "35216",
+  "2019-07-24 18:50:00",
+  "2026-04-07 13:25:13"
+ ],
+ "old_destroy_monthly_recent": {
+  "2026-03": 656,
+  "2026-04": 31
+ },
+ "new_monthly_recent": {
+  "APPLY_m": {
+   "2026-07": 346,
+   "2026-08": 442,
+   "2026-09": 448,
+   "2026-10": 417
+  },
+  "ITEM_m": {
+   "2026-07": 493,
+   "2026-08": 637,
+   "2026-09": 628,
+   "2026-10": 569
+  },
+  "TRANS_m": {
+   "2026-08": 632,
+   "2027-07": 1,
+   "2026-09": 619,
+   "None": 94,
+   "2026-07": 480,
+   "2026-12": 1,
+   "2026-10": 605
+  },
+  "DESTROY_m": {
+   "2026-07": 473,
+   "2026-08": 593,
+   "2026-09": 616,
+   "2026-10": 609
+  }
+ },
+ "july_seam": {
+  "apply_keys": {
+   "old": 89,
+   "new": 346,
+   "overlap": 0,
+   "old_only": 89,
+   "new_only": 346
+  },
+  "old_0701_0702_cnt": 30,
+  "old_apply_ge0703": 63,
+  "old_trans_ge0703": 58,
+  "visitno_form": "旧 00021822|2 vs 新 00021822_2（分隔符不同）",
+  "bagsno_form": "旧 0160126510462P0217VB0（带P/V后缀）vs 新 0160126047772（纯袋号）"
+ },
+ "destroy_gap": {
+  "window": "2026-04-08..2026-07-02",
+  "old_base_max": "2026-04-07 13:25:13（底表 BIS.B_T_XYXXB 实测，非视图问题）",
+  "estimated_missing_bags": "~1700（按月均600）",
+  "new_base_recovery_monthly": {
+   "2026-07": 473,
+   "2026-08": 593,
+   "2026-09": 616,
+   "2026-10": 609
+  }
+ },
+ "column_diff": {
+  "APPLY": {
+   "old_count": 48,
+   "new_count": 47,
+   "old_only": [
+    "DATETIME"
+   ],
+   "new_only": [],
+   "order_same": false,
+   "common": 47
+  },
+  "ITEM": {
+   "old_count": 16,
+   "new_count": 15,
+   "old_only": [
+    "DATETIME"
+   ],
+   "new_only": [],
+   "order_same": false,
+   "common": 15
+  },
+  "TRANS": {
+   "old_count": 73,
+   "new_count": 61,
+   "old_only": [
+    "IS_AUTOLOGOUS_BLOOD",
+    "TRANSFUSION_VAR",
+    "BEFOR_PRESS_DBP",
+    "BEFOR_PRESS_SBP",
+    "END_PRESS_DBP",
+    "END_PRESS_SBP",
+    "BEFROE_PT",
+    "BEFORE_FIB",
+    "AFTER_HGB",
+    "AFTER_HCT",
+    "AFTER_RBC",
+    "AFTER_WBC",
+    "AFTER_PLT",
+    "AFTER_PT",
+    "AFTER_APTT",
+    "AFTER_FIB",
+    "DATETIME"
+   ],
+   "new_only": [
+    "IN_CREDIT_ID",
+    "BLOOD_AMOUNT",
+    "BEFOR_PRESS",
+    "END_PRESS",
+    "BRFORE_PT"
+   ],
+   "order_same": false,
+   "common": 56
+  },
+  "DESTROY": {
+   "old_count": 12,
+   "new_count": 11,
+   "old_only": [
+    "DESTROY_DATE",
+    "DESTROY_EXECUTOR",
+    "DATETIME"
+   ],
+   "new_only": [
+    "DESTORY_DATE",
+    "DESTROY_EXECUTEOR"
+   ],
+   "order_same": false,
+   "common": 9
+  }
+ },
+ "new_trans_dirty_time": "END_TIME max=2027-07-27（未来）、2026-12 一行、NULL 94 行、2026-01/03 各一行混入",
+ "blood_kind_conflicts": {
+  "悬浮去白细胞红细胞": "旧13 / 新12",
+  "病毒灭活冰冻血浆": "旧43（v2注释自认可复核44）/ 新44",
+  "辐照族": "两库均归基础品种（用户2026-10-18口径）一致"
+ },
+ "spec_required_gaps_new": [
+  "TRANS 缺 TRANSFUSION_VAR（输血品种代码 CV04.05.021，规范必填）——仅有 TRANSFUSION_VAR_NAME",
+  "TRANS 血压：规范 BEFOR_PRESS_DBP(必填)/SBP + END_PRESS_DBP/SBP 四列 vs 新库 BEFOR_PRESS/END_PRESS 合并列",
+  "DESTROY BLOOD_SPECIFICATION/DESTROY_REASON 必填但新库硬编码空串（旧库v2有 XYGG/NVL(XDCLFF,'-')）",
+  "DESTROY 列名拼写：新库 DESTORY_DATE/DESTROY_EXECUTEOR vs 规范 DESTROY_DATE/DESTROY_EXECUTOR",
+  "TRANS AFTER_* 输血后8列新库无（规范选填，不阻断）",
+  "IS_AUTOLOGOUS_BLOOD 新库无（规范选填，不阻断）"
+ ]
+}

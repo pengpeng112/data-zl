@@ -1,0 +1,33 @@
+{
+  "package": "PKG-FIX-2",
+  "title": "AI 写 SQL 与 Copilot 资产问答助手深度补完、双表精确寻径与跨页联动",
+  "status": "LOCAL_VERIFIED",
+  "finished_at": "2026-11-18",
+  "baseline_commit": "927bc7c",
+  "session": "pkg-fix-2 (OpenCode / DeepSeek V4.1 Flash)",
+  "steps": {
+    "F2-S0_baseline": "DONE: ai_handoff claim pkg-fix-2（9 scope，TTL 180min）；ai_navigator --pack ai-sql 冒烟；核路由/模型/测试/API 现状；11 个待改文件起始 SHA256 指纹留档（ai_asset_copilot.py=0F069BE98F0089EE、ai_tool_dispatcher.py=F79F6B72D6E8D154、ai.py=DEF54C08FC4AED9C、ai-sql/index.vue=8D610AA7A10082C4、ReAiCopilotInline.vue=5353366AC5F182B6、SqlContextInspector.vue=086F604B97917879、asset.ts=7709A2C4C33E7B29、tables/index.vue=91377080B1D32232、table-detail/index.vue=CE3565A424758225、graph/index.vue=0F990924F3DDEF97）",
+    "F2-S1_backend": "DONE: ai_asset_copilot.py 全量重写（双概念分侧寻径 _split_two_concepts/_best_table_for_side/_probe_pair_paths、context_table 焦点+邻居、JOIN 骨架 t1/t2/t3 别名 ON+常量过滤注释+sqlglot 语法自检、避坑 digest 检索 9 条+内置 5 条回退、_format_path_section 返回(markdown,snippet)、build_local_answer 增上下文表/避坑段+全局容错）；ai_tool_dispatcher.py 5 处（search_tables 排除 excluded+system_code/source_code/domain、get_table_schema 消歧+table_name_cn/pk、get_relations 双侧 schema 修复+system_code、search_columns table_name+system_code、_scope_grants 通配权限）；ai.py 新增 GET /api/v1/ai/system-dialect（404/422 fail-closed+多源 source_code 归一）+ask-asset 透传 context_table 并返回 pitfalls/context_table/context_neighbors+两处 effective_permission_scope 补 db（存量 500 修复）",
+    "F2-S2_frontend": "DONE: asset.ts 增 proposeSql/getSystemDialect+AiAskAssetResult 三字段；ai-sql/index.vue 10 处（存为 AI 草稿门禁/生成态 Inspector 常显/历史回填重用/listSystems 数组直读修 Bug/方言即时显示+歧义 hint/跨页 ?system&table 带参/context-table 透传）；ReAiCopilotInline.vue 重写（精准双表寻径器走 get_path、本院避坑提示 Tab+徽标+依据、查看表详情、方言徽标、contextTable prop、问答焦点+邻居）；SqlContextInspector.vue 增 pitfallWarnings 分层；tables/graph 页头 AI 问口径按钮；table-detail 页头 AI 寻径/问口径抽屉+补 RePageHeader import（存量 Bug）",
+    "F2-S3_frontend_tests": "DONE: fix2AiSqlAndCopilot.test.ts 15P（寻径器渲染/参数透传/未找到告警/include_candidate/避坑 Tab/查看表详情/context_table/方言徽标/生成态 Inspector/存草稿门禁/历史回填/跨页带参/listSystems 修复/顶栏方言/三页源码静态断言）；typecheck 双过；vitest 全量 65 files 432P；build 三预算 PASS（main 661.6/700、graph 404.6/430、CSS 108.3/110）",
+    "F2-S4_browser": "DONE: 隔离库 data_asset_test（15432 隧道）+uvicorn:8000+vite preview:8898，platform-admin 真实登录态（playwright API 登录+refresh cookie+user-info 注入）；12 张双视口截图（1600×900×8 + 1366×768×4）：copilot 总览/避坑 Tab/寻径器 2 跳/历史回填/预览 Inspector/tables 页头/graph 页头/表详情抽屉；生成态因隔离环境无院内 LLM（端点按设计 503 无兜底）改由 vitest F2-09/10 覆盖；期间定位并修复 dispatch 端点两处存量 500+通配 403（见 exceptions）",
+    "F2-S5_gates": "DONE: 后端 fix2 29P+day3+day2 回归 79P；单进程大过滤 pytest（--ignore 存量 r189 断链单文件）= 718P/8F/2S/6E（1008s；首跑 1017s 同为 8F/6E 同构）：6E=test_full_chain_cli_isolated_pg（r189 迁移遗留）、7F=test_tickets_reports 6（-k 命中 daily）+test_maintenance_runtime 1（同 r189，单文件复跑该两文件 12F 报错统一为目录不存在）、1F=test_run_guard（单独复跑 7/7 全过，环境抖动）；本包引入回归 0；OpenAPI 审阅后更新基线 paths=432/schemas=206 复核零漂移；迁移链 heads=b8c9d0e1f2a3 68 环全跟踪零新迁移；check_doc_index 0E/0W/33I；ai_navigator --build 58 路由/39 API/30 模型/250 文档/9 避坑",
+    "F2-S6_wrapup": "DONE: 执行报告/checkpoint/SHA256清单_after（13 保护文件 13/13 一致+14 改动文件终态）/README 目录更新记录；ai_handoff release"
+  },
+  "evidence": {
+    "screenshots": "screenshots/01-12（1600×900×8 + 1366×768×4；另有 1 张探针过程图 probe_detail_state.png）",
+    "backend_tests": "tests/test_fix2_copilot_and_dispatcher.py 29P；回归 day3+day2 合计 79P",
+    "frontend_tests": "tests/fix2AiSqlAndCopilot.test.ts 15P；vitest 全量 432P",
+    "hashes": "SHA256清单_after.json（protected_files 13/13 + changed_files 14 项）；scripts/verify_fix2_hashes.py 可复跑",
+    "browser_scripts": "scripts/fix2_screens.py（12 张双视口）、scripts/fix2_reshoot_pathfinder.py、scripts/seed_fix2_history.py、scripts/fix2_probe7~10（探针留档）"
+  },
+  "exceptions": [
+    "生成链依赖院内 LLM：/api/v1/ai/ai-sql/generate 在 LLM 不可用时按设计 503 直抛（无本地骨架兜底），隔离环境无凭据 → 生成态实拍不可得；该两条 UI 行为（Inspector 常显/存草稿门禁）由 vitest F2-09/10 覆盖，实拍以预览上下文+历史回填替代",
+    "F2-S5 单进程 -k 大过滤：tests/reporting_pipeline_unit/test_controlled_field_update_bulk.py 引用已迁往 E:\\三甲复审 的 r189 整树（2026-11-04 迁移，存量断链非本包引入），采集阶段 FileNotFoundError 中断全部用例 → 该单文件 --ignore 后重跑（任务规定口径不变）",
+    "存量 Bug 修复三件（非本包引入，均补测试/留证）：①table-detail 页 RePageHeader 缺 import 致页头从未渲染（另 6 页同款仅报告：asset/ai-context、asset/governance-workbench、asset/relation-recipes、asset/relation-review、identity/authorizations、ops/tools）②ai.py 两处 effective_permission_scope 缺 db → /api/v1/ai/tools/dispatch 与 /tools/execute 恒 500 ③dispatch_tool 朴素权限判断对 platform_admin:* 通配标记恒 403",
+    "pytest autouse TRUNCATE 会清空隔离库演示数据：重种四步见执行报告 §7.1（seed_day2_browser→seed_platform_rbac→create_local_admin --force→seed_fix2_history）",
+    "工作区承接历次包未提交状态：git status 含大量历次包未跟踪/已修改文件，本包零 commit/零 push，改动清单以 SHA256清单_after.json 为准"
+  ],
+  "open_items": [],
+  "git": "零 commit/零 push（按铁律）；工作区改动待用户审定"
+}

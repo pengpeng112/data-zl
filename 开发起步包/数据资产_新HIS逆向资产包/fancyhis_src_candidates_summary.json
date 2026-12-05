@@ -1,0 +1,12 @@
+{
+ "linq_edges_used": 264,
+ "sql_edges_used": 164,
+ "his_pair_count": 236,
+ "his_candidate_new": 225,
+ "his_existing": 10,
+ "his_subset_or_overlap": 1,
+ "ingestable_now": 96,
+ "hold_for_metadata": 55,
+ "ods_pair_count": 12,
+ "value_domain_rows": 413
+}

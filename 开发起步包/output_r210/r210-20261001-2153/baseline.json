@@ -1,0 +1,69 @@
+{
+  "task": "210",
+  "run_id": "r210-20261001-2153",
+  "recorded_at": "2026-10-01T21:53:00+08:00",
+  "git_head": "77eee5dcc6b3c91dd14dfec4177c3e7030109469",
+  "git_dirty_count": 81,
+  "git_dirty_note": "脏文件均为其他工作线WIP（207质量闭环、203文档、205采集器等），本任务不回退不覆盖；dataset域五个文件（api/v1/datasets.py、services/dataset_security.py、services/dataset_products.py、services/dataset_pipeline.py、models/dataset.py）当前干净（不在 M 列表），与210核查时SHA256一致",
+  "fingerprint_recheck": {
+    "method": "git status 对照 + 核查期 deployed_file_hashes（local_sha256 与当前本地文件一致性由 git 干净状态推定）",
+    "datasets_api_local_clean": true,
+    "dataset_security_local_clean": true,
+    "dataset_products_local_clean": true,
+    "dataset_pipeline_local_clean": true,
+    "dataset_model_local_clean": true,
+    "deployed_drift": {
+      "pipeline_functions_differ": ["coverage_by_source_year", "freeze_version", "publish_version", "revoke_version"],
+      "main_rbac_function_differs": true,
+      "dataset_in_required_maps": false,
+      "policy": "本地整改不以本地文件覆盖生产热补；发布时S10另行差异核验"
+    }
+  },
+  "protected_domains": {
+    "frontend_layout_and_capture_8": "unchanged (domain_baseline.json 哈希核对在S9域门禁执行)",
+    "181_output_181": "untouched",
+    "agents_skills_wip": "untouched",
+    "output_r186": "untouched"
+  },
+  "environment": {
+    "register_doc_check": "0 error (info lines only)",
+    "check_test_environment": "state=pure_logic_ready, APP_TEST_DB_URL 未配置",
+    "alembic_head": "a9b8c7d6e5f4",
+    "plan193_baseline": "16 passed（210核查期复跑）"
+  },
+  "scope": {
+    "edit_files_planned": [
+      "backend/app/models/dataset.py",
+      "backend/app/services/dataset_security.py",
+      "backend/app/services/dataset_products.py",
+      "backend/app/services/dataset_pipeline.py",
+      "backend/app/api/v1/datasets.py",
+      "backend/app/api/v1/permissions.py",
+      "backend/alembic/versions/(new 210 migration)",
+      "backend/scripts/build_security_classification_candidates.py (new)",
+      "backend/tests/plan193/ (new test file)",
+      "backend/tests/plan193_db/ (new test file)",
+      "frontend/src/api/datasets.ts",
+      "frontend/src/views/datasets/catalog/index.vue",
+      "frontend/tests/ (datasets 相关新增)"
+    ],
+    "shared_files_strategy": "README/55/INDEX/210正文由主AI单一整合；main.py不改动（datasets router已挂载，权限在router依赖内实现）",
+    "not_in_scope": ["生产迁移/seed/apply/发布", "业务源连接", "Git commit/push/tag", "他人layout/技能域"]
+  },
+  "gap_recheck": {
+    "F01": "成立：datasets.py:175 set_classification 硬编码 object_type=dataset_version；模型注释支持 column/table 但无桥接",
+    "F02": "成立：全部端点无 require_permission；catalog 无 ds 码",
+    "F03": "成立：resolve_policy 无枚举校验（labels.get 即收）",
+    "F04": "成立：downgrade_requires_approval 仅比等级",
+    "F05": "成立：approve/publish/grant 的审批主体来自 body 或 operator 自己",
+    "F06": "成立：grant_active 不查 valid_from；enforce_read 单 .scalar() 无优先级；blocked 列不改 allowed；export_allowed 未执行",
+    "F07": "成立：timeline/readmission/build_training_set/freeze 全读 asset_ds_facts 无版本成员限定；publish 信任 body quality_results/security_ok",
+    "F08": "成立：request_export 直接 status=approved；download 返回注释文本",
+    "F09": "成立：_gateway_or_403 先 add 审计再 raise，get_db 不提交",
+    "F10": "成立：无 expected_version、无单 active 唯一约束",
+    "F11": "成立：replay_revocations_after_restore 仅返回 dict",
+    "F12": "成立：252,104列仅2条 is_sensitive=true",
+    "F13": "成立：前端仅2个API+批次JSON展示",
+    "F14": "成立：旧验收不覆盖新缺口路径"
+  }
+}

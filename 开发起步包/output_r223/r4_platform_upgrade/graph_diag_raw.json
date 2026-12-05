@@ -1,0 +1,526 @@
+{
+ "generated_at": "2026-12-05T05:12:35.241662+00:00",
+ "read_only": true,
+ "endpoint": {
+  "table_count": 19347,
+  "relation_count": 1413,
+  "layer_distribution": {
+   "candidate": 333,
+   "deferred": 3,
+   "formal": 1023,
+   "sync_mapping": 26,
+   "unset": 28
+  },
+  "validation_status_distribution": {
+   "rejected": 6,
+   "verified": 945,
+   "user_confirmed_parallel_sources": 4,
+   "sample_pass": 2,
+   "sample_verified": 27,
+   "user_confirmed_sync": 26,
+   "candidate": 285,
+   "sample_low": 5,
+   "declared_fk": 5,
+   "draft": 28,
+   "structural_only": 21,
+   "needs_split": 2,
+   "missing_in_8216": 1,
+   "verified_dependency": 7,
+   "user_confirmed_mapping": 1,
+   "view_declared": 1,
+   "partial": 47
+  },
+  "confidence_distribution": {
+   "A": 977,
+   "B": 396,
+   "C": 40
+  },
+  "missing_physical_endpoints": 5,
+  "unresolved_endpoints": 5,
+  "unresolved_samples": [
+   "rmcloudlis7.dbo.V_EMR_INSPECTION -> ODS.V_EMR_INSPECTION_TEST (from_complete=True, to_complete=False)",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_ITEM -> ODS.V_EMR_INSPECTION_ITEM_TEST (from_complete=True, to_complete=False)",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_ALLERGY -> ODS.V_EMR_INSPECTION_ALLERGY_TEST (from_complete=True, to_complete=False)",
+   "HRP.EMR_HOS_PRACTITIONER -> V1.3.EMR_HOS_PRACTITIONER_INFORMATION (from_complete=False, to_complete=False)",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_IMAGE -> ODS.V_EMR_INSPECTION_IMAGE_TEST (from_complete=True, to_complete=False)"
+  ],
+  "duplicate_business_keys": 2,
+  "same_endpoint_multi_edges": 21,
+  "orphan_references": 67,
+  "orphan_samples": [
+   "DOCARE.MED_ANESTHESIA_COMM_DICT",
+   "DOCARE.MED_ANESTHESIA_EVENT",
+   "DOCARE.MED_ANESTHESIA_EVENT_OPEN",
+   "DOCARE.MED_ANESTHESIA_INPUT_DICT",
+   "DOCARE.MED_ANESTHESIA_INQUIRY"
+  ],
+  "warnings": [
+   "存在 5 条关系端点未解析为完整物理键（不会进入正式图层）",
+   "存在 5 条关系缺少物理端点字段（system/source/schema/table）",
+   "存在 2 组稳定业务键重复，需要治理"
+  ],
+  "healthy": false,
+  "data_version": "96ed027-plus174-175",
+  "backend_build_id": "r186-20260910g"
+ },
+ "details": {
+  "orphan_references": [
+   {
+    "t": "jhemr.ba_manbing",
+    "refs": 6
+   },
+   {
+    "t": "INPATIENTS",
+    "refs": 5
+   },
+   {
+    "t": "jhemr.emr_medical_record_info",
+    "refs": 3
+   },
+   {
+    "t": "MCS_DOC_FORM",
+    "refs": 3
+   },
+   {
+    "t": "MCS_DOC_FORM_RECORDS",
+    "refs": 2
+   },
+   {
+    "t": "MCS_EVENT_INFO",
+    "refs": 2
+   },
+   {
+    "t": "MCS_HIS_PATIENT",
+    "refs": 2
+   },
+   {
+    "t": "MCS_PICC_CATHETERIZATION",
+    "refs": 2
+   },
+   {
+    "t": "MCS_PICC_COMPLICATION",
+    "refs": 2
+   },
+   {
+    "t": "MCS_PICC_MAINTENANCE_RECORD",
+    "refs": 2
+   },
+   {
+    "t": "DOCARE.MED_ANES_DRUG_UNITS_DESC",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_COMM_DICT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_EVENT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_EVENT_OPEN",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_INPUT_DICT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_INQUIRY",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_PLAN",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_ANESTHESIA_SUMMARY",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_BLOOD_GAS_DETAIL",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_BLOOD_GAS_MASTER",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_CUSTOM_DATA",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_DEPT_DICT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_DIAGNOSIS_DICT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_EMR_ARCHIVE_DETIAL",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATING_ROOM",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATION_CANCELED",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATION_DICT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATION_MASTER",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATION_NAME",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATION_NAME_CANCELED",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_OPERATION_SCHEDULE",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_PAT_MASTER_INDEX",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_PAT_MONITOR_DATA",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_PAT_MONITOR_DATA_EXT",
+    "refs": 1
+   },
+   {
+    "t": "DOCARE.MED_SCHEDULED_OPERATION_NAME",
+    "refs": 1
+   },
+   {
+    "t": "HIS.DOC_REGISTER_EMP_MATCH",
+    "refs": 1
+   },
+   {
+    "t": "HISUSER.D07_EXAM_ITEM_MAP",
+    "refs": 1
+   },
+   {
+    "t": "HRP.EMR_HOS_PRACTITIONER",
+    "refs": 1
+   },
+   {
+    "t": "MCS_DAILY_SETTLE_DATA",
+    "refs": 1
+   },
+   {
+    "t": "MCS_DAILY_SETTLE_DETAIL",
+    "refs": 1
+   },
+   {
+    "t": "MCS_DIABETES_ASSESS",
+    "refs": 1
+   },
+   {
+    "t": "MCS_DIABETES_ASSESS_S",
+    "refs": 1
+   },
+   {
+    "t": "MCS_DOC_TEMPLATE",
+    "refs": 1
+   },
+   {
+    "t": "MCS_PICC_ASSESSMENT",
+    "refs": 1
+   },
+   {
+    "t": "MCS_PICC_ASSESSMENT_S_PICC",
+    "refs": 1
+   },
+   {
+    "t": "MCS_PICC_CATHETERIZATION_S",
+    "refs": 1
+   },
+   {
+    "t": "MCS_PICC_COMPLICATION_S",
+    "refs": 1
+   },
+   {
+    "t": "MCS_PICC_DROP_TUBE",
+    "refs": 1
+   },
+   {
+    "t": "MCS_PICC_DROP_TUBE_S",
+    "refs": 1
+   },
+   {
+    "t": "MCS_STOMA_ASSESS",
+    "refs": 1
+   },
+   {
+    "t": "MCS_STOMA_ASSESS_S",
+    "refs": 1
+   },
+   {
+    "t": "MCS_STOMA_REGISTER",
+    "refs": 1
+   },
+   {
+    "t": "MCS_STOMA_REGISTER_S",
+    "refs": 1
+   },
+   {
+    "t": "MCS_VITAL_INFO",
+    "refs": 1
+   },
+   {
+    "t": "MCS_WARDREPORT_REPORT",
+    "refs": 1
+   },
+   {
+    "t": "MCS_WARDREPORT_REPORT_DETAIL",
+    "refs": 1
+   },
+   {
+    "t": "MCS_WOUND_ASSESS",
+    "refs": 1
+   },
+   {
+    "t": "MCS_WOUND_ASSESS_S",
+    "refs": 1
+   },
+   {
+    "t": "ODS.V_EMR_INSPECTION_ALLERGY_TEST",
+    "refs": 1
+   },
+   {
+    "t": "ODS.V_EMR_INSPECTION_IMAGE_TEST",
+    "refs": 1
+   },
+   {
+    "t": "ODS.V_EMR_INSPECTION_ITEM_TEST",
+    "refs": 1
+   },
+   {
+    "t": "ODS.V_EMR_INSPECTION_TEST",
+    "refs": 1
+   },
+   {
+    "t": "rmcloudlis7.dbo.V_EMR_INSPECTION",
+    "refs": 1
+   },
+   {
+    "t": "rmcloudlis7.dbo.V_EMR_INSPECTION_ALLERGY",
+    "refs": 1
+   },
+   {
+    "t": "rmcloudlis7.dbo.V_EMR_INSPECTION_IMAGE",
+    "refs": 1
+   },
+   {
+    "t": "rmcloudlis7.dbo.V_EMR_INSPECTION_ITEM",
+    "refs": 1
+   },
+   {
+    "t": "V1.3.EMR_HOS_PRACTITIONER_INFORMATION",
+    "refs": 1
+   }
+  ],
+  "duplicate_business_keys": [
+   {
+    "k": "2360267796d30d9a9977d94b910bda5c",
+    "cnt": 2,
+    "ids": "28,45",
+    "sample": "YDHL.MCS_ASSESS_FORM -> YDHL.INPATIENTS"
+   },
+   {
+    "k": "e6f90112af3bc80effce45d8f042bbd1",
+    "cnt": 2,
+    "ids": "426,439",
+    "sample": "gecris.OrderInfo -> gecris.PatientInfo"
+   }
+  ],
+  "same_endpoint_multi_edges": [
+   {
+    "pair": "adverse.adverse_report -> adverse.sys_dict_data",
+    "cnt": 4,
+    "ids": "3394,3395,3396,3397"
+   },
+   {
+    "pair": "adverse.adverse_flownode -> adverse.adverse_stepnode",
+    "cnt": 2,
+    "ids": "3400,3416"
+   },
+   {
+    "pair": "adverse.adverse_report -> adverse.adverse_event",
+    "cnt": 2,
+    "ids": "3390,3391"
+   },
+   {
+    "pair": "adverse.adverse_report -> adverse.sys_dept",
+    "cnt": 2,
+    "ids": "3392,3393"
+   },
+   {
+    "pair": "CDMS.T_MSS_PRINTQUEUEDETAIL -> CDMS.T_MSS_ITFCONFIG",
+    "cnt": 2,
+    "ids": "360,361"
+   },
+   {
+    "pair": "CORE2DB.transfer_api_transhospitaltransact -> CORE2DB.data_api_hospital",
+    "cnt": 2,
+    "ids": "2931,2934"
+   },
+   {
+    "pair": "CORE2DB.transfer_api_transhospitaltransact -> CORE2DB.data_api_practitioner",
+    "cnt": 2,
+    "ids": "2932,2935"
+   },
+   {
+    "pair": "CORE2DB.transfer_api_transhospitaltransact -> CORE2DB.data_api_transsubject",
+    "cnt": 2,
+    "ids": "2933,2936"
+   },
+   {
+    "pair": "dw.case_base_group_df -> bus_system.diseases_related_group",
+    "cnt": 2,
+    "ids": "3382,3383"
+   },
+   {
+    "pair": "gecris.OrderInfo -> gecris.PatientInfo",
+    "cnt": 2,
+    "ids": "426,439"
+   },
+   {
+    "pair": "HIS.PAT_VISIT -> HIS.DEPT_DICT",
+    "cnt": 2,
+    "ids": "3,4"
+   },
+   {
+    "pair": "HIS.PAT_VISIT -> HIS.EXAM_MASTER",
+    "cnt": 2,
+    "ids": "14,553"
+   },
+   {
+    "pair": "HIS.PAT_VISIT -> HIS.LAB_TEST_MASTER",
+    "cnt": 2,
+    "ids": "16,555"
+   },
+   {
+    "pair": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION -> OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "cnt": 2,
+    "ids": "3224,3225"
+   },
+   {
+    "pair": "OA.EZOFFICE.EZ_FLOW_RU_VARIABLE -> OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "cnt": 2,
+    "ids": "3231,3232"
+   },
+   {
+    "pair": "OA.EZOFFICE.OA_BUDGETDETAIL -> OA.EZOFFICE.OA_BUDGET",
+    "cnt": 2,
+    "ids": "3260,3261"
+   },
+   {
+    "pair": "OA.EZOFFICE.oa_portal_layout -> OA.EZOFFICE.oa_portal_header_footer",
+    "cnt": 2,
+    "ids": "3353,3354"
+   },
+   {
+    "pair": "OA.EZOFFICE.OA_TRAINRECORD -> OA.EZOFFICE.oa_sysdict",
+    "cnt": 2,
+    "ids": "3300,3301"
+   },
+   {
+    "pair": "XH_BIS_4.0.dbo.Doc_ApplySheet -> XH_BIS_4.0.dbo.Yy_MedRecords",
+    "cnt": 2,
+    "ids": "3455,3456"
+   },
+   {
+    "pair": "XH_BIS_4.0.dbo.Xk_BloodBag -> XH_BIS_4.0.dbo.Doc_ApplySheet",
+    "cnt": 2,
+    "ids": "3449,3471"
+   },
+   {
+    "pair": "YDHL.MCS_ASSESS_FORM -> YDHL.INPATIENTS",
+    "cnt": 2,
+    "ids": "28,45"
+   }
+  ],
+  "missing_physical_endpoints": [
+   {
+    "id": 507,
+    "from_table": "HRP.EMR_HOS_PRACTITIONER",
+    "to_table": "V1.3.EMR_HOS_PRACTITIONER_INFORMATION",
+    "f_sys": true,
+    "f_src": true,
+    "f_sch": false,
+    "f_tab": false,
+    "t_sys": true,
+    "t_src": true,
+    "t_sch": false,
+    "t_tab": false
+   },
+   {
+    "id": 508,
+    "from_table": "rmcloudlis7.dbo.V_EMR_INSPECTION",
+    "to_table": "ODS.V_EMR_INSPECTION_TEST",
+    "f_sys": false,
+    "f_src": false,
+    "f_sch": false,
+    "f_tab": false,
+    "t_sys": true,
+    "t_src": true,
+    "t_sch": false,
+    "t_tab": false
+   },
+   {
+    "id": 509,
+    "from_table": "rmcloudlis7.dbo.V_EMR_INSPECTION_ITEM",
+    "to_table": "ODS.V_EMR_INSPECTION_ITEM_TEST",
+    "f_sys": false,
+    "f_src": false,
+    "f_sch": false,
+    "f_tab": false,
+    "t_sys": true,
+    "t_src": true,
+    "t_sch": false,
+    "t_tab": false
+   },
+   {
+    "id": 510,
+    "from_table": "rmcloudlis7.dbo.V_EMR_INSPECTION_ALLERGY",
+    "to_table": "ODS.V_EMR_INSPECTION_ALLERGY_TEST",
+    "f_sys": false,
+    "f_src": false,
+    "f_sch": false,
+    "f_tab": false,
+    "t_sys": true,
+    "t_src": true,
+    "t_sch": false,
+    "t_tab": false
+   },
+   {
+    "id": 511,
+    "from_table": "rmcloudlis7.dbo.V_EMR_INSPECTION_IMAGE",
+    "to_table": "ODS.V_EMR_INSPECTION_IMAGE_TEST",
+    "f_sys": false,
+    "f_src": false,
+    "f_sch": false,
+    "f_tab": false,
+    "t_sys": true,
+    "t_src": true,
+    "t_sch": false,
+    "t_tab": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,1134 @@
+{
+ "generated_at": "2026-11-22T16:59:04+08:00",
+ "source": "t1_platform_audit/out raw_*（平台只读导出）",
+ "conflicts": [
+  {
+   "id": 11,
+   "key": "HIS_SOURCE MEDREC.DIAGNOSIS.DIAGNOSIS_TYPE = 1",
+   "current_meaning_148": "门急诊诊断（病案首页，仅住院患者携带）",
+   "manual_evidence": "21",
+   "ai_probe": {
+    "id": 653,
+    "observed": "门诊"
+   },
+   "dict_table": {
+    "id": 1867,
+    "observed": "活库字典COMM.DIAGNOSIS_TYPE_DICT: 1=门诊诊断",
+    "sample_count": 12611
+   },
+   "live_dict_empty": false
+  },
+  {
+   "id": 12,
+   "key": "HIS_SOURCE MEDREC.DIAGNOSIS.DIAGNOSIS_TYPE = 2",
+   "current_meaning_148": "入院诊断",
+   "manual_evidence": "22",
+   "ai_probe": {
+    "id": 654,
+    "observed": "入院"
+   },
+   "dict_table": {
+    "id": 1868,
+    "observed": "活库字典COMM.DIAGNOSIS_TYPE_DICT: 2=入院初诊",
+    "sample_count": 3079
+   },
+   "live_dict_empty": false
+  },
+  {
+   "id": 13,
+   "key": "HIS_SOURCE MEDREC.DIAGNOSIS.DIAGNOSIS_TYPE = 3",
+   "current_meaning_148": "出院诊断（病种统计默认口径）",
+   "manual_evidence": "23",
+   "ai_probe": {
+    "id": 655,
+    "observed": "出院"
+   },
+   "dict_table": {
+    "id": 1869,
+    "observed": "活库字典COMM.DIAGNOSIS_TYPE_DICT: 3=出院诊断",
+    "sample_count": 81947
+   },
+   "live_dict_empty": false
+  },
+  {
+   "id": 21,
+   "key": "HIS_SOURCE OUTPADM.CLINIC_MASTER.REGISTTYPE = 6",
+   "current_meaning_148": "急诊号——急诊交叉核对口径（与 VISIT_TYPE='急诊' 互为校验）",
+   "manual_evidence": "32",
+   "ai_probe": {
+    "id": 523,
+    "observed": "急诊号"
+   },
+   "dict_table": {
+    "id": 33,
+    "observed": null,
+    "sample_count": null
+   },
+   "live_dict_empty": true
+  }
+ ],
+ "promote_candidates": [
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "LYFS",
+   "column_note": "病案首页离院方式（148 同键域，HIS_SOURCE 侧）",
+   "code_count": 6,
+   "codes": [
+    {
+     "id": 723,
+     "code": "1",
+     "meaning": "医嘱离院",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 724,
+     "code": "2",
+     "meaning": "医嘱转院，拟接收医疗机构名称",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 725,
+     "code": "3",
+     "meaning": "医嘱转社区卫生服务机构",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 726,
+     "code": "4",
+     "meaning": "非医嘱离院",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 727,
+     "code": "5",
+     "meaning": "死亡",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 728,
+     "code": "9",
+     "meaning": "其他",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "RYLX",
+   "column_note": "入院类型",
+   "code_count": 4,
+   "codes": [
+    {
+     "id": 695,
+     "code": "1",
+     "meaning": "门诊入院",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 696,
+     "code": "2",
+     "meaning": "急诊入院",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 697,
+     "code": "3",
+     "meaning": "其他医疗机构转入",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 698,
+     "code": "9",
+     "meaning": "其他",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "YLFFFS",
+   "column_note": "医疗费用支付方式（医保结算）",
+   "code_count": 9,
+   "codes": [
+    {
+     "id": 699,
+     "code": "01",
+     "meaning": "城镇职工基本医疗保险",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 700,
+     "code": "02",
+     "meaning": "城乡居民基本医疗保险",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 701,
+     "code": "03",
+     "meaning": "新型农村合作医疗",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 702,
+     "code": "04",
+     "meaning": "贫困救助",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 703,
+     "code": "05",
+     "meaning": "商业医疗保险",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 704,
+     "code": "06",
+     "meaning": "全公费",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 705,
+     "code": "07",
+     "meaning": "全自费",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 706,
+     "code": "08",
+     "meaning": "其他社会保险（指生育保险、工伤保险、农民工保险等",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 707,
+     "code": "99",
+     "meaning": "其他",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "HYZK",
+   "column_note": "婚姻状况",
+   "code_count": 5,
+   "codes": [
+    {
+     "id": 711,
+     "code": "1",
+     "meaning": "未婚",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 712,
+     "code": "2",
+     "meaning": "已婚",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 713,
+     "code": "3",
+     "meaning": "丧偶",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 714,
+     "code": "4",
+     "meaning": "离婚",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 715,
+     "code": "9",
+     "meaning": "其他",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "XB",
+   "column_note": "性别",
+   "code_count": 3,
+   "codes": [
+    {
+     "id": 708,
+     "code": "1",
+     "meaning": "男",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 709,
+     "code": "2",
+     "meaning": "女",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 710,
+     "code": "9",
+     "meaning": "未说明的性别",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "CYFS",
+   "column_note": "产次/出院方式待核（病案首页列）",
+   "code_count": 3,
+   "codes": [
+    {
+     "id": 716,
+     "code": "1",
+     "meaning": "常规",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 717,
+     "code": "2",
+     "meaning": "自动",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 718,
+     "code": "3",
+     "meaning": "转院",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "FXJCPT",
+   "table_name": "EMR_SHOUYE",
+   "column_name": "RYQK",
+   "column_note": "入院情况",
+   "code_count": 4,
+   "codes": [
+    {
+     "id": 719,
+     "code": "1",
+     "meaning": "危重",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 720,
+     "code": "2",
+     "meaning": "急诊",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 721,
+     "code": "3",
+     "meaning": "一般",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 722,
+     "code": "9",
+     "meaning": "其他",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "ORDADM",
+   "table_name": "ORDERS",
+   "column_name": "ORDER_STATUS",
+   "column_note": "医嘱状态",
+   "code_count": 8,
+   "codes": [
+    {
+     "id": 224,
+     "code": "1",
+     "meaning": "新开",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 225,
+     "code": "2",
+     "meaning": "执行",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 226,
+     "code": "3",
+     "meaning": "停止",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 227,
+     "code": "4",
+     "meaning": "作废",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 228,
+     "code": "5",
+     "meaning": "医生保存",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 229,
+     "code": "6",
+     "meaning": "医生提交",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 230,
+     "code": "7",
+     "meaning": "医生停止",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 231,
+     "code": "8",
+     "meaning": "医生作废",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "ORDADM",
+   "table_name": "ORDERS",
+   "column_name": "LIMIT_CLASS",
+   "column_note": "医嘱限用类别",
+   "code_count": 3,
+   "codes": [
+    {
+     "id": 659,
+     "code": "1",
+     "meaning": "非限制级",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 660,
+     "code": "2",
+     "meaning": "限制级",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 661,
+     "code": "3",
+     "meaning": "特殊级",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "EXAM",
+   "table_name": "EXAM_APPOINTS",
+   "column_name": "SETTLE_TYPE",
+   "column_note": "结算类型",
+   "code_count": 9,
+   "codes": [
+    {
+     "id": 401,
+     "code": "01",
+     "meaning": "自费",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 402,
+     "code": "02",
+     "meaning": "市)普通医保",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 403,
+     "code": "03",
+     "meaning": "市)门诊统筹",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 404,
+     "code": "04",
+     "meaning": "市)门诊慢性病",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 405,
+     "code": "05",
+     "meaning": "市)门诊工伤",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 406,
+     "code": "06",
+     "meaning": "省)普通医保",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 407,
+     "code": "07",
+     "meaning": "省)门诊统筹",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 408,
+     "code": "08",
+     "meaning": "省)门诊慢性病",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 409,
+     "code": "09",
+     "meaning": "省)门诊工伤",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "HISUSER",
+   "table_name": "PLATE_EMR_PDF",
+   "column_name": "PDFFL",
+   "column_note": "PDF 板式分类（临时/长期）",
+   "code_count": 4,
+   "codes": [
+    {
+     "id": 385,
+     "code": "0",
+     "meaning": "临时",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 386,
+     "code": "1",
+     "meaning": "长期",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 387,
+     "code": "2",
+     "meaning": "会诊",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 388,
+     "code": "3",
+     "meaning": "特抗药会诊",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "ORDADM",
+   "table_name": "CONSULTATION_DOCTOR_RECORD",
+   "column_name": "TYPE",
+   "column_note": "会诊记录环节类型",
+   "code_count": 4,
+   "codes": [
+    {
+     "id": 596,
+     "code": "1",
+     "meaning": "医生发起",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 597,
+     "code": "2",
+     "meaning": "医疗部审核",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 598,
+     "code": "3",
+     "meaning": "确定会诊医生",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 599,
+     "code": "4",
+     "meaning": "转诊",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "OUTPADM",
+   "table_name": "CLINIC_MASTER",
+   "column_name": "REGISTTYPE",
+   "column_note": "挂号类型（id21 冲突同列其余码）",
+   "code_count": 4,
+   "codes": [
+    {
+     "id": 468,
+     "code": "1",
+     "meaning": "普通、便民、义诊号、优抚、核酸检测",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 469,
+     "code": "4",
+     "meaning": "专家号副、专家副",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 470,
+     "code": "5",
+     "meaning": "知名、专家主",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 471,
+     "code": "7",
+     "meaning": "留观'",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "MEDREC",
+   "table_name": "PAT_VISIT",
+   "column_name": "NURS_STAS",
+   "column_note": "护理等级",
+   "code_count": 2,
+   "codes": [
+    {
+     "id": 605,
+     "code": "0",
+     "meaning": "否",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 606,
+     "code": "1",
+     "meaning": "是",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "MEDREC",
+   "table_name": "PAT_VISIT",
+   "column_name": "PRG_STAS",
+   "column_note": "妊娠状态",
+   "code_count": 2,
+   "codes": [
+    {
+     "id": 607,
+     "code": "0",
+     "meaning": "否",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 608,
+     "code": "1",
+     "meaning": "是",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS",
+   "schema_name": "EXAM",
+   "table_name": "EXAM_MASTER",
+   "column_name": "EXAM_CLASS",
+   "column_note": "检查类别（AGENTS 硬约束：存中文，勿 join 字典码）",
+   "code_count": 17,
+   "codes": [
+    {
+     "id": 291,
+     "code": "B超",
+     "meaning": "检查类别：B超（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 292,
+     "code": "CT",
+     "meaning": "检查类别：CT（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 294,
+     "code": "X线",
+     "meaning": "检查类别：X线（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 304,
+     "code": "一氧化氮",
+     "meaning": "检查类别：一氧化氮（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 302,
+     "code": "乳腺钼靶",
+     "meaning": "检查类别：乳腺钼靶（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 305,
+     "code": "儿童肺功能",
+     "meaning": "检查类别：儿童肺功能（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 306,
+     "code": "动态血压",
+     "meaning": "检查类别：动态血压（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 296,
+     "code": "听力检查",
+     "meaning": "检查类别：听力检查（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 290,
+     "code": "心电图",
+     "meaning": "检查类别：心电图（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 298,
+     "code": "支气管镜",
+     "meaning": "检查类别：支气管镜（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 301,
+     "code": "数字胃肠",
+     "meaning": "检查类别：数字胃肠（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 297,
+     "code": "消化内镜",
+     "meaning": "检查类别：消化内镜（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 303,
+     "code": "牙片室",
+     "meaning": "检查类别：牙片室（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 293,
+     "code": "磁共振",
+     "meaning": "检查类别：磁共振（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 300,
+     "code": "肌电图",
+     "meaning": "检查类别：肌电图（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 295,
+     "code": "肺功能",
+     "meaning": "检查类别：肺功能（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 299,
+     "code": "脑电图",
+     "meaning": "检查类别：脑电图（中文字面值）",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "HIS",
+   "schema_name": "COMM",
+   "table_name": "OPERATION_DICT",
+   "column_name": "OPERATION_SCALE",
+   "column_note": "手术级别（中文）",
+   "code_count": 5,
+   "codes": [
+    {
+     "id": 283,
+     "code": "一",
+     "meaning": "一级手术（观察值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 287,
+     "code": "一 ",
+     "meaning": "带尾随空格的变体（trap：='一' 精确比较会漏掉该行）（注意：带尾随空格变体，='一' 过滤会漏数，需 trim 口径）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 285,
+     "code": "三",
+     "meaning": "三级手术（观察值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 284,
+     "code": "二",
+     "meaning": "二级手术（观察值）",
+     "source_code": "his_source_10_10_10_15"
+    },
+    {
+     "id": 286,
+     "code": "四",
+     "meaning": "四级手术（观察值）",
+     "source_code": "his_source_10_10_10_15"
+    }
+   ]
+  },
+  {
+   "system_code": "JHEMR_VASTBASE",
+   "schema_name": "jhemr",
+   "table_name": "jhmr_sign_type_dict",
+   "column_name": "sign_type_code",
+   "column_note": "电子签名类型字典",
+   "code_count": 17,
+   "codes": [
+    {
+     "id": 1200,
+     "code": "0",
+     "meaning": "手写板签字",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1193,
+     "code": "0|7",
+     "meaning": "多种设备同时使用",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1196,
+     "code": "1",
+     "meaning": "患者关系",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1188,
+     "code": "10",
+     "meaning": "撤消",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1187,
+     "code": "11",
+     "meaning": "患方意见选择",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1198,
+     "code": "12",
+     "meaning": "与患者信息设备关联弹窗",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1189,
+     "code": "13",
+     "meaning": "互联网扫码签署",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1202,
+     "code": "2",
+     "meaning": "身份证号",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1191,
+     "code": "3",
+     "meaning": "联系电话",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1190,
+     "code": "4",
+     "meaning": "签名日期",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1194,
+     "code": "5",
+     "meaning": "移动平板签",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1192,
+     "code": "6",
+     "meaning": "批注抄录",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1197,
+     "code": "7",
+     "meaning": "移动签名写回",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1203,
+     "code": "8",
+     "meaning": "指纹类型",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1195,
+     "code": "9",
+     "meaning": "展示pdf",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1199,
+     "code": "double|14",
+     "meaning": "勾选(多选)",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    },
+    {
+     "id": 1201,
+     "code": "single|14",
+     "meaning": "勾选(单选)",
+     "source_code": "jhemr_vastbase_10_10_8_177"
+    }
+   ]
+  },
+  {
+   "system_code": "MANDALA_EMR",
+   "schema_name": "EMR",
+   "table_name": "HIS_ZYBASY",
+   "column_name": "RYTJDM",
+   "column_note": "入院途径代码",
+   "code_count": 4,
+   "codes": [
+    {
+     "id": 275,
+     "code": "1",
+     "meaning": "门诊",
+     "source_code": "mandala_emr_oracle_10_10_10_177"
+    },
+    {
+     "id": 276,
+     "code": "2",
+     "meaning": "急诊",
+     "source_code": "mandala_emr_oracle_10_10_10_177"
+    },
+    {
+     "id": 277,
+     "code": "3",
+     "meaning": "转院",
+     "source_code": "mandala_emr_oracle_10_10_10_177"
+    },
+    {
+     "id": 278,
+     "code": "9",
+     "meaning": "其他",
+     "source_code": "mandala_emr_oracle_10_10_10_177"
+    }
+   ]
+  },
+  {
+   "system_code": "LIS_SOURCE",
+   "schema_name": "dbo",
+   "table_name": "CDR_INSPECTION_REPORT",
+   "column_name": "VISIT_TYPE_CODE",
+   "column_note": "就诊类型（LIS_CACHE 同 schema dbo 需限定 source_code）",
+   "code_count": 2,
+   "codes": [
+    {
+     "id": 96,
+     "code": "01",
+     "meaning": "门诊",
+     "source_code": "lis_sqlserver_10_10_10_73"
+    },
+    {
+     "id": 97,
+     "code": "02",
+     "meaning": "住院",
+     "source_code": "lis_sqlserver_10_10_10_73"
+    }
+   ]
+  }
+ ],
+ "promote_stats": {
+  "columns": 20,
+  "codes_total": 115
+ },
+ "need_meaning": [
+  {
+   "system_code": "DOCARE",
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "OPER_STATUS",
+   "pending_rows": 8,
+   "distinct_codes": 8,
+   "codes_sample": [
+    "-80",
+    "0",
+    "15",
+    "35",
+    "40",
+    "55",
+    "60",
+    "61"
+   ],
+   "max_observed_sample": 15517,
+   "doc_source": "148 §SM.MED_OPERATION_MASTER.OPER_STATUS 提供阈值口径（-80=取消/作废须排除；>=35=完成台数统计），逐码含义待补",
+   "meaning_status": "部分可注（阈值口径）"
+  },
+  {
+   "system_code": "DOCARE",
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "EMERGENCY_INDICATOR",
+   "pending_rows": 2,
+   "distinct_codes": 2,
+   "codes_sample": [
+    "0",
+    "1"
+   ],
+   "max_observed_sample": 17172,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  },
+  {
+   "system_code": "JHEMR_VASTBASE",
+   "schema_name": "jhemr",
+   "table_name": "jhmr_file_index",
+   "column_name": "mr_class",
+   "pending_rows": 31,
+   "distinct_codes": 31,
+   "codes_sample": [
+    "EMR05.01.01",
+    "EMR05.01.02",
+    "EMR05.01.04",
+    "EMR06.02.04",
+    "EMR07.00.01",
+    "EMR07.00.02",
+    "EMR07.00.03",
+    "EMR07.00.04",
+    "EMR07.00.05",
+    "EMR07.00.06",
+    "EMR07.00.07",
+    "EMR07.00.08"
+   ],
+   "max_observed_sample": 436339,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  },
+  {
+   "system_code": "JHEMR_VASTBASE",
+   "schema_name": "jhemr",
+   "table_name": "jhmr_file_index",
+   "column_name": "file_flag",
+   "pending_rows": 5,
+   "distinct_codes": 5,
+   "codes_sample": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "T"
+   ],
+   "max_observed_sample": 1020466,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "OUTPADM",
+   "table_name": "CLINIC_MASTER",
+   "column_name": "CLINIC_TYPE",
+   "pending_rows": 24,
+   "distinct_codes": 24,
+   "codes_sample": [
+    "专家主中",
+    "专家主二",
+    "专家副中",
+    "专家副二",
+    "专家副药",
+    "专家号主",
+    "专家号副",
+    "义诊号",
+    "优抚",
+    "便民",
+    "免费号",
+    "急诊号"
+   ],
+   "max_observed_sample": 24,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  },
+  {
+   "system_code": "HIS_SOURCE",
+   "schema_name": "INPBILL",
+   "table_name": "INP_BILL_DETAIL",
+   "column_name": "CLASS_ON_MR",
+   "pending_rows": 23,
+   "distinct_codes": 23,
+   "codes_sample": [
+    "D",
+    "G",
+    "K",
+    "L",
+    "O",
+    "X",
+    "中成",
+    "中草",
+    "其他",
+    "化验",
+    "卫材",
+    "床位"
+   ],
+   "max_observed_sample": 200000,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  },
+  {
+   "system_code": "ULTRASOUND_ENDOSCOPY",
+   "schema_name": "AnyImage.grid",
+   "table_name": "BHosCheckUS",
+   "column_name": "PatSource",
+   "pending_rows": 3,
+   "distinct_codes": 3,
+   "codes_sample": [
+    "住院",
+    "体检",
+    "门诊"
+   ],
+   "max_observed_sample": 50947,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  },
+  {
+   "system_code": "ULTRASOUND_ENDOSCOPY",
+   "schema_name": "AnyImage.grid",
+   "table_name": "BHosCheckUS",
+   "column_name": "Printed",
+   "pending_rows": 2,
+   "distinct_codes": 2,
+   "codes_sample": [
+    "F",
+    "T"
+   ],
+   "max_observed_sample": 85354,
+   "doc_source": "本仓 148/219/221/资产包 未检索到逐码含义出处",
+   "meaning_status": "待补含义"
+  }
+ ],
+ "pending_overview": {
+  "total": 1564,
+  "real_meaning_columns": 185,
+  "real_meaning_rows": 558,
+  "placeholder_note": "meaning='实测取值（含义待人工/字典确认）'按占位处理，不入转正候选"
+ }
+}

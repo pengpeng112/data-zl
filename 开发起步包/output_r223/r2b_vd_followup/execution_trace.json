@@ -1,0 +1,87 @@
+{
+ "batch": "R2b",
+ "status": "DONE",
+ "started_at": "2026-12-05T11:37:00+08:00",
+ "finished_at": "2026-12-05T12:10:00+08:00",
+ "operator": "zcode-r223-R2bR3-20261205 (ZCode/GLM-5.4, ai_handoff claimed scope=开发起步包/output_r223)",
+ "authorization": [
+  "Q6_R2_placeholder_enrichment",
+  "用户2026-12-05上午：授权你现在执行即可，不用夜间（R2）",
+  "用户2026-12-05：如上授权你看看 8.83数据资产库请你自行处理，业务科需要修改的则我处理，其他的继续"
+ ],
+ "backup": {
+  "file": "/opt/data-asset/backup/data_asset_pre_r223_r2b_20261205_1143.dump",
+  "bytes": 1797274659,
+  "sha256_16": "d2876cfaa731f359",
+  "chmod600": true,
+  "table_level_before_enrich_writes": [
+   {"file": "/opt/data-asset/backup/data_asset_pre_r223_r2b_enrich3t_20261205_1158.dump", "tables": 3, "bytes": 328556, "sha256_16": "24d77f9f857aad2e"},
+   {"file": "/opt/data-asset/backup/data_asset_pre_r223_r2b_enrich3t_20261205_1159.dump", "tables": 3, "bytes": 337236, "sha256_16": "47f731a4b13e99ec"}
+  ],
+  "note": "两次补义写前用值域/证据/审计三表的表级 pg_dump 代替整库：备份盘仅剩 6.8GB（90%），且 11:43 全量在前、写入只涉及这三表"
+ },
+ "commands": [
+  {"step": "baseline", "cmd": "psql 只读复核", "exit_code": 0, "elapsed_s": 5, "summary": "值域 3328(62/3266) 占位 2350 证据 3461 关系 1413/948"},
+  {"step": "export", "cmd": "psql \\copy 值域+证据、JHEMR 表列元数据", "exit_code": 0, "elapsed_s": 20, "summary": "vd_all_with_evidence.csv 3328 行；jhemr_tables_columns.csv 24864 行"},
+  {"step": "audit-r222-backfill", "cmd": "本地分析 evidence.method 含 dict_source 的行", "exit_code": 0, "elapsed_s": 5, "summary": "253 行错配：MOBILE 82/LIS 77/DOCARE 61/EMERGENCY 33；离线 value_domains.json 未受影响"},
+  {"step": "pgdump-full", "cmd": "pg_dump -Fc data_asset → /tmp → mv", "exit_code": 0, "elapsed_s": 239, "summary": "1.80GB sha16=d2876cfaa731f359"},
+  {"step": "clean-dryrun", "cmd": "r2b_clean_contaminated.py --mode dry-run", "exit_code": 0, "elapsed_s": 8, "summary": "ids=253 found=253 missing=0 changed=0 not_pending=0"},
+  {"step": "clean-apply", "cmd": "r2b_clean_contaminated.py --mode apply", "exit_code": 0, "elapsed_s": 6, "summary": "meaning_reverted=253 evidence_fixed=253；审计 3820"},
+  {"step": "jhemr-probe", "cmd": "r2b_jhemr_dict_enrich.py --mode probe [--resume]", "exit_code": 0, "elapsed_s": 120, "summary": "4 轮 37(结果未落盘)+17+9+1=64 条 LIMIT 501 小查询；raw 有效 27 条"},
+  {"step": "jhemr-match", "cmd": "r2b_jhemr_dict_enrich.py --mode match", "exit_code": 0, "elapsed_s": 10, "summary": "候选 420 (D235/S52/L0 133)"},
+  {"step": "pgdump-3t-1", "cmd": "pg_dump -Fc -t 值域 -t 证据 -t 审计", "exit_code": 0, "elapsed_s": 3, "summary": "328556B sha16=24d77f9f857aad2e"},
+  {"step": "jhemr-apply-1", "cmd": "r2b_jhemr_dict_enrich.py --mode apply", "exit_code": 0, "elapsed_s": 5, "summary": "rows=420；审计 3821；复跑 match candidates=0"},
+  {"step": "jhemr-apply-2", "cmd": "L0 回退修正后 match → 表级备份 → apply", "exit_code": 0, "elapsed_s": 15, "summary": "rows=14 (L0)；审计 3822；复跑 match candidates=0"},
+  {"step": "transfusion-recollect", "cmd": "collect_vd_safe.py --source TRANSFUSION_NEW --budget-queries 80 --budget-seconds 60", "exit_code": 0, "elapsed_s": 5, "summary": "ok=22 skip=2 err=0 queries=28（与 R2 一致）；产物已取回"},
+  {"step": "cleanup", "cmd": "docker exec rm -rf /tmp/r223；rm -rf /tmp/r223", "exit_code": 0, "elapsed_s": 3, "summary": "宿主机与容器均已清场；容器 healthy"}
+ ],
+ "db_delta": {
+  "value_domains": {"before": 3328, "after": 3328, "status_before": "confirmed 62 / pending 3266", "status_after": "confirmed 62 / pending 3266"},
+  "placeholder_meanings": {"before": 2350, "after_cleanup": 2603, "after": 2169, "net": -181},
+  "evidences": {"before": 3461, "after": 3895, "net": "+434"},
+  "dict_source_evidences": {"before": 253, "after": 0},
+  "jhemr": {"placeholder_before": 904, "placeholder_after": 470, "enriched": 434, "by_rule": {"D": 235, "S": 52, "L0": 147}, "columns_resolved": 58, "columns_unresolved": 136},
+  "reverted_by_system": {"MOBILE_NURSING": 82, "LIS_SOURCE": 77, "DOCARE": 61, "EMERGENCY_CLINIC": 33},
+  "audit_rows": [3820, 3821, 3822],
+  "audit_operators": ["r223-r2b-vd-clean", "r223-r2b-vd-enrich-jhemr"]
+ },
+ "source_access": {
+  "JHEMR_VASTBASE": {"queries": 64, "form": "SELECT … LIMIT 501", "max_elapsed_s_per_query": 0.05, "budget_in_plan": 40, "over_budget": true},
+  "TRANSFUSION_NEW": {"queries": 28, "form": "Tier A 小字典 GROUP BY", "budget_in_plan": 80},
+  "CORE2DB": {"queries": 0, "reason": "账号仍无表级 SELECT，未重采"}
+ },
+ "skipped_or_blocked": [
+  {"scope": "JHEMR", "reason": "no_anchored_dict", "rows": 470, "columns": 136, "detail": "JHEMR 内无名称对应字典的数字码（切口/手术等级、血型数字码、工作流状态等），列入决策包 A-v3 §四"},
+  {"scope": "JHEMR", "reason": "sensitive_column", "columns": 5, "detail": "列名含 user/doctor/nurse 等人员词元，不走自描述，仍占位"},
+  {"scope": "JHEMR", "reason": "partial_coverage", "columns": 7, "detail": "字典未整列覆盖，不写（整列覆盖是判定字典正确的安全信号）"},
+  {"scope": "CORE2DB", "reason": "MySQL 1142", "detail": "31 表 SELECT 全拒，工单见 CORE2DB只读授权工单.md"},
+  {"scope": "TRANSFUSION_NEW", "reason": "no_dict_in_source", "rows": 37, "detail": "状态码源库无字典，需业务确认"}
+ ],
+ "verify_checks": {
+  "contaminated_meanings_left": 0,
+  "dict_source_evidences_left": 0,
+  "status_untouched_confirmed_62_pending_3266": true,
+  "jhemr_non_pending_rows": 0,
+  "jhemr_rematch_candidates_zero": true,
+  "offline_value_domains_json_unaffected": true,
+  "pii_pattern_scan_hits": 0,
+  "server_tmp_cleaned": true,
+  "container_healthy": true
+ },
+ "incidents": [
+  "collect_vd_safe.py 第 371–380 行跨字典回填缺陷：r222 导入的 253 行 pending 含义错配（R2 仅发现 TRANSFUSION 9 行，范围偏小），本批全部回退",
+  "JHEMR 首探 37 次查询因 Decimal 序列化报错结果未落盘而重跑，致该源累计 64 次、超出 §2.3 的 ≤40 预算",
+  "JHEMR 登记表把 users / pat_visit 当作字典：首探读过各 501 行进内存，未落盘未打印值，进程崩溃后无残留；后续版本已硬拦截",
+  "新增计划外规则 L0 自描述中文码值 147 行（含义=码值，非推断），可按证据 method 整体回退",
+  "R3 快照导出首次取到容器残留的 11-23 旧文件，发现后重导，未使用"
+ ],
+ "outputs": {
+  "record": "output_r223/r2b_vd_followup/执行记录_R2b.md",
+  "decision_package": "output_r223/r2b_vd_followup/人工决策包_A_v3.md",
+  "core2db_ticket": "output_r223/r2b_vd_followup/CORE2DB只读授权工单.md",
+  "applied_rows": "output_r223/r2b_vd_followup/in/jhemr_final_applied.csv",
+  "unresolved": "output_r223/r2b_vd_followup/in/unresolved_final.csv",
+  "raw_probe": "output_r223/r2b_vd_followup/jhemr_dict_raw.json",
+  "transfusion_recollect": "output_r223/r2b_vd_followup/transfusion_recollect/"
+ }
+}

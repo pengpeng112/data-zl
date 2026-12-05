@@ -1,0 +1,25 @@
+{
+ "source_code": "cardionet_sqlserver_10_10_10_80",
+ "system_code": "ECG",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "cardioNet.dbo",
+   "src_tables": 4,
+   "src_columns": 188,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 188
+  },
+  {
+   "schema": "dbo",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 65,
+   "platform_col_rows": 1119,
+   "delta_tables": -65,
+   "delta_columns": -1119
+  }
+ ]
+}

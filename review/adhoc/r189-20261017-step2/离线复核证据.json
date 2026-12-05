@@ -1,0 +1,247 @@
+{
+  "role": "independent_review_evidence_not_parallel_plan",
+  "original_run": "F:\\python\\数据资产\\开发起步包\\output_r189\\r189-20261015-upload-audit",
+  "generated_utc": "2026-10-17T11:52:40.941995+00:00",
+  "execution": "OFFLINE_ONLY",
+  "target": "10.10.8.74:1521/orcl / DBOPER",
+  "inputs": [
+    {
+      "path": "D:\\Users\\Administrator\\Desktop\\三甲复审\\6、数管中心三甲数据上报\\数据接口规范+值域2.3\\01、上报规范\\电子病历数据集升级版本V1.3.md",
+      "sha256": "65fe9b6804c3dabedb8278583dd6d30a0e6bf950616a265cd9f59f34b45ad5e5"
+    },
+    {
+      "path": "F:\\python\\数据资产\\开发起步包\\output_r189\\r189-20261015-upload-audit\\规范MD逐表要求.json",
+      "sha256": "a1958ae297a7409b7e94177edba4dcbba4db9601f3b1fdd1915f94f0c5583afc"
+    },
+    {
+      "path": "F:\\python\\数据资产\\开发起步包\\output_r189\\r189-20261015-upload-audit\\history_review_20261015\\前置机当前结构核验.json",
+      "sha256": "5a24627c6f51231f3a506ecf44ca61cb8f8da8328db20fb7c7b9abe017b96545"
+    },
+    {
+      "path": "F:\\python\\数据资产\\开发起步包\\output_r189\\r189-20261015-upload-audit\\night_l1_结构结果.json",
+      "sha256": "3d7d5b72438b513d43ffd8df289aaacbb78124576a792c0f59cdbbafe79c20c4"
+    },
+    {
+      "path": "F:\\python\\数据资产\\开发起步包\\output_r189\\r189-20261015-upload-audit\\字段对齐70表_明细.json",
+      "sha256": "f35cff54d397829e9972a5167c982a5249eb9e4191450d283d0b5b7dd000ed96"
+    }
+  ],
+  "definitions": 78,
+  "unique_spec_tables": 77,
+  "type_snapshot_utc": "2026-10-15T07:01:52.800431+00:00",
+  "type_tables": [
+    "EMR_ADMISSION_RECORD",
+    "EMR_DISCHARGE_RECORD",
+    "EMR_INFOR_CRITICALLY_ILL",
+    "EMR_INFOR_OTHERS",
+    "EMR_MEDICAL_RECORD_INFO",
+    "EMR_OUTPATIENT_RECIPE",
+    "EMR_OUTPATIENT_RECIPE_ITEM"
+  ],
+  "historical_type_columns": 369,
+  "field_candidates": 3341,
+  "historical_type_mismatches": [
+    {
+      "definition_id": "D036",
+      "table": "EMR_MEDICAL_RECORD_INFO",
+      "column": "CREATE_TIME",
+      "line": 2361,
+      "spec_type": "DATE",
+      "spec_length": "15",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_MEDICAL_RECORD_INFO",
+        "COLUMN_ID": 6,
+        "COLUMN_NAME": "CREATE_TIME",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D036",
+      "table": "EMR_MEDICAL_RECORD_INFO",
+      "column": "LAST_TIME",
+      "line": 2364,
+      "spec_type": "DATE",
+      "spec_length": "15",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_MEDICAL_RECORD_INFO",
+        "COLUMN_ID": 9,
+        "COLUMN_NAME": "LAST_TIME",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D036",
+      "table": "EMR_MEDICAL_RECORD_INFO",
+      "column": "ARCHIVE_TIME",
+      "line": 2367,
+      "spec_type": "DATE",
+      "spec_length": "15",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_MEDICAL_RECORD_INFO",
+        "COLUMN_ID": 12,
+        "COLUMN_NAME": "ARCHIVE_TIME",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D036",
+      "table": "EMR_MEDICAL_RECORD_INFO",
+      "column": "SYSTEM_TIME",
+      "line": 2372,
+      "spec_type": "TIMESTAMP",
+      "spec_length": "6",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_MEDICAL_RECORD_INFO",
+        "COLUMN_ID": 17,
+        "COLUMN_NAME": "SYSTEM_TIME",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D067",
+      "table": "EMR_INFOR_CRITICALLY_ILL",
+      "column": "SYSTEM_TIME",
+      "line": 4038,
+      "spec_type": "TIMESTAMP",
+      "spec_length": "6",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_INFOR_CRITICALLY_ILL",
+        "COLUMN_ID": 6,
+        "COLUMN_NAME": "SYSTEM_TIME",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D067",
+      "table": "EMR_INFOR_CRITICALLY_ILL",
+      "column": "CRITICAL_NOTICE_DATE",
+      "line": 4056,
+      "spec_type": "DATE",
+      "spec_length": "15",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_INFOR_CRITICALLY_ILL",
+        "COLUMN_ID": 24,
+        "COLUMN_NAME": "CRITICAL_NOTICE_DATE",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D067",
+      "table": "EMR_INFOR_CRITICALLY_ILL",
+      "column": "LEGAL_REPRE_SIGN_DATE",
+      "line": 4060,
+      "spec_type": "DATE",
+      "spec_length": "15",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_INFOR_CRITICALLY_ILL",
+        "COLUMN_ID": 28,
+        "COLUMN_NAME": "LEGAL_REPRE_SIGN_DATE",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    },
+    {
+      "definition_id": "D067",
+      "table": "EMR_INFOR_CRITICALLY_ILL",
+      "column": "DOC_DATE",
+      "line": 4062,
+      "spec_type": "DATE",
+      "spec_length": "15",
+      "required": "是",
+      "actual": {
+        "OWNER": "DBOPER",
+        "TABLE_NAME": "EMR_INFOR_CRITICALLY_ILL",
+        "COLUMN_ID": 30,
+        "COLUMN_NAME": "DOC_DATE",
+        "DATA_TYPE": "VARCHAR2",
+        "DATA_LENGTH": 19,
+        "NULLABLE": "N"
+      },
+      "findings": [
+        "类型不一致（历史快照）"
+      ]
+    }
+  ],
+  "historical_lob_columns": [
+    {
+      "OWNER": "DBOPER",
+      "TABLE_NAME": "EMR_ADMISSION_RECORD",
+      "COLUMN_ID": 34,
+      "COLUMN_NAME": "CHIEF_COMPLAINT",
+      "DATA_TYPE": "CLOB",
+      "DATA_LENGTH": 4000,
+      "NULLABLE": "N"
+    },
+    {
+      "OWNER": "DBOPER",
+      "TABLE_NAME": "EMR_MEDICAL_RECORD_INFO",
+      "COLUMN_ID": 5,
+      "COLUMN_NAME": "MED_NOTE",
+      "DATA_TYPE": "CLOB",
+      "DATA_LENGTH": 4000,
+      "NULLABLE": "N"
+    }
+  ],
+  "finding_counts_not_exclusive": {
+    "字符长度语义待核": 232,
+    "INTEGER映射NUMBER，精度和小数位待核": 9,
+    "规范必填但允许NULL；实际空值未查询": 16,
+    "已知类型名称一致，其他结构维度待核": 17,
+    "字节长度与规范数值不同，字符语义待核": 56,
+    "精度/小数位待核": 38,
+    "缺完整类型快照": 2980,
+    "规范原文疑点，人工裁决": 14,
+    "近期列名快照未匹配；不自动接受别名": 3,
+    "类型不一致（历史快照）": 8
+  },
+  "live_query_count_prepared": 12,
+  "live_state": "NOT_RUN_CURRENT_WINDOW_APPROVAL_NEEDED"
+}

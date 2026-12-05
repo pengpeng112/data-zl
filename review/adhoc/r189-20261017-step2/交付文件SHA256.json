@@ -1,0 +1,13 @@
+{
+  "audit_schema_current.py": "2c0cb70fa0d0764f65dd19b43d0bc2e95e5481b56809778f1c5ba858e0fa5761",
+  "audit_schema_offline.py": "fbf1adafb1a3da01458365630bab08bcd065bce49857de6e068808e1e227683a",
+  "read_metadata_controlled.py": "2adb433fd1a09e474f71cc14bbf99916d4225c20afa202b24be546478fdfbdaf",
+  "前置机完整结构实测.json": "ede8e459a1d85133f5f6a6be2781f242ca8a3385c8e38adbfd3bffa5f87ebde4",
+  "实测结构复核结论.json": "df1d4ca1c90ce61384660608f7163107451dbfcbb3bbea927fc89540af2dec36",
+  "待批准_前置机完整结构查询.json": "ca67d21a971cb263c87bff93ea66e1add33b0bea10e2fa77eb4db0526cdb1a2e",
+  "待批准_前置机完整结构核验.sql": "4fb8d850217c3616b1cc75225c2c503ca35bf4e6e2d8b3185fc274eb4d4982b8",
+  "离线复核证据.json": "d8cbadaef3a895e4c286597ff6dc65e32accd60571c843fdfabe7b6e803a73fb",
+  "第二步_规范与前置机结构实测对照.xlsx": "009adb1f8ea422785311954e40c979ea67559d1ba7626683160e750f214a36d2",
+  "第二步_规范与前置机结构离线复核.xlsx": "69da1610c06ee6fa1c84b1efddeb41cbac1cdcc3db58442a9aa88e2e01e95871",
+  "第二步复核说明.md": "a2a15c4a7a1eb685586de6964cd5e746e8625c4f84720ee7b020aa207ea4b895"
+}

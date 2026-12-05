@@ -1,0 +1,2048 @@
+﻿schema,table_name,column_name,position,data_type,nullable
+public,Applications_Application,Code,1,text,False
+public,Applications_Application,Name,2,text,True
+public,Applications_Application,Note,3,text,True
+public,Applications_Configure,Id,1,bigint,False
+public,Applications_Configure,AppCode,2,text,True
+public,Applications_Configure,OrganId,3,bigint,False
+public,Applications_Configure,UserId,4,bigint,False
+public,Applications_Configure,Value,5,text,True
+public,Applications_Configure,Type,6,text,True
+public,Applications_Configure,Enable,7,boolean,False
+public,Applications_Configure,ModuleCode,8,text,True
+public,Applications_PermissionRelation,PermissionCode,1,text,False
+public,Applications_PermissionRelation,AppCode,2,text,False
+public,Applications_PermissionRelation,ModuleCode,3,character varying(128),True
+public,Applications_PermissionRelation,FunctionCode,4,text,True
+public,Applications_PromptConfigure,AppCode,1,character varying(128),False
+public,Applications_PromptConfigure,OrganId,2,bigint,False
+public,Applications_PromptConfigure,PromptClass,3,character varying(32),False
+public,Applications_PromptConfigure,Code,4,character varying(32),False
+public,Applications_PromptConfigure,Name,5,character varying(64),False
+public,Applications_PromptConfigure,Scenes,6,text,True
+public,Applications_PromptConfigure,EnableTimedTask,7,boolean,False
+public,Applications_PromptConfigure,TaskInterval,8,bigint,False
+public,Applications_PromptConfigure,SendWay,9,character varying(32),True
+public,Applications_PromptConfigure,SendInterval,10,bigint,False
+public,Applications_PromptConfigure,Execute,11,text,False
+public,Applications_PromptConfigure,ExecuteType,12,character varying(32),False
+public,Applications_PromptConfigure,PermissionCodes,13,character varying(1024),True
+public,Applications_PromptConfigure,RoleIds,14,character varying(1024),True
+public,Applications_PromptConfigure,Form,15,character varying(64),True
+public,Applications_PromptConfigure,Sort,16,integer,False
+public,Applications_PromptConfigure,Id,17,bigint,False
+public,Applications_PromptConfigure,LastModifyTime,18,timestamp with time zone,True
+public,Attachment_Attachments,Id,1,bigint,False
+public,Attachment_Attachments,Name,2,character varying(64),False
+public,Attachment_Attachments,Path,3,character varying(128),False
+public,Attachment_Attachments,Size,4,character varying(32),False
+public,Attachment_Attachments,Suffix,5,character varying(64),False
+public,Attachment_Attachments,ContentType,6,character varying(128),False
+public,Attachment_Attachments,UploadTime,7,timestamp(6) with time zone,False
+public,Attachment_Attachments,UploaderId,8,bigint,False
+public,Attachment_Attachments,Bytes,9,bytea,True
+public,Authorization_Permissions,Code,1,character varying(128),False
+public,Authorization_Permissions,Name,2,character varying(128),True
+public,Authorization_Permissions,Exclusions,3,text,True
+public,Authorization_RoleGroups,Id,1,bigint,False
+public,Authorization_RoleGroups,OrganId,2,bigint,False
+public,Authorization_RoleGroups,Name,3,character varying(128),True
+public,Authorization_RoleGroups,LastModifyTime,4,timestamp(6) with time zone,False
+public,Authorization_RolePermissions,RoleId,1,bigint,False
+public,Authorization_RolePermissions,PermissionCode,2,character varying(128),False
+public,Authorization_RolePermissions,OrganId,3,bigint,False
+public,Authorization_RolePermissions,LastModifyTime,4,timestamp(6) with time zone,False
+public,Authorization_RolePermissions,Id,5,bigint,False
+public,Authorization_RoleUsers,UserId,1,bigint,False
+public,Authorization_RoleUsers,RoleId,2,bigint,False
+public,Authorization_RoleUsers,OrganId,3,bigint,False
+public,Authorization_RoleUsers,LastModifyTime,4,timestamp(6) with time zone,False
+public,Authorization_RoleUsers,Id,5,bigint,False
+public,Authorization_Roles,Id,1,bigint,False
+public,Authorization_Roles,OrganId,2,bigint,False
+public,Authorization_Roles,GroupId,3,bigint,False
+public,Authorization_Roles,Name,4,character varying(128),True
+public,Authorization_Roles,LastModifyTime,5,timestamp(6) with time zone,False
+public,Authorization_SysRoles,Code,1,character varying(128),False
+public,Authorization_SysRoles,Name,2,character varying(128),True
+public,Authorization_SysRoles,Exclusions,3,text,True
+public,Authorization_UserPermissions,OrganId,1,bigint,False
+public,Authorization_UserPermissions,UserId,2,bigint,False
+public,Authorization_UserPermissions,PermissionCode,3,character varying(128),False
+public,Authorization_UserPermissions,Value,4,boolean,False
+public,Authorization_UserPermissions,Id,5,bigint,False
+public,Authorization_UserPermissions,LastModifyTime,6,timestamp(6) with time zone,False
+public,AutoCode_Seeds,SeedKey,1,character varying(64),False
+public,AutoCode_Seeds,SeedValue,2,bigint,False
+public,AutoCode_Seeds,LastChgTime,3,timestamp(6) with time zone,False
+public,Auxiliary_AcquisiteConnect,Id,1,bigint,False
+public,Auxiliary_AcquisiteConnect,TenantId,2,bigint,False
+public,Auxiliary_AcquisiteConnect,Name,3,character varying(32),True
+public,Auxiliary_AcquisiteConnect,Devices,4,character varying(128),True
+public,Auxiliary_AcquisiteConnect,CreatorId,5,bigint,False
+public,Auxiliary_AcquisiteConnect,CreateTime,6,timestamp with time zone,False
+public,Auxiliary_AcquisiteConnect,LastModifyTime,7,timestamp with time zone,False
+public,Auxiliary_DialysateGroup,Id,1,bigint,False
+public,Auxiliary_DialysateGroup,TenantId,2,bigint,False
+public,Auxiliary_DialysateGroup,Name,3,character varying(256),True
+public,Auxiliary_DialysateGroup,NaIonCon,4,numeric,True
+public,Auxiliary_DialysateGroup,CaIonCon,5,numeric,True
+public,Auxiliary_DialysateGroup,KIonCon,6,numeric,True
+public,Auxiliary_DialysateGroup,HCO3IonCon,7,numeric,True
+public,Auxiliary_DialysateGroup,GlucoseCon,8,numeric,True
+public,Auxiliary_DialysateGroup,Note,9,character varying(1024),True
+public,Auxiliary_DialysateGroup,Sort,10,numeric,True
+public,Auxiliary_DialysateGroup,IsDisabled,11,boolean,True
+public,Auxiliary_DialysateGroup,LastModifyTime,12,timestamp(6) with time zone,False
+public,Auxiliary_DrugInfomation,Id,1,bigint,False
+public,Auxiliary_DrugInfomation,TenantId,2,bigint,True
+public,Auxiliary_DrugInfomation,Name,3,character varying(256),True
+public,Auxiliary_DrugInfomation,Classification,4,character varying(64),True
+public,Auxiliary_DrugInfomation,Code,5,character varying(128),True
+public,Auxiliary_DrugInfomation,Brand,6,character varying(64),True
+public,Auxiliary_DrugInfomation,Specification,7,character varying(64),True
+public,Auxiliary_DrugInfomation,Package,8,character varying(64),True
+public,Auxiliary_DrugInfomation,Manufacturer,9,character varying(128),True
+public,Auxiliary_DrugInfomation,Note,10,character varying(512),True
+public,Auxiliary_DrugInfomation,IsDisabled,11,boolean,True
+public,Auxiliary_DrugInfomation,CreatorId,12,bigint,True
+public,Auxiliary_DrugInfomation,CreateTime,13,timestamp with time zone,False
+public,Auxiliary_DrugInfomation,Spell,14,character varying(256),True
+public,Auxiliary_DrugInfomation,BasicUnit,15,character varying(64),True
+public,Auxiliary_DrugInfomation,SpecificationUnit,16,character varying(64),True
+public,Auxiliary_DrugInfomation,Sort,17,integer,True
+public,Auxiliary_DrugInfomation,StdCat,18,character varying(256),True
+public,Auxiliary_DrugInfomation,LastModifyTime,19,timestamp with time zone,False
+public,Auxiliary_DrugInfomation,ShortName,20,character varying(128),True
+public,Auxiliary_DrugInfomation,UseTips,21,character varying(1024),True
+public,Auxiliary_DrugInfomation,MinUnitDosage,22,bigint,True
+public,Auxiliary_DrugInfomation,UseOpportunity,23,character varying(64),True
+public,Auxiliary_EquipmentDisinfection,Id,1,bigint,False
+public,Auxiliary_EquipmentDisinfection,TenantId,2,bigint,False
+public,Auxiliary_EquipmentDisinfection,EquipmentId,3,bigint,False
+public,Auxiliary_EquipmentDisinfection,DisinfectUserId,4,bigint,False
+public,Auxiliary_EquipmentDisinfection,DisinfectWay,5,character varying(256),True
+public,Auxiliary_EquipmentDisinfection,StartTime,6,timestamp with time zone,False
+public,Auxiliary_EquipmentDisinfection,Description,7,character varying(1024),True
+public,Auxiliary_EquipmentDisinfection,Note,8,character varying(1024),True
+public,Auxiliary_EquipmentDisinfection,CreatorId,9,bigint,False
+public,Auxiliary_EquipmentDisinfection,CreateTime,10,timestamp with time zone,False
+public,Auxiliary_EquipmentDisinfection,LastModifyTime,11,timestamp with time zone,False
+public,Auxiliary_EquipmentDisinfection,TreatmentId,12,bigint,False
+public,Auxiliary_EquipmentDisinfection,Status,13,integer,True
+public,Auxiliary_EquipmentDisinfection,EndTime,14,timestamp with time zone,True
+public,Auxiliary_EquipmentDisinfection,Type,15,character varying(64),True
+public,Auxiliary_EquipmentDisinfection,Disinfectant,16,character varying(64),True
+public,Auxiliary_EquipmentInfomation,Id,1,bigint,False
+public,Auxiliary_EquipmentInfomation,TenantId,2,bigint,False
+public,Auxiliary_EquipmentInfomation,Name,3,character varying(256),False
+public,Auxiliary_EquipmentInfomation,IDNo,4,character varying(128),True
+public,Auxiliary_EquipmentInfomation,SerialNo,5,character varying(128),True
+public,Auxiliary_EquipmentInfomation,Brand,6,character varying(128),True
+public,Auxiliary_EquipmentInfomation,ModelNo,7,character varying(128),True
+public,Auxiliary_EquipmentInfomation,DialysisMethod,8,character varying(512),True
+public,Auxiliary_EquipmentInfomation,Type,9,character varying,True
+public,Auxiliary_EquipmentInfomation,ManufactureDate,10,timestamp with time zone,True
+public,Auxiliary_EquipmentInfomation,Manufacturer,11,character varying(128),True
+public,Auxiliary_EquipmentInfomation,InstallDate,12,timestamp with time zone,True
+public,Auxiliary_EquipmentInfomation,Maintenance,13,bigint,False
+public,Auxiliary_EquipmentInfomation,MaintenanceCycle,14,character varying(64),True
+public,Auxiliary_EquipmentInfomation,Note,15,character varying(1024),True
+public,Auxiliary_EquipmentInfomation,IsDisabled,16,boolean,True
+public,Auxiliary_EquipmentInfomation,CreatorId,17,bigint,True
+public,Auxiliary_EquipmentInfomation,CreateTime,18,timestamp with time zone,False
+public,Auxiliary_EquipmentInfomation,LastModifyTime,19,timestamp with time zone,False
+public,Auxiliary_EquipmentInfomation,Flux,20,character varying(64),True
+public,Auxiliary_FepServiceConfig,Id,1,bigint,False
+public,Auxiliary_FepServiceConfig,TenantId,2,bigint,False
+public,Auxiliary_FepServiceConfig,ServiceName,3,character varying(32),True
+public,Auxiliary_FepServiceConfig,Device,4,character varying(32),True
+public,Auxiliary_FepServiceConfig,Interval,5,integer,False
+public,Auxiliary_FepServiceConfig,UploadRowCount,6,integer,False
+public,Auxiliary_FepServiceConfig,Version,7,character varying(16),False
+public,Auxiliary_FepServiceConfig,CreatorId,8,bigint,False
+public,Auxiliary_FepServiceConfig,CreateTime,9,timestamp with time zone,False
+public,Auxiliary_FepServiceConfig,LastModifyTime,10,timestamp with time zone,False
+public,Auxiliary_HdGoods,Id,1,bigint,False
+public,Auxiliary_HdGoods,ChargeItemId,2,bigint,True
+public,Auxiliary_HdGoods,Type,3,bigint,True
+public,Auxiliary_HdGoods,Sort,4,bigint,True
+public,Auxiliary_HdGoods,Name,5,character varying(256),True
+public,Auxiliary_HdGoods,Code,6,character varying(256),True
+public,Auxiliary_HdGoods,Spell,7,character varying(64),True
+public,Auxiliary_HdGoods,BasicUnit,8,character varying(32),True
+public,Auxiliary_HdGoods,TenantId,9,bigint,False
+public,Auxiliary_HdGoods,LastModifyTime,10,timestamp(6) with time zone,False
+public,Auxiliary_HealthEducation,Id,1,bigint,False
+public,Auxiliary_HealthEducation,TenantId,2,bigint,False
+public,Auxiliary_HealthEducation,Sort,3,numeric,True
+public,Auxiliary_HealthEducation,Name,4,character varying(1024),False
+public,Auxiliary_HealthEducation,Description,5,text,True
+public,Auxiliary_HealthEducation,Type,6,character varying(64),True
+public,Auxiliary_HealthEducation,AttachmentIds,7,character varying(64),True
+public,Auxiliary_HealthEducation,Note,8,character varying(1024),True
+public,Auxiliary_HealthEducation,CreatorId,9,bigint,True
+public,Auxiliary_HealthEducation,CreateTime,10,timestamp with time zone,False
+public,Auxiliary_HealthEducation,LastModifyTime,11,timestamp with time zone,False
+public,Auxiliary_HealthEducation,IsDisabled,12,boolean,True
+public,Auxiliary_HealthEducation,Classify,13,character varying(64),True
+public,Auxiliary_JsonData,Id,1,bigint,False
+public,Auxiliary_JsonData,TenantId,2,bigint,True
+public,Auxiliary_JsonData,PatientId,3,bigint,True
+public,Auxiliary_JsonData,TreatmentId,4,bigint,True
+public,Auxiliary_JsonData,Code,5,character varying(64),False
+public,Auxiliary_JsonData,CreatorId,6,bigint,False
+public,Auxiliary_JsonData,CreateTime,7,timestamp with time zone,False
+public,Auxiliary_JsonData,LastModifyTime,8,timestamp with time zone,False
+public,Auxiliary_JsonData,Value,9,jsonb,True
+public,Auxiliary_MaterialInfomation,Id,1,bigint,False
+public,Auxiliary_MaterialInfomation,TenantId,2,bigint,True
+public,Auxiliary_MaterialInfomation,Name,3,character varying(256),True
+public,Auxiliary_MaterialInfomation,Spell,4,character varying(256),True
+public,Auxiliary_MaterialInfomation,Classification,5,character varying(64),True
+public,Auxiliary_MaterialInfomation,Code,6,character varying(128),True
+public,Auxiliary_MaterialInfomation,Brand,7,character varying(64),True
+public,Auxiliary_MaterialInfomation,Specification,8,character varying(64),True
+public,Auxiliary_MaterialInfomation,Package,9,character varying(64),True
+public,Auxiliary_MaterialInfomation,Manufacturer,10,character varying(128),True
+public,Auxiliary_MaterialInfomation,Note,11,character varying(512),True
+public,Auxiliary_MaterialInfomation,Type,12,character varying(64),True
+public,Auxiliary_MaterialInfomation,IsDisabled,13,boolean,True
+public,Auxiliary_MaterialInfomation,CreatorId,14,bigint,True
+public,Auxiliary_MaterialInfomation,CreateTime,15,timestamp with time zone,False
+public,Auxiliary_MaterialInfomation,LastModifyTime,16,timestamp with time zone,False
+public,Auxiliary_MaterialInfomation,StdCat,17,character varying(256),True
+public,Auxiliary_MaterialInfomation,Unit,18,character varying(64),False
+public,Auxiliary_MaterialInfomation,ShortName,19,character varying(128),True
+public,Auxiliary_MaterialInfomation,Sort,20,numeric,True
+public,Auxiliary_PatientHealthEducation,Id,1,bigint,False
+public,Auxiliary_PatientHealthEducation,TenantId,2,bigint,False
+public,Auxiliary_PatientHealthEducation,PatientId,3,bigint,False
+public,Auxiliary_PatientHealthEducation,HealthEducationId,4,bigint,False
+public,Auxiliary_PatientHealthEducation,OperatorId,5,bigint,True
+public,Auxiliary_PatientHealthEducation,EducationTime,6,timestamp with time zone,True
+public,Auxiliary_PatientHealthEducation,EducationType,7,character varying(256),True
+public,Auxiliary_PatientHealthEducation,EducationResult,8,character varying(512),True
+public,Auxiliary_PatientHealthEducation,NurseSign,9,character varying(32),True
+public,Auxiliary_PatientHealthEducation,PatientSign,10,character varying(32),True
+public,Auxiliary_PatientHealthEducation,FinishTime,11,timestamp with time zone,True
+public,Auxiliary_PatientHealthEducation,Note,12,character varying(1024),True
+public,Auxiliary_PatientHealthEducation,CreatorId,13,bigint,True
+public,Auxiliary_PatientHealthEducation,CreateTime,14,timestamp with time zone,False
+public,Auxiliary_PatientHealthEducation,LastModifyTime,15,timestamp with time zone,False
+public,CodeDictionary_CodeDictionarys,Code,1,character varying(64),False
+public,CodeDictionary_CodeDictionarys,Type,2,character varying(64),False
+public,CodeDictionary_CodeDictionarys,Name,3,character varying(64),False
+public,CodeDictionary_CodeDictionarys,OrganId,4,bigint,False
+public,CodeDictionary_CodeDictionarys,IsDisabled,5,boolean,False
+public,CodeDictionary_CodeDictionarys,Sort,6,integer,False
+public,CodeDictionary_CodeDictionarys,Builtin,7,boolean,False
+public,Cost_PatientBalance,Id,1,bigint,False
+public,Cost_PatientBalance,PatientId,2,bigint,False
+public,Cost_PatientBalance,Balance,3,numeric,True
+public,Cost_PatientBalance,TenantId,4,bigint,True
+public,Cost_PatientBalance,LastModifyTime,5,timestamp with time zone,False
+public,Cost_PatientBillFlow,Id,1,bigint,False
+public,Cost_PatientBillFlow,BillNo,2,character varying(64),True
+public,Cost_PatientBillFlow,BillType,3,bigint,True
+public,Cost_PatientBillFlow,SourceBillId,4,bigint,True
+public,Cost_PatientBillFlow,PatientId,5,bigint,True
+public,Cost_PatientBillFlow,Sum,6,numeric,True
+public,Cost_PatientBillFlow,LastBalance,7,numeric,True
+public,Cost_PatientBillFlow,Balance,8,numeric,True
+public,Cost_PatientBillFlow,Note,9,character varying(128),True
+public,Cost_PatientBillFlow,SettleStatus,10,bigint,True
+public,Cost_PatientBillFlow,SettleTime,11,timestamp with time zone,True
+public,Cost_PatientBillFlow,CreatorId,12,bigint,True
+public,Cost_PatientBillFlow,CreateTime,13,timestamp with time zone,False
+public,Cost_PatientBillFlow,LastModifyTime,14,timestamp with time zone,False
+public,Cost_PatientBillFlow,TenantId,15,bigint,False
+public,Cost_PatientBillFlowDetail,Id,1,bigint,False
+public,Cost_PatientBillFlowDetail,PatientBillFlowId,2,bigint,True
+public,Cost_PatientBillFlowDetail,ChargeItemId,3,bigint,True
+public,Cost_PatientBillFlowDetail,Num,4,numeric,True
+public,Cost_PatientBillFlowDetail,Price,5,numeric,True
+public,Cost_PatientBillFlowDetail,CreatorId,6,bigint,True
+public,Cost_PatientBillFlowDetail,CreateTime,7,timestamp with time zone,False
+public,Cost_PatientBillFlowDetail,LastModifyTime,8,timestamp with time zone,False
+public,Cost_PatientBillFlowDetail,TenantId,9,bigint,False
+public,CustomGroup_CustomGroup,Id,1,bigint,False
+public,CustomGroup_CustomGroup,UserId,2,bigint,False
+public,CustomGroup_CustomGroup,OrganId,3,bigint,False
+public,CustomGroup_CustomGroup,AreaId,4,bigint,False
+public,CustomGroup_CustomGroup,Sort,5,integer,False
+public,CustomGroup_CustomGroup,Name,6,character varying(128),False
+public,CustomGroup_CustomGroup,BizType,7,integer,False
+public,CustomGroup_CustomGroup,Mode,8,integer,False
+public,CustomGroup_CustomGroup,Type,9,integer,False
+public,CustomGroup_CustomGroup,Count,10,integer,False
+public,CustomGroup_CustomGroup,IsEnable,11,boolean,False
+public,CustomGroup_CustomGroupRel,CustomGroupId,1,bigint,False
+public,CustomGroup_CustomGroupRel,BizId,2,bigint,False
+public,CustomGroup_CustomGroupRel,BizType,3,integer,False
+public,Device_AlarmInfo,Id,1,bigint,False
+public,Device_AlarmInfo,TenantId,2,bigint,False
+public,Device_AlarmInfo,FEPId,3,bigint,False
+public,Device_AlarmInfo,DeviceId,4,bigint,False
+public,Device_AlarmInfo,AlarmCode,5,integer,False
+public,Device_AlarmInfo,AlarmType,6,integer,False
+public,Device_AlarmInfo,AlarmTime,7,timestamp with time zone,False
+public,Device_AlarmInfo,CreateTime,8,timestamp with time zone,False
+public,Device_AlarmInfo,LastModifyTime,9,timestamp with time zone,False
+public,Device_BODYLog,Id,1,bigint,False
+public,Device_BODYLog,TenantId,2,bigint,False
+public,Device_BODYLog,FEPId,3,bigint,False
+public,Device_BODYLog,PatientId,4,bigint,False
+public,Device_BODYLog,TreatmentId,5,bigint,False
+public,Device_BODYLog,CreateTime,6,timestamp with time zone,False
+public,Device_BODYLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_BODYLog,LogTime,8,timestamp with time zone,False
+public,Device_BODYLog,MDC_LEN_BODY_ACTUAL,9,numeric,True
+public,Device_BODYLog,MDC_MASS_BODY_ACTUAL,10,numeric,True
+public,Device_BODYLog,DeviceId,11,integer,False
+public,Device_BODYLog,RawData,12,jsonb,True
+public,Device_BPLog,Id,1,bigint,False
+public,Device_BPLog,TenantId,2,bigint,False
+public,Device_BPLog,FEPId,3,bigint,False
+public,Device_BPLog,PatientId,4,bigint,False
+public,Device_BPLog,TreatmentId,5,bigint,False
+public,Device_BPLog,CreateTime,6,timestamp with time zone,False
+public,Device_BPLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_BPLog,LogTime,8,timestamp with time zone,False
+public,Device_BPLog,MDC_PRESS_BLD_ART_ABP_SYS,9,numeric,True
+public,Device_BPLog,MDC_PRESS_BLD_ART_ABP_MEAN,10,numeric,True
+public,Device_BPLog,MDC_PRESS_BLD_ART_ABP_DIA,11,numeric,True
+public,Device_BPLog,DeviceId,12,integer,False
+public,Device_BPLog,BP_Location,13,character varying(32),True
+public,Device_DMLog,Id,1,bigint,False
+public,Device_DMLog,TenantId,2,bigint,False
+public,Device_DMLog,FEPId,3,bigint,False
+public,Device_DMLog,PatientId,4,bigint,False
+public,Device_DMLog,TreatmentId,5,bigint,False
+public,Device_DMLog,CreateTime,6,timestamp with time zone,False
+public,Device_DMLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_DMLog,LogTime,8,timestamp with time zone,False
+public,Device_DMLog,TMP,9,numeric,True
+public,Device_DMLog,UFVolume,10,numeric,True
+public,Device_DMLog,VenousPressure,11,numeric,True
+public,Device_DMLog,ArterialPressure,12,numeric,True
+public,Device_DMLog,BF,13,numeric,True
+public,Device_DMLog,Conductivity,14,numeric,True
+public,Device_DMLog,APumpSpeedDeviation,15,numeric,True
+public,Device_DMLog,BPumpSpeedDeviation,16,numeric,True
+public,Device_DMLog,HeparinPumpFlow,17,numeric,True
+public,Device_DMLog,DialysateInFlow,18,numeric,True
+public,Device_DMLog,DialysateOutFlow,19,numeric,True
+public,Device_DMLog,AConductivity,20,numeric,True
+public,Device_DMLog,DialysateTemp,21,numeric,True
+public,Device_DMLog,TreatmentTime,22,numeric,True
+public,Device_DMLog,UFSetVolume,23,numeric,True
+public,Device_DMLog,UFQuantity,24,numeric,True
+public,Device_DMLog,BConductivity,25,numeric,True
+public,Device_DMLog,DeviceId,26,integer,False
+public,Device_DMLog,SubstituateVolume,27,numeric,True
+public,Device_DMLog,HeparinVolume,28,numeric,True
+public,Device_DMLog,SubstituateSpeed,29,numeric,True
+public,Device_FEPLog,Id,1,bigint,False
+public,Device_FEPLog,FEPId,2,bigint,True
+public,Device_FEPLog,LogTime,3,timestamp with time zone,True
+public,Device_FEPLog,CPUTemp,4,"numeric(8,3)",True
+public,Device_FEPLog,CPULoad,5,"numeric(8,3)",True
+public,Device_FEPLog,MemLoad,6,"numeric(8,3)",True
+public,Device_FEPLog,FSLoad,7,"numeric(8,3)",True
+public,Device_FEPLog,TenantId,8,bigint,True
+public,Device_FEPLog,PatientId,9,bigint,True
+public,Device_FEPLog,TreatmentId,10,bigint,True
+public,Device_FEPLog,CreateTime,11,timestamp with time zone,True
+public,Device_FEPLog,LastModifyTime,12,timestamp with time zone,True
+public,Device_FEPLog,DeviceId,13,integer,False
+public,Device_HRLog,Id,1,bigint,False
+public,Device_HRLog,TenantId,2,bigint,False
+public,Device_HRLog,FEPId,3,bigint,False
+public,Device_HRLog,PatientId,4,bigint,False
+public,Device_HRLog,TreatmentId,5,bigint,False
+public,Device_HRLog,CreateTime,6,timestamp with time zone,False
+public,Device_HRLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_HRLog,LogTime,8,timestamp with time zone,False
+public,Device_HRLog,MDC_ECG_CARD_BEAT_RATE,9,numeric,True
+public,Device_HRLog,DeviceId,10,integer,False
+public,Device_PULSLog,Id,1,bigint,False
+public,Device_PULSLog,TenantId,2,bigint,False
+public,Device_PULSLog,FEPId,3,bigint,False
+public,Device_PULSLog,PatientId,4,bigint,False
+public,Device_PULSLog,TreatmentId,5,bigint,False
+public,Device_PULSLog,CreateTime,6,timestamp with time zone,False
+public,Device_PULSLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_PULSLog,LogTime,8,timestamp with time zone,False
+public,Device_PULSLog,MDC_PULS_OXIM_PULS_RATE,9,numeric,True
+public,Device_PULSLog,DeviceId,10,integer,False
+public,Device_RESPLog,Id,1,bigint,False
+public,Device_RESPLog,TenantId,2,bigint,False
+public,Device_RESPLog,FEPId,3,bigint,False
+public,Device_RESPLog,PatientId,4,bigint,False
+public,Device_RESPLog,TreatmentId,5,bigint,False
+public,Device_RESPLog,CreateTime,6,timestamp with time zone,False
+public,Device_RESPLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_RESPLog,LogTime,8,timestamp with time zone,False
+public,Device_RESPLog,MNDRY_BOA_RESP_SCORE,9,numeric,True
+public,Device_RESPLog,DeviceId,10,integer,False
+public,Device_SPO2HLog,Id,1,bigint,False
+public,Device_SPO2HLog,TenantId,2,bigint,False
+public,Device_SPO2HLog,FEPId,3,bigint,False
+public,Device_SPO2HLog,PatientId,4,bigint,False
+public,Device_SPO2HLog,TreatmentId,5,bigint,False
+public,Device_SPO2HLog,CreateTime,6,timestamp with time zone,False
+public,Device_SPO2HLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_SPO2HLog,LogTime,8,timestamp with time zone,False
+public,Device_SPO2HLog,MDC_PULS_OXIM_SAT_O2,9,numeric,True
+public,Device_SPO2HLog,DeviceId,10,integer,False
+public,Device_TEMPLog,Id,1,bigint,False
+public,Device_TEMPLog,TenantId,2,bigint,False
+public,Device_TEMPLog,FEPId,3,bigint,False
+public,Device_TEMPLog,PatientId,4,bigint,False
+public,Device_TEMPLog,TreatmentId,5,bigint,False
+public,Device_TEMPLog,CreateTime,6,timestamp with time zone,False
+public,Device_TEMPLog,LastModifyTime,7,timestamp with time zone,False
+public,Device_TEMPLog,LogTime,8,timestamp with time zone,False
+public,Device_TEMPLog,MDC_TEMP,9,numeric,True
+public,Device_TEMPLog,DeviceId,10,integer,False
+public,Device_TEMPLog,TEMP_Location,11,character varying(32),True
+public,Device_UREALog,Id,1,bigint,False
+public,Device_UREALog,TenantId,2,bigint,False
+public,Device_UREALog,FEPId,3,bigint,False
+public,Device_UREALog,PatientId,4,bigint,False
+public,Device_UREALog,TreatmentId,5,bigint,False
+public,Device_UREALog,CreateTime,6,timestamp with time zone,False
+public,Device_UREALog,LastModifyTime,7,timestamp with time zone,False
+public,Device_UREALog,LogTime,8,timestamp with time zone,False
+public,Device_UREALog,Concentration,9,numeric,True
+public,Device_UREALog,DeviceId,10,integer,False
+public,FingerPrint_UserFingerPrint,Id,1,bigint,False
+public,FingerPrint_UserFingerPrint,UserId,2,bigint,False
+public,FingerPrint_UserFingerPrint,Name,3,character varying(128),True
+public,FingerPrint_UserFingerPrint,FeatureCode,4,text,True
+public,FingerPrint_UserFingerPrint,IsDisabled,5,boolean,False
+public,HIS_Data,Id,1,bigint,False
+public,HIS_Data,FEPId,2,bigint,False
+public,HIS_Data,Time,3,timestamp with time zone,False
+public,HIS_Data,DeviceId,4,integer,False
+public,HIS_Data,Catalog,5,bigint,False
+public,HIS_Data,b64Data,6,text,False
+public,HIS_Data,Count,7,bigint,False
+public,HIS_Data,CreateTime,8,timestamp with time zone,False
+public,HIS_Data,LastModifyTime,9,timestamp with time zone,False
+public,IdentityServer_ApiResourceClaims,Id,1,integer,False
+public,IdentityServer_ApiResourceClaims,Type,2,character varying(200),False
+public,IdentityServer_ApiResourceClaims,ApiResourceId,3,integer,False
+public,IdentityServer_ApiResourceProperties,Id,1,integer,False
+public,IdentityServer_ApiResourceProperties,Key,2,character varying(250),False
+public,IdentityServer_ApiResourceProperties,Value,3,character varying(2000),False
+public,IdentityServer_ApiResourceProperties,ApiResourceId,4,integer,False
+public,IdentityServer_ApiResourceScopes,Id,1,integer,False
+public,IdentityServer_ApiResourceScopes,Scope,2,character varying(200),False
+public,IdentityServer_ApiResourceScopes,ApiResourceId,3,integer,False
+public,IdentityServer_ApiResourceSecrets,Id,1,integer,False
+public,IdentityServer_ApiResourceSecrets,Description,2,character varying(1000),True
+public,IdentityServer_ApiResourceSecrets,Value,3,character varying(4000),False
+public,IdentityServer_ApiResourceSecrets,Expiration,4,timestamp without time zone,True
+public,IdentityServer_ApiResourceSecrets,Type,5,character varying(250),False
+public,IdentityServer_ApiResourceSecrets,Created,6,timestamp without time zone,False
+public,IdentityServer_ApiResourceSecrets,ApiResourceId,7,integer,False
+public,IdentityServer_ApiResources,Id,1,integer,False
+public,IdentityServer_ApiResources,Enabled,2,boolean,False
+public,IdentityServer_ApiResources,Name,3,character varying(200),False
+public,IdentityServer_ApiResources,DisplayName,4,character varying(200),True
+public,IdentityServer_ApiResources,Description,5,character varying(1000),True
+public,IdentityServer_ApiResources,AllowedAccessTokenSigningAlgorithms,6,character varying(100),True
+public,IdentityServer_ApiResources,Created,7,timestamp without time zone,False
+public,IdentityServer_ApiResources,LastAccessed,8,timestamp without time zone,True
+public,IdentityServer_ApiResources,NonEditable,9,boolean,False
+public,IdentityServer_ApiResources,ShowInDiscoveryDocument,10,boolean,False
+public,IdentityServer_ApiResources,Updated,11,timestamp without time zone,True
+public,IdentityServer_ApiScopeClaims,Id,1,integer,False
+public,IdentityServer_ApiScopeClaims,Type,2,character varying(200),False
+public,IdentityServer_ApiScopeClaims,ScopeId,3,integer,False
+public,IdentityServer_ApiScopeProperties,Id,1,integer,False
+public,IdentityServer_ApiScopeProperties,Key,2,character varying(250),False
+public,IdentityServer_ApiScopeProperties,Value,3,character varying(2000),False
+public,IdentityServer_ApiScopeProperties,ScopeId,4,integer,False
+public,IdentityServer_ApiScopes,Id,1,integer,False
+public,IdentityServer_ApiScopes,Name,2,character varying(200),False
+public,IdentityServer_ApiScopes,DisplayName,3,character varying(200),True
+public,IdentityServer_ApiScopes,Description,4,character varying(1000),True
+public,IdentityServer_ApiScopes,Required,5,boolean,False
+public,IdentityServer_ApiScopes,Emphasize,6,boolean,False
+public,IdentityServer_ApiScopes,ShowInDiscoveryDocument,7,boolean,False
+public,IdentityServer_ApiScopes,Enabled,8,boolean,False
+public,IdentityServer_ClientClaims,Id,1,integer,False
+public,IdentityServer_ClientClaims,Type,2,character varying(250),False
+public,IdentityServer_ClientClaims,Value,3,character varying(250),False
+public,IdentityServer_ClientClaims,ClientId,4,integer,False
+public,IdentityServer_ClientCorsOrigins,Id,1,integer,False
+public,IdentityServer_ClientCorsOrigins,Origin,2,character varying(150),False
+public,IdentityServer_ClientCorsOrigins,ClientId,3,integer,False
+public,IdentityServer_ClientGrantTypes,Id,1,integer,False
+public,IdentityServer_ClientGrantTypes,GrantType,2,character varying(250),False
+public,IdentityServer_ClientGrantTypes,ClientId,3,integer,False
+public,IdentityServer_ClientIdPRestrictions,Id,1,integer,False
+public,IdentityServer_ClientIdPRestrictions,Provider,2,character varying(200),False
+public,IdentityServer_ClientIdPRestrictions,ClientId,3,integer,False
+public,IdentityServer_ClientPostLogoutRedirectUris,Id,1,integer,False
+public,IdentityServer_ClientPostLogoutRedirectUris,PostLogoutRedirectUri,2,character varying(2000),False
+public,IdentityServer_ClientPostLogoutRedirectUris,ClientId,3,integer,False
+public,IdentityServer_ClientProperties,Id,1,integer,False
+public,IdentityServer_ClientProperties,Key,2,character varying(250),False
+public,IdentityServer_ClientProperties,Value,3,character varying(2000),False
+public,IdentityServer_ClientProperties,ClientId,4,integer,False
+public,IdentityServer_ClientRedirectUris,Id,1,integer,False
+public,IdentityServer_ClientRedirectUris,RedirectUri,2,character varying(2000),False
+public,IdentityServer_ClientRedirectUris,ClientId,3,integer,False
+public,IdentityServer_ClientScopes,Id,1,integer,False
+public,IdentityServer_ClientScopes,Scope,2,character varying(200),False
+public,IdentityServer_ClientScopes,ClientId,3,integer,False
+public,IdentityServer_ClientSecrets,Expiration,1,timestamp(6) without time zone,True
+public,IdentityServer_ClientSecrets,Id,2,integer,False
+public,IdentityServer_ClientSecrets,Description,3,character varying(2000),True
+public,IdentityServer_ClientSecrets,Value,4,character varying(4000),False
+public,IdentityServer_ClientSecrets,Type,5,character varying(250),False
+public,IdentityServer_ClientSecrets,ClientId,6,integer,False
+public,IdentityServer_ClientSecrets,Created,7,timestamp without time zone,False
+public,IdentityServer_Clients,Id,1,integer,False
+public,IdentityServer_Clients,Enabled,2,boolean,False
+public,IdentityServer_Clients,ClientId,3,character varying(200),False
+public,IdentityServer_Clients,ProtocolType,4,character varying(200),False
+public,IdentityServer_Clients,RequireClientSecret,5,boolean,False
+public,IdentityServer_Clients,ClientName,6,character varying(200),True
+public,IdentityServer_Clients,Description,7,character varying(1000),True
+public,IdentityServer_Clients,ClientUri,8,character varying(2000),True
+public,IdentityServer_Clients,LogoUri,9,character varying(2000),True
+public,IdentityServer_Clients,RequireConsent,10,boolean,False
+public,IdentityServer_Clients,AllowRememberConsent,11,boolean,False
+public,IdentityServer_Clients,AlwaysIncludeUserClaimsInIdToken,12,boolean,False
+public,IdentityServer_Clients,RequirePkce,13,boolean,False
+public,IdentityServer_Clients,AllowPlainTextPkce,14,boolean,False
+public,IdentityServer_Clients,AllowAccessTokensViaBrowser,15,boolean,False
+public,IdentityServer_Clients,FrontChannelLogoutUri,16,character varying(2000),True
+public,IdentityServer_Clients,FrontChannelLogoutSessionRequired,17,boolean,False
+public,IdentityServer_Clients,BackChannelLogoutUri,18,character varying(2000),True
+public,IdentityServer_Clients,BackChannelLogoutSessionRequired,19,boolean,False
+public,IdentityServer_Clients,AllowOfflineAccess,20,boolean,False
+public,IdentityServer_Clients,IdentityTokenLifetime,21,integer,False
+public,IdentityServer_Clients,AccessTokenLifetime,22,integer,False
+public,IdentityServer_Clients,AuthorizationCodeLifetime,23,integer,False
+public,IdentityServer_Clients,ConsentLifetime,24,integer,True
+public,IdentityServer_Clients,AbsoluteRefreshTokenLifetime,25,integer,False
+public,IdentityServer_Clients,SlidingRefreshTokenLifetime,26,integer,False
+public,IdentityServer_Clients,RefreshTokenUsage,27,integer,False
+public,IdentityServer_Clients,UpdateAccessTokenClaimsOnRefresh,28,boolean,False
+public,IdentityServer_Clients,RefreshTokenExpiration,29,integer,False
+public,IdentityServer_Clients,AccessTokenType,30,integer,False
+public,IdentityServer_Clients,EnableLocalLogin,31,boolean,False
+public,IdentityServer_Clients,IncludeJwtId,32,boolean,False
+public,IdentityServer_Clients,AlwaysSendClientClaims,33,boolean,False
+public,IdentityServer_Clients,ClientClaimsPrefix,34,character varying(200),True
+public,IdentityServer_Clients,PairWiseSubjectSalt,35,character varying(200),True
+public,IdentityServer_Clients,AllowedIdentityTokenSigningAlgorithms,36,character varying(100),True
+public,IdentityServer_Clients,Created,37,timestamp without time zone,False
+public,IdentityServer_Clients,DeviceCodeLifetime,38,integer,False
+public,IdentityServer_Clients,LastAccessed,39,timestamp without time zone,True
+public,IdentityServer_Clients,NonEditable,40,boolean,False
+public,IdentityServer_Clients,RequireRequestObject,41,boolean,False
+public,IdentityServer_Clients,Updated,42,timestamp without time zone,True
+public,IdentityServer_Clients,UserCodeType,43,character varying(100),True
+public,IdentityServer_Clients,UserSsoLifetime,44,integer,True
+public,IdentityServer_DeviceFlowCodes,UserCode,1,character varying(200),False
+public,IdentityServer_DeviceFlowCodes,DeviceCode,2,character varying(200),False
+public,IdentityServer_DeviceFlowCodes,SubjectId,3,character varying(200),True
+public,IdentityServer_DeviceFlowCodes,SessionId,4,character varying(100),True
+public,IdentityServer_DeviceFlowCodes,ClientId,5,character varying(200),False
+public,IdentityServer_DeviceFlowCodes,Description,6,character varying(200),True
+public,IdentityServer_DeviceFlowCodes,CreationTime,7,timestamp without time zone,False
+public,IdentityServer_DeviceFlowCodes,Expiration,8,timestamp without time zone,False
+public,IdentityServer_DeviceFlowCodes,Data,9,character varying(50000),False
+public,IdentityServer_IdentityResourceClaims,Id,1,integer,False
+public,IdentityServer_IdentityResourceClaims,Type,2,character varying(200),False
+public,IdentityServer_IdentityResourceClaims,IdentityResourceId,3,integer,False
+public,IdentityServer_IdentityResourceProperties,Id,1,integer,False
+public,IdentityServer_IdentityResourceProperties,Key,2,character varying(250),False
+public,IdentityServer_IdentityResourceProperties,Value,3,character varying(2000),False
+public,IdentityServer_IdentityResourceProperties,IdentityResourceId,4,integer,False
+public,IdentityServer_IdentityResources,Id,1,integer,False
+public,IdentityServer_IdentityResources,Enabled,2,boolean,False
+public,IdentityServer_IdentityResources,Name,3,character varying(200),False
+public,IdentityServer_IdentityResources,DisplayName,4,character varying(200),True
+public,IdentityServer_IdentityResources,Description,5,character varying(1000),True
+public,IdentityServer_IdentityResources,Required,6,boolean,False
+public,IdentityServer_IdentityResources,Emphasize,7,boolean,False
+public,IdentityServer_IdentityResources,ShowInDiscoveryDocument,8,boolean,False
+public,IdentityServer_IdentityResources,Created,9,timestamp without time zone,False
+public,IdentityServer_IdentityResources,NonEditable,10,boolean,False
+public,IdentityServer_IdentityResources,Updated,11,timestamp without time zone,True
+public,IdentityServer_PersistedGrants,Key,1,character varying(200),False
+public,IdentityServer_PersistedGrants,Type,2,character varying(50),False
+public,IdentityServer_PersistedGrants,SubjectId,3,character varying(200),True
+public,IdentityServer_PersistedGrants,ClientId,4,character varying(200),False
+public,IdentityServer_PersistedGrants,CreationTime,5,timestamp(6) without time zone,False
+public,IdentityServer_PersistedGrants,Expiration,6,timestamp(6) without time zone,True
+public,IdentityServer_PersistedGrants,Data,7,character varying(50000),False
+public,IdentityServer_PersistedGrants,ConsumedTime,8,timestamp without time zone,True
+public,IdentityServer_PersistedGrants,Description,9,character varying(200),True
+public,IdentityServer_PersistedGrants,SessionId,10,character varying(100),True
+public,Identity_FamilyMemberClaim,Id,1,integer,False
+public,Identity_FamilyMemberClaim,UserId,2,bigint,False
+public,Identity_FamilyMemberClaim,MemberId,3,bigint,False
+public,Identity_FamilyMemberClaim,ClaimType,4,text,True
+public,Identity_FamilyMemberClaim,ClaimValue,5,text,True
+public,Identity_RoleClaims,Id,1,integer,False
+public,Identity_RoleClaims,RoleId,2,bigint,False
+public,Identity_RoleClaims,ClaimType,3,text,True
+public,Identity_RoleClaims,ClaimValue,4,text,True
+public,Identity_Roles,Id,1,bigint,False
+public,Identity_Roles,Name,2,character varying(256),True
+public,Identity_Roles,NormalizedName,3,character varying(256),True
+public,Identity_Roles,ConcurrencyStamp,4,text,True
+public,Identity_UserClaims,Id,1,integer,False
+public,Identity_UserClaims,UserId,2,bigint,False
+public,Identity_UserClaims,ClaimType,3,text,True
+public,Identity_UserClaims,ClaimValue,4,text,True
+public,Identity_UserClaims,LastModifyTime,5,timestamp(6) with time zone,False
+public,Identity_UserLogins,LoginProvider,1,text,False
+public,Identity_UserLogins,ProviderKey,2,text,False
+public,Identity_UserLogins,ProviderDisplayName,3,text,True
+public,Identity_UserLogins,UserId,4,bigint,False
+public,Identity_UserRoles,UserId,1,bigint,False
+public,Identity_UserRoles,RoleId,2,bigint,False
+public,Identity_UserTokens,UserId,1,bigint,False
+public,Identity_UserTokens,LoginProvider,2,text,False
+public,Identity_UserTokens,Name,3,text,False
+public,Identity_UserTokens,Value,4,text,True
+public,Identity_Users,Id,1,bigint,False
+public,Identity_Users,UserName,2,character varying(256),True
+public,Identity_Users,NormalizedUserName,3,character varying(256),True
+public,Identity_Users,Email,4,character varying(256),True
+public,Identity_Users,NormalizedEmail,5,character varying(256),True
+public,Identity_Users,EmailConfirmed,6,boolean,False
+public,Identity_Users,PasswordHash,7,text,True
+public,Identity_Users,SecurityStamp,8,text,True
+public,Identity_Users,ConcurrencyStamp,9,text,True
+public,Identity_Users,PhoneNumber,10,text,True
+public,Identity_Users,PhoneNumberConfirmed,11,boolean,False
+public,Identity_Users,TwoFactorEnabled,12,boolean,False
+public,Identity_Users,LockoutEnd,13,timestamp(6) with time zone,True
+public,Identity_Users,LockoutEnabled,14,boolean,False
+public,Identity_Users,AccessFailedCount,15,integer,False
+public,Identity_Users,LastModifyTime,16,timestamp(6) with time zone,False
+public,Key,KeyId,1,character varying(128),False
+public,Key,ActivationDate,2,timestamp(6) with time zone,False
+public,Key,CreationDate,3,timestamp(6) with time zone,False
+public,Key,ExpirationDate,4,timestamp(6) with time zone,False
+public,Key,Encryption_SecretKey,5,text,True
+public,Key,Encryption_SecretSignature,6,text,True
+public,Key,Signature_SecretKey,7,text,True
+public,Key,Signature_SecretSignature,8,text,True
+public,Key,KeySignature,9,character varying(1024),True
+public,Key_UserKey,UserId,1,bigint,False
+public,Key_UserKey,KeyId,2,character varying(128),False
+public,LIS_Examination,Id,1,bigint,False
+public,LIS_Examination,TenantId,2,bigint,False
+public,LIS_Examination,PatientId,3,bigint,False
+public,LIS_Examination,Name,4,character varying(128),True
+public,LIS_Examination,Type,5,character varying(64),True
+public,LIS_Examination,ResultTime,6,timestamp with time zone,True
+public,LIS_Examination,SyncUserId,7,bigint,True
+public,LIS_Examination,SyncTime,8,timestamp with time zone,False
+public,LIS_Examination,LastModifyTime,9,timestamp(6) with time zone,False
+public,LIS_Examination,TestNO,10,character varying(64),True
+public,LIS_ExaminationApply,Id,1,bigint,False
+public,LIS_ExaminationApply,TenantId,2,bigint,False
+public,LIS_ExaminationApply,PatientId,3,bigint,False
+public,LIS_ExaminationApply,TestNO,4,character varying(64),False
+public,LIS_ExaminationApply,Priority,5,integer,True
+public,LIS_ExaminationApply,TestCase,6,character varying(64),True
+public,LIS_ExaminationApply,ClinicalDiagnosisDesc,7,character varying(1024),True
+public,LIS_ExaminationApply,Specimen,8,character varying(64),True
+public,LIS_ExaminationApply,SpecimenDesc,9,character varying(64),True
+public,LIS_ExaminationApply,SpecimenReceivedTime,10,timestamp with time zone,True
+public,LIS_ExaminationApply,SpecimenSampleTime,11,timestamp with time zone,True
+public,LIS_ExaminationApply,ApplyTime,12,timestamp with time zone,True
+public,LIS_ExaminationApply,ApplyDept,13,character varying(64),True
+public,LIS_ExaminationApply,ApplyUserName,14,character varying(64),True
+public,LIS_ExaminationApply,DealDept,15,character varying(64),True
+public,LIS_ExaminationApply,ResultStatus,16,integer,True
+public,LIS_ExaminationApply,ResultRPTTime,17,timestamp with time zone,True
+public,LIS_ExaminationApply,ResultRPTUser,18,character varying(64),True
+public,LIS_ExaminationApply,ResultVerifyUser,19,character varying(64),True
+public,LIS_ExaminationApply,PrintCount,20,integer,True
+public,LIS_ExaminationApply,ContainerCode,21,character varying(64),True
+public,LIS_ExaminationApply,LastModifyTime,22,timestamp with time zone,False
+public,LIS_ExaminationItem,Id,1,bigint,False
+public,LIS_ExaminationItem,TenantId,2,bigint,False
+public,LIS_ExaminationItem,ExaminationId,3,bigint,False
+public,LIS_ExaminationItem,ItemName,4,character varying(64),True
+public,LIS_ExaminationItem,ItemCode,5,character varying(64),True
+public,LIS_ExaminationItem,Result,6,character varying(64),True
+public,LIS_ExaminationItem,Unit,7,character varying(32),True
+public,LIS_ExaminationItem,Reference,8,character varying(256),True
+public,LIS_ExaminationItem,ResultSign,9,character varying(16),True
+public,LIS_ExaminationItem,LastModifyTime,10,timestamp(6) with time zone,False
+public,LIS_ExaminationItem,Sort,12,integer,True
+public,LIS_ExaminationItem_Config,Id,1,bigint,False
+public,LIS_ExaminationItem_Config,TenantId,2,bigint,True
+public,LIS_ExaminationItem_Config,RetItemName,3,character varying(64),True
+public,LIS_ExaminationItem_Config,Spell,4,character varying(256),True
+public,LIS_ExaminationItem_Config,RetExaminationName,5,character varying(128),True
+public,LIS_ExaminationItem_Config,Unit,6,character varying(32),True
+public,LIS_ExaminationItem_Config,Reference,7,character varying(64),True
+public,LIS_ExaminationItem_Config,CreatorId,8,bigint,True
+public,LIS_ExaminationItem_Config,CreateTime,9,timestamp with time zone,False
+public,LIS_ExaminationItem_Config,LastModifyTime,10,timestamp with time zone,False
+public,LIS_ExaminationItem_Ret,Id,1,bigint,False
+public,LIS_ExaminationItem_Ret,TenantId,2,bigint,True
+public,LIS_ExaminationItem_Ret,ItemName,3,character varying(64),True
+public,LIS_ExaminationItem_Ret,ItemCode,4,character varying(64),True
+public,LIS_ExaminationItem_Ret,ExaminationName,5,character varying(128),True
+public,LIS_ExaminationItem_Ret,ExaminationType,6,character varying(64),True
+public,LIS_ExaminationItem_Ret,RetItemName,7,character varying(64),True
+public,LIS_ExaminationItem_Ret,RetExaminationName,8,character varying(128),True
+public,LIS_ExaminationItem_Ret,CreatorId,9,bigint,False
+public,LIS_ExaminationItem_Ret,CreateTime,10,timestamp with time zone,False
+public,LIS_ExaminationItem_Ret,LastModifyTime,11,timestamp with time zone,False
+public,LIS_ExaminationItem_Ret,Sort,12,integer,True
+public,LIS_ExaminationItem_Ret,ItemSort,13,integer,True
+public,LIS_ExaminationItem_Tr,Id,1,bigint,False
+public,LIS_ExaminationItem_Tr,ItemId,2,bigint,True
+public,LIS_ExaminationItem_Tr,LastTreatmentId,3,bigint,True
+public,LIS_ExaminationItem_Tr,NextTreatmentId,4,bigint,True
+public,LIS_ExaminationItem_Tr,LastInterval,5,bigint,True
+public,LIS_ExaminationItem_Tr,NextInterval,6,bigint,True
+public,LIS_ExaminationItem_Tr,TenantId,7,bigint,True
+public,LIS_ExaminationItem_Tr,CreatorId,8,bigint,True
+public,LIS_ExaminationItem_Tr,CreateTime,9,timestamp with time zone,True
+public,LIS_ExaminationItem_Tr,LastModifyTime,10,timestamp with time zone,True
+public,LogData,Id,1,bigint,False
+public,LogData,FEPId,2,bigint,False
+public,LogData,Time,3,timestamp with time zone,False
+public,LogData,DeviceId,4,integer,False
+public,LogData,JsonData,5,text,False
+public,LogData,CreateTime,6,timestamp with time zone,False
+public,LogData,LastModifyTime,7,timestamp with time zone,False
+public,LogData,TenantId,8,bigint,False
+public,Log_Logs,Id,1,bigint,False
+public,Log_Logs,LogName,2,character varying(128),True
+public,Log_Logs,Level,3,character varying(64),True
+public,Log_Logs,TraceId,4,character varying(64),True
+public,Log_Logs,OperationTime,5,timestamp without time zone,False
+public,Log_Logs,Duration,6,character varying(64),True
+public,Log_Logs,Ip,7,character varying(64),True
+public,Log_Logs,Host,8,character varying(64),True
+public,Log_Logs,ThreadId,9,character varying(64),True
+public,Log_Logs,Browser,10,character varying(4096),True
+public,Log_Logs,Url,11,character varying(4096),True
+public,Log_Logs,UserId,12,bigint,False
+public,Log_Logs,Content,13,jsonb,True
+public,Log_Logs,Exception,14,jsonb,True
+public,Log_Logs,Signature,15,text,True
+public,Log_Logs,AreaId,16,bigint,False
+public,Log_Logs,OrganId,17,bigint,False
+public,Message_Messages,Id,1,bigint,False
+public,Message_Messages,Type,2,text,True
+public,Message_Messages,Receiver,3,text,True
+public,Message_Messages,Content,4,text,True
+public,Message_Messages,Time,5,timestamp(6) without time zone,False
+public,Message_Messages,Status,6,text,True
+public,Message_Messages,ReturnUrl,7,text,True
+public,Message_Messages,HandleUrl,8,text,True
+public,Message_Messages,SessionId,9,text,True
+public,Notification_Notifications,Id,1,bigint,False
+public,Notification_Notifications,ReadUserId,2,bigint,False
+public,Notification_Notifications,Title,3,text,True
+public,Notification_Notifications,Type,4,integer,False
+public,Notification_Notifications,Content,5,text,True
+public,Notification_Notifications,ReturnUrl,6,text,True
+public,Notification_Notifications,AppCode,7,text,True
+public,Notification_Notifications,BizId,8,bigint,False
+public,Notification_Notifications,CreationTime,9,timestamp with time zone,False
+public,Notification_Notifications,CreatorId,10,bigint,False
+public,Notification_Notifications,ReadTime,11,timestamp with time zone,False
+public,Notification_Notifications,State,12,integer,False
+public,Notify_Data,Id,1,bigint,False
+public,Notify_Data,Title,2,character varying(512),False
+public,Notify_Data,Content,3,jsonb,True
+public,Notify_Data,AppCode,4,integer,True
+public,Notify_Data,BizObjId,5,character varying(32),True
+public,Notify_Data,CreateTime,6,timestamp with time zone,False
+public,Notify_Data,CreateUserId,7,bigint,False
+public,Notify_Data,HandleUserId,8,bigint,True
+public,Notify_Data,HandleTime,9,timestamp with time zone,True
+public,Notify_Data,HandleResult,10,text,True
+public,Notify_Data,IsCompleted,11,boolean,False
+public,Notify_Data,Scene,12,character varying(1024),True
+public,Notify_Data,SessionId,13,character varying(32),False
+public,Notify_Data,TenantId,14,bigint,False
+public,Notify_Data,LastModifyTime,15,timestamp with time zone,False
+public,Notify_Data_ReadRecord,Id,1,bigint,False
+public,Notify_Data_ReadRecord,DataId,2,bigint,False
+public,Notify_Data_ReadRecord,ReadTime,3,timestamp with time zone,False
+public,Notify_Data_ReadRecord,ReaderId,4,bigint,False
+public,Notify_Data_ReadRecord,Status,5,integer,False
+public,Notify_Data_ReadRecord,Note,6,text,True
+public,Notify_Data_ReadRecord,TenantId,7,bigint,False
+public,Notify_Data_ReadRecord,LastModifyTime,8,timestamp with time zone,False
+public,Order_OrderTPL,Id,1,bigint,False
+public,Order_OrderTPL,TenantId,2,bigint,False
+public,Order_OrderTPL,Name,3,character varying(256),True
+public,Order_OrderTPL,OrderGroup,4,bigint,True
+public,Order_OrderTPL,IsDisabled,5,boolean,False
+public,Order_OrderTPL,Classification,6,character varying(64),True
+public,Order_OrderTPL,DrugId,7,bigint,False
+public,Order_OrderTPL,Content,8,character varying(256),True
+public,Order_OrderTPL,Dosage,9,character varying(64),True
+public,Order_OrderTPL,UseOpportunity,10,character varying(128),True
+public,Order_OrderTPL,UseMethod,11,character varying(128),True
+public,Order_OrderTPL,UseWay,12,character varying(128),True
+public,Order_OrderTPL,Note,13,character varying(1024),True
+public,Order_OrderTPL,CreatorId,14,bigint,True
+public,Order_OrderTPL,CreateTime,15,timestamp with time zone,False
+public,Order_OrderTPL,LastModifyTime,16,timestamp with time zone,False
+public,Order_OrderTPL,UseNum,17,numeric,True
+public,Order_OrderTPL,AllDosage,18,numeric,True
+public,Order_PatientDayOrder,Id,1,bigint,False
+public,Order_PatientDayOrder,TenantId,2,bigint,False
+public,Order_PatientDayOrder,PatientId,3,bigint,False
+public,Order_PatientDayOrder,TreatmentTime,4,timestamp with time zone,False
+public,Order_PatientDayOrder,PatientOrderId,5,bigint,True
+public,Order_PatientDayOrder,OrderGroup,6,bigint,True
+public,Order_PatientDayOrder,Status,7,integer,False
+public,Order_PatientDayOrder,CaseStatus,8,character varying(64),True
+public,Order_PatientDayOrder,Classification,9,character varying(64),True
+public,Order_PatientDayOrder,DrugId,10,bigint,True
+public,Order_PatientDayOrder,Content,11,character varying(256),True
+public,Order_PatientDayOrder,Dosage,12,character varying(64),True
+public,Order_PatientDayOrder,UseOpportunity,13,character varying(128),True
+public,Order_PatientDayOrder,UseMethod,14,character varying(128),True
+public,Order_PatientDayOrder,UseWay,15,character varying(128),True
+public,Order_PatientDayOrder,Note,16,character varying(1024),True
+public,Order_PatientDayOrder,OperatorId,17,bigint,False
+public,Order_PatientDayOrder,CreateDept,18,character varying(64),True
+public,Order_PatientDayOrder,DealDept,19,character varying(64),True
+public,Order_PatientDayOrder,CreatorId,20,bigint,False
+public,Order_PatientDayOrder,CreateTime,21,timestamp with time zone,False
+public,Order_PatientDayOrder,LastModifyTime,22,timestamp with time zone,False
+public,Order_PatientDayOrder,UseNum,23,numeric,True
+public,Order_PatientDayOrder,DealOpportunity,24,character varying(64),True
+public,Order_PatientDayOrder,ChargeItemId,25,bigint,True
+public,Order_PatientDayOrder,AllDosage,26,numeric,True
+public,Order_PatientDayOrderDeal,Id,1,bigint,False
+public,Order_PatientDayOrderDeal,TenantId,2,bigint,False
+public,Order_PatientDayOrderDeal,TreatmentId,3,bigint,False
+public,Order_PatientDayOrderDeal,PatientDayOrderId,4,bigint,False
+public,Order_PatientDayOrderDeal,OperatorId,5,bigint,False
+public,Order_PatientDayOrderDeal,OperateTime,6,timestamp with time zone,False
+public,Order_PatientDayOrderDeal,Status,7,integer,False
+public,Order_PatientDayOrderDeal,CaseStatus,8,character varying(64),True
+public,Order_PatientDayOrderDeal,LastModifyTime,9,timestamp(6) with time zone,False
+public,Order_PatientDayOrderDeal,Note,10,character varying(1024),True
+public,Order_PatientOrder,Id,1,bigint,False
+public,Order_PatientOrder,TenantId,2,bigint,False
+public,Order_PatientOrder,PatientId,3,bigint,False
+public,Order_PatientOrder,OrderTPLId,4,bigint,True
+public,Order_PatientOrder,OrderGroup,5,bigint,True
+public,Order_PatientOrder,Type,6,integer,True
+public,Order_PatientOrder,DrugId,7,bigint,True
+public,Order_PatientOrder,Classification,8,character varying(64),True
+public,Order_PatientOrder,Content,9,character varying(256),True
+public,Order_PatientOrder,Dosage,10,character varying(64),True
+public,Order_PatientOrder,UseOpportunity,11,character varying(128),True
+public,Order_PatientOrder,UseMethod,12,character varying(128),True
+public,Order_PatientOrder,UseWay,13,character varying(128),True
+public,Order_PatientOrder,Note,14,character varying(1024),True
+public,Order_PatientOrder,OperatorId,15,bigint,False
+public,Order_PatientOrder,StartTime,16,timestamp with time zone,True
+public,Order_PatientOrder,EndTime,17,timestamp with time zone,True
+public,Order_PatientOrder,CreateDept,18,character varying(1024),True
+public,Order_PatientOrder,DealDept,19,character varying(1024),True
+public,Order_PatientOrder,IsDisabled,20,boolean,False
+public,Order_PatientOrder,CreatorId,21,bigint,True
+public,Order_PatientOrder,CreateTime,22,timestamp with time zone,False
+public,Order_PatientOrder,LastModifyTime,23,timestamp with time zone,False
+public,Order_PatientOrder,PatientPlanId,24,bigint,False
+public,Order_PatientOrder,UseNum,25,numeric,True
+public,Order_PatientOrder,ChargeItemId,26,bigint,True
+public,Order_PatientOrder,AllDosage,27,numeric,True
+public,Organ_Area,Id,1,bigint,False
+public,Organ_Area,Name,2,character varying(128),False
+public,Organ_Area,AreaTypeCode,3,character varying(64),False
+public,Organ_Area,ParentId,4,bigint,False
+public,Organ_Area,Path,5,character varying(256),False
+public,Organ_Area,Level,6,integer,False
+public,Organ_Area,Sort,7,integer,False
+public,Organ_AreaBizObject,AreaId,1,bigint,False
+public,Organ_AreaBizObject,BizType,2,character varying(16),False
+public,Organ_AreaBizObject,BizId,3,bigint,False
+public,Organ_AreaBizObject,RelationTypeCode,4,character varying(64),False
+public,Organ_AreaType,Code,1,text,False
+public,Organ_AreaType,Name,2,character varying(128),False
+public,Organ_Department,Id,1,bigint,False
+public,Organ_Department,Name,2,character varying(128),False
+public,Organ_Department,OrganId,3,bigint,False
+public,Organ_Department,ParentId,4,bigint,False
+public,Organ_Department,IsDeleted,5,boolean,False
+public,Organ_Department,CreationTime,6,timestamp(6) with time zone,False
+public,Organ_Department,CreatorId,7,bigint,False
+public,Organ_Department,LastModificationTime,8,timestamp(6) with time zone,False
+public,Organ_Department,LastModifierId,9,bigint,False
+public,Organ_Department,Level,10,integer,False
+public,Organ_Department,Path,11,text,True
+public,Organ_Department,Sort,12,integer,False
+public,Organ_DepartmentEmployee,EmployeeId,1,bigint,False
+public,Organ_DepartmentEmployee,DepartmentId,2,bigint,False
+public,Organ_DepartmentEmployee,PositionCode,3,character varying(64),False
+public,Organ_Employee,Id,1,bigint,False
+public,Organ_Employee,Name,2,character varying(128),False
+public,Organ_Employee,Attributes,3,jsonb,True
+public,Organ_Employee,Type,4,character varying(64),True
+public,Organ_Employee,Gender,5,character varying(1),False
+public,Organ_Employee,Birthdate,6,timestamp with time zone,False
+public,Organ_Employee,Avatar,7,character varying(256),False
+public,Organ_Employee,Sort,8,integer,False
+public,Organ_Employee,IsDisabled,9,boolean,False
+public,Organ_Employee,IsDeleted,10,boolean,False
+public,Organ_Employee,CreationTime,11,timestamp with time zone,False
+public,Organ_Employee,CreatorId,12,bigint,False
+public,Organ_Employee,LastModificationTime,13,timestamp with time zone,False
+public,Organ_Employee,LastModifierId,14,bigint,False
+public,Organ_Employee,PhoneNumber,15,character varying(128),False
+public,Organ_Employee,Email,16,character varying(128),False
+public,Organ_Employee,IsCreateAccount,17,boolean,False
+public,Organ_Employee,IdNumber,18,character varying(18),True
+public,Organ_Employee,ICNumber,19,character varying(32),True
+public,Organ_Employee,LastModifyTime,20,timestamp(6) with time zone,False
+public,Organ_Organ,Id,1,bigint,False
+public,Organ_Organ,Name,2,character varying(128),False
+public,Organ_Organ,Attributes,3,jsonb,True
+public,Organ_Organ,Path,4,character varying(256),False
+public,Organ_Organ,Level,5,integer,False
+public,Organ_Organ,ShortName,6,character varying(64),False
+public,Organ_Organ,ParentId,7,bigint,False
+public,Organ_Organ,Sort,8,integer,False
+public,Organ_Organ,IsDisabled,9,boolean,False
+public,Organ_Organ,IsDeleted,10,boolean,False
+public,Organ_Organ,CreationTime,11,timestamp(6) with time zone,False
+public,Organ_Organ,CreatorId,12,bigint,False
+public,Organ_Organ,LastModificationTime,13,timestamp(6) with time zone,False
+public,Organ_Organ,LastModifierId,14,bigint,False
+public,Organ_Organ,ManageOrganId,15,bigint,True
+public,Organ_Organ,Address,16,character varying(256),False
+public,Organ_Organ,Contact,17,character varying(32),False
+public,Organ_Organ,PhoneNumber,18,character varying(128),False
+public,Organ_Organ,ZcPlatOrgId,19,character varying(36)[],True
+public,Organ_OrganEmployee,Id,1,bigint,False
+public,Organ_OrganEmployee,EmployeeId,2,bigint,False
+public,Organ_OrganEmployee,OrganId,3,bigint,False
+public,Organ_OrganEmployee,StartTime,4,timestamp with time zone,False
+public,Organ_OrganEmployee,EndTime,5,timestamp with time zone,True
+public,Organ_OrganEmployee,LastModifyTime,6,timestamp(6) with time zone,False
+public,Organ_OrganTag,OrganId,1,bigint,False
+public,Organ_OrganTag,OrganTypeCode,2,character varying(64),False
+public,Organ_OrganType,Code,1,character varying(64),False
+public,Organ_OrganType,Name,2,character varying(128),False
+public,Organ_OrganType,Children,3,character varying(256),True
+public,Organ_OrganType,Sort,4,integer,False
+public,Organ_OrganType,IsTree,5,boolean,True
+public,Organ_OrganType,RootOrganId,6,bigint,False
+public,Organ_OrganTypeAttribute,OrganTypeCode,1,character varying(64),False
+public,Organ_OrganTypeAttribute,Code,2,character varying(64),False
+public,Organ_OrganTypeAttribute,Name,3,character varying(128),False
+public,Organ_OrganTypeAttribute,Type,4,character varying(64),False
+public,Organ_OrganTypeAttribute,Required,5,boolean,True
+public,Organ_OrganTypeAttribute,Enum,6,jsonb,True
+public,Organ_OrganTypeAttribute,Format,7,character varying(128),True
+public,Organ_OrganTypeAttribute,Pattern,8,character varying(128),True
+public,Organ_OrganTypeAttribute,Default,9,character varying(128),True
+public,Organ_OrganTypeAttribute,Sort,10,integer,False
+public,Organ_OrganTypeAttribute,Width,11,integer,False
+public,Organ_OrganTypeAttribute,UI,12,jsonb,True
+public,Organ_RelationType,Code,1,character varying(64),False
+public,Organ_RelationType,Name,2,character varying(128),False
+public,Organ_RelationType,AreaTypeCode,3,character varying(64),False
+public,Organ_RelationType,BizType,4,character varying(16),False
+public,Organ_RelationType,IsOne,5,boolean,False
+public,Organ_RelationType,IsRequired,6,boolean,False
+public,Plan_PatientPlan,Id,1,bigint,False
+public,Plan_PatientPlan,TenantId,2,bigint,False
+public,Plan_PatientPlan,PatientId,3,bigint,True
+public,Plan_PatientPlan,Name,4,character varying(256),False
+public,Plan_PatientPlan,CreatorId,5,bigint,True
+public,Plan_PatientPlan,CreateTime,6,timestamp with time zone,True
+public,Plan_PatientPlan,PlanTPLId,7,bigint,True
+public,Plan_PatientPlan,OddWeekFrequency,8,integer,True
+public,Plan_PatientPlan,EvenWeekFrequency,9,integer,True
+public,Plan_PatientPlan,DialysisMethod,10,character varying(256),False
+public,Plan_PatientPlan,DialysisDuration,11,numeric,True
+public,Plan_PatientPlan,DryWeight,12,numeric,True
+public,Plan_PatientPlan,ExtraWeight,13,numeric,True
+public,Plan_PatientPlan,AdjustQuantity,14,numeric,True
+public,Plan_PatientPlan,BF,15,numeric,True
+public,Plan_PatientPlan,BV,16,numeric,True
+public,Plan_PatientPlan,FirstAnticoagulant,17,bigint,True
+public,Plan_PatientPlan,FirstDosage,18,numeric,True
+public,Plan_PatientPlan,MaintainAnticoagulant,19,bigint,True
+public,Plan_PatientPlan,DilutionProportion,20,numeric,True
+public,Plan_PatientPlan,InjectionRate,21,numeric,True
+public,Plan_PatientPlan,InjectionDuration,22,numeric,True
+public,Plan_PatientPlan,InjectionVolume,23,numeric,True
+public,Plan_PatientPlan,VascularAccessId,24,bigint,False
+public,Plan_PatientPlan,Dialysate,25,character varying(64),True
+public,Plan_PatientPlan,DialysateFlow,26,numeric,True
+public,Plan_PatientPlan,DialysateVolume,27,numeric,True
+public,Plan_PatientPlan,NaIonCon,28,numeric,True
+public,Plan_PatientPlan,CaIonCon,29,numeric,True
+public,Plan_PatientPlan,KIonCon,30,numeric,True
+public,Plan_PatientPlan,HCO3IonCon,31,numeric,True
+public,Plan_PatientPlan,Conductivity,32,numeric,True
+public,Plan_PatientPlan,DialysateTmp,33,numeric,True
+public,Plan_PatientPlan,SubstituateVolume,34,numeric,True
+public,Plan_PatientPlan,DilutionMnt,35,character varying(64),True
+public,Plan_PatientPlan,IsDisabled,36,boolean,False
+public,Plan_PatientPlan,LastModifyTime,37,timestamp with time zone,True
+public,Plan_PatientPlan,SalineQuantity,38,numeric,True
+public,Plan_PatientPlan,SealQuantity,39,numeric,True
+public,Plan_PatientPlan,ArterialQuantity,40,numeric,True
+public,Plan_PatientPlan,VenousQuantity,41,numeric,True
+public,Plan_PatientPlan,SealType,42,character varying(64),True
+public,Plan_PatientPlan,Frequency,43,character varying(128),True
+public,Plan_PatientPlan,GlucoseCon,44,numeric,True
+public,Plan_PatientPlan,DialysateGroupId,45,bigint,True
+public,Plan_PatientPlan,AutoConfirmPrescription,46,character varying(64),True
+public,Plan_PatientPlan,Note,47,text,True
+public,Plan_PatientPlan,SubstituateFlow,48,numeric,True
+public,Plan_PatientPlanMaterial,Id,1,bigint,False
+public,Plan_PatientPlanMaterial,TenantId,2,bigint,False
+public,Plan_PatientPlanMaterial,PatientPlanId,3,bigint,False
+public,Plan_PatientPlanMaterial,MaterialId,4,bigint,False
+public,Plan_PatientPlanMaterial,MaterialGroup,5,bigint,False
+public,Plan_PatientPlanMaterial,Num,6,numeric,False
+public,Plan_PatientPlanMaterial,Note,7,character varying(512),False
+public,Plan_PatientPlanMaterial,LastModifyTime,8,timestamp with time zone,False
+public,Plan_PatientPlanPrescriptionAdjustment,Id,1,bigint,False
+public,Plan_PatientPlanPrescriptionAdjustment,TenantId,2,bigint,False
+public,Plan_PatientPlanPrescriptionAdjustment,Type,3,integer,False
+public,Plan_PatientPlanPrescriptionAdjustment,PatientPlanPrescriptionId,4,bigint,False
+public,Plan_PatientPlanPrescriptionAdjustment,AdjustUserId,5,bigint,False
+public,Plan_PatientPlanPrescriptionAdjustment,AdjustTime,6,timestamp with time zone,False
+public,Plan_PatientPlanPrescriptionAdjustment,AdjustReason,7,character varying(512),True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeOddWeekFrequency,8,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterOddWeekFrequency,9,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeEvenWeekFrequency,10,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterEvenWeekFrequency,11,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDialysisMethod,12,character varying(512),True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDialysisMethod,13,character varying(512),True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDialysisDuration,14,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDialysisDuration,15,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDryWeight,16,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDryWeight,17,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeExtraWeight,18,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterExtraWeight,19,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeAdjustQuantity,20,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterAdjustQuantity,21,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeBF,22,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterBF,23,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeFirstAnticoagulant,24,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterFirstAnticoagulant,25,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeFirstDosage,26,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterFirstDosage,27,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeMaintainAnticoagulant,28,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterMaintainAnticoagulant,29,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDilutionProportion,30,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDilutionProportion,31,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeInjectionRate,32,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterInjectionRate,33,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeInjectionDuration,34,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterInjectionDuration,35,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeInjectionVolume,36,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterInjectionVolume,37,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeVascularAccessId,38,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterVascularAccessId,39,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDialysate,40,character varying(64),True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDialysate,41,character varying(64),True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDialysateFlow,42,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDialysateFlow,43,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDialysateVolume,44,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDialysateVolume,45,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeNaIonCon,46,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterNaIonCon,47,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeCaIonCon,48,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterCaIonCon,49,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeKIonCon,50,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterKIonCon,51,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeHCO3IonCon,52,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterHCO3IonCon,53,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeConductivity,54,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterConductivity,55,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDialysateTmp,56,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDialysateTmp,57,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeSubstituateVolume,58,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterSubstituateVolume,59,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeDilutionMnt,60,character varying(64),True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterDilutionMnt,61,character varying(64),True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeSalineQuantity,62,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterSalineQuantity,63,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeSealType,64,character varying(64),True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterSealType,65,character varying(64),True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeSealQuantity,66,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterSealQuantity,67,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeArterialQuantity,68,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterArterialQuantity,69,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeVenousQuantity,70,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterVenousQuantity,71,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeUFQuantity,72,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterUFQuantity,73,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,Status,74,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,DealUserId,75,bigint,True
+public,Plan_PatientPlanPrescriptionAdjustment,DealTime,76,timestamp with time zone,True
+public,Plan_PatientPlanPrescriptionAdjustment,DealContent,77,character varying(512),True
+public,Plan_PatientPlanPrescriptionAdjustment,CreatorId,78,bigint,False
+public,Plan_PatientPlanPrescriptionAdjustment,CreateTime,79,timestamp with time zone,False
+public,Plan_PatientPlanPrescriptionAdjustment,LastModifyTime,80,timestamp with time zone,False
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeBV,81,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterBV,82,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeFrequency,83,character varying(128),True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterFrequency,84,character varying(128),True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeGlucoseCon,85,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterGlucoseCon,86,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeSubstituateFlow,87,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterSubstituateFlow,88,numeric,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeIsInduceDialysisPrescription,89,boolean,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterIsInduceDialysisPrescription,90,boolean,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeHeparinType,91,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterHeparinType,92,integer,True
+public,Plan_PatientPlanPrescriptionAdjustment,BeforeMaterial,93,jsonb,True
+public,Plan_PatientPlanPrescriptionAdjustment,AfterMaterial,94,jsonb,True
+public,Plan_PatientPrescription,Id,1,bigint,False
+public,Plan_PatientPrescription,TenantId,2,bigint,False
+public,Plan_PatientPrescription,PatientId,3,bigint,True
+public,Plan_PatientPrescription,TreatmentId,4,bigint,True
+public,Plan_PatientPrescription,PatientPlanId,5,bigint,True
+public,Plan_PatientPrescription,CreatorId,6,bigint,True
+public,Plan_PatientPrescription,CreateTime,7,timestamp with time zone,True
+public,Plan_PatientPrescription,ConfirmUserId,8,bigint,True
+public,Plan_PatientPrescription,ConfirmTime,9,timestamp with time zone,True
+public,Plan_PatientPrescription,Status,10,integer,True
+public,Plan_PatientPrescription,CaseStatus,11,character varying(64),True
+public,Plan_PatientPrescription,DialysisMethod,12,character varying(256),False
+public,Plan_PatientPrescription,DialysisDuration,13,numeric,True
+public,Plan_PatientPrescription,DryWeight,14,numeric,True
+public,Plan_PatientPrescription,AdjustQuantity,15,numeric,True
+public,Plan_PatientPrescription,BF,16,numeric,True
+public,Plan_PatientPrescription,BV,17,numeric,True
+public,Plan_PatientPrescription,FirstAnticoagulant,18,bigint,True
+public,Plan_PatientPrescription,FirstDosage,19,numeric,True
+public,Plan_PatientPrescription,MaintainAnticoagulant,20,bigint,True
+public,Plan_PatientPrescription,DilutionProportion,21,numeric,True
+public,Plan_PatientPrescription,InjectionRate,22,numeric,True
+public,Plan_PatientPrescription,InjectionDuration,23,numeric,True
+public,Plan_PatientPrescription,InjectionVolume,24,numeric,True
+public,Plan_PatientPrescription,VascularAccessId,25,bigint,False
+public,Plan_PatientPrescription,Dialysate,26,character varying(64),True
+public,Plan_PatientPrescription,DialysateFlow,27,numeric,True
+public,Plan_PatientPrescription,DialysateVolume,28,numeric,True
+public,Plan_PatientPrescription,NaIonCon,29,numeric,True
+public,Plan_PatientPrescription,CaIonCon,30,numeric,True
+public,Plan_PatientPrescription,KIonCon,31,numeric,True
+public,Plan_PatientPrescription,HCO3IonCon,32,numeric,True
+public,Plan_PatientPrescription,Conductivity,33,numeric,True
+public,Plan_PatientPrescription,DialysateTmp,34,numeric,True
+public,Plan_PatientPrescription,SubstituateVolume,35,numeric,True
+public,Plan_PatientPrescription,DilutionMnt,36,character varying(64),True
+public,Plan_PatientPrescription,LastModifyTime,37,timestamp with time zone,True
+public,Plan_PatientPrescription,SalineQuantity,38,numeric,True
+public,Plan_PatientPrescription,SealQuantity,39,numeric,True
+public,Plan_PatientPrescription,ArterialQuantity,40,numeric,True
+public,Plan_PatientPrescription,VenousQuantity,41,numeric,True
+public,Plan_PatientPrescription,UFQuantity,42,numeric,False
+public,Plan_PatientPrescription,SealType,43,character varying(64),True
+public,Plan_PatientPrescription,GlucoseCon,44,numeric,True
+public,Plan_PatientPrescription,DialysateGroupId,45,bigint,True
+public,Plan_PatientPrescription,Note,46,text,True
+public,Plan_PatientPrescription,SubstituateFlow,47,numeric,True
+public,Plan_PatientPrescription,IsInduceDialysisPrescription,48,boolean,True
+public,Plan_PatientPrescription,HeparinType,49,integer,True
+public,Plan_PatientPrescriptionMaterial,Id,1,bigint,False
+public,Plan_PatientPrescriptionMaterial,TenantId,2,bigint,False
+public,Plan_PatientPrescriptionMaterial,PatientPrescriptionId,3,bigint,False
+public,Plan_PatientPrescriptionMaterial,MaterialId,4,bigint,False
+public,Plan_PatientPrescriptionMaterial,MaterialGroup,5,bigint,False
+public,Plan_PatientPrescriptionMaterial,Num,6,numeric,False
+public,Plan_PatientPrescriptionMaterial,Note,7,character varying(512),True
+public,Plan_PatientPrescriptionMaterial,LastModifyTime,8,timestamp with time zone,False
+public,Plan_PatientPrescriptionMaterial,ChargeItemId,9,bigint,True
+public,Plan_PlanTPL,Id,1,bigint,False
+public,Plan_PlanTPL,TenantId,2,bigint,False
+public,Plan_PlanTPL,Name,3,character varying(256),True
+public,Plan_PlanTPL,CreatorId,4,bigint,True
+public,Plan_PlanTPL,CreateTime,5,timestamp with time zone,True
+public,Plan_PlanTPL,IsDisabled,6,boolean,True
+public,Plan_PlanTPL,DialysisMethod,7,character varying(256),False
+public,Plan_PlanTPL,DialysisDuration,8,numeric,True
+public,Plan_PlanTPL,AdjustQuantity,9,numeric,True
+public,Plan_PlanTPL,BF,10,numeric,True
+public,Plan_PlanTPL,BV,11,numeric,True
+public,Plan_PlanTPL,FirstAnticoagulant,12,bigint,True
+public,Plan_PlanTPL,FirstDosage,13,numeric,True
+public,Plan_PlanTPL,MaintainAnticoagulant,14,bigint,True
+public,Plan_PlanTPL,DilutionProportion,15,numeric,True
+public,Plan_PlanTPL,InjectionRate,16,numeric,True
+public,Plan_PlanTPL,InjectionDuration,17,numeric,True
+public,Plan_PlanTPL,InjectionVolume,18,numeric,True
+public,Plan_PlanTPL,VascularAccessId,19,bigint,True
+public,Plan_PlanTPL,Dialysate,20,character varying(64),True
+public,Plan_PlanTPL,DialysateFlow,21,numeric,True
+public,Plan_PlanTPL,DialysateVolume,22,numeric,True
+public,Plan_PlanTPL,NaIonCon,23,numeric,True
+public,Plan_PlanTPL,CaIonCon,24,numeric,True
+public,Plan_PlanTPL,KIonCon,25,numeric,True
+public,Plan_PlanTPL,Conductivity,26,numeric,True
+public,Plan_PlanTPL,DialysateTmp,27,numeric,True
+public,Plan_PlanTPL,SubstituateVolume,28,numeric,True
+public,Plan_PlanTPL,DilutionMnt,29,character varying(64),True
+public,Plan_PlanTPL,LastModifyTime,30,timestamp with time zone,True
+public,Plan_PlanTPL,HCO3IonCon,31,numeric,True
+public,Plan_PlanTPL,GlucoseCon,32,numeric,True
+public,Plan_PlanTPL,DialysateGroupId,33,bigint,True
+public,Plan_PlanTPL,Note,34,text,True
+public,Plan_PlanTPL,SubstituateFlow,35,numeric,True
+public,Plan_PlanTPLMaterial,Id,1,bigint,False
+public,Plan_PlanTPLMaterial,TenantId,2,bigint,False
+public,Plan_PlanTPLMaterial,PlanTPLId,3,bigint,False
+public,Plan_PlanTPLMaterial,MaterialId,4,bigint,False
+public,Plan_PlanTPLMaterial,MaterialGroup,5,bigint,False
+public,Plan_PlanTPLMaterial,Num,6,numeric,False
+public,Plan_PlanTPLMaterial,Note,7,character varying(512),False
+public,Plan_PlanTPLMaterial,LastModifyTime,8,timestamp with time zone,False
+public,QualityEvaluation_Record,Id,1,bigint,False
+public,QualityEvaluation_Record,TenantId,2,numeric,True
+public,QualityEvaluation_Record,PatientId,3,numeric,True
+public,QualityEvaluation_Record,IndexName,4,character varying(64),True
+public,QualityEvaluation_Record,IndexCode,5,character varying(64),True
+public,QualityEvaluation_Record,Type,6,bigint,True
+public,QualityEvaluation_Record,Result,7,character varying(64),True
+public,QualityEvaluation_Record,Unit,8,character varying(32),True
+public,QualityEvaluation_Record,Reference,9,character varying(64),True
+public,QualityEvaluation_Record,ResultSign,10,character varying(16),True
+public,QualityEvaluation_Record,TestTime,11,timestamp with time zone,False
+public,QualityEvaluation_Record,EvaluationResult,12,character varying(16),True
+public,QualityEvaluation_Record,ItemScore,13,bigint,True
+public,QualityEvaluation_Record,EvaluationClass,14,character varying(16),True
+public,QualityEvaluation_Record,CreatorId,15,"numeric(32,0)",True
+public,QualityEvaluation_Record,CreateTime,16,timestamp with time zone,False
+public,QualityEvaluation_Record,LastModifyTime,17,timestamp with time zone,False
+public,Register_Allergen,Id,1,bigint,False
+public,Register_Allergen,TenantId,2,bigint,False
+public,Register_Allergen,PatientId,3,bigint,False
+public,Register_Allergen,Type,4,character varying(64),False
+public,Register_Allergen,Name,5,character varying(1024),True
+public,Register_Allergen,ExamineTime,6,timestamp with time zone,False
+public,Register_Allergen,ExamineDr,7,character varying(64),True
+public,Register_Allergen,Note,8,character varying(1024),True
+public,Register_Allergen,CreatorId,9,bigint,True
+public,Register_Allergen,CreateTime,10,timestamp with time zone,False
+public,Register_Allergen,LastModifyTime,11,timestamp with time zone,False
+public,Register_Complication,Id,1,bigint,False
+public,Register_Complication,TenantId,2,bigint,True
+public,Register_Complication,PatientId,3,bigint,True
+public,Register_Complication,Type,4,character varying(64),False
+public,Register_Complication,Name,5,character varying(512),True
+public,Register_Complication,Description,6,character varying(1024),True
+public,Register_Complication,ExamineTime,7,timestamp with time zone,True
+public,Register_Complication,ExamineDr,8,character varying(64),True
+public,Register_Complication,Note,9,character varying(1024),True
+public,Register_Complication,CreatorId,10,bigint,True
+public,Register_Complication,CreateTime,11,timestamp with time zone,False
+public,Register_Complication,LastModifyTime,12,timestamp with time zone,False
+public,Register_Diagnosis,Id,1,bigint,False
+public,Register_Diagnosis,TenantId,2,bigint,False
+public,Register_Diagnosis,PatientId,3,bigint,False
+public,Register_Diagnosis,DiagnosisDate,4,timestamp with time zone,True
+public,Register_Diagnosis,Complaints,5,character varying(512),True
+public,Register_Diagnosis,DiagnosisDesc,6,character varying(1024),True
+public,Register_Diagnosis,ComplicationDesc,7,character varying(1024),True
+public,Register_Diagnosis,Note,8,character varying(1024),True
+public,Register_Diagnosis,CreatorId,9,bigint,True
+public,Register_Diagnosis,CreateTime,10,timestamp with time zone,False
+public,Register_Diagnosis,LastModifyTime,11,timestamp with time zone,False
+public,Register_ElectronicDocument,Id,1,bigint,False
+public,Register_ElectronicDocument,TenantId,2,bigint,False
+public,Register_ElectronicDocument,PatientId,3,bigint,False
+public,Register_ElectronicDocument,Type,4,character varying(64),True
+public,Register_ElectronicDocument,Name,5,character varying(256),True
+public,Register_ElectronicDocument,AttachmentIds,6,character varying,True
+public,Register_ElectronicDocument,PatientSign,7,character varying(64),True
+public,Register_ElectronicDocument,SignTime,8,timestamp with time zone,False
+public,Register_ElectronicDocument,Note,9,character varying(1024),True
+public,Register_ElectronicDocument,CreatorId,10,bigint,True
+public,Register_ElectronicDocument,CreateTime,11,timestamp with time zone,False
+public,Register_ElectronicDocument,LastModifyTime,12,timestamp with time zone,False
+public,Register_FamilyMember,Id,1,bigint,False
+public,Register_FamilyMember,TenantId,2,bigint,False
+public,Register_FamilyMember,PatientId,3,bigint,False
+public,Register_FamilyMember,Name,4,character varying(64),True
+public,Register_FamilyMember,Kinship,5,character varying(64),True
+public,Register_FamilyMember,PhoneNo,6,character varying(32),True
+public,Register_FamilyMember,IsDisabled,7,boolean,False
+public,Register_FamilyMember,CreatorId,8,bigint,True
+public,Register_FamilyMember,CreateTime,9,timestamp with time zone,False
+public,Register_FamilyMember,LastModifyTime,10,timestamp with time zone,False
+public,Register_FamilyMember,Type,11,character varying(64),True
+public,Register_Hospitalization,Id,1,bigint,False
+public,Register_Hospitalization,TenantId,2,bigint,False
+public,Register_Hospitalization,PatientId,3,bigint,False
+public,Register_Hospitalization,CaseNo,4,character varying(64),True
+public,Register_Hospitalization,HospNo,5,character varying(64),True
+public,Register_Hospitalization,BarCode,6,character varying(64),True
+public,Register_Hospitalization,HospPatientType,7,character varying(64),True
+public,Register_Hospitalization,HospReceiveDept,8,character varying(64),True
+public,Register_Hospitalization,HospWard,9,character varying(64),True
+public,Register_Hospitalization,HospBed,10,character varying(64),True
+public,Register_Hospitalization,AttendDr,11,character varying(64),True
+public,Register_Hospitalization,ReceptionDr,12,character varying(64),True
+public,Register_Hospitalization,CreatorId,13,bigint,True
+public,Register_Hospitalization,CreateTime,14,timestamp with time zone,False
+public,Register_Hospitalization,LastModifyTime,15,timestamp with time zone,False
+public,Register_Hospitalization,MedicalRecordNo,16,character varying(64),True
+public,Register_IDInfomation,Id,1,bigint,False
+public,Register_IDInfomation,TenantId,2,bigint,False
+public,Register_IDInfomation,PatientId,3,bigint,False
+public,Register_IDInfomation,IDType,4,character varying(64),True
+public,Register_IDInfomation,IDNo,5,character varying(64),True
+public,Register_IDInfomation,IsDisabled,6,boolean,False
+public,Register_IDInfomation,CreatorId,7,bigint,True
+public,Register_IDInfomation,CreateTime,8,timestamp with time zone,False
+public,Register_IDInfomation,LastModifyTime,9,timestamp with time zone,False
+public,Register_Image,Id,1,bigint,False
+public,Register_Image,TenantId,2,bigint,False
+public,Register_Image,PatientId,3,bigint,False
+public,Register_Image,ImageName,4,character varying(128),True
+public,Register_Image,ImageBase64String,5,text,True
+public,Register_Image,FeatureCode,6,text,True
+public,Register_Image,Type,7,character varying(64),True
+public,Register_Image,Note,8,character varying(1024),True
+public,Register_Image,CreatorId,9,bigint,True
+public,Register_Image,CreateTime,10,timestamp with time zone,False
+public,Register_Image,LastModifyTime,11,timestamp with time zone,False
+public,Register_Image,Sort,12,numeric,False
+public,Register_Image,BizId,13,bigint,True
+public,Register_Infection,Id,1,bigint,False
+public,Register_Infection,TenantId,2,bigint,False
+public,Register_Infection,PatientId,3,bigint,False
+public,Register_Infection,InfectionDesc,4,character varying(1024),True
+public,Register_Infection,OtherDesc,5,character varying(1024),True
+public,Register_Infection,Note,6,character varying(1024),True
+public,Register_Infection,CreatorId,7,bigint,True
+public,Register_Infection,CreateTime,8,timestamp with time zone,False
+public,Register_Infection,LastModifyTime,9,timestamp with time zone,False
+public,Register_MedicalHistory,Id,1,bigint,False
+public,Register_MedicalHistory,TenantId,2,bigint,False
+public,Register_MedicalHistory,PatientId,3,bigint,False
+public,Register_MedicalHistory,Complaints,4,text,True
+public,Register_MedicalHistory,PresentIllnessHistory,5,text,True
+public,Register_MedicalHistory,PastIllnessHistory,6,text,True
+public,Register_MedicalHistory,PersonalHistory,7,text,True
+public,Register_MedicalHistory,MaritalReproductiveHistory,8,text,True
+public,Register_MedicalHistory,FamilyHistory,9,text,True
+public,Register_MedicalHistory,DiagnosisDesc,10,text,True
+public,Register_MedicalHistory,PhysicalExamination,11,text,True
+public,Register_MedicalHistory,SpecialistExamination,12,text,True
+public,Register_MedicalHistory,AncillaryExamination,13,text,True
+public,Register_MedicalHistory,Note,14,character varying(1024),True
+public,Register_MedicalHistory,CreatorId,15,bigint,True
+public,Register_MedicalHistory,CreateTime,16,timestamp with time zone,False
+public,Register_MedicalHistory,LastModifyTime,17,timestamp with time zone,False
+public,Register_MedicalHistory,Narrator,18,character varying(64),True
+public,Register_OrderSheet,Id,1,bigint,False
+public,Register_OrderSheet,TenantId,2,bigint,True
+public,Register_OrderSheet,PatientId,3,bigint,True
+public,Register_OrderSheet,OrderTime,4,timestamp with time zone,False
+public,Register_OrderSheet,Status,5,integer,False
+public,Register_OrderSheet,Age,6,integer,False
+public,Register_OrderSheet,ImageBase64String,7,text,True
+public,Register_OrderSheet,DigitalSignature,8,text,True
+public,Register_OrderSheet,CreatorId,9,bigint,False
+public,Register_OrderSheet,CreateTime,10,timestamp with time zone,False
+public,Register_OrderSheet,LastModifyTime,11,timestamp with time zone,False
+public,Register_OrderSheet,ContentJsonb,12,jsonb,True
+public,Register_OutCome,Id,1,bigint,False
+public,Register_OutCome,TenantId,2,bigint,True
+public,Register_OutCome,PatientId,3,bigint,True
+public,Register_OutCome,Type,4,character varying(64),True
+public,Register_OutCome,Reason,5,character varying(64),True
+public,Register_OutCome,OutComeTime,6,timestamp with time zone,False
+public,Register_OutCome,Note,7,character varying(1024),True
+public,Register_OutCome,CreatorId,8,bigint,True
+public,Register_OutCome,CreateTime,9,timestamp with time zone,False
+public,Register_OutCome,LastModifyTime,10,timestamp with time zone,False
+public,Register_Pathology,Id,1,bigint,False
+public,Register_Pathology,TenantId,2,bigint,True
+public,Register_Pathology,PatientId,3,bigint,True
+public,Register_Pathology,Type,4,character varying(64),False
+public,Register_Pathology,Name,5,character varying(512),True
+public,Register_Pathology,ExamineTime,6,timestamp with time zone,False
+public,Register_Pathology,ExamineDr,7,character varying(64),True
+public,Register_Pathology,Note,8,character varying(1024),True
+public,Register_Pathology,CreatorId,9,bigint,True
+public,Register_Pathology,CreateTime,10,timestamp with time zone,False
+public,Register_Pathology,LastModifyTime,11,timestamp with time zone,False
+public,Register_Pathology,Description,12,character varying(1024),True
+public,Register_PatientInfomation,Id,1,bigint,False
+public,Register_PatientInfomation,TenantId,2,bigint,False
+public,Register_PatientInfomation,Name,3,character varying(256),False
+public,Register_PatientInfomation,Spell,4,character varying(256),True
+public,Register_PatientInfomation,Type,5,character varying(64),True
+public,Register_PatientInfomation,TreatmentStatus,6,character varying(64),True
+public,Register_PatientInfomation,OutComeStatus,7,character varying(64),True
+public,Register_PatientInfomation,Gender,8,character varying(64),True
+public,Register_PatientInfomation,BirthDate,9,timestamp with time zone,True
+public,Register_PatientInfomation,Nation,10,character varying(64),True
+public,Register_PatientInfomation,ABOType,11,character varying(64),True
+public,Register_PatientInfomation,RHType,12,character varying(64),True
+public,Register_PatientInfomation,Height,13,numeric,True
+public,Register_PatientInfomation,Weight,14,numeric,True
+public,Register_PatientInfomation,Occupation,15,character varying(128),True
+public,Register_PatientInfomation,MaritalStatus,16,character varying(64),True
+public,Register_PatientInfomation,EducationLevel,17,character varying(64),True
+public,Register_PatientInfomation,Province,18,character varying(64),True
+public,Register_PatientInfomation,City,19,character varying(64),True
+public,Register_PatientInfomation,County,20,character varying(64),True
+public,Register_PatientInfomation,Address,21,character varying(256),True
+public,Register_PatientInfomation,PhoneNo,22,character varying(32),True
+public,Register_PatientInfomation,ExpenseType,23,character varying(64),True
+public,Register_PatientInfomation,SSN,24,character varying(64),True
+public,Register_PatientInfomation,DialysisNo,25,character varying(64),True
+public,Register_PatientInfomation,ResponsibilityDrId,26,bigint,True
+public,Register_PatientInfomation,ResponsibilityNurseId,27,bigint,True
+public,Register_PatientInfomation,FirstDialysisDate,28,timestamp with time zone,True
+public,Register_PatientInfomation,FirstDialysisHospital,29,character varying(64),True
+public,Register_PatientInfomation,Note,30,character varying(1024),True
+public,Register_PatientInfomation,WeChatNo,31,character varying(128),True
+public,Register_PatientInfomation,ImportInfo,32,character varying(1024),True
+public,Register_PatientInfomation,CreatorId,33,bigint,True
+public,Register_PatientInfomation,CreateTime,34,timestamp with time zone,False
+public,Register_PatientInfomation,LastModifyTime,35,timestamp with time zone,False
+public,Register_PatientInfomation,IDName,36,character varying(256),True
+public,Register_PatientInfomation,HomePhoneNo,37,character varying(32),True
+public,Register_PatientInfomation,ImageBase64String,38,text,True
+public,Register_PatientInfomation,PatientType,39,character varying(64),True
+public,Register_PatientInfomation,Workunit,40,character varying(256),True
+public,Register_PatientInfomation,PredictWeight,41,numeric,True
+public,Register_PatientInfomation,OurHospitalFirstDialysisDate,42,timestamp with time zone,True
+public,Register_Protopathy,Id,1,bigint,False
+public,Register_Protopathy,TenantId,2,bigint,True
+public,Register_Protopathy,PatientId,3,bigint,True
+public,Register_Protopathy,Type,4,character varying(64),False
+public,Register_Protopathy,Name,5,character varying(512),True
+public,Register_Protopathy,ExamineTime,6,timestamp with time zone,False
+public,Register_Protopathy,ExamineDr,7,character varying(64),True
+public,Register_Protopathy,Note,8,character varying(1024),True
+public,Register_Protopathy,CreatorId,9,bigint,True
+public,Register_Protopathy,CreateTime,10,timestamp with time zone,False
+public,Register_Protopathy,LastModifyTime,11,timestamp with time zone,False
+public,Register_Tumor,Id,1,bigint,False
+public,Register_Tumor,TenantId,2,bigint,True
+public,Register_Tumor,PatientId,3,bigint,True
+public,Register_Tumor,Type,4,character varying(64),False
+public,Register_Tumor,TreatmentDesc,5,character varying(1024),True
+public,Register_Tumor,Name,6,character varying(512),True
+public,Register_Tumor,ExamineTime,7,timestamp with time zone,False
+public,Register_Tumor,ExamineDr,8,character varying(64),True
+public,Register_Tumor,Note,9,character varying(1024),True
+public,Register_Tumor,CreatorId,10,bigint,True
+public,Register_Tumor,CreateTime,11,timestamp with time zone,False
+public,Register_Tumor,LastModifyTime,12,timestamp with time zone,False
+public,Register_VascularAccess,Id,1,bigint,False
+public,Register_VascularAccess,TenantId,2,bigint,False
+public,Register_VascularAccess,PatientId,3,bigint,False
+public,Register_VascularAccess,AccessType,4,character varying(64),True
+public,Register_VascularAccess,AccessPosition,5,character varying(128),True
+public,Register_VascularAccess,Artery,6,character varying(128),True
+public,Register_VascularAccess,Venous,7,character varying(128),True
+public,Register_VascularAccess,LeftAndRight,8,character varying(128),True
+public,Register_VascularAccess,OperationTime,9,timestamp with time zone,True
+public,Register_VascularAccess,Note,10,character varying(1024),True
+public,Register_VascularAccess,PictureIds,11,bigint,True
+public,Register_VascularAccess,IsDefault,12,boolean,False
+public,Register_VascularAccess,IsDisabled,13,boolean,False
+public,Register_VascularAccess,CreatorId,14,bigint,True
+public,Register_VascularAccess,CreateTime,15,timestamp with time zone,False
+public,Register_VascularAccess,LastModifyTime,16,timestamp with time zone,False
+public,Register_VascularAccess,ASidePointCount,17,character varying(256),True
+public,Register_VascularAccess,OperationHospital,18,character varying(128),True
+public,Register_VascularAccess,VSidePointCount,19,character varying(256),True
+public,Register_VascularAccess,CatheterizeMethod,20,character varying(128),True
+public,Register_VascularAccess,CatheterDepth,21,numeric,True
+public,Register_VascularAccess,FirstUseTime,22,timestamp with time zone,True
+public,Register_VascularAccess,InterveneCount,23,bigint,True
+public,Register_VascularAccess,AccessCount,24,bigint,True
+public,Register_VascularAccess,InterveneTime,25,timestamp with time zone,True
+public,Register_VascularAccess,OperationDr,26,text,True
+public,Register_VascularAccessChange,Id,1,bigint,False
+public,Register_VascularAccessChange,TenantId,2,bigint,False
+public,Register_VascularAccessChange,PatientId,3,bigint,False
+public,Register_VascularAccessChange,VascularAccessId,4,bigint,False
+public,Register_VascularAccessChange,UseDuration,5,integer,False
+public,Register_VascularAccessChange,AvgBF,6,numeric,False
+public,Register_VascularAccessChange,ChangeTime,7,timestamp with time zone,False
+public,Register_VascularAccessChange,ChangeReason,8,character varying(512),True
+public,Register_VascularAccessChange,ChangeDesc,9,character varying(512),True
+public,Register_VascularAccessChange,SketchMap,10,bigint,True
+public,Register_VascularAccessChange,PhysicalMap,11,bigint,True
+public,Register_VascularAccessChange,CreatorId,12,bigint,True
+public,Register_VascularAccessChange,CreateTime,13,timestamp with time zone,False
+public,Register_VascularAccessChange,LastModifyTime,14,timestamp with time zone,False
+public,Register_VascularAccessChange,ChangeType,15,character varying(512),True
+public,Register_VascularAccessChange,ChangeDr,16,bigint,True
+public,Register_VascularAccessImage,Id,1,bigint,False
+public,Register_VascularAccessImage,TenantId,2,bigint,False
+public,Register_VascularAccessImage,VascularAccessId,3,bigint,False
+public,Register_VascularAccessImage,ImageName,4,character varying(128),True
+public,Register_VascularAccessImage,ImageBase64String,5,text,True
+public,Register_VascularAccessImage,Note,6,character varying(1024),True
+public,Register_VascularAccessImage,Sort,7,numeric,False
+public,Register_VascularAccessImage,CreatorId,8,bigint,True
+public,Register_VascularAccessImage,CreateTime,9,timestamp with time zone,False
+public,Register_VascularAccessImage,LastModifyTime,10,timestamp with time zone,False
+public,Report_Reports,Id,1,bigint,False
+public,Report_Reports,TenantId,2,bigint,False
+public,Report_Reports,Name,3,character varying(256),False
+public,Report_Reports,No,4,bigint,False
+public,Report_Reports,MenuName,5,character varying(256),False
+public,Report_Reports,Sort,6,bigint,False
+public,Report_Reports,FixedColumns,7,jsonb,True
+public,Report_Reports,DynamicColumns,8,jsonb,True
+public,Report_Reports,Individuation,9,jsonb,True
+public,Report_Reports,CreatorId,10,bigint,True
+public,Report_Reports,CreateTime,11,timestamp with time zone,False
+public,Report_Reports,LastModifyTime,12,timestamp with time zone,False
+public,Report_Reports,Table,13,character varying(256),False
+public,Report_Reports,Template,14,character varying(256),False
+public,Schedule_Bed,Id,1,bigint,False
+public,Schedule_Bed,TenantId,2,bigint,True
+public,Schedule_Bed,Name,3,character varying(256),False
+public,Schedule_Bed,Sort,4,integer,True
+public,Schedule_Bed,WardId,5,bigint,True
+public,Schedule_Bed,IsDisabled,6,boolean,True
+public,Schedule_Bed,Note,7,character varying(512),True
+public,Schedule_Bed,CreatorId,8,bigint,False
+public,Schedule_Bed,CreateTime,9,timestamp with time zone,False
+public,Schedule_Bed,LastModifyTime,10,timestamp with time zone,False
+public,Schedule_Bed,FEPId,11,bigint,True
+public,Schedule_Bed,AcquisiteConnectId,12,bigint,True
+public,Schedule_BedEquipmentRel,Id,1,bigint,False
+public,Schedule_BedEquipmentRel,TenantId,2,bigint,True
+public,Schedule_BedEquipmentRel,EquipmentId,3,bigint,True
+public,Schedule_BedEquipmentRel,Sort,4,integer,True
+public,Schedule_BedEquipmentRel,BedId,5,bigint,True
+public,Schedule_BedEquipmentRel,IsDefault,6,boolean,True
+public,Schedule_BedEquipmentRel,IsDisabled,7,boolean,True
+public,Schedule_BedEquipmentRel,LastModifyTime,8,timestamp(6) with time zone,False
+public,Schedule_BedEquipmentRel,Type,9,integer,False
+public,Schedule_BedEquipmentRel,ParameterS,10,jsonb,True
+public,Schedule_BedEquipmentRelChange,Id,1,bigint,False
+public,Schedule_BedEquipmentRelChange,TenantId,2,bigint,False
+public,Schedule_BedEquipmentRelChange,EquipmentId,3,bigint,True
+public,Schedule_BedEquipmentRelChange,Sort,4,integer,True
+public,Schedule_BedEquipmentRelChange,BedId,5,bigint,True
+public,Schedule_BedEquipmentRelChange,IsDefault,6,boolean,True
+public,Schedule_BedEquipmentRelChange,IsDisabled,7,boolean,True
+public,Schedule_BedEquipmentRelChange,Type,8,integer,False
+public,Schedule_BedEquipmentRelChange,ParameterS,9,jsonb,True
+public,Schedule_BedEquipmentRelChange,CreatorId,10,bigint,False
+public,Schedule_BedEquipmentRelChange,CreateTime,11,timestamp(6) with time zone,False
+public,Schedule_BedEquipmentRelChange,LastModifyTime,12,timestamp(6) with time zone,False
+public,Schedule_BedFEPChange,Id,1,bigint,False
+public,Schedule_BedFEPChange,TenantId,2,bigint,False
+public,Schedule_BedFEPChange,BedId,3,bigint,False
+public,Schedule_BedFEPChange,BeforeFEPId,4,bigint,True
+public,Schedule_BedFEPChange,AfterFEPId,5,bigint,True
+public,Schedule_BedFEPChange,CreatorId,6,bigint,False
+public,Schedule_BedFEPChange,CreateTime,7,timestamp(6) with time zone,False
+public,Schedule_BedFEPChange,LastModifyTime,8,timestamp(6) with time zone,False
+public,Schedule_CheckIn,Id,1,bigint,False
+public,Schedule_CheckIn,TenantId,2,bigint,False
+public,Schedule_CheckIn,LastHandoverIds,3,character varying(64),True
+public,Schedule_CheckIn,ShiftId,4,bigint,True
+public,Schedule_CheckIn,WardId,5,bigint,True
+public,Schedule_CheckIn,ClockInTime,6,timestamp with time zone,False
+public,Schedule_CheckIn,OperatorType,7,bigint,True
+public,Schedule_CheckIn,Type,8,bigint,True
+public,Schedule_CheckIn,Note,9,text,True
+public,Schedule_CheckIn,OperatorId,10,bigint,True
+public,Schedule_CheckIn,CreatorId,11,bigint,True
+public,Schedule_CheckIn,CreateTime,12,timestamp with time zone,False
+public,Schedule_CheckIn,LastModifyTime,13,timestamp with time zone,False
+public,Schedule_Handover,Id,1,bigint,False
+public,Schedule_Handover,TenantId,2,bigint,False
+public,Schedule_Handover,ShiftId,3,bigint,True
+public,Schedule_Handover,TreatmentTime,4,timestamp with time zone,False
+public,Schedule_Handover,WardId,5,bigint,True
+public,Schedule_Handover,ClockInTime,6,timestamp with time zone,False
+public,Schedule_Handover,OperatorType,7,bigint,True
+public,Schedule_Handover,OperatorId,8,bigint,True
+public,Schedule_Handover,CheckInId,9,bigint,True
+public,Schedule_Handover,Note,10,text,True
+public,Schedule_Handover,Content,11,character varying(1024),True
+public,Schedule_Handover,AcceptContent,12,character varying(1024),True
+public,Schedule_Handover,CreatorId,13,bigint,True
+public,Schedule_Handover,CreateTime,14,timestamp with time zone,False
+public,Schedule_Handover,LastModifyTime,15,timestamp with time zone,False
+public,Schedule_PatientShift,Id,1,bigint,False
+public,Schedule_PatientShift,TenantId,2,bigint,False
+public,Schedule_PatientShift,PatientId,3,bigint,False
+public,Schedule_PatientShift,TreatmentTime,4,timestamp with time zone,False
+public,Schedule_PatientShift,ShiftId,5,bigint,False
+public,Schedule_PatientShift,WardId,6,bigint,False
+public,Schedule_PatientShift,BedId,7,bigint,False
+public,Schedule_PatientShift,PatientPlanId,8,bigint,False
+public,Schedule_PatientShift,ShiftTiming,9,integer,False
+public,Schedule_PatientShift,Status,10,integer,False
+public,Schedule_PatientShift,CreatorId,11,bigint,False
+public,Schedule_PatientShift,CreateTime,12,timestamp with time zone,False
+public,Schedule_PatientShift,LastModifyTime,13,timestamp with time zone,False
+public,Schedule_Shift,Id,1,bigint,False
+public,Schedule_Shift,TenantId,2,bigint,True
+public,Schedule_Shift,Name,3,character varying(256),True
+public,Schedule_Shift,Sort,4,integer,True
+public,Schedule_Shift,StartTime,5,timestamp with time zone,False
+public,Schedule_Shift,EndTime,6,timestamp with time zone,False
+public,Schedule_Shift,Type,7,integer,True
+public,Schedule_Shift,Note,8,character varying(512),True
+public,Schedule_Shift,IsDisabled,9,boolean,True
+public,Schedule_Shift,CreatorId,10,bigint,True
+public,Schedule_Shift,CreateTime,11,timestamp with time zone,False
+public,Schedule_Shift,LastModifyTime,12,timestamp with time zone,False
+public,Schedule_Ward,Id,1,bigint,False
+public,Schedule_Ward,TenantId,2,bigint,False
+public,Schedule_Ward,Name,3,character varying(256),True
+public,Schedule_Ward,Sort,4,integer,False
+public,Schedule_Ward,PatientType,5,character varying(64),True
+public,Schedule_Ward,InfectionType,6,character varying(64),True
+public,Schedule_Ward,IsDisabled,7,boolean,False
+public,Schedule_Ward,Note,8,character varying(512),True
+public,Schedule_Ward,CreatorId,9,bigint,False
+public,Schedule_Ward,CreateTime,10,timestamp with time zone,False
+public,Schedule_Ward,LastModifyTime,11,timestamp with time zone,False
+public,Schedule_Ward,ResponsibleUsers,12,character varying(512),True
+public,Session_OnlineUsers,Id,1,bigint,False
+public,Session_OnlineUsers,UserId,2,bigint,False
+public,Session_OnlineUsers,OrganId,3,bigint,False
+public,Session_OnlineUsers,AreaId,4,bigint,False
+public,Session_OnlineUsers,State,5,integer,False
+public,Session_OnlineUsers,NetworkDelay,6,integer,False
+public,Session_OnlineUsers,LastModificationTime,7,timestamp with time zone,False
+public,Session_OnlineUsers,logon_type,8,integer,True
+public,Session_OnlineUsers,device_type,9,smallint,True
+public,Session_OnlineUsers,ip,10,character varying(64),True
+public,Session_OnlineUsers,alg,11,character varying(32),True
+public,Session_OnlineUsers,kid,12,character varying(128),True
+public,Session_OnlineUsers,typ,13,character varying(32),True
+public,Session_OnlineUsers,nbf,14,bigint,True
+public,Session_OnlineUsers,exp,15,bigint,True
+public,Session_OnlineUsers,iss,16,character varying(255),True
+public,Session_OnlineUsers,aud,17,character varying(255),True
+public,Session_OnlineUsers,client_id,18,character varying(255),True
+public,Session_OnlineUsers,sub,19,character varying(32),True
+public,Session_OnlineUsers,auth_time,20,bigint,True
+public,Session_OnlineUsers,idp,21,character varying(255),True
+public,Session_OnlineUsers,name,22,character varying(32),True
+public,Session_OnlineUsers,sid,23,character varying(128),True
+public,Session_OnlineUsers,iat,24,bigint,True
+public,Session_OnlineUsers,browser,25,character varying(512),True
+public,Stock_ChargeItem,Id,1,bigint,False
+public,Stock_ChargeItem,Name,2,character varying(64),False
+public,Stock_ChargeItem,CatalogId,3,bigint,True
+public,Stock_ChargeItem,HisItemId,4,bigint,True
+public,Stock_ChargeItem,Price,5,numeric,True
+public,Stock_ChargeItem,CatalogType,6,integer,False
+public,Stock_ChargeItem,Note,7,text,True
+public,Stock_ChargeItem,CreatorId,8,bigint,False
+public,Stock_ChargeItem,CreateTime,9,timestamp with time zone,False
+public,Stock_ChargeItem,IsDisabled,10,boolean,False
+public,Stock_ChargeItem,LastModifyTime,11,timestamp with time zone,False
+public,Stock_ChargeItem,TenantId,12,bigint,False
+public,Stock_ChargeItem,Unit,13,character varying(64),True
+public,Stock_ChargeItem,Spell,14,character varying(256),True
+public,Stock_ChargeItem,Sort,15,bigint,True
+public,Stock_ChargeItemDetail,Id,1,bigint,False
+public,Stock_ChargeItemDetail,ChargeItemId,2,bigint,True
+public,Stock_ChargeItemDetail,ChargeItemDetailId,3,bigint,True
+public,Stock_ChargeItemDetail,Num,4,numeric,True
+public,Stock_ChargeItemDetail,CreatorId,5,bigint,True
+public,Stock_ChargeItemDetail,CreateTime,6,timestamp with time zone,False
+public,Stock_ChargeItemDetail,IsDisabled,7,boolean,False
+public,Stock_ChargeItemDetail,LastModifyTime,8,timestamp with time zone,False
+public,Stock_ChargeItemDetail,TenantId,9,bigint,False
+public,Stock_InOutStorage,Id,1,bigint,False
+public,Stock_InOutStorage,BillNo,2,character varying(64),True
+public,Stock_InOutStorage,BillType,3,bigint,True
+public,Stock_InOutStorage,CategoryNum,4,bigint,True
+public,Stock_InOutStorage,TotalNum,5,bigint,True
+public,Stock_InOutStorage,Note,6,character varying(128),True
+public,Stock_InOutStorage,HandlerId,7,bigint,True
+public,Stock_InOutStorage,Status,8,bigint,True
+public,Stock_InOutStorage,CreatorId,9,bigint,True
+public,Stock_InOutStorage,CreateTime,10,timestamp with time zone,False
+public,Stock_InOutStorage,LastModifyTime,11,timestamp with time zone,False
+public,Stock_InOutStorage,TenantId,12,bigint,False
+public,Stock_InOutStorageDetail,Id,1,bigint,False
+public,Stock_InOutStorageDetail,InOutStorageId,2,bigint,True
+public,Stock_InOutStorageDetail,ChargeItemId,3,bigint,True
+public,Stock_InOutStorageDetail,Num,4,numeric,True
+public,Stock_InOutStorageDetail,BeginNum,5,numeric,True
+public,Stock_InOutStorageDetail,Batch,6,character varying(64),False
+public,Stock_InOutStorageDetail,SerialNo,7,text,True
+public,Stock_InOutStorageDetail,StorageId,8,bigint,True
+public,Stock_InOutStorageDetail,CreatorId,9,bigint,True
+public,Stock_InOutStorageDetail,CreateTime,10,timestamp with time zone,False
+public,Stock_InOutStorageDetail,LastModifyTime,11,timestamp with time zone,False
+public,Stock_InOutStorageDetail,TenantId,12,bigint,False
+public,Stock_Stock,Id,1,bigint,False
+public,Stock_Stock,ChargeItemId,2,bigint,False
+public,Stock_Stock,Batch,3,character varying(64),False
+public,Stock_Stock,Price,4,numeric,False
+public,Stock_Stock,Num,5,numeric,True
+public,Stock_Stock,StorageId,6,bigint,False
+public,Stock_Stock,LastModifyTime,7,timestamp with time zone,False
+public,Stock_Stock,TenantId,8,bigint,False
+public,Stock_Storage,Id,1,bigint,False
+public,Stock_Storage,Position,2,character varying(256),True
+public,Stock_Storage,Contacts,3,character varying(64),True
+public,Stock_Storage,Telephone,4,character varying(64),True
+public,Stock_Storage,Sort,5,bigint,True
+public,Stock_Storage,Note,6,character varying(256),True
+public,Stock_Storage,CreatorId,7,bigint,True
+public,Stock_Storage,CreateTime,8,timestamp with time zone,False
+public,Stock_Storage,IsDisabled,9,boolean,False
+public,Stock_Storage,LastModifyTime,10,timestamp with time zone,False
+public,Stock_Storage,TenantId,11,bigint,False
+public,Stock_Storage,Name,12,character varying,True
+public,TenantConfig,Id,1,integer,False
+public,TenantConfig,TenantId,2,bigint,False
+public,TenantConfig,InternetAddress,3,character varying(2048),False
+public,TenantConfig,InternetPort,4,integer,False
+public,TenantConfig,IntranetAddress,5,character varying(2048),False
+public,TenantConfig,IntranetPort,6,integer,False
+public,TenantConfig,ClientId,7,bigint,False
+public,TenantConfig,TenantName,8,character varying(512),False
+public,TenantConfig,Longitude,9,numeric,False
+public,TenantConfig,Latitude,10,numeric,False
+public,TenantConfig,Enable2faTime,11,timestamp with time zone,False
+public,TenantConfig,LoginTypes,12,character varying(64),False
+public,Treatment_Action,Id,1,bigint,False
+public,Treatment_Action,TenantId,2,bigint,True
+public,Treatment_Action,TreatmentId,3,bigint,False
+public,Treatment_Action,Name,4,character varying(256),False
+public,Treatment_Action,OperatorId,5,bigint,False
+public,Treatment_Action,OperateTime,6,timestamp with time zone,False
+public,Treatment_Action,CreatorId,7,bigint,False
+public,Treatment_Action,CreateTime,8,timestamp with time zone,False
+public,Treatment_Action,LastModifyTime,9,timestamp with time zone,False
+public,Treatment_Action,Code,10,character varying(32),True
+public,Treatment_AfterSigns,Id,1,bigint,False
+public,Treatment_AfterSigns,TenantId,2,bigint,False
+public,Treatment_AfterSigns,TreatmentId,3,bigint,False
+public,Treatment_AfterSigns,OperatorId,4,bigint,False
+public,Treatment_AfterSigns,OperateTime,5,timestamp with time zone,False
+public,Treatment_AfterSigns,Weight,6,numeric,True
+public,Treatment_AfterSigns,ExtraWeight,7,numeric,True
+public,Treatment_AfterSigns,LossWeight,8,numeric,True
+public,Treatment_AfterSigns,RealIntake,9,numeric,True
+public,Treatment_AfterSigns,BodyTemp,10,numeric,True
+public,Treatment_AfterSigns,SBP,11,numeric,True
+public,Treatment_AfterSigns,DBP,12,numeric,True
+public,Treatment_AfterSigns,PressurePoint,13,character varying(64),True
+public,Treatment_AfterSigns,HeartRate,14,numeric,True
+public,Treatment_AfterSigns,Respiration,15,numeric,True
+public,Treatment_AfterSigns,CreatorId,16,bigint,False
+public,Treatment_AfterSigns,CreateTime,17,timestamp with time zone,False
+public,Treatment_AfterSigns,LastModifyTime,18,timestamp with time zone,False
+public,Treatment_AfterSigns,Note,19,character varying(1024),True
+public,Treatment_AfterSymptom,Id,1,bigint,False
+public,Treatment_AfterSymptom,TenantId,2,bigint,True
+public,Treatment_AfterSymptom,TreatmentId,3,bigint,True
+public,Treatment_AfterSymptom,OperatorId,4,bigint,True
+public,Treatment_AfterSymptom,OperateTime,5,timestamp with time zone,False
+public,Treatment_AfterSymptom,Code,6,character varying(64),True
+public,Treatment_AfterSymptom,Value,7,character varying(1024),True
+public,Treatment_AfterSymptom,CreatorId,8,bigint,True
+public,Treatment_AfterSymptom,CreateTime,9,timestamp with time zone,False
+public,Treatment_AfterSymptom,LastModifyTime,10,timestamp with time zone,False
+public,Treatment_Alarm,Id,1,bigint,False
+public,Treatment_Alarm,TreatmentId,2,bigint,False
+public,Treatment_Alarm,Source,3,integer,False
+public,Treatment_Alarm,Code,4,character varying(2048),False
+public,Treatment_Alarm,Content,5,text,True
+public,Treatment_Alarm,Levle,6,integer,False
+public,Treatment_Alarm,CreateTime,7,timestamp with time zone,False
+public,Treatment_Alarm,EndTime,8,timestamp with time zone,True
+public,Treatment_Alarm,HandleTime,9,timestamp with time zone,True
+public,Treatment_Alarm,HandleId,10,bigint,False
+public,Treatment_Alarm,HandleContent,11,text,True
+public,Treatment_Alarm,TenantId,12,bigint,False
+public,Treatment_Alarm,LastModifyTime,13,timestamp with time zone,False
+public,Treatment_Alarm,BedId,14,bigint,False
+public,Treatment_BeforeCheck,Id,1,bigint,False
+public,Treatment_BeforeCheck,TenantId,2,bigint,True
+public,Treatment_BeforeCheck,TreatmentId,3,bigint,True
+public,Treatment_BeforeCheck,BeforeSignsId,4,bigint,True
+public,Treatment_BeforeCheck,BeforeSymptomId,5,bigint,True
+public,Treatment_BeforeCheck,OperatorId,6,bigint,True
+public,Treatment_BeforeCheck,OperateTime,7,timestamp with time zone,False
+public,Treatment_BeforeCheck,MaterialsResult,8,boolean,True
+public,Treatment_BeforeCheck,MaterialsMistake,9,character varying(1024),True
+public,Treatment_BeforeCheck,ParamResult,10,boolean,True
+public,Treatment_BeforeCheck,ParamMistake,11,character varying(1024),True
+public,Treatment_BeforeCheck,VascularAccessResult,12,boolean,True
+public,Treatment_BeforeCheck,VascularAccessMistake,13,character varying(1024),True
+public,Treatment_BeforeCheck,PipelineResult,14,boolean,True
+public,Treatment_BeforeCheck,PipelineMistake,15,character varying(1024),True
+public,Treatment_BeforeCheck,CreatorId,16,bigint,True
+public,Treatment_BeforeCheck,CreateTime,17,timestamp with time zone,False
+public,Treatment_BeforeCheck,LastModifyTime,18,timestamp with time zone,False
+public,Treatment_BeforeSigns,Id,1,bigint,False
+public,Treatment_BeforeSigns,TenantId,2,bigint,True
+public,Treatment_BeforeSigns,TreatmentId,3,bigint,True
+public,Treatment_BeforeSigns,OperatorId,4,bigint,True
+public,Treatment_BeforeSigns,OperateTime,5,timestamp with time zone,False
+public,Treatment_BeforeSigns,Weight,6,numeric,True
+public,Treatment_BeforeSigns,ExtraWeight,7,numeric,True
+public,Treatment_BeforeSigns,BodyTemp,8,numeric,True
+public,Treatment_BeforeSigns,SBP,9,numeric,True
+public,Treatment_BeforeSigns,DBP,10,numeric,True
+public,Treatment_BeforeSigns,PressurePoint,11,character varying(64),True
+public,Treatment_BeforeSigns,HeartRate,12,numeric,True
+public,Treatment_BeforeSigns,Respiration,13,numeric,True
+public,Treatment_BeforeSigns,CreatorId,14,bigint,True
+public,Treatment_BeforeSigns,CreateTime,15,timestamp with time zone,False
+public,Treatment_BeforeSigns,LastModifyTime,16,timestamp with time zone,False
+public,Treatment_BeforeSigns,Note,17,character varying(1024),True
+public,Treatment_BeforeSymptom,Id,1,bigint,False
+public,Treatment_BeforeSymptom,TenantId,2,bigint,True
+public,Treatment_BeforeSymptom,TreatmentId,3,bigint,True
+public,Treatment_BeforeSymptom,OperatorId,4,bigint,True
+public,Treatment_BeforeSymptom,OperateTime,5,timestamp with time zone,False
+public,Treatment_BeforeSymptom,Code,6,character varying(64),True
+public,Treatment_BeforeSymptom,Value,7,character varying(1024),True
+public,Treatment_BeforeSymptom,CreatorId,8,bigint,True
+public,Treatment_BeforeSymptom,CreateTime,9,timestamp with time zone,False
+public,Treatment_BeforeSymptom,LastModifyTime,10,timestamp with time zone,False
+public,Treatment_DiseaseCourse,Id,1,bigint,False
+public,Treatment_DiseaseCourse,TenantId,2,bigint,False
+public,Treatment_DiseaseCourse,PatientId,3,bigint,True
+public,Treatment_DiseaseCourse,TreatmentId,4,bigint,True
+public,Treatment_DiseaseCourse,DiseaseCourseTPLId,5,bigint,True
+public,Treatment_DiseaseCourse,Content,6,text,False
+public,Treatment_DiseaseCourse,Type,7,character varying(64),False
+public,Treatment_DiseaseCourse,Note,8,character varying(1024),False
+public,Treatment_DiseaseCourse,OperatorId,9,bigint,True
+public,Treatment_DiseaseCourse,OperateTime,10,timestamp with time zone,False
+public,Treatment_DiseaseCourse,CreatorId,11,bigint,True
+public,Treatment_DiseaseCourse,CreateTime,12,timestamp with time zone,False
+public,Treatment_DiseaseCourse,LastModifyTime,13,timestamp with time zone,False
+public,Treatment_DuringOther,Id,1,bigint,False
+public,Treatment_DuringOther,TenantId,2,bigint,True
+public,Treatment_DuringOther,TreatmentId,3,bigint,True
+public,Treatment_DuringOther,OperatorId,4,bigint,True
+public,Treatment_DuringOther,OperateTime,5,timestamp with time zone,False
+public,Treatment_DuringOther,Code,6,character varying(64),True
+public,Treatment_DuringOther,Value,7,character varying(1024),True
+public,Treatment_DuringOther,CreatorId,8,bigint,True
+public,Treatment_DuringOther,CreateTime,9,timestamp with time zone,False
+public,Treatment_DuringOther,LastModifyTime,10,timestamp with time zone,False
+public,Treatment_DuringParam,Id,1,bigint,False
+public,Treatment_DuringParam,TenantId,2,bigint,False
+public,Treatment_DuringParam,TreatmentId,3,bigint,True
+public,Treatment_DuringParam,OperatorId,4,bigint,True
+public,Treatment_DuringParam,OperateTime,5,timestamp with time zone,False
+public,Treatment_DuringParam,TMP,6,numeric,True
+public,Treatment_DuringParam,UFQuantity,7,numeric,True
+public,Treatment_DuringParam,MachineTmp,8,numeric,True
+public,Treatment_DuringParam,VenousPressure,9,numeric,True
+public,Treatment_DuringParam,BF,10,numeric,True
+public,Treatment_DuringParam,Conductivity,11,numeric,True
+public,Treatment_DuringParam,CreatorId,12,bigint,True
+public,Treatment_DuringParam,CreateTime,13,timestamp with time zone,False
+public,Treatment_DuringParam,LastModifyTime,14,timestamp with time zone,False
+public,Treatment_DuringParam,ArterialPressure,15,numeric,True
+public,Treatment_DuringParam,SubstituateSpeed,16,numeric,True
+public,Treatment_DuringParam,HeparinPumpFlow,17,numeric,True
+public,Treatment_DuringSigns,Id,1,bigint,False
+public,Treatment_DuringSigns,TenantId,2,bigint,True
+public,Treatment_DuringSigns,TreatmentId,3,bigint,True
+public,Treatment_DuringSigns,OperatorId,4,bigint,True
+public,Treatment_DuringSigns,OperateTime,5,timestamp with time zone,False
+public,Treatment_DuringSigns,SBP,6,numeric,True
+public,Treatment_DuringSigns,DBP,7,numeric,True
+public,Treatment_DuringSigns,HeartRate,8,numeric,True
+public,Treatment_DuringSigns,BodyTemp,9,numeric,True
+public,Treatment_DuringSigns,Respiration,10,numeric,True
+public,Treatment_DuringSigns,CreatorId,11,bigint,True
+public,Treatment_DuringSigns,CreateTime,12,timestamp with time zone,False
+public,Treatment_DuringSigns,LastModifyTime,13,timestamp with time zone,False
+public,Treatment_DuringSigns,SpO2,14,numeric,True
+public,Treatment_DuringSymptom,Id,1,bigint,False
+public,Treatment_DuringSymptom,TenantId,2,bigint,False
+public,Treatment_DuringSymptom,TreatmentId,3,bigint,True
+public,Treatment_DuringSymptom,OperatorId,4,bigint,True
+public,Treatment_DuringSymptom,OperateTime,5,timestamp with time zone,False
+public,Treatment_DuringSymptom,Symptom,6,character varying(1024),True
+public,Treatment_DuringSymptom,SymptomType,7,character varying(1024),True
+public,Treatment_DuringSymptom,HandleDrId,8,bigint,True
+public,Treatment_DuringSymptom,HandleContent,9,character varying(1024),True
+public,Treatment_DuringSymptom,HandleResult,10,character varying(1024),True
+public,Treatment_DuringSymptom,CreatorId,11,bigint,True
+public,Treatment_DuringSymptom,CreateTime,12,timestamp with time zone,False
+public,Treatment_DuringSymptom,LastModifyTime,13,timestamp with time zone,False
+public,Treatment_MaterialTrace,Id,1,bigint,False
+public,Treatment_MaterialTrace,ChargeItemId,2,bigint,False
+public,Treatment_MaterialTrace,TreatmentId,3,bigint,False
+public,Treatment_MaterialTrace,Num,4,numeric,True
+public,Treatment_MaterialTrace,Unit,5,character varying(8),True
+public,Treatment_MaterialTrace,Batch,6,character varying(64),True
+public,Treatment_MaterialTrace,SerialNo,7,character varying(64),True
+public,Treatment_MaterialTrace,Note,8,character varying(512),True
+public,Treatment_MaterialTrace,CreatorId,9,bigint,True
+public,Treatment_MaterialTrace,CreateTime,10,timestamp with time zone,False
+public,Treatment_MaterialTrace,TenantId,11,bigint,True
+public,Treatment_MaterialTrace,LastModifyTime,12,timestamp with time zone,False
+public,Treatment_Others,Id,1,bigint,False
+public,Treatment_Others,TenantId,2,bigint,True
+public,Treatment_Others,PatientId,3,bigint,True
+public,Treatment_Others,TreatmentId,4,bigint,True
+public,Treatment_Others,PredictWeight,5,numeric,True
+public,Treatment_Others,CreatorId,6,bigint,True
+public,Treatment_Others,CreateTime,7,timestamp with time zone,False
+public,Treatment_Others,LastModifyTime,8,timestamp with time zone,False
+public,Treatment_Others,PredictUFQ,9,numeric,True
+public,Treatment_Treatment,Id,1,bigint,False
+public,Treatment_Treatment,TenantId,2,bigint,False
+public,Treatment_Treatment,PatientId,3,bigint,True
+public,Treatment_Treatment,ScheduleId,4,bigint,True
+public,Treatment_Treatment,ReceptionDrId,5,bigint,True
+public,Treatment_Treatment,SignInTime,6,timestamp with time zone,True
+public,Treatment_Treatment,QueueNo,7,character varying(32),True
+public,Treatment_Treatment,ReceptionTime,8,timestamp with time zone,True
+public,Treatment_Treatment,DayProgrammeId,9,bigint,True
+public,Treatment_Treatment,WardId,10,bigint,True
+public,Treatment_Treatment,WardName,11,character varying(256),True
+public,Treatment_Treatment,BedId,12,bigint,True
+public,Treatment_Treatment,BedName,13,character varying(256),True
+public,Treatment_Treatment,EquipmentId,14,character varying,True
+public,Treatment_Treatment,EquipmentName,15,character varying(512),True
+public,Treatment_Treatment,StartTime,16,timestamp with time zone,True
+public,Treatment_Treatment,EndTime,17,timestamp with time zone,True
+public,Treatment_Treatment,RealDuration,18,numeric,True
+public,Treatment_Treatment,RealUFQuantity,19,numeric,True
+public,Treatment_Treatment,NurseSummary,20,character varying(1024),False
+public,Treatment_Treatment,TreatmentSummary,21,character varying(1024),False
+public,Treatment_Treatment,Status,22,character varying(64),False
+public,Treatment_Treatment,CaseStatus,23,character varying(64),False
+public,Treatment_Treatment,CreatorId,24,bigint,True
+public,Treatment_Treatment,CreateTime,25,timestamp with time zone,True
+public,Treatment_Treatment,LastModifyTime,26,timestamp with time zone,True
+public,Treatment_Treatment,ShiftId,27,bigint,True
+public,Treatment_Treatment,ShiftName,28,character varying(256),True
+public,Treatment_Treatment,RealSubstituateVolume,29,numeric,True
+public,Treatment_Treatment,TreatmentCount,30,integer,True
+public,Treatment_Treatment,HospPatientType,31,character varying(64),True
+public,Treatment_Treatment,TmrPath,32,character varying(1024),True
+public,Treatment_Treatment,TmrTime,33,timestamp with time zone,True
+public,Treatment_Treatment,TmrPages,34,integer,True
+public,Treatment_TreatmentMonthSummarySheet,Id,1,bigint,False
+public,Treatment_TreatmentMonthSummarySheet,TenantId,2,bigint,True
+public,Treatment_TreatmentMonthSummarySheet,PatientId,3,bigint,True
+public,Treatment_TreatmentMonthSummarySheet,Gender,4,character varying(64),True
+public,Treatment_TreatmentMonthSummarySheet,Age,5,integer,False
+public,Treatment_TreatmentMonthSummarySheet,TreatmentTime,6,timestamp with time zone,False
+public,Treatment_TreatmentMonthSummarySheet,Year,7,integer,False
+public,Treatment_TreatmentMonthSummarySheet,Month,8,integer,False
+public,Treatment_TreatmentMonthSummarySheet,ImageBase64String,9,text,True
+public,Treatment_TreatmentMonthSummarySheet,DigitalSignature,10,text,True
+public,Treatment_TreatmentMonthSummarySheet,CreatorId,11,bigint,False
+public,Treatment_TreatmentMonthSummarySheet,CreateTime,12,timestamp with time zone,False
+public,Treatment_TreatmentMonthSummarySheet,LastModifyTime,13,timestamp with time zone,False
+public,Treatment_TreatmentMonthSummarySheet,ContentJsonb,14,jsonb,True
+public,User_ClaimIdMemberIdRelation,Id,1,integer,False
+public,User_ClaimIdMemberIdRelation,UserClaimId,2,bigint,False
+public,User_ClaimIdMemberIdRelation,MemberId,3,bigint,False
+public,User_ClaimIdMemberIdRelation,LastModifyTime,4,timestamp(6) with time zone,False
+public,User_Face_EnCoding,Id,1,bigint,False
+public,User_Face_EnCoding,ImageId,2,bigint,False
+public,User_Face_EnCoding,EnCoding,3,text,True
+public,User_Face_EnCoding,UnSample,4,integer,False
+public,User_Face_EnCoding,Jit,5,integer,False
+public,User_Face_EnCoding,CreatorId,6,bigint,True
+public,User_Face_EnCoding,CreateTime,7,timestamp with time zone,False
+public,User_Face_EnCoding,LastModifyTime,8,timestamp with time zone,False
+public,User_Face_Image,Id,1,bigint,False
+public,User_Face_Image,OrganId,2,bigint,False
+public,User_Face_Image,UserId,3,bigint,False
+public,User_Face_Image,ImageBase64String,4,text,True
+public,User_Face_Image,CreatorId,5,bigint,True
+public,User_Face_Image,CreateTime,6,timestamp with time zone,False
+public,User_Face_Image,LastModifyTime,7,timestamp with time zone,False
+public,User_Face_Image,ImageHash,8,character(32),False
+public,User_Face_Image_Temp,Id,1,bigint,False
+public,User_Face_Image_Temp,OrganId,2,bigint,False
+public,User_Face_Image_Temp,UserId,3,bigint,False
+public,User_Face_Image_Temp,ImageBase64String,4,text,True
+public,User_Face_Image_Temp,Similarity,5,numeric,False
+public,User_Face_Image_Temp,CreatorId,6,bigint,True
+public,User_Face_Image_Temp,CreateTime,7,timestamp with time zone,False
+public,User_Face_Image_Temp,LastModifyTime,8,timestamp with time zone,False
+public,User_Face_With_Treatment,Id,1,bigint,False
+public,User_Face_With_Treatment,OrganId,2,bigint,False
+public,User_Face_With_Treatment,UserId,3,bigint,False
+public,User_Face_With_Treatment,TreatmentId,4,bigint,False
+public,User_Face_With_Treatment,ImageBase64String,5,text,True
+public,User_Face_With_Treatment,Type,6,integer,False
+public,User_Face_With_Treatment,CreatorId,7,bigint,True
+public,User_Face_With_Treatment,CreateTime,8,timestamp with time zone,False
+public,User_Face_With_Treatment,LastModifyTime,9,timestamp with time zone,False
+public,User_Face_With_Treatment,BodyLogId,10,bigint,True
+public,User_Face_With_Treatment,EnCoding,11,text,True
+public,User_Image,Id,1,bigint,False
+public,User_Image,TenantId,2,bigint,False
+public,User_Image,UserId,3,bigint,False
+public,User_Image,ImageBase64String,4,text,True
+public,User_Image,CreatorId,5,bigint,True
+public,User_Image,CreateTime,6,timestamp with time zone,False
+public,User_Image,LastModifyTime,7,timestamp with time zone,False
+public,User_Image,Type,8,integer,True
+public,User_JsonData,Id,1,bigint,False
+public,User_JsonData,TenantId,2,bigint,False
+public,User_JsonData,UserId,3,bigint,False
+public,User_JsonData,Type,4,integer,False
+public,User_JsonData,ContentJsonb,5,jsonb,True
+public,User_JsonData,Remark,6,character varying(512),True
+public,User_JsonData,OperateTime,7,timestamp with time zone,False
+public,User_JsonData,CreatorId,8,bigint,False
+public,User_JsonData,CreateTime,9,timestamp with time zone,False
+public,User_JsonData,LastModifyTime,10,timestamp with time zone,False
+public,__EFMigrationsHistory,MigrationId,1,character varying(150),False
+public,__EFMigrationsHistory,ProductVersion,2,character varying(32),False
+public,mt_doc_apiresource,id,1,character varying,False
+public,mt_doc_apiresource,data,2,jsonb,False
+public,mt_doc_apiresource,mt_last_modified,3,timestamp with time zone,True
+public,mt_doc_apiresource,mt_version,4,uuid,False
+public,mt_doc_apiresource,mt_dotnet_type,5,character varying,True
+public,mt_doc_client,id,1,character varying,False
+public,mt_doc_client,data,2,jsonb,False
+public,mt_doc_client,mt_last_modified,3,timestamp with time zone,True
+public,mt_doc_client,mt_version,4,uuid,False
+public,mt_doc_client,mt_dotnet_type,5,character varying,True
+public,mt_doc_identityresource,id,1,character varying,False
+public,mt_doc_identityresource,data,2,jsonb,False
+public,mt_doc_identityresource,mt_last_modified,3,timestamp with time zone,True
+public,mt_doc_identityresource,mt_version,4,uuid,False
+public,mt_doc_identityresource,mt_dotnet_type,5,character varying,True
+public,sys_keypairs,uid,1,bigint,False
+public,sys_keypairs,kpkey,2,character(100),False
+public,sys_keypairs,kpvalue,3,text,True

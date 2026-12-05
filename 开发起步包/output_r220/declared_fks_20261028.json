@@ -1,0 +1,10 @@
+[
+ {
+  "psch": "dbo",
+  "ptable": "Xk_BloodInventoryDetail",
+  "pcol": "InventoryId",
+  "rsch": "dbo",
+  "rtable": "Xk_BloodInventory",
+  "rcol": "InventoryId"
+ }
+]

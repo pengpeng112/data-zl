@@ -1,0 +1,246 @@
+{
+  "package": "F:\\python\\数据资产\\开发起步包",
+  "stats": {
+    "body_numbers": 140,
+    "companion_numbers": 60,
+    "outdirs": 39,
+    "archived_numbers": 71,
+    "readme_covered_numbers": 171,
+    "findings": {
+      "error": 4,
+      "warn": 5,
+      "info": 29
+    }
+  },
+  "findings": [
+    {
+      "severity": "error",
+      "code": "ghost",
+      "num": 88,
+      "detail": "README 登记编号 88（range:87-89），主目录与 _archive 均无文件"
+    },
+    {
+      "severity": "error",
+      "code": "ghost",
+      "num": 189,
+      "detail": "README 登记编号 189（file），主目录与 _archive 均无文件"
+    },
+    {
+      "severity": "error",
+      "code": "ghost",
+      "num": 191,
+      "detail": "README 登记编号 191（file），主目录与 _archive 均无文件"
+    },
+    {
+      "severity": "error",
+      "code": "ghost",
+      "num": 218,
+      "detail": "README 登记编号 218（file），主目录与 _archive 均无文件"
+    },
+    {
+      "severity": "warn",
+      "code": "index_broken_link",
+      "num": 0,
+      "detail": "INDEX.md 指向不存在：开发起步包/195_三甲历史表结构与视图关系再核验及平台入库执行计划.md"
+    },
+    {
+      "severity": "warn",
+      "code": "index_broken_link",
+      "num": 0,
+      "detail": "INDEX.md 指向不存在：开发起步包/191_三甲复审2025扩窗与JHEMR视图交接.md"
+    },
+    {
+      "severity": "warn",
+      "code": "missing_category",
+      "num": 216,
+      "detail": "216_数据库连接说明_AI工具与项目通用.md 首行缺 `> 类别：`（体例第 3 步）"
+    },
+    {
+      "severity": "warn",
+      "code": "missing_category",
+      "num": 220,
+      "detail": "220_新输血系统XH_BIS_4.0纳入与表关系沉淀记录.md 首行缺 `> 类别：`（体例第 3 步）"
+    },
+    {
+      "severity": "warn",
+      "code": "missing_category",
+      "num": 221,
+      "detail": "221_嘉和电子病历值域活源采集记录.md 首行缺 `> 类别：`（体例第 3 步）"
+    },
+    {
+      "severity": "info",
+      "code": "archive_subdir",
+      "num": 0,
+      "detail": "_archive/ 含子目录 _decompile_tmp/（归档证据目录，目录级登记）"
+    },
+    {
+      "severity": "info",
+      "code": "archive_subdir",
+      "num": 0,
+      "detail": "_archive/ 含子目录 completed_plan_snapshots_20260704/（归档证据目录，目录级登记）"
+    },
+    {
+      "severity": "info",
+      "code": "archive_subdir",
+      "num": 0,
+      "detail": "_archive/ 含子目录 cross_repo_prompts_20261002/（归档证据目录，目录级登记）"
+    },
+    {
+      "severity": "info",
+      "code": "archive_subdir",
+      "num": 0,
+      "detail": "_archive/ 含子目录 plan_history_20261002-b2/（归档证据目录，目录级登记）"
+    },
+    {
+      "severity": "info",
+      "code": "archive_subdir",
+      "num": 0,
+      "detail": "_archive/ 含子目录 startup_history_20260925/（归档证据目录，目录级登记）"
+    },
+    {
+      "severity": "info",
+      "code": "exports_gap",
+      "num": 3,
+      "detail": "exports 编号 3 前存在空号 2（历史空号合法，仅提示）"
+    },
+    {
+      "severity": "info",
+      "code": "exports_gap",
+      "num": 9,
+      "detail": "exports 编号 9 前存在空号 8（历史空号合法，仅提示）"
+    },
+    {
+      "severity": "info",
+      "code": "exports_gap",
+      "num": 24,
+      "detail": "exports 编号 24 前存在空号 23（历史空号合法，仅提示）"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 125,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['125_H7夜间观察记录.md', '125_HIS签名同步时区故障与150像素整改交接说明.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 149,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['149_字段值域知识库与AI自动注入执行计划.md', '149_曼陀罗EMR与HIS值域分析报告.md']"
+    },
+    {
+      "severity": "info",
+      "code": "ghost_whitelisted",
+      "num": 150,
+      "detail": "150 登记无文件（白名单：已删仍登记：用户确认课题结束（2026-09-05），README 行保留作历史说明）"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 153,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['153_平台一次性完善与bug修复_执行报告.md', '153_平台一次性完善与bug修复执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 161,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['161_平台升级核查缺陷修复_执行报告.md', '161_平台升级核查缺陷修复一次性执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 164,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['164_163合并升级_执行报告.md', '164_163合并升级_测试任务与值域界面与跨系统数据质控专项计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 165,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['165_数据问题AI探查与入库_执行报告.md', '165_数据问题AI探查与入库执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 166,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['166_值域与探查问题展示导出_执行报告.md', '166_值域与探查问题展示导出功能开发计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 167,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['167_AI巡查演示界面与AI写SQL工作台_执行报告.md', '167_AI巡查演示界面与AI写SQL工作台开发计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 169,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['169_关系图谱叠加与首屏不可用修复执行计划.md', '169_图谱叠加与首屏不可用修复_执行报告.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 171,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['171_系统前后端全面修复与测试_执行报告.md', '171_系统前后端全面修复与测试一次性执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 173,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['173_全栈一次性模拟测试问题发现计划.md', '173_全栈模拟测试_问题清单.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 174,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['174_CDMS无纸化赋权未成功_交付说明.md', '174_数据质量主动治理台账_执行报告.md', '174_数据质量主动治理台账方案.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 177,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['177_全仓真实未完成项_执行报告.md', '177_全仓真实未完成项一次性执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 178,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['178_177收口后可执行改进_执行报告.md', '178_177收口后可执行改进一次性执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 180,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['180_G13分域提交与G1G3生产发布一次性执行计划.md', '180_G13提交与G1G3发布_执行报告.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 185,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['185_AI协作收敛剩余任务一次性执行计划.md', '185_执行报告.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 186,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['186_服务器清单数据库连通性排查与新系统纳入记录.md', '186_系统功能与菜单体验重构_执行报告.md', '186_系统功能与菜单体验重构一次性执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 187,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['187_多任务取数会话纪要与挂起事项.md', '187_平台各系统数据探索情况总说明.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 188,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['188_平台专用只读数据库账号建设记录.md', '188_未探索业务数据库只读探索执行计划.md']"
+    },
+    {
+      "severity": "info",
+      "code": "multi_form_registered",
+      "num": 207,
+      "detail": "同号多正文（README 同号标记或逐文件登记，已识别形态）：['207_质量治理台账与质控清单核查及两批闭环开发执行计划.md', '207_质量治理闭环开发_执行报告.md']"
+    }
+  ],
+  "extensions_note": "exports 联检仅本机工作区有效（取数/ 为 gitignored）"
+}

@@ -1,0 +1,277 @@
+[
+ {
+  "d": "Dict_BloodBreed",
+  "k": "2",
+  "v": "辐照悬浮去白细胞红细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "3",
+  "v": "辐照洗涤红细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "4",
+  "v": "洗涤红细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "5",
+  "v": "悬浮去白细胞红细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "9",
+  "v": "病毒灭活冰冻血浆"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "13",
+  "v": "辐照机采血小板"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "14",
+  "v": "机采血小板"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "16",
+  "v": "人血浆冷沉淀"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "103",
+  "v": "自体全血"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "104",
+  "v": "自体血浆"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "105",
+  "v": "自体红细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "106",
+  "v": "自体血小板"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "107",
+  "v": "自体干细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "108",
+  "v": "冰冻解冻去甘油红细胞"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "109",
+  "v": "新鲜冰冻血浆"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "114",
+  "v": "辐照去白细胞机采血小板"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "115",
+  "v": "去白细胞机采血小板"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "116",
+  "v": "自体PRP"
+ },
+ {
+  "d": "Dict_BloodBreed",
+  "k": "117",
+  "v": "去白细胞全血"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "1",
+  "v": "红细胞"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "2",
+  "v": "血浆"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "3",
+  "v": "全血"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "4",
+  "v": "血小板"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "5",
+  "v": "冷沉淀"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "9",
+  "v": "白细胞"
+ },
+ {
+  "d": "Dict_BloodClass",
+  "k": "8",
+  "v": "自体血"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10",
+  "v": "迟发反应"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20",
+  "v": "急性反应"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "1030",
+  "v": "免疫型"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "1040",
+  "v": "非免疫型"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "2030",
+  "v": "免疫型"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "2040",
+  "v": "非免疫型"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10301",
+  "v": "输血后紫癜"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10302",
+  "v": "输血相关性移植抗宿主病"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10401",
+  "v": "低钾血症"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10402",
+  "v": "枸橼酸钠中毒"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10403",
+  "v": "病毒感染"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10404",
+  "v": "迟发性溶血性输血反应"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10405",
+  "v": "细菌感染"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10406",
+  "v": "酸碱失衡"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10407",
+  "v": "输血相关性循环超负荷"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10408",
+  "v": "输血相关肾损伤"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "10409",
+  "v": "输血相关肠损伤"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "104010",
+  "v": "其它感染"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "104011",
+  "v": "高氨血症"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "104012",
+  "v": "高钾血症"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "104013",
+  "v": "含铁血黄素沉淀症"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "104014",
+  "v": "凝血功能障碍"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20301",
+  "v": "急性溶血性输血反应"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20302",
+  "v": "过敏反应及类过敏反应"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20303",
+  "v": "输血相关性急性肺损伤"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20401",
+  "v": "低钙血症"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20402",
+  "v": "血栓静脉炎"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20403",
+  "v": "低体温"
+ },
+ {
+  "d": "Sys_ReactionTypeDict",
+  "k": "20404",
+  "v": "非溶血性发热反应"
+ }
+]

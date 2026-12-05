@@ -1,0 +1,65 @@
+{
+  "type": "PLAN_DOCUMENT_VALIDATION",
+  "date": "2026-11-13",
+  "plan_lines": 525,
+  "plan_utf8_bytes": 63152,
+  "stages_present": {
+    "2": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "3": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "5": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "source_baseline_files_unchanged": true,
+  "source_changed": [],
+  "doc_findings_before": {
+    "error": 4,
+    "warn": 5,
+    "info": 29
+  },
+  "doc_findings_after": {
+    "error": 4,
+    "warn": 5,
+    "info": 29
+  },
+  "new_findings": [],
+  "resolved_findings": [],
+  "entry_references": {
+    "开发起步包/README.md": true,
+    "开发起步包/55_系统未完成事项统一执行计划.md": true,
+    "INDEX.md": true
+  },
+  "no_code_tests_run": true,
+  "note": "本轮只修订计划。目录检查退出1来自既有4error；无新增问题，未将其伪报为通过。"
+}

@@ -1,0 +1,16 @@
+{
+ "source_code": "queue_mysql_10_10_8_163",
+ "system_code": "QUEUE",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "sdsr_queue_java",
+   "src_tables": 62,
+   "src_columns": 750,
+   "platform_tables": 62,
+   "platform_col_rows": 750,
+   "delta_tables": 0,
+   "delta_columns": 0
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+测试环境预检：state=pure_logic_ready
+  [info] 未配置 APP_TEST_DB_URL：数据库测试不可跑，仅纯逻辑测试可跑
+  [cmd] backend/.venv/Scripts/python.exe -m pytest backend/tests/db_guard backend/tests/alembic_env -q
+  [cmd] 建隧道+推导 URL：source tools/dev_env.sh

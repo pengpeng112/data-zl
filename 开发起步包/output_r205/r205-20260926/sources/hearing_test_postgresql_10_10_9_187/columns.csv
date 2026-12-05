@@ -1,0 +1,2025 @@
+﻿schema,table_name,column_name,position,data_type,nullable
+public,paiban_mirror,date,1,character varying(255),True
+public,paiban_mirror,"""time""",2,character varying(255),True
+public,paiban_mirror,xm,3,character varying(255),True
+public,paiban_mirror,sjh,4,character varying(255),True
+public,paiban_mirror,bz,5,character varying(255),True
+public,paiban_mirror,tjs,6,character varying(255),True
+public,paiban_mirror,item,7,character varying(255),True
+public,sys_ca_user,user_name,1,character varying,False
+public,sys_ca_user,ca_user_id,2,character varying,True
+public,sys_ca_user,ca_account,3,character varying,True
+public,sys_ca_user,ca_seal_password,4,character varying,True
+public,sys_ca_user,ca_user_name,5,character varying,True
+public,sys_ca_user,id,6,character varying,False
+public,sys_ca_user,ca_sign_id,7,character varying,True
+public,sys_ca_user,ca_cert_code,8,character varying,True
+public,sys_ca_user,ca_cert_name,9,character varying,True
+public,sys_ca_user,ca_key_num,10,character varying,True
+public,sys_ca_user,create_time,11,timestamp without time zone,True
+public,sys_check_item,item_id,1,bigint,False
+public,sys_check_item,brand_id,2,bigint,False
+public,sys_check_item,item_type,3,character varying(50),True
+public,sys_check_item,report_format,4,character varying(30),True
+public,sys_check_item,create_by,5,character varying(64),True
+public,sys_check_item,create_time,6,timestamp(0) without time zone,True
+public,sys_check_item,update_by,7,character varying(64),True
+public,sys_check_item,update_time,8,timestamp(0) without time zone,True
+public,sys_check_item,remark,9,character varying(500),True
+public,sys_config,config_id,1,integer,False
+public,sys_config,config_name,2,character varying(100),True
+public,sys_config,config_key,3,character varying(100),True
+public,sys_config,config_value,4,character varying(500),True
+public,sys_config,config_type,5,character(1),True
+public,sys_config,create_by,6,character varying(64),True
+public,sys_config,create_time,7,timestamp(6) without time zone,True
+public,sys_config,update_by,8,character varying(64),True
+public,sys_config,update_time,9,timestamp(6) without time zone,True
+public,sys_config,remark,10,character varying(500),True
+public,sys_dept,dept_id,1,bigint,False
+public,sys_dept,parent_id,2,bigint,True
+public,sys_dept,ancestors,3,character varying(50),True
+public,sys_dept,dept_name,4,character varying(30),True
+public,sys_dept,order_num,5,smallint,True
+public,sys_dept,leader,6,character varying(20),True
+public,sys_dept,phone,7,character varying(11),True
+public,sys_dept,email,8,character varying(50),True
+public,sys_dept,status,9,character(1),True
+public,sys_dept,del_flag,10,character(1),True
+public,sys_dept,create_by,11,character varying(64),True
+public,sys_dept,create_time,12,timestamp(0) without time zone,True
+public,sys_dept,update_by,13,character varying(64),True
+public,sys_dept,update_time,14,timestamp(0) without time zone,True
+public,sys_dept,level,15,character(1),True
+public,sys_dept,map_dept_id,16,bigint,True
+public,sys_device_brand,brand_id,1,bigint,False
+public,sys_device_brand,device_type,2,character varying(255),True
+public,sys_device_brand,device_brand,3,character varying(64),True
+public,sys_device_brand,create_by,4,character varying(100),True
+public,sys_device_brand,create_time,5,timestamp(6) without time zone,True
+public,sys_device_brand,update_by,6,character varying(100),True
+public,sys_device_brand,update_time,7,timestamp(6) without time zone,True
+public,sys_device_brand,remark,8,character varying(255),True
+public,sys_device_brand,contact,9,character varying(100),True
+public,sys_device_brand,phone,10,character varying(32),True
+public,sys_device_brand,del_flag,11,character(1),True
+public,sys_device_data,device_id,1,bigint,False
+public,sys_device_data,device_type,2,character varying(255),True
+public,sys_device_data,device_no,3,character varying(64),True
+public,sys_device_data,create_by,4,character varying(100),True
+public,sys_device_data,create_time,5,timestamp(6) without time zone,True
+public,sys_device_data,update_by,6,character varying(100),True
+public,sys_device_data,update_time,7,timestamp(6) without time zone,True
+public,sys_device_data,remark,8,character varying(255),True
+public,sys_device_data,del_flag,9,character(1),True
+public,sys_device_data,dept_id,10,bigint,True
+public,sys_device_data,sub_dept_id,11,bigint,True
+public,sys_device_operator,operator_id,1,character varying(64),False
+public,sys_device_operator,operator_name,2,character varying(32),True
+public,sys_device_operator,dept_id,3,bigint,True
+public,sys_device_operator,operator_phone,4,character varying(64),True
+public,sys_device_operator,del_flag,5,character varying(255),True
+public,sys_device_operator,create_by,6,character varying(64),True
+public,sys_device_operator,create_time,7,timestamp(6) without time zone,True
+public,sys_device_operator,update_by,8,character varying(64),True
+public,sys_device_operator,update_time,9,timestamp(6) without time zone,True
+public,sys_dict_data,dict_code,1,bigint,False
+public,sys_dict_data,dict_sort,2,integer,True
+public,sys_dict_data,dict_label,3,character varying(100),True
+public,sys_dict_data,dict_value,4,character varying(100),True
+public,sys_dict_data,dict_type,5,character varying(100),True
+public,sys_dict_data,css_class,6,character varying(100),True
+public,sys_dict_data,list_class,7,character varying(100),True
+public,sys_dict_data,is_default,8,character(1),True
+public,sys_dict_data,status,9,character(1),True
+public,sys_dict_data,create_by,10,character varying(64),True
+public,sys_dict_data,create_time,11,timestamp(6) without time zone,True
+public,sys_dict_data,update_by,12,character varying(64),True
+public,sys_dict_data,update_time,13,timestamp(6) without time zone,True
+public,sys_dict_data,remark,14,character varying(500),True
+public,sys_dict_type,dict_id,1,bigint,False
+public,sys_dict_type,dict_name,2,character varying(100),True
+public,sys_dict_type,dict_type,3,character varying(100),True
+public,sys_dict_type,status,4,character(1),True
+public,sys_dict_type,create_by,5,character varying(64),True
+public,sys_dict_type,create_time,6,timestamp(6) without time zone,True
+public,sys_dict_type,update_by,7,character varying(64),True
+public,sys_dict_type,update_time,8,timestamp(6) without time zone,True
+public,sys_dict_type,remark,9,character varying(500),True
+public,sys_item_type,item_id,1,character varying(64),False
+public,sys_item_type,item_name,2,character varying(32),True
+public,sys_item_type,dept_id,3,bigint,True
+public,sys_item_type,del_flag,4,character varying(1),True
+public,sys_item_type,create_by,5,character varying(64),True
+public,sys_item_type,create_time,6,date,True
+public,sys_item_type,update_by,7,character varying(64),True
+public,sys_item_type,update_time,8,date,True
+public,sys_item_type,item_color,9,character varying(32),True
+public,sys_job,job_id,1,bigint,False
+public,sys_job,job_name,2,character varying(64),True
+public,sys_job,job_group,3,character varying(64),False
+public,sys_job,invoke_target,4,character varying(500),True
+public,sys_job,cron_expression,5,character varying(255),True
+public,sys_job,misfire_policy,6,character varying(20),True
+public,sys_job,concurrent,7,character varying(1),True
+public,sys_job,status,8,character varying(1),True
+public,sys_job,create_by,9,character varying(64),True
+public,sys_job,create_time,10,timestamp(0) without time zone,True
+public,sys_job,update_by,11,character varying(64),True
+public,sys_job,update_time,12,timestamp(0) without time zone,True
+public,sys_job,remark,13,character varying(500),True
+public,sys_logininfor,info_id,1,bigint,False
+public,sys_logininfor,user_name,2,character varying(255),True
+public,sys_logininfor,ipaddr,3,character varying(128),True
+public,sys_logininfor,login_location,4,character varying(255),True
+public,sys_logininfor,browser,5,character varying(50),True
+public,sys_logininfor,os,6,character varying(50),True
+public,sys_logininfor,status,7,character(1),True
+public,sys_logininfor,msg,8,character varying(255),True
+public,sys_logininfor,login_time,9,timestamp(6) without time zone,True
+public,sys_logininfor,login_type,10,character varying,True
+public,sys_menu,menu_id,1,bigint,False
+public,sys_menu,menu_name,2,character varying(255),False
+public,sys_menu,parent_id,3,integer,True
+public,sys_menu,order_num,4,integer,True
+public,sys_menu,path,5,character varying(200),True
+public,sys_menu,component,6,character varying(255),True
+public,sys_menu,query,7,character varying(255),True
+public,sys_menu,is_frame,8,smallint,True
+public,sys_menu,is_cache,9,smallint,True
+public,sys_menu,menu_type,10,character(1),True
+public,sys_menu,visible,11,character(1),True
+public,sys_menu,status,12,character(1),True
+public,sys_menu,perms,13,character varying(100),True
+public,sys_menu,icon,14,character varying(100),True
+public,sys_menu,create_by,15,character varying(64),True
+public,sys_menu,create_time,16,timestamp(6) without time zone,True
+public,sys_menu,update_by,17,character varying(64),True
+public,sys_menu,update_time,18,timestamp(6) without time zone,True
+public,sys_menu,remark,19,character varying(500),True
+public,sys_oper_log,oper_id,1,bigint,False
+public,sys_oper_log,title,2,character varying(50),True
+public,sys_oper_log,business_type,3,integer,True
+public,sys_oper_log,method,4,character varying(100),True
+public,sys_oper_log,request_method,5,character varying(10),True
+public,sys_oper_log,operator_type,6,integer,True
+public,sys_oper_log,oper_name,7,character varying(50),True
+public,sys_oper_log,dept_name,8,character varying(50),True
+public,sys_oper_log,oper_url,9,character varying(255),True
+public,sys_oper_log,oper_ip,10,character varying(128),True
+public,sys_oper_log,oper_location,11,character varying(255),True
+public,sys_oper_log,oper_param,12,character varying(2000),True
+public,sys_oper_log,json_result,13,character varying(2000),True
+public,sys_oper_log,status,14,integer,True
+public,sys_oper_log,error_msg,15,character varying(2000),True
+public,sys_oper_log,oper_time,16,timestamp(6) without time zone,True
+public,sys_oper_log,cost_time,17,bigint,True
+public,sys_patient,patient_id,1,character varying(64),False
+public,sys_patient,patient_name,2,character varying(32),True
+public,sys_patient,patient_card,3,character varying(32),True
+public,sys_patient,patient_record_no,4,character varying(64),True
+public,sys_patient,admission_type,5,character(1),True
+public,sys_patient,report_num,6,integer,True
+public,sys_patient,del_flag,7,character varying(255),True
+public,sys_patient,create_by,8,character varying(64),True
+public,sys_patient,create_time,9,timestamp(6) without time zone,True
+public,sys_patient,update_by,10,character varying(64),True
+public,sys_patient,update_time,11,timestamp(6) without time zone,True
+public,sys_patient,dept_id,12,bigint,True
+public,sys_patient,sub_dept_id,13,bigint,True
+public,sys_post,post_id,1,bigint,False
+public,sys_post,post_code,2,character varying(64),False
+public,sys_post,post_name,3,character varying(50),False
+public,sys_post,post_sort,4,smallint,False
+public,sys_post,status,5,character(1),True
+public,sys_post,create_by,6,character varying(64),True
+public,sys_post,create_time,7,timestamp(6) without time zone,True
+public,sys_post,update_by,8,character varying(64),True
+public,sys_post,update_time,9,timestamp(6) without time zone,True
+public,sys_post,remark,10,character varying(500),True
+public,sys_report,patient_id,1,character varying(64),False
+public,sys_report,patient_name,2,character varying(32),True
+public,sys_report,patient_card,3,character varying(32),True
+public,sys_report,create_by,4,character varying(64),True
+public,sys_report,create_time,5,timestamp(6) without time zone,True
+public,sys_report,update_by,6,character varying(64),True
+public,sys_report,update_time,7,timestamp(6) without time zone,True
+public,sys_report,report_id,8,character varying(64),False
+public,sys_report,brand_id,9,integer,True
+public,sys_report,report_time,10,timestamp(6) without time zone,True
+public,sys_report,check_item_type,11,character varying(255),True
+public,sys_report,dept_id,12,bigint,True
+public,sys_report,sub_dept_id,13,bigint,True
+public,sys_report,remark,14,character varying(1000),True
+public,sys_report,file_name,15,character varying(128),True
+public,sys_report_detail,report_detail_id,1,character varying(64),False
+public,sys_report_detail,report_id,2,character varying(64),True
+public,sys_report_detail,location,3,character varying(64),True
+public,sys_report_detail,category_name,4,character varying(64),True
+public,sys_report_detail,hz,5,character varying(32),True
+public,sys_report_detail,db,6,character varying(32),True
+public,sys_report_detail,create_by,7,character varying(64),True
+public,sys_report_detail,create_time,8,timestamp(0) without time zone,True
+public,sys_report_detail,update_by,9,character varying(64),True
+public,sys_report_detail,update_time,10,timestamp(0) without time zone,True
+public,sys_report_detail,remark,11,character varying(500),True
+public,sys_role,role_id,1,bigint,False
+public,sys_role,role_name,2,character varying(30),False
+public,sys_role,role_key,3,character varying(100),False
+public,sys_role,role_sort,4,integer,False
+public,sys_role,data_scope,5,character(1),True
+public,sys_role,status,6,character(1),False
+public,sys_role,del_flag,7,character(1),True
+public,sys_role,create_by,8,character varying(64),True
+public,sys_role,create_time,9,timestamp(6) without time zone,True
+public,sys_role,update_by,10,character varying(64),True
+public,sys_role,update_time,11,timestamp(6) without time zone,True
+public,sys_role,remark,12,character varying(255),True
+public,sys_role,menu_check_strictly,13,boolean,True
+public,sys_role,dept_check_strictly,14,boolean,True
+public,sys_role_dept,role_id,1,bigint,False
+public,sys_role_dept,dept_id,2,bigint,False
+public,sys_role_menu,role_id,1,bigint,False
+public,sys_role_menu,menu_id,2,bigint,False
+public,sys_schedule,schedule_id,1,character varying(64),False
+public,sys_schedule,patient_name,2,character varying(32),True
+public,sys_schedule,patient_card,3,character varying(32),True
+public,sys_schedule,patient_phone,4,character varying(32),True
+public,sys_schedule,schedule_date,5,timestamp(6) without time zone,True
+public,sys_schedule,schedule_time,6,character varying(32),True
+public,sys_schedule,operator_id,7,character varying(64),True
+public,sys_schedule,items,8,character varying(255),True
+public,sys_schedule,create_by,9,character varying(64),True
+public,sys_schedule,create_time,10,timestamp(6) without time zone,True
+public,sys_schedule,update_by,11,character varying(64),True
+public,sys_schedule,update_time,12,timestamp(6) without time zone,True
+public,sys_schedule,remark,13,character varying(500),True
+public,sys_schedule,dept_id,14,bigint,True
+public,sys_schedule_03_06,schedule_id,1,character varying(64),False
+public,sys_schedule_03_06,patient_name,2,character varying(32),True
+public,sys_schedule_03_06,patient_card,3,character varying(32),True
+public,sys_schedule_03_06,patient_phone,4,character varying(32),True
+public,sys_schedule_03_06,schedule_date,5,timestamp(6) without time zone,True
+public,sys_schedule_03_06,schedule_time,6,character varying(32),True
+public,sys_schedule_03_06,operator_id,7,character varying(64),True
+public,sys_schedule_03_06,items,8,character varying(255),True
+public,sys_schedule_03_06,create_by,9,character varying(64),True
+public,sys_schedule_03_06,create_time,10,timestamp(6) without time zone,True
+public,sys_schedule_03_06,update_by,11,character varying(64),True
+public,sys_schedule_03_06,update_time,12,timestamp(6) without time zone,True
+public,sys_schedule_03_06,remark,13,character varying(500),True
+public,sys_schedule_03_06,dept_id,14,bigint,True
+public,sys_schedule_03_08,schedule_id,1,character varying(64),False
+public,sys_schedule_03_08,patient_name,2,character varying(32),True
+public,sys_schedule_03_08,patient_card,3,character varying(32),True
+public,sys_schedule_03_08,patient_phone,4,character varying(32),True
+public,sys_schedule_03_08,schedule_date,5,timestamp(6) without time zone,True
+public,sys_schedule_03_08,schedule_time,6,character varying(32),True
+public,sys_schedule_03_08,operator_id,7,character varying(64),True
+public,sys_schedule_03_08,items,8,character varying(255),True
+public,sys_schedule_03_08,create_by,9,character varying(64),True
+public,sys_schedule_03_08,create_time,10,timestamp(6) without time zone,True
+public,sys_schedule_03_08,update_by,11,character varying(64),True
+public,sys_schedule_03_08,update_time,12,timestamp(6) without time zone,True
+public,sys_schedule_03_08,remark,13,character varying(500),True
+public,sys_schedule_03_08,dept_id,14,bigint,True
+public,sys_user,user_id,1,bigint,False
+public,sys_user,dept_id,2,bigint,True
+public,sys_user,user_name,3,character varying(30),False
+public,sys_user,nick_name,4,character varying(30),False
+public,sys_user,user_type,5,character varying(2),True
+public,sys_user,email,6,character varying(50),True
+public,sys_user,phonenumber,7,character varying(11),True
+public,sys_user,sex,8,character(1),True
+public,sys_user,avatar,9,character varying(100),True
+public,sys_user,password,10,character varying(100),True
+public,sys_user,status,11,character(1),True
+public,sys_user,del_flag,12,character(1),True
+public,sys_user,login_ip,13,character varying(128),True
+public,sys_user,login_date,14,timestamp(6) without time zone,True
+public,sys_user,create_by,15,character varying(64),True
+public,sys_user,create_time,16,timestamp(6) without time zone,True
+public,sys_user,update_by,17,character varying(64),True
+public,sys_user,update_time,18,timestamp(6) without time zone,True
+public,sys_user,remark,19,character varying(500),True
+public,sys_user,id_card,20,character varying,True
+public,sys_user_post,user_id,1,bigint,False
+public,sys_user_post,post_id,2,bigint,False
+public,sys_user_role,user_id,1,bigint,False
+public,sys_user_role,role_id,2,bigint,False
+report,a_id_num_patient_id,id_num,1,character varying(32),True
+report,a_id_num_patient_id,patient_id,2,character varying(32),True
+report,a_id_num_patient_id,date1,3,character varying(255),True
+report,a_renming,儿童姓名,1,character varying(255),True
+report,emr_hzxx,patient_id,1,character varying(10),True
+report,emr_hzxx,inp_no,2,character varying(10),True
+report,emr_hzxx,NAME,3,character varying(70),True
+report,emr_hzxx,admission_date_time,4,timestamp(6) without time zone,True
+report,emr_hzxx,discharge_date_time,5,timestamp(6) without time zone,True
+report,emr_hzxx,visit_id,6,character varying(50),True
+report,emr_hzxx,TYPE,7,character varying(4),True
+report,note_parse_config,id,1,bigint,False
+report,note_parse_config,note_name,2,character varying(255),True
+report,note_parse_config,note_parse_impl,3,character varying(255),True
+report,report_publish_record,report_id,1,character varying(64),False
+report,report_publish_record,input,2,text,True
+report,report_publish_record,output,3,text,True
+report,report_publish_record,publish_time,4,timestamp(6) without time zone,True
+report,sys_ca_user,user_name,1,character varying,False
+report,sys_ca_user,ca_user_id,2,character varying,True
+report,sys_ca_user,ca_account,3,character varying,True
+report,sys_ca_user,ca_seal_password,4,character varying,True
+report,sys_ca_user,ca_user_name,5,character varying,True
+report,sys_ca_user,id,6,character varying,False
+report,sys_ca_user,ca_sign_id,7,character varying,True
+report,sys_ca_user,ca_cert_code,8,character varying,True
+report,sys_ca_user,ca_cert_name,9,character varying,True
+report,sys_ca_user,ca_key_num,10,character varying,True
+report,sys_ca_user,create_time,11,timestamp without time zone,True
+report,sys_check_item,item_id,1,bigint,False
+report,sys_check_item,brand_id,2,bigint,False
+report,sys_check_item,item_type,3,character varying(50),True
+report,sys_check_item,report_format,4,character varying(30),True
+report,sys_check_item,create_by,5,character varying(64),True
+report,sys_check_item,create_time,6,timestamp(0) without time zone,True
+report,sys_check_item,update_by,7,character varying(64),True
+report,sys_check_item,update_time,8,timestamp(0) without time zone,True
+report,sys_check_item,remark,9,character varying(500),True
+report,sys_check_item,report_image_format,10,character varying(30),True
+report,sys_check_item,item_hz,11,character varying,True
+report,sys_check_item,map_item_code,12,character varying(20),True
+report,sys_check_item,map_item_name,13,character varying(20),True
+report,sys_check_item,device_id,14,bigint,True
+report,sys_child_follow_up,id,1,character varying,False
+report,sys_child_follow_up,patient_id,2,character varying,True
+report,sys_child_follow_up,child_name,3,character varying,True
+report,sys_child_follow_up,child_sex,4,character varying,True
+report,sys_child_follow_up,child_birth,5,character varying,True
+report,sys_child_follow_up,mother_name,6,character varying,True
+report,sys_child_follow_up,link_phone,7,character varying,True
+report,sys_child_follow_up,reception_time,8,timestamp(6) without time zone,True
+report,sys_child_follow_up,initial_screen_time,9,timestamp(6) without time zone,True
+report,sys_child_follow_up,secondary_screen_time,10,timestamp(6) without time zone,True
+report,sys_child_follow_up,screen_result,11,character varying,True
+report,sys_child_follow_up,high_risk_factor,12,character varying,True
+report,sys_child_follow_up,diagnosis_result,13,character varying,True
+report,sys_child_follow_up,intervention_situation,14,character varying,True
+report,sys_child_follow_up,follow_up_result,15,character varying,True
+report,sys_child_follow_up,create_by,16,character varying,True
+report,sys_child_follow_up,create_time,17,timestamp(6) without time zone,True
+report,sys_child_follow_up,update_by,18,character varying,True
+report,sys_child_follow_up,update_time,19,timestamp(6) without time zone,True
+report,sys_child_follow_up,patient_record_id,20,character varying(64),True
+report,sys_config,config_id,1,integer,False
+report,sys_config,config_name,2,character varying(100),True
+report,sys_config,config_key,3,character varying(100),True
+report,sys_config,config_value,4,character varying(500),True
+report,sys_config,config_type,5,character(1),True
+report,sys_config,create_by,6,character varying(64),True
+report,sys_config,create_time,7,timestamp(6) without time zone,True
+report,sys_config,update_by,8,character varying(64),True
+report,sys_config,update_time,9,timestamp(6) without time zone,True
+report,sys_config,remark,10,character varying(500),True
+report,sys_dept,dept_id,1,bigint,False
+report,sys_dept,parent_id,2,bigint,True
+report,sys_dept,ancestors,3,character varying(50),True
+report,sys_dept,dept_name,4,character varying(30),True
+report,sys_dept,order_num,5,smallint,True
+report,sys_dept,leader,6,character varying(20),True
+report,sys_dept,phone,7,character varying(11),True
+report,sys_dept,email,8,character varying(50),True
+report,sys_dept,status,9,character(1),True
+report,sys_dept,del_flag,10,character(1),True
+report,sys_dept,create_by,11,character varying(64),True
+report,sys_dept,create_time,12,timestamp(0) without time zone,True
+report,sys_dept,update_by,13,character varying(64),True
+report,sys_dept,update_time,14,timestamp(0) without time zone,True
+report,sys_dept,level,15,character(1),True
+report,sys_dept,map_dept_id,16,character varying(20),True
+report,sys_device_brand,brand_id,1,bigint,False
+report,sys_device_brand,device_type,2,character varying(255),True
+report,sys_device_brand,device_brand,3,character varying(64),True
+report,sys_device_brand,create_by,4,character varying(100),True
+report,sys_device_brand,create_time,5,timestamp(6) without time zone,True
+report,sys_device_brand,update_by,6,character varying(100),True
+report,sys_device_brand,update_time,7,timestamp(6) without time zone,True
+report,sys_device_brand,remark,8,character varying(255),True
+report,sys_device_brand,contact,9,character varying(100),True
+report,sys_device_brand,phone,10,character varying(32),True
+report,sys_device_brand,del_flag,11,character(1),True
+report,sys_device_data,device_id,1,bigint,False
+report,sys_device_data,device_type,2,character varying(255),True
+report,sys_device_data,device_no,3,character varying(64),True
+report,sys_device_data,create_by,4,character varying(100),True
+report,sys_device_data,create_time,5,timestamp(6) without time zone,True
+report,sys_device_data,update_by,6,character varying(100),True
+report,sys_device_data,update_time,7,timestamp(6) without time zone,True
+report,sys_device_data,remark,8,character varying(255),True
+report,sys_device_data,del_flag,9,character(1),True
+report,sys_device_data,dept_id,10,bigint,True
+report,sys_device_data,sub_dept_id,11,bigint,True
+report,sys_device_data,device_name,12,character varying(32),True
+report,sys_device_data,brand_id,13,bigint,True
+report,sys_device_operator,operator_id,1,character varying(64),False
+report,sys_device_operator,operator_name,2,character varying(32),True
+report,sys_device_operator,dept_id,3,bigint,True
+report,sys_device_operator,operator_phone,4,character varying(64),True
+report,sys_device_operator,del_flag,5,character varying(255),True
+report,sys_device_operator,create_by,6,character varying(64),True
+report,sys_device_operator,create_time,7,timestamp(6) without time zone,True
+report,sys_device_operator,update_by,8,character varying(64),True
+report,sys_device_operator,update_time,9,timestamp(6) without time zone,True
+report,sys_dict_data,dict_code,1,bigint,False
+report,sys_dict_data,dict_sort,2,integer,True
+report,sys_dict_data,dict_label,3,character varying(100),True
+report,sys_dict_data,dict_value,4,character varying(100),True
+report,sys_dict_data,dict_type,5,character varying(100),True
+report,sys_dict_data,css_class,6,character varying(100),True
+report,sys_dict_data,list_class,7,character varying(100),True
+report,sys_dict_data,is_default,8,character(1),True
+report,sys_dict_data,status,9,character(1),True
+report,sys_dict_data,create_by,10,character varying(64),True
+report,sys_dict_data,create_time,11,timestamp(6) without time zone,True
+report,sys_dict_data,update_by,12,character varying(64),True
+report,sys_dict_data,update_time,13,timestamp(6) without time zone,True
+report,sys_dict_data,remark,14,character varying(500),True
+report,sys_dict_type,dict_id,1,bigint,False
+report,sys_dict_type,dict_name,2,character varying(100),True
+report,sys_dict_type,dict_type,3,character varying(100),True
+report,sys_dict_type,status,4,character(1),True
+report,sys_dict_type,create_by,5,character varying(64),True
+report,sys_dict_type,create_time,6,timestamp(6) without time zone,True
+report,sys_dict_type,update_by,7,character varying(64),True
+report,sys_dict_type,update_time,8,timestamp(6) without time zone,True
+report,sys_dict_type,remark,9,character varying(500),True
+report,sys_file_info,file_id,1,bigint,False
+report,sys_file_info,file_name,2,character varying(50),True
+report,sys_file_info,file_path,3,character varying(255),True
+report,sys_ftp_file,id,1,character varying(64),False
+report,sys_ftp_file,file_name,2,character varying(255),True
+report,sys_ftp_file,file_path,3,character varying(255),True
+report,sys_ftp_file,file_state,4,character varying(255),True
+report,sys_ftp_file,error_msg,5,character varying(255),True
+report,sys_ftp_file,error_system_msg,6,character varying(255),True
+report,sys_ftp_file,update_time,7,timestamp(0) without time zone,True
+report,sys_ftp_file,device_id,8,bigint,True
+report,sys_ftp_file,check_item_type,9,character varying(32),True
+report,sys_ftp_file,dept_id,10,bigint,True
+report,sys_ftp_file,create_by,11,character varying(64),True
+report,sys_ftp_file,create_time,12,timestamp(0) without time zone,True
+report,sys_ftp_file,update_by,13,character varying(64),True
+report,sys_ftp_job,job_id,1,bigint,False
+report,sys_ftp_job,job_name,2,character varying(64),True
+report,sys_ftp_job,job_group,3,character varying(64),False
+report,sys_ftp_job,invoke_target,4,character varying(500),True
+report,sys_ftp_job,cron_expression,5,character varying(255),True
+report,sys_ftp_job,misfire_policy,6,character varying(20),True
+report,sys_ftp_job,concurrent,7,character varying(1),True
+report,sys_ftp_job,status,8,character varying(1),True
+report,sys_ftp_job,create_by,9,character varying(64),True
+report,sys_ftp_job,create_time,10,timestamp(0) without time zone,True
+report,sys_ftp_job,update_by,11,character varying(64),True
+report,sys_ftp_job,update_time,12,timestamp(0) without time zone,True
+report,sys_ftp_job,remark,13,character varying(500),True
+report,sys_ftp_job_log,job_log_id,1,bigint,False
+report,sys_ftp_job_log,job_name,2,character varying(64),True
+report,sys_ftp_job_log,job_group,3,character varying(64),True
+report,sys_ftp_job_log,invoke_target,4,character varying(500),True
+report,sys_ftp_job_log,job_message,5,character varying(500),True
+report,sys_ftp_job_log,status,6,character varying(1),True
+report,sys_ftp_job_log,exception_info,7,character varying(2000),True
+report,sys_ftp_job_log,create_time,8,timestamp(6) without time zone,True
+report,sys_item_type,item_id,1,character varying(64),False
+report,sys_item_type,item_name,2,character varying(32),True
+report,sys_item_type,dept_id,3,bigint,True
+report,sys_item_type,del_flag,4,character varying(1),True
+report,sys_item_type,create_by,5,character varying(64),True
+report,sys_item_type,create_time,6,date,True
+report,sys_item_type,update_by,7,character varying(64),True
+report,sys_item_type,update_time,8,date,True
+report,sys_item_type,item_color,9,character varying(32),True
+report,sys_job,job_id,1,bigint,False
+report,sys_job,job_name,2,character varying(64),True
+report,sys_job,job_group,3,character varying(64),False
+report,sys_job,invoke_target,4,character varying(500),True
+report,sys_job,cron_expression,5,character varying(255),True
+report,sys_job,misfire_policy,6,character varying(20),True
+report,sys_job,concurrent,7,character varying(1),True
+report,sys_job,status,8,character varying(1),True
+report,sys_job,create_by,9,character varying(64),True
+report,sys_job,create_time,10,timestamp(0) without time zone,True
+report,sys_job,update_by,11,character varying(64),True
+report,sys_job,update_time,12,timestamp(0) without time zone,True
+report,sys_job,remark,13,character varying(500),True
+report,sys_job_log,job_log_id,1,bigint,False
+report,sys_job_log,job_name,2,character varying(64),True
+report,sys_job_log,job_group,3,character varying(64),True
+report,sys_job_log,invoke_target,4,character varying(500),True
+report,sys_job_log,job_message,5,character varying(500),True
+report,sys_job_log,status,6,character varying(1),True
+report,sys_job_log,exception_info,7,character varying(2000),True
+report,sys_job_log,create_time,8,timestamp(6) without time zone,True
+report,sys_logininfor,info_id,1,bigint,False
+report,sys_logininfor,user_name,2,character varying(255),True
+report,sys_logininfor,ipaddr,3,character varying(128),True
+report,sys_logininfor,login_location,4,character varying(255),True
+report,sys_logininfor,browser,5,character varying(50),True
+report,sys_logininfor,os,6,character varying(50),True
+report,sys_logininfor,status,7,character(1),True
+report,sys_logininfor,msg,8,character varying(255),True
+report,sys_logininfor,login_time,9,timestamp(6) without time zone,True
+report,sys_logininfor,login_type,10,character varying(50),True
+report,sys_menu,menu_id,1,bigint,False
+report,sys_menu,menu_name,2,character varying(255),False
+report,sys_menu,parent_id,3,integer,True
+report,sys_menu,order_num,4,integer,True
+report,sys_menu,path,5,character varying(200),True
+report,sys_menu,component,6,character varying(255),True
+report,sys_menu,query,7,character varying(255),True
+report,sys_menu,is_frame,8,smallint,True
+report,sys_menu,is_cache,9,smallint,True
+report,sys_menu,menu_type,10,character(1),True
+report,sys_menu,visible,11,character(1),True
+report,sys_menu,status,12,character(1),True
+report,sys_menu,perms,13,character varying(100),True
+report,sys_menu,icon,14,character varying(100),True
+report,sys_menu,create_by,15,character varying(64),True
+report,sys_menu,create_time,16,timestamp(6) without time zone,True
+report,sys_menu,update_by,17,character varying(64),True
+report,sys_menu,update_time,18,timestamp(6) without time zone,True
+report,sys_menu,remark,19,character varying(500),True
+report,sys_oauth,oauth_id,1,character varying(64),False
+report,sys_oauth,app_id,2,character varying(64),True
+report,sys_oauth,app_secret,3,character varying(64),True
+report,sys_oauth,app_name,4,character varying(64),True
+report,sys_oauth,status,5,character varying(1),True
+report,sys_oauth,create_by,6,character varying(64),True
+report,sys_oauth,create_time,7,timestamp(6) without time zone,True
+report,sys_oauth,update_by,8,character varying(64),True
+report,sys_oauth,update_time,9,timestamp(6) without time zone,True
+report,sys_oauth,remark,10,character varying(500),True
+report,sys_oauth_api,app_id,1,character varying(64),True
+report,sys_oauth_api,api_id,2,character varying(64),True
+report,sys_ocr_result,ocr_result_id,1,character varying(32),False
+report,sys_ocr_result,report_id,2,character varying(32),True
+report,sys_ocr_result,ocr_result,3,text,True
+report,sys_ocr_result,create_time,4,timestamp(6) without time zone,True
+report,sys_open_api,api_id,1,character varying(64),False
+report,sys_open_api,api_name,2,character varying(50),True
+report,sys_open_api,api_url,3,character varying(32),True
+report,sys_open_api,create_time,4,timestamp(6) without time zone,True
+report,sys_open_api,create_by,5,character varying(64),True
+report,sys_open_api,update_time,6,timestamp(6) without time zone,True
+report,sys_open_api,update_by,7,character varying(64),True
+report,sys_open_api,remark,8,character varying(255),True
+report,sys_open_log,open_log_id,1,character varying(64),False
+report,sys_open_log,title,2,character varying(50),True
+report,sys_open_log,app_id,3,character varying(32),True
+report,sys_open_log,app_name,4,character varying(32),True
+report,sys_open_log,open_url,5,character varying(255),True
+report,sys_open_log,ip,6,character varying(128),True
+report,sys_open_log,param,7,character varying(2000),True
+report,sys_open_log,json_result,8,character varying(2000),True
+report,sys_open_log,status,9,integer,True
+report,sys_open_log,error_msg,10,character varying(2000),True
+report,sys_open_log,create_time,11,timestamp(6) without time zone,True
+report,sys_oper_log,oper_id,1,bigint,False
+report,sys_oper_log,title,2,character varying(50),True
+report,sys_oper_log,business_type,3,integer,True
+report,sys_oper_log,method,4,character varying(100),True
+report,sys_oper_log,request_method,5,character varying(10),True
+report,sys_oper_log,operator_type,6,integer,True
+report,sys_oper_log,oper_name,7,character varying(50),True
+report,sys_oper_log,dept_name,8,character varying(50),True
+report,sys_oper_log,oper_url,9,character varying(255),True
+report,sys_oper_log,oper_ip,10,character varying(128),True
+report,sys_oper_log,oper_location,11,character varying(255),True
+report,sys_oper_log,oper_param,12,character varying(2000),True
+report,sys_oper_log,json_result,13,character varying(2000),True
+report,sys_oper_log,status,14,integer,True
+report,sys_oper_log,error_msg,15,character varying(2000),True
+report,sys_oper_log,oper_time,16,timestamp(6) without time zone,True
+report,sys_oper_log,cost_time,17,bigint,True
+report,sys_patient,id,1,character varying(64),False
+report,sys_patient,patient_id,2,character varying(64),True
+report,sys_patient,patient_name,3,character varying(32),True
+report,sys_patient,patient_card,4,character varying(32),True
+report,sys_patient,patient_phone,5,character varying(64),True
+report,sys_patient,admission_type,6,character(1),True
+report,sys_patient,patient_sex,7,character varying(32),True
+report,sys_patient,del_flag,8,character varying(255),True
+report,sys_patient,create_by,9,character varying(64),True
+report,sys_patient,create_time,10,timestamp(6) without time zone,True
+report,sys_patient,update_by,11,character varying(64),True
+report,sys_patient,update_time,12,timestamp(6) without time zone,True
+report,sys_patient,dept_id,13,bigint,True
+report,sys_patient,sub_dept_id,14,bigint,True
+report,sys_patient,patient_birth,15,character varying(32),True
+report,sys_patient,bill_date,16,timestamp without time zone,True
+report,sys_patient,inp_no,17,bigint,True
+report,sys_patient,visit_time,18,character varying(32),True
+report,sys_patient_check_apply_v2,patient_check_apply_id,1,character varying,False
+report,sys_patient_check_apply_v2,patient_id,2,character varying,True
+report,sys_patient_check_apply_v2,visit_no,3,character varying,True
+report,sys_patient_check_apply_v2,apply_date,4,timestamp without time zone,True
+report,sys_patient_check_apply_v2,order_item_code,5,character varying,True
+report,sys_patient_check_apply_v2,order_item_name,6,character varying,True
+report,sys_patient_check_apply_v2,execute_dept_code,7,character varying,True
+report,sys_patient_check_apply_v2,execute_dept_name,8,character varying,True
+report,sys_patient_check_apply_v2,admission_type,9,character varying,True
+report,sys_patient_check_apply_v2,visit_date,10,timestamp(6) without time zone,True
+report,sys_patient_check_apply_v2,settlement_date,11,timestamp(6) without time zone,True
+report,sys_patient_check_apply_v2,source,12,character varying(4),True
+report,sys_patient_erwo,patient_id,1,character varying(64),True
+report,sys_patient_erwo,patient_name,2,character varying(32),True
+report,sys_patient_erwo,patient_card,3,character varying(32),True
+report,sys_patient_erwo,patient_phone,4,character varying(64),True
+report,sys_patient_erwo,admission_type,5,character(1),True
+report,sys_patient_erwo,patient_sex,6,character varying(32),True
+report,sys_patient_erwo,del_flag,7,character varying(255),True
+report,sys_patient_erwo,create_by,8,character varying(64),True
+report,sys_patient_erwo,create_time,9,timestamp(6) without time zone,True
+report,sys_patient_erwo,update_by,10,character varying(64),True
+report,sys_patient_erwo,update_time,11,timestamp(6) without time zone,True
+report,sys_patient_erwo,dept_id,12,bigint,True
+report,sys_patient_erwo,sub_dept_id,13,bigint,True
+report,sys_patient_erwo,patient_birth,14,character varying(32),True
+report,sys_patient_erwo,bill_date,15,timestamp without time zone,True
+report,sys_patient_erwo,inp_no,16,bigint,True
+report,sys_patient_erwo,visit_time,17,character varying(32),True
+report,sys_patient_erwo_tmp,id,1,character varying(64),True
+report,sys_patient_erwo_tmp,patient_id,2,character varying(64),True
+report,sys_patient_erwo_tmp,patient_name,3,character varying(32),True
+report,sys_patient_erwo_tmp,patient_card,4,character varying(32),True
+report,sys_patient_erwo_tmp,patient_phone,5,character varying(64),True
+report,sys_patient_erwo_tmp,admission_type,6,character(1),True
+report,sys_patient_erwo_tmp,patient_sex,7,character varying(32),True
+report,sys_patient_erwo_tmp,del_flag,8,character varying(255),True
+report,sys_patient_erwo_tmp,create_by,9,character varying(64),True
+report,sys_patient_erwo_tmp,create_time,10,timestamp(6) without time zone,True
+report,sys_patient_erwo_tmp,update_by,11,character varying(64),True
+report,sys_patient_erwo_tmp,update_time,12,timestamp(6) without time zone,True
+report,sys_patient_erwo_tmp,dept_id,13,bigint,True
+report,sys_patient_erwo_tmp,sub_dept_id,14,bigint,True
+report,sys_patient_erwo_tmp,patient_birth,15,character varying(32),True
+report,sys_patient_erwo_tmp,bill_date,16,timestamp without time zone,True
+report,sys_patient_erwo_tmp,inp_no,17,bigint,True
+report,sys_patient_erwo_tmp,visit_time,18,character varying(32),True
+report,sys_patient_record,patient_id,1,character varying(64),True
+report,sys_patient_record,patient_name,2,character varying(32),True
+report,sys_patient_record,patient_card,3,character varying(32),True
+report,sys_patient_record,patient_phone,4,character varying(32),True
+report,sys_patient_record,admission_type,5,character(1),True
+report,sys_patient_record,del_flag,6,character varying(255),True
+report,sys_patient_record,create_by,7,character varying(64),True
+report,sys_patient_record,create_time,8,timestamp(6) without time zone,True
+report,sys_patient_record,update_by,9,character varying(64),True
+report,sys_patient_record,update_time,10,timestamp(6) without time zone,True
+report,sys_patient_record,dept_id,11,bigint,True
+report,sys_patient_record,sub_dept_id,12,bigint,True
+report,sys_patient_record,patient_record_id,13,character varying(64),False
+report,sys_patient_record,patient_sex,14,character varying(32),True
+report,sys_patient_record,patient_birth,15,character varying(32),True
+report,sys_patient_record,bill_date,16,timestamp without time zone,True
+report,sys_patient_record,patient_age,17,bigint,True
+report,sys_patient_record,visit_no,18,character varying(32),True
+report,sys_patient_record,visit_num,19,character varying(32),True
+report,sys_patient_record,item_id,20,character varying(32),True
+report,sys_patient_record,his_name,21,character varying(32),True
+report,sys_patient_record_v2,patient_record_id,1,character varying,False
+report,sys_patient_record_v2,patient_name,2,character varying,True
+report,sys_patient_record_v2,patient_card,3,character varying,True
+report,sys_patient_record_v2,patient_phone,4,character varying,True
+report,sys_patient_record_v2,admission_type,5,character varying,True
+report,sys_patient_record_v2,del_flag,6,character varying,True
+report,sys_patient_record_v2,create_by,7,character varying,True
+report,sys_patient_record_v2,create_time,8,timestamp without time zone,True
+report,sys_patient_record_v2,update_by,9,character varying,True
+report,sys_patient_record_v2,update_time,10,timestamp without time zone,True
+report,sys_patient_record_v2,dept_id,11,integer,True
+report,sys_patient_record_v2,patient_id,12,character varying,True
+report,sys_patient_record_v2,patient_sex,13,character varying(32),True
+report,sys_patient_record_v2,patient_birth,14,character varying(32),True
+report,sys_patient_record_v2,bill_date,15,timestamp without time zone,True
+report,sys_patient_record_v2,visit_no,16,character varying,True
+report,sys_patient_record_v2,admit_date,17,timestamp without time zone,True
+report,sys_patient_record_v2,discharge_date,18,timestamp without time zone,True
+report,sys_patient_record_v2,in_hospital_flag,19,character varying,True
+report,sys_patient_record_v2,ori_dept_name,20,character varying,True
+report,sys_patient_record_v2,ori_dept_code,21,character varying,True
+report,sys_patient_record_v2,visit_num,22,integer,True
+report,sys_patient_record_v2,source,23,character varying(4),True
+report,sys_post,post_id,1,bigint,False
+report,sys_post,post_code,2,character varying(64),False
+report,sys_post,post_name,3,character varying(50),False
+report,sys_post,post_sort,4,smallint,False
+report,sys_post,status,5,character(1),True
+report,sys_post,create_by,6,character varying(64),True
+report,sys_post,create_time,7,timestamp(6) without time zone,True
+report,sys_post,update_by,8,character varying(64),True
+report,sys_post,update_time,9,timestamp(6) without time zone,True
+report,sys_post,remark,10,character varying(500),True
+report,sys_report,patient_record_id,1,character varying(64),True
+report,sys_report,patient_name,2,character varying(32),True
+report,sys_report,patient_card,3,character varying(32),True
+report,sys_report,create_by,4,character varying(64),True
+report,sys_report,create_time,5,timestamp(6) without time zone,True
+report,sys_report,update_by,6,character varying(64),True
+report,sys_report,update_time,7,timestamp(6) without time zone,True
+report,sys_report,report_id,8,character varying(64),False
+report,sys_report,device_id,9,integer,True
+report,sys_report,parse_report_time,10,timestamp(6) without time zone,True
+report,sys_report,check_item_type,11,character varying(255),True
+report,sys_report,dept_id,12,bigint,True
+report,sys_report,sub_dept_id,13,bigint,True
+report,sys_report,remark,14,character varying(1000),True
+report,sys_report,file_name,15,character varying(128),True
+report,sys_report,parse_name,16,character varying(32),True
+report,sys_report,parse_patient_id,17,character varying(32),True
+report,sys_report,parse_gender,18,character varying(32),True
+report,sys_report,parse_birth,19,character varying(32),True
+report,sys_report,parse_age,20,character varying(32),True
+report,sys_report,parse_device,21,character varying(32),True
+report,sys_report,parse_address,22,character varying(64),True
+report,sys_report,parse_city,23,character varying(32),True
+report,sys_report,parse_telephone,24,character varying(32),True
+report,sys_report,parse_website,25,character varying(64),True
+report,sys_report,parse_report_type,26,character varying(32),True
+report,sys_report,file_type,27,character varying(32),True
+report,sys_report,parse_report_conclusion,28,character varying(500),True
+report,sys_report,report_code,29,character varying(255),True
+report,sys_report,patient_id,30,character varying(64),True
+report,sys_report,bus_status,31,bigint,True
+report,sys_report,del_flag,32,character(1),True
+report,sys_report,parse_status,33,bigint,True
+report,sys_report,visit_index,34,character varying(32),True
+report,sys_report,check_item_hz,36,character varying,True
+report,sys_report,his_patient_id,37,character varying(20),True
+report,sys_report_20250317,patient_record_id,1,character varying(64),True
+report,sys_report_20250317,patient_name,2,character varying(32),True
+report,sys_report_20250317,patient_card,3,character varying(32),True
+report,sys_report_20250317,create_by,4,character varying(64),True
+report,sys_report_20250317,create_time,5,timestamp(6) without time zone,True
+report,sys_report_20250317,update_by,6,character varying(64),True
+report,sys_report_20250317,update_time,7,timestamp(6) without time zone,True
+report,sys_report_20250317,report_id,8,character varying(64),True
+report,sys_report_20250317,device_id,9,integer,True
+report,sys_report_20250317,parse_report_time,10,timestamp(6) without time zone,True
+report,sys_report_20250317,check_item_type,11,character varying(255),True
+report,sys_report_20250317,dept_id,12,bigint,True
+report,sys_report_20250317,sub_dept_id,13,bigint,True
+report,sys_report_20250317,remark,14,character varying(1000),True
+report,sys_report_20250317,file_name,15,character varying(128),True
+report,sys_report_20250317,parse_name,16,character varying(32),True
+report,sys_report_20250317,parse_patient_id,17,character varying(32),True
+report,sys_report_20250317,parse_gender,18,character varying(32),True
+report,sys_report_20250317,parse_birth,19,character varying(32),True
+report,sys_report_20250317,parse_age,20,character varying(32),True
+report,sys_report_20250317,parse_device,21,character varying(32),True
+report,sys_report_20250317,parse_address,22,character varying(64),True
+report,sys_report_20250317,parse_city,23,character varying(32),True
+report,sys_report_20250317,parse_telephone,24,character varying(32),True
+report,sys_report_20250317,parse_website,25,character varying(64),True
+report,sys_report_20250317,parse_report_type,26,character varying(32),True
+report,sys_report_20250317,file_type,27,character varying(32),True
+report,sys_report_20250317,parse_report_conclusion,28,character varying(500),True
+report,sys_report_20250317,report_code,29,character varying(255),True
+report,sys_report_20250317,patient_id,30,character varying(64),True
+report,sys_report_20250317,bus_status,31,bigint,True
+report,sys_report_20250317,del_flag,32,character(1),True
+report,sys_report_20250317,parse_status,33,bigint,True
+report,sys_report_20250317,visit_index,34,character varying(32),True
+report,sys_report_20250406,patient_record_id,1,character varying(64),True
+report,sys_report_20250406,patient_name,2,character varying(32),True
+report,sys_report_20250406,patient_card,3,character varying(32),True
+report,sys_report_20250406,create_by,4,character varying(64),True
+report,sys_report_20250406,create_time,5,timestamp(6) without time zone,True
+report,sys_report_20250406,update_by,6,character varying(64),True
+report,sys_report_20250406,update_time,7,timestamp(6) without time zone,True
+report,sys_report_20250406,report_id,8,character varying(64),True
+report,sys_report_20250406,device_id,9,integer,True
+report,sys_report_20250406,parse_report_time,10,timestamp(6) without time zone,True
+report,sys_report_20250406,check_item_type,11,character varying(255),True
+report,sys_report_20250406,dept_id,12,bigint,True
+report,sys_report_20250406,sub_dept_id,13,bigint,True
+report,sys_report_20250406,remark,14,character varying(1000),True
+report,sys_report_20250406,file_name,15,character varying(128),True
+report,sys_report_20250406,parse_name,16,character varying(32),True
+report,sys_report_20250406,parse_patient_id,17,character varying(32),True
+report,sys_report_20250406,parse_gender,18,character varying(32),True
+report,sys_report_20250406,parse_birth,19,character varying(32),True
+report,sys_report_20250406,parse_age,20,character varying(32),True
+report,sys_report_20250406,parse_device,21,character varying(32),True
+report,sys_report_20250406,parse_address,22,character varying(64),True
+report,sys_report_20250406,parse_city,23,character varying(32),True
+report,sys_report_20250406,parse_telephone,24,character varying(32),True
+report,sys_report_20250406,parse_website,25,character varying(64),True
+report,sys_report_20250406,parse_report_type,26,character varying(32),True
+report,sys_report_20250406,file_type,27,character varying(32),True
+report,sys_report_20250406,parse_report_conclusion,28,character varying(500),True
+report,sys_report_20250406,report_code,29,character varying(255),True
+report,sys_report_20250406,patient_id,30,character varying(64),True
+report,sys_report_20250406,bus_status,31,bigint,True
+report,sys_report_20250406,del_flag,32,character(1),True
+report,sys_report_20250406,parse_status,33,bigint,True
+report,sys_report_20250406,visit_index,34,character varying(32),True
+report,sys_report_20250714,patient_record_id,1,character varying(64),True
+report,sys_report_20250714,patient_name,2,character varying(32),True
+report,sys_report_20250714,patient_card,3,character varying(32),True
+report,sys_report_20250714,create_by,4,character varying(64),True
+report,sys_report_20250714,create_time,5,timestamp(6) without time zone,True
+report,sys_report_20250714,update_by,6,character varying(64),True
+report,sys_report_20250714,update_time,7,timestamp(6) without time zone,True
+report,sys_report_20250714,report_id,8,character varying(64),True
+report,sys_report_20250714,device_id,9,integer,True
+report,sys_report_20250714,parse_report_time,10,timestamp(6) without time zone,True
+report,sys_report_20250714,check_item_type,11,character varying(255),True
+report,sys_report_20250714,dept_id,12,bigint,True
+report,sys_report_20250714,sub_dept_id,13,bigint,True
+report,sys_report_20250714,remark,14,character varying(1000),True
+report,sys_report_20250714,file_name,15,character varying(128),True
+report,sys_report_20250714,parse_name,16,character varying(32),True
+report,sys_report_20250714,parse_patient_id,17,character varying(32),True
+report,sys_report_20250714,parse_gender,18,character varying(32),True
+report,sys_report_20250714,parse_birth,19,character varying(32),True
+report,sys_report_20250714,parse_age,20,character varying(32),True
+report,sys_report_20250714,parse_device,21,character varying(32),True
+report,sys_report_20250714,parse_address,22,character varying(64),True
+report,sys_report_20250714,parse_city,23,character varying(32),True
+report,sys_report_20250714,parse_telephone,24,character varying(32),True
+report,sys_report_20250714,parse_website,25,character varying(64),True
+report,sys_report_20250714,parse_report_type,26,character varying(32),True
+report,sys_report_20250714,file_type,27,character varying(32),True
+report,sys_report_20250714,parse_report_conclusion,28,character varying(500),True
+report,sys_report_20250714,report_code,29,character varying(255),True
+report,sys_report_20250714,patient_id,30,character varying(64),True
+report,sys_report_20250714,bus_status,31,bigint,True
+report,sys_report_20250714,del_flag,32,character(1),True
+report,sys_report_20250714,parse_status,33,bigint,True
+report,sys_report_20250714,visit_index,34,character varying(32),True
+report,sys_report_20250714,check_item_hz,35,character varying,True
+report,sys_report_20250815,patient_record_id,1,character varying(64),True
+report,sys_report_20250815,patient_name,2,character varying(32),True
+report,sys_report_20250815,patient_card,3,character varying(32),True
+report,sys_report_20250815,create_by,4,character varying(64),True
+report,sys_report_20250815,create_time,5,timestamp(6) without time zone,True
+report,sys_report_20250815,update_by,6,character varying(64),True
+report,sys_report_20250815,update_time,7,timestamp(6) without time zone,True
+report,sys_report_20250815,report_id,8,character varying(64),True
+report,sys_report_20250815,device_id,9,integer,True
+report,sys_report_20250815,parse_report_time,10,timestamp(6) without time zone,True
+report,sys_report_20250815,check_item_type,11,character varying(255),True
+report,sys_report_20250815,dept_id,12,bigint,True
+report,sys_report_20250815,sub_dept_id,13,bigint,True
+report,sys_report_20250815,remark,14,character varying(1000),True
+report,sys_report_20250815,file_name,15,character varying(128),True
+report,sys_report_20250815,parse_name,16,character varying(32),True
+report,sys_report_20250815,parse_patient_id,17,character varying(32),True
+report,sys_report_20250815,parse_gender,18,character varying(32),True
+report,sys_report_20250815,parse_birth,19,character varying(32),True
+report,sys_report_20250815,parse_age,20,character varying(32),True
+report,sys_report_20250815,parse_device,21,character varying(32),True
+report,sys_report_20250815,parse_address,22,character varying(64),True
+report,sys_report_20250815,parse_city,23,character varying(32),True
+report,sys_report_20250815,parse_telephone,24,character varying(32),True
+report,sys_report_20250815,parse_website,25,character varying(64),True
+report,sys_report_20250815,parse_report_type,26,character varying(32),True
+report,sys_report_20250815,file_type,27,character varying(32),True
+report,sys_report_20250815,parse_report_conclusion,28,character varying(500),True
+report,sys_report_20250815,report_code,29,character varying(255),True
+report,sys_report_20250815,patient_id,30,character varying(64),True
+report,sys_report_20250815,bus_status,31,bigint,True
+report,sys_report_20250815,del_flag,32,character(1),True
+report,sys_report_20250815,parse_status,33,bigint,True
+report,sys_report_20250815,visit_index,34,character varying(32),True
+report,sys_report_20250815,check_item_hz,35,character varying,True
+report,sys_report_bak,patient_record_id,1,character varying(64),True
+report,sys_report_bak,patient_name,2,character varying(32),True
+report,sys_report_bak,patient_card,3,character varying(32),True
+report,sys_report_bak,create_by,4,character varying(64),True
+report,sys_report_bak,create_time,5,timestamp(6) without time zone,True
+report,sys_report_bak,update_by,6,character varying(64),True
+report,sys_report_bak,update_time,7,timestamp(6) without time zone,True
+report,sys_report_bak,report_id,8,character varying(64),True
+report,sys_report_bak,device_id,9,integer,True
+report,sys_report_bak,parse_report_time,10,timestamp(6) without time zone,True
+report,sys_report_bak,check_item_type,11,character varying(255),True
+report,sys_report_bak,dept_id,12,bigint,True
+report,sys_report_bak,sub_dept_id,13,bigint,True
+report,sys_report_bak,remark,14,character varying(1000),True
+report,sys_report_bak,file_name,15,character varying(128),True
+report,sys_report_bak,parse_name,16,character varying(32),True
+report,sys_report_bak,parse_patient_id,17,character varying(32),True
+report,sys_report_bak,parse_gender,18,character varying(32),True
+report,sys_report_bak,parse_birth,19,character varying(32),True
+report,sys_report_bak,parse_age,20,character varying(32),True
+report,sys_report_bak,parse_device,21,character varying(32),True
+report,sys_report_bak,parse_address,22,character varying(64),True
+report,sys_report_bak,parse_city,23,character varying(32),True
+report,sys_report_bak,parse_telephone,24,character varying(32),True
+report,sys_report_bak,parse_website,25,character varying(64),True
+report,sys_report_bak,parse_report_type,26,character varying(32),True
+report,sys_report_bak,file_type,27,character varying(32),True
+report,sys_report_bak,parse_report_conclusion,28,character varying(500),True
+report,sys_report_bak,report_code,29,character varying(255),True
+report,sys_report_bak,patient_id,30,character varying(64),True
+report,sys_report_bak,bus_status,31,bigint,True
+report,sys_report_bak,del_flag,32,character(1),True
+report,sys_report_bak,parse_status,33,bigint,True
+report,sys_report_bak,visit_index,34,character varying(32),True
+report,sys_report_bus,report_id,1,character varying(60),False
+report,sys_report_bus,conclusion,2,character varying(500),True
+report,sys_report_bus,report_image1,3,character varying(255),True
+report,sys_report_bus,report_image2,4,character varying(255),True
+report,sys_report_bus,report_image3,5,character varying(255),True
+report,sys_report_bus,report_image4,6,character varying(255),True
+report,sys_report_bus,check_user,7,character varying(60),True
+report,sys_report_bus,check_sign,8,character varying(120),True
+report,sys_report_bus,check_time,9,timestamp(6) without time zone,True
+report,sys_report_bus,report_user,10,character varying(120),True
+report,sys_report_bus,report_sign,11,character varying(100),True
+report,sys_report_bus,report_time,12,timestamp(6) without time zone,True
+report,sys_report_bus,audit_user,13,character varying(60),True
+report,sys_report_bus,audit_sign,14,character varying(120),True
+report,sys_report_bus,audit_time,15,timestamp(6) without time zone,True
+report,sys_report_bus,create_time,16,timestamp(6) without time zone,True
+report,sys_report_bus,update_time,17,timestamp(6) without time zone,True
+report,sys_report_bus,report_image_format,18,character varying(30),True
+report,sys_report_bus,report_image5,19,character varying(255),True
+report,sys_report_bus,report_image6,20,character varying(255),True
+report,sys_report_bus,report_image7,21,character varying(255),True
+report,sys_report_bus,report_image8,22,character varying(255),True
+report,sys_report_bus,report_image9,23,character varying(255),True
+report,sys_report_bus,report_image10,24,character varying(255),True
+report,sys_report_bus,parse_conclusion,25,character varying(2000),True
+report,sys_report_detail_type1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1,report_id,2,character varying(64),True
+report,sys_report_detail_type1,location,3,character varying(64),True
+report,sys_report_detail_type1,name,4,character varying(32),True
+report,sys_report_detail_type1,type,5,character varying(32),True
+report,sys_report_detail_type1,hz125,6,character varying(32),True
+report,sys_report_detail_type1,hz250,7,character varying(32),True
+report,sys_report_detail_type1,hz500,8,character varying(32),True
+report,sys_report_detail_type1,hz1000,9,character varying(32),True
+report,sys_report_detail_type1,hz1500,10,character varying(32),True
+report,sys_report_detail_type1,hz2000,11,character varying(32),True
+report,sys_report_detail_type1,hz3000,12,character varying(32),True
+report,sys_report_detail_type1,hz4000,13,character varying(32),True
+report,sys_report_detail_type1,hz6000,14,character varying(32),True
+report,sys_report_detail_type1,hz8000,15,character varying(32),True
+report,sys_report_detail_type1,hz125_mask,16,character varying(32),True
+report,sys_report_detail_type1,hz250_mask,17,character varying(32),True
+report,sys_report_detail_type1,hz500_mask,18,character varying(32),True
+report,sys_report_detail_type1,hz1000_mask,19,character varying(32),True
+report,sys_report_detail_type1,hz1500_mask,20,character varying(32),True
+report,sys_report_detail_type1,hz2000_mask,21,character varying(32),True
+report,sys_report_detail_type1,hz3000_mask,22,character varying(32),True
+report,sys_report_detail_type1,hz4000_mask,23,character varying(32),True
+report,sys_report_detail_type1,hz6000_mask,24,character varying(32),True
+report,sys_report_detail_type1,hz8000_mask,25,character varying(32),True
+report,sys_report_detail_type1,hz125_mask_value,26,character varying(32),True
+report,sys_report_detail_type1,hz250_mask_value,27,character varying(32),True
+report,sys_report_detail_type1,hz500_mask_value,28,character varying(32),True
+report,sys_report_detail_type1,hz1000_mask_value,29,character varying(32),True
+report,sys_report_detail_type1,hz1500_mask_value,30,character varying(32),True
+report,sys_report_detail_type1,hz2000_mask_value,31,character varying(32),True
+report,sys_report_detail_type1,hz3000_mask_value,32,character varying(32),True
+report,sys_report_detail_type1,hz4000_mask_value,33,character varying(32),True
+report,sys_report_detail_type1,hz6000_mask_value,34,character varying(32),True
+report,sys_report_detail_type1,hz8000_mask_value,35,character varying(32),True
+report,sys_report_detail_type10_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type10_1,report_id,2,character varying(64),True
+report,sys_report_detail_type10_1,ear_rising_time,3,character varying(32),True
+report,sys_report_detail_type10_1,ear_pres_amplifier,4,character varying(32),True
+report,sys_report_detail_type10_1,ear_ear_area,5,character varying(32),True
+report,sys_report_detail_type10_1,ear_iso,6,character varying(32),True
+report,sys_report_detail_type10_1,ear_vaccum_delay,7,character varying(32),True
+report,sys_report_detail_type10_1,ear_r_parameter,8,character varying(32),True
+report,sys_report_detail_type10_1,nasopharynx_rising_time,9,character varying(32),True
+report,sys_report_detail_type10_1,nasopharynx_isometric_phase,10,character varying(32),True
+report,sys_report_detail_type10_1,nasopharynx_isometric_phase_time,11,character varying(32),True
+report,sys_report_detail_type10_1,nasopharynx_nasopharynx_area,12,character varying(32),True
+report,sys_report_detail_type10_1,nasopharynx_icv,13,character varying(32),True
+report,sys_report_detail_type10_1,nasopharynx_pres_amplifier,14,character varying(32),True
+report,sys_report_detail_type1_10_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_10_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_10_1,hz,3,character varying(64),True
+report,sys_report_detail_type1_10_1,left_value,4,character varying(32),True
+report,sys_report_detail_type1_10_1,right_value,5,character varying(32),True
+report,sys_report_detail_type1_10_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_10_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_10_2,location,3,character varying(64),True
+report,sys_report_detail_type1_10_2,name,4,character varying(32),True
+report,sys_report_detail_type1_10_2,type,5,character varying(32),True
+report,sys_report_detail_type1_10_2,hz125,6,character varying(32),True
+report,sys_report_detail_type1_10_2,hz250,7,character varying(32),True
+report,sys_report_detail_type1_10_2,hz500,8,character varying(32),True
+report,sys_report_detail_type1_10_2,hz1000,9,character varying(32),True
+report,sys_report_detail_type1_10_2,hz2000,10,character varying(32),True
+report,sys_report_detail_type1_10_2,hz4000,11,character varying(32),True
+report,sys_report_detail_type1_10_2,hz8000,12,character varying(32),True
+report,sys_report_detail_type1_10_2,hz125_mask,13,character varying(32),True
+report,sys_report_detail_type1_10_2,hz250_mask,14,character varying(32),True
+report,sys_report_detail_type1_10_2,hz500_mask,15,character varying(32),True
+report,sys_report_detail_type1_10_2,hz1000_mask,16,character varying(32),True
+report,sys_report_detail_type1_10_2,hz2000_mask,17,character varying(32),True
+report,sys_report_detail_type1_10_2,hz4000_mask,18,character varying(32),True
+report,sys_report_detail_type1_10_2,hz8000_mask,19,character varying(32),True
+report,sys_report_detail_type1_10_2,hz125_mask_value,20,character varying(32),True
+report,sys_report_detail_type1_10_2,hz250_mask_value,21,character varying(32),True
+report,sys_report_detail_type1_10_2,hz500_mask_value,22,character varying(32),True
+report,sys_report_detail_type1_10_2,hz1000_mask_value,23,character varying(32),True
+report,sys_report_detail_type1_10_2,hz2000_mask_value,24,character varying(32),True
+report,sys_report_detail_type1_10_2,hz4000_mask_value,25,character varying(32),True
+report,sys_report_detail_type1_10_2,hz8000_mask_value,26,character varying(32),True
+report,sys_report_detail_type1_10_2,hz1500,27,character varying,True
+report,sys_report_detail_type1_10_2,hz3000,28,character varying,True
+report,sys_report_detail_type1_10_2,hz6000,29,character varying,True
+report,sys_report_detail_type1_10_2,hz1500_mask,30,character varying,True
+report,sys_report_detail_type1_10_2,hz3000_mask,31,character varying,True
+report,sys_report_detail_type1_10_2,hz6000_mask,32,character varying,True
+report,sys_report_detail_type1_10_2,hz1500_mask_value,33,character varying,True
+report,sys_report_detail_type1_10_2,hz3000_mask_value,34,character varying,True
+report,sys_report_detail_type1_10_2,hz6000_mask_value,35,character varying,True
+report,sys_report_detail_type1_10_2,hz750,36,character varying,True
+report,sys_report_detail_type1_10_2,hz750_mask,37,character varying,True
+report,sys_report_detail_type1_10_2,hz750_mask_value,38,character varying,True
+report,sys_report_detail_type1_11,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_11,report_id,2,character varying(64),True
+report,sys_report_detail_type1_11,location,3,character varying(64),True
+report,sys_report_detail_type1_11,name,4,character varying(32),True
+report,sys_report_detail_type1_11,type,5,character varying(32),True
+report,sys_report_detail_type1_11,hz125,6,character varying(32),True
+report,sys_report_detail_type1_11,hz250,7,character varying(32),True
+report,sys_report_detail_type1_11,hz500,8,character varying(32),True
+report,sys_report_detail_type1_11,hz1000,9,character varying(32),True
+report,sys_report_detail_type1_11,hz1500,10,character varying(32),True
+report,sys_report_detail_type1_11,hz2000,11,character varying(32),True
+report,sys_report_detail_type1_11,hz3000,12,character varying(32),True
+report,sys_report_detail_type1_11,hz4000,13,character varying(32),True
+report,sys_report_detail_type1_11,hz6000,14,character varying(32),True
+report,sys_report_detail_type1_11,hz8000,15,character varying(32),True
+report,sys_report_detail_type1_11,hz125_mask,16,character varying(32),True
+report,sys_report_detail_type1_11,hz250_mask,17,character varying(32),True
+report,sys_report_detail_type1_11,hz500_mask,18,character varying(32),True
+report,sys_report_detail_type1_11,hz1000_mask,19,character varying(32),True
+report,sys_report_detail_type1_11,hz2000_mask,20,character varying(32),True
+report,sys_report_detail_type1_11,hz3000_mask,21,character varying(32),True
+report,sys_report_detail_type1_11,hz4000_mask,22,character varying(32),True
+report,sys_report_detail_type1_11,hz6000_mask,23,character varying(32),True
+report,sys_report_detail_type1_11,hz8000_mask,24,character varying(32),True
+report,sys_report_detail_type1_11,hz125_mask_value,25,character varying(32),True
+report,sys_report_detail_type1_11,hz250_mask_value,26,character varying(32),True
+report,sys_report_detail_type1_11,hz500_mask_value,27,character varying(32),True
+report,sys_report_detail_type1_11,hz1000_mask_value,28,character varying(32),True
+report,sys_report_detail_type1_11,hz1500_mask_value,29,character varying(32),True
+report,sys_report_detail_type1_11,hz2000_mask_value,30,character varying(32),True
+report,sys_report_detail_type1_11,hz3000_mask_value,31,character varying(32),True
+report,sys_report_detail_type1_11,hz4000_mask_value,32,character varying(32),True
+report,sys_report_detail_type1_11,hz6000_mask_value,33,character varying(32),True
+report,sys_report_detail_type1_11,hz8000_mask_value,34,character varying(32),True
+report,sys_report_detail_type1_11,hz1500_mask,35,character varying(32),True
+report,sys_report_detail_type1_1_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_1_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_1_1,location,3,character varying(64),True
+report,sys_report_detail_type1_1_1,name,4,character varying(32),True
+report,sys_report_detail_type1_1_1,type,5,character varying(32),True
+report,sys_report_detail_type1_1_1,hz8000,6,character varying(32),True
+report,sys_report_detail_type1_1_1,hz9000,7,character varying(32),True
+report,sys_report_detail_type1_1_1,hz10000,8,character varying(32),True
+report,sys_report_detail_type1_1_1,hz11200,9,character varying(32),True
+report,sys_report_detail_type1_1_1,hz12500,10,character varying(32),True
+report,sys_report_detail_type1_1_1,hz14000,11,character varying(32),True
+report,sys_report_detail_type1_1_1,hz16000,12,character varying(32),True
+report,sys_report_detail_type1_1_1,hz18000,13,character varying(32),True
+report,sys_report_detail_type1_1_1,hz20000,14,character varying(32),True
+report,sys_report_detail_type1_1_1,hz8000_mask,15,character varying(32),True
+report,sys_report_detail_type1_1_1,hz9000_mask,16,character varying(32),True
+report,sys_report_detail_type1_1_1,hz10000_mask,17,character varying(32),True
+report,sys_report_detail_type1_1_1,hz11200_mask,18,character varying(32),True
+report,sys_report_detail_type1_1_1,hz12500_mask,19,character varying(32),True
+report,sys_report_detail_type1_1_1,hz14000_mask,20,character varying(32),True
+report,sys_report_detail_type1_1_1,hz16000_mask,21,character varying(32),True
+report,sys_report_detail_type1_1_1,hz18000_mask,22,character varying(32),True
+report,sys_report_detail_type1_1_1,hz20000_mask,23,character varying(32),True
+report,sys_report_detail_type1_1_1,hz8000_mask_value,24,character varying(32),True
+report,sys_report_detail_type1_1_1,hz9000_mask_value,25,character varying(32),True
+report,sys_report_detail_type1_1_1,hz10000_mask_value,26,character varying(32),True
+report,sys_report_detail_type1_1_1,hz11200_mask_value,27,character varying(32),True
+report,sys_report_detail_type1_1_1,hz12500_mask_value,28,character varying(32),True
+report,sys_report_detail_type1_1_1,hz14000_mask_value,29,character varying(32),True
+report,sys_report_detail_type1_1_1,hz16000_mask_value,30,character varying(32),True
+report,sys_report_detail_type1_1_1,hz18000_mask_value,31,character varying(32),True
+report,sys_report_detail_type1_1_1,hz20000_mask_value,32,character varying(32),True
+report,sys_report_detail_type1_2_5,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_2_5,report_id,2,character varying(64),True
+report,sys_report_detail_type1_2_5,location,3,character varying(64),True
+report,sys_report_detail_type1_2_5,hz,4,character varying(32),True
+report,sys_report_detail_type1_2_5,db,5,character varying(32),True
+report,sys_report_detail_type1_2_5,sisi,6,character varying(64),True
+report,sys_report_detail_type1_2_5,percent,7,character varying(64),True
+report,sys_report_detail_type1_2_6,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_2_6,report_id,2,character varying(64),True
+report,sys_report_detail_type1_2_6,location,3,character varying(64),True
+report,sys_report_detail_type1_2_6,name,4,character varying(32),True
+report,sys_report_detail_type1_2_6,type,5,character varying(32),True
+report,sys_report_detail_type1_2_6,hz750,6,character varying(32),True
+report,sys_report_detail_type1_2_6,hz500,7,character varying(32),True
+report,sys_report_detail_type1_2_6,hz1000,8,character varying(32),True
+report,sys_report_detail_type1_2_6,hz1500,9,character varying(32),True
+report,sys_report_detail_type1_2_6,hz2000,10,character varying(32),True
+report,sys_report_detail_type1_2_6,hz3000,11,character varying(32),True
+report,sys_report_detail_type1_2_6,hz4000,12,character varying(32),True
+report,sys_report_detail_type1_3_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_1,location,3,character varying(64),True
+report,sys_report_detail_type1_3_1,later,4,character varying(32),True
+report,sys_report_detail_type1_3_1,hz250_db,5,character varying(32),True
+report,sys_report_detail_type1_3_1,hz500_db,6,character varying(32),True
+report,sys_report_detail_type1_3_1,hz1000_db,7,character varying(32),True
+report,sys_report_detail_type1_3_1,hz2000_db,8,character varying(32),True
+report,sys_report_detail_type1_3_1,hz4000_db,9,character varying(32),True
+report,sys_report_detail_type1_3_1,hz250_mmho,10,character varying(32),True
+report,sys_report_detail_type1_3_1,hz500_mmho,11,character varying(32),True
+report,sys_report_detail_type1_3_1,hz1000_mmho,12,character varying(32),True
+report,sys_report_detail_type1_3_1,hz2000_mmho,13,character varying(32),True
+report,sys_report_detail_type1_3_1,hz4000_mmho,14,character varying(32),True
+report,sys_report_detail_type1_3_1,hz250_dapa,15,character varying(32),True
+report,sys_report_detail_type1_3_1,hz500_dapa,16,character varying(32),True
+report,sys_report_detail_type1_3_1,hz1000_dapa,17,character varying(32),True
+report,sys_report_detail_type1_3_1,hz2000_dapa,18,character varying(32),True
+report,sys_report_detail_type1_3_1,hz4000_dapa,19,character varying(32),True
+report,sys_report_detail_type1_3_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_2,location,3,character varying(64),True
+report,sys_report_detail_type1_3_2,hz,4,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_0,5,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_1,6,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_2,7,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_3,8,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_4,9,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_5,10,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_6,11,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_7,12,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_8,13,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_9,14,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_10,15,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_11,16,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_12,17,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_13,18,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_14,19,character varying(32),True
+report,sys_report_detail_type1_3_2,sec_15,20,character varying(32),True
+report,sys_report_detail_type1_3_3,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_3,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_3,location,3,character varying(64),True
+report,sys_report_detail_type1_3_3,ytm,4,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_0,5,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_100,6,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_200,7,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_minus_100,8,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_minus_200,9,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_minus_300,10,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_minus_400,11,character varying(32),True
+report,sys_report_detail_type1_3_3,tymp,12,character varying(32),True
+report,sys_report_detail_type1_3_3,dapa_sec,13,character varying(32),True
+report,sys_report_detail_type1_3_3,vea_cm3,14,character varying(32),True
+report,sys_report_detail_type1_3_3,peak_dapa,15,character varying(32),True
+report,sys_report_detail_type1_3_3,peak_mmho,16,character varying(32),True
+report,sys_report_detail_type1_3_3,width_dapa,17,character varying(32),True
+report,sys_report_detail_type1_3_3,type,18,character varying(32),True
+report,sys_report_detail_type1_3_4,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_4,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_4,location,3,character varying(64),True
+report,sys_report_detail_type1_3_4,second_0,4,character varying(32),True
+report,sys_report_detail_type1_3_4,second_5,5,character varying(32),True
+report,sys_report_detail_type1_3_4,second_10,6,character varying(32),True
+report,sys_report_detail_type1_3_4,second_15,7,character varying(32),True
+report,sys_report_detail_type1_3_4,second_20,8,character varying(32),True
+report,sys_report_detail_type1_3_4,second_25,9,character varying(32),True
+report,sys_report_detail_type1_3_4,second_30,10,character varying(32),True
+report,sys_report_detail_type1_3_4,second_35,11,character varying(32),True
+report,sys_report_detail_type1_3_4,second_40,12,character varying(32),True
+report,sys_report_detail_type1_3_4,second_45,13,character varying(32),True
+report,sys_report_detail_type1_3_4,second_50,14,character varying(32),True
+report,sys_report_detail_type1_3_4,result,15,character varying(32),True
+report,sys_report_detail_type1_3_4,open_sec,16,character varying(32),True
+report,sys_report_detail_type1_3_4,open_dapa,17,character varying(32),True
+report,sys_report_detail_type1_3_4,close_sec,18,character varying(32),True
+report,sys_report_detail_type1_3_4,close_dapa,19,character varying(32),True
+report,sys_report_detail_type1_3_4_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_4_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_4_1,location,3,character varying(64),True
+report,sys_report_detail_type1_3_4_1,second_0,4,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_5,5,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_10,6,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_15,7,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_20,8,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_25,9,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_30,10,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_35,11,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_40,12,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_45,13,character varying(32),True
+report,sys_report_detail_type1_3_4_1,second_50,14,character varying(32),True
+report,sys_report_detail_type1_3_4_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_4_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_4_2,location,3,character varying(64),True
+report,sys_report_detail_type1_3_4_2,result,4,character varying(32),True
+report,sys_report_detail_type1_3_4_2,open_sec,5,character varying(32),True
+report,sys_report_detail_type1_3_4_2,open_dapa,6,character varying(32),True
+report,sys_report_detail_type1_3_4_2,close_sec,7,character varying(32),True
+report,sys_report_detail_type1_3_4_2,close_dapa,8,character varying(32),True
+report,sys_report_detail_type1_3_5,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_3_5,report_id,2,character varying(64),True
+report,sys_report_detail_type1_3_5,location,3,character varying(64),True
+report,sys_report_detail_type1_3_5,ytm,4,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_0,5,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_100,6,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_200,7,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_minus_100,8,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_minus_200,9,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_minus_300,10,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_minus_400,11,character varying(32),True
+report,sys_report_detail_type1_3_5,tymp,12,character varying(32),True
+report,sys_report_detail_type1_3_5,dapa_sec,13,character varying(32),True
+report,sys_report_detail_type1_3_5,vea_cm3,14,character varying(32),True
+report,sys_report_detail_type1_3_5,peak_dapa,15,character varying(32),True
+report,sys_report_detail_type1_3_5,peak_mmho,16,character varying(32),True
+report,sys_report_detail_type1_3_5,shift_tymp,17,character varying(32),True
+report,sys_report_detail_type1_3_5,shift_dapa,18,character varying(32),True
+report,sys_report_detail_type1_4_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_4_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_4_1,location,3,character varying(64),True
+report,sys_report_detail_type1_4_1,wave_volume,4,character varying(32),True
+report,sys_report_detail_type1_4_1,wave_pressure,5,character varying(32),True
+report,sys_report_detail_type1_4_1,wave_sonic_compliance,6,character varying(32),True
+report,sys_report_detail_type1_4_1,wave_gradient,7,character varying(32),True
+report,sys_report_detail_type1_4_1,form_hz,8,character varying(32),True
+report,sys_report_detail_type1_4_1,form_pressure,9,character varying(32),True
+report,sys_report_detail_type1_4_1,db_hl,10,character varying(32),True
+report,sys_report_detail_type1_4_1,db_80,11,character varying(32),True
+report,sys_report_detail_type1_4_1,db_85,12,character varying(32),True
+report,sys_report_detail_type1_4_1,db_90,13,character varying(32),True
+report,sys_report_detail_type1_4_1,db_95,14,character varying(32),True
+report,sys_report_detail_type1_4_1,db_100,15,character varying(32),True
+report,sys_report_detail_type1_4_1,db_105,16,character varying(32),True
+report,sys_report_detail_type1_4_1,db_110,17,character varying(32),True
+report,sys_report_detail_type1_4_1,db_115,18,character varying(32),True
+report,sys_report_detail_type1_4_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_4_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_4_2,location,3,character varying(64),True
+report,sys_report_detail_type1_4_2,volume,4,character varying(32),True
+report,sys_report_detail_type1_4_2,pressure,5,character varying(32),True
+report,sys_report_detail_type1_4_2,sonic_compliance,6,character varying(32),True
+report,sys_report_detail_type1_4_2,gradient,7,character varying(32),True
+report,sys_report_detail_type1_4_3,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_4_3,report_id,2,character varying(64),True
+report,sys_report_detail_type1_4_3,location,3,character varying(64),True
+report,sys_report_detail_type1_4_3,dt3_resonance_frequency,4,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_acoustic_compliance_226,5,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_acoustic_compliance_1000,6,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_226_v,7,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_226_p,8,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_226_c,9,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_226_g,10,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_1000_v,11,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_1000_p,12,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_1000_c,13,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_curve_1000_g,14,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_wb_v,15,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_tympanogram_wb_p,16,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_peak_value,17,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_hz250,18,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_hz500,19,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_hz1000,20,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_hz2000,21,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_hz4000,22,character varying(32),True
+report,sys_report_detail_type1_4_3,dt3_absorptivity_hz8000,23,character varying(32),True
+report,sys_report_detail_type1_4_4,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_4_4,report_id,2,character varying(64),True
+report,sys_report_detail_type1_4_4,location,3,character varying(64),True
+report,sys_report_detail_type1_4_4,radio_f2_f1,4,character varying(32),True
+report,sys_report_detail_type1_4_4,time,5,character varying(32),True
+report,sys_report_detail_type1_4_4,min_confidence,6,character varying(32),True
+report,sys_report_detail_type1_4_4,pressure_mid_ear,7,character varying(32),True
+report,sys_report_detail_type1_4_4,f2,8,character varying(32),True
+report,sys_report_detail_type1_4_4,dp,9,character varying(32),True
+report,sys_report_detail_type1_4_4,noise,10,character varying(32),True
+report,sys_report_detail_type1_4_4,snr,11,character varying(32),True
+report,sys_report_detail_type1_4_4,reliability,12,character varying(32),True
+report,sys_report_detail_type1_4_4,use_time,13,character varying(32),True
+report,sys_report_detail_type1_4_4,quote,14,character varying(32),True
+report,sys_report_detail_type1_5_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_5_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_5_1,transducer,3,character varying(64),True
+report,sys_report_detail_type1_5_1,ear,4,character varying(32),True
+report,sys_report_detail_type1_5_1,intensity,5,character varying(32),True
+report,sys_report_detail_type1_5_1,type,6,character varying(32),True
+report,sys_report_detail_type1_5_1,frequency,7,character varying(32),True
+report,sys_report_detail_type1_5_1,latencies_1,8,character varying(32),True
+report,sys_report_detail_type1_5_1,latencies_2,9,character varying(32),True
+report,sys_report_detail_type1_5_1,latencies_3,10,character varying(32),True
+report,sys_report_detail_type1_5_1,latencies_4,11,character varying(32),True
+report,sys_report_detail_type1_5_1,latencies_5,12,character varying(32),True
+report,sys_report_detail_type1_5_1,interlatencies_1_3,13,character varying(32),True
+report,sys_report_detail_type1_5_1,interlatencies_3_5,14,character varying(32),True
+report,sys_report_detail_type1_5_1,interlatencies_1_5,15,character varying(32),True
+report,sys_report_detail_type1_5_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_5_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_5_2,transducer,3,character varying(64),True
+report,sys_report_detail_type1_5_2,ear,4,character varying(32),True
+report,sys_report_detail_type1_5_2,intensity,5,character varying(32),True
+report,sys_report_detail_type1_5_2,type,6,character varying(32),True
+report,sys_report_detail_type1_5_2,frequency,7,character varying(32),True
+report,sys_report_detail_type1_5_2,latencies_1,8,character varying(32),True
+report,sys_report_detail_type1_5_2,latencies_2,9,character varying(32),True
+report,sys_report_detail_type1_5_2,latencies_3,10,character varying(32),True
+report,sys_report_detail_type1_5_2,latencies_4,11,character varying(32),True
+report,sys_report_detail_type1_5_2,latencies_5,12,character varying(32),True
+report,sys_report_detail_type1_5_2,interlatencies_1_3,13,character varying(32),True
+report,sys_report_detail_type1_5_2,interlatencies_3_5,14,character varying(32),True
+report,sys_report_detail_type1_5_2,interlatencies_1_5,15,character varying(32),True
+report,sys_report_detail_type1_5_3_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_5_3_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_5_3_1,location,3,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz125,4,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz250,5,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz500,6,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz1000,7,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz2000,8,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz4000,9,character varying(32),True
+report,sys_report_detail_type1_5_3_1,hz8000,10,character varying(32),True
+report,sys_report_detail_type1_5_3_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_5_3_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_5_3_2,location,3,character varying(32),True
+report,sys_report_detail_type1_5_3_2,transducer_type,4,character varying(32),True
+report,sys_report_detail_type1_5_3_2,channel,5,character varying(32),True
+report,sys_report_detail_type1_5_3_2,date,6,character varying(32),True
+report,sys_report_detail_type1_5_3_2,hz500,7,character varying(32),True
+report,sys_report_detail_type1_5_3_2,hz1000,8,character varying(32),True
+report,sys_report_detail_type1_5_3_2,hz2000,9,character varying(32),True
+report,sys_report_detail_type1_5_3_2,hz4000,10,character varying(32),True
+report,sys_report_detail_type1_5_3_2,ie,11,character varying(32),True
+report,sys_report_detail_type1_5_4,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_5_4,report_id,2,character varying(64),True
+report,sys_report_detail_type1_5_4,location,3,character varying(64),True
+report,sys_report_detail_type1_5_4,l1,4,character varying(32),True
+report,sys_report_detail_type1_5_4,l2,5,character varying(32),True
+report,sys_report_detail_type1_5_4,f1,6,character varying(32),True
+report,sys_report_detail_type1_5_4,f2,7,character varying(32),True
+report,sys_report_detail_type1_5_4,gm,8,character varying(32),True
+report,sys_report_detail_type1_5_4,dp,9,character varying(32),True
+report,sys_report_detail_type1_5_4,nf,10,character varying(32),True
+report,sys_report_detail_type1_5_4,dp_nf,11,character varying(32),True
+report,sys_report_detail_type1_5_4,time,12,timestamp(6) without time zone,True
+report,sys_report_detail_type1_5_6,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_5_6,report_id,2,character varying(64),True
+report,sys_report_detail_type1_5_6,transducer,3,character varying(64),True
+report,sys_report_detail_type1_5_6,ear,4,character varying(32),True
+report,sys_report_detail_type1_5_6,intensity,5,character varying(32),True
+report,sys_report_detail_type1_5_6,type,6,character varying(32),True
+report,sys_report_detail_type1_5_6,frequency,7,character varying(32),True
+report,sys_report_detail_type1_5_6,latencies_1,8,character varying(32),True
+report,sys_report_detail_type1_5_6,latencies_2,9,character varying(32),True
+report,sys_report_detail_type1_5_6,latencies_3,10,character varying(32),True
+report,sys_report_detail_type1_5_6,latencies_4,11,character varying(32),True
+report,sys_report_detail_type1_5_6,latencies_5,12,character varying(32),True
+report,sys_report_detail_type1_5_6,interlatencies_1_3,13,character varying(32),True
+report,sys_report_detail_type1_5_6,interlatencies_3_5,14,character varying(32),True
+report,sys_report_detail_type1_5_6,interlatencies_1_5,15,character varying(32),True
+report,sys_report_detail_type1_6_1_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_6_1_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_6_1_1,corr_coef,3,character varying(32),True
+report,sys_report_detail_type1_6_1_1,rn,4,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_1,5,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_1_s,6,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_2,7,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_3,8,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_4,9,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_5,10,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_5_s,11,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_1_3,12,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_3_5,13,character varying(32),True
+report,sys_report_detail_type1_6_1_1,time_1_5,14,character varying(32),True
+report,sys_report_detail_type1_6_1_1,amp_1_1_s,15,character varying(32),True
+report,sys_report_detail_type1_6_1_1,amp_5_5_s,16,character varying(32),True
+report,sys_report_detail_type1_6_1_1,ratio,17,character varying(32),True
+report,sys_report_detail_type1_6_1_1,ss,18,character varying(32),True
+report,sys_report_detail_type1_6_1_1,se,19,character varying(32),True
+report,sys_report_detail_type1_6_1_1,type,20,character varying(32),True
+report,sys_report_detail_type1_6_1_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_6_1_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_6_1_2,type,3,character varying(32),True
+report,sys_report_detail_type1_6_1_2,protocol,4,character varying(32),True
+report,sys_report_detail_type1_6_1_2,stimulus_level,5,character varying(32),True
+report,sys_report_detail_type1_6_1_2,stimulus_type,6,character varying(32),True
+report,sys_report_detail_type1_6_1_2,stimulus_rate,7,character varying(32),True
+report,sys_report_detail_type1_6_1_2,polarity,8,character varying(32),True
+report,sys_report_detail_type1_6_1_2,mask_level,9,character varying(32),True
+report,sys_report_detail_type1_6_1_2,noise_adj_sweeps,10,character varying(32),True
+report,sys_report_detail_type1_6_2_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_6_2_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_6_2_1,corr_coef,3,character varying(32),True
+report,sys_report_detail_type1_6_2_1,rn,4,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_1,5,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_1_s,6,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_2,7,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_3,8,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_4,9,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_5,10,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_5_s,11,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_1_3,12,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_3_5,13,character varying(32),True
+report,sys_report_detail_type1_6_2_1,time_1_5,14,character varying(32),True
+report,sys_report_detail_type1_6_2_1,amp_1_1_s,15,character varying(32),True
+report,sys_report_detail_type1_6_2_1,amp_5_5_s,16,character varying(32),True
+report,sys_report_detail_type1_6_2_1,ratio,17,character varying(32),True
+report,sys_report_detail_type1_6_2_1,ss,18,character varying(32),True
+report,sys_report_detail_type1_6_2_1,se,19,character varying(32),True
+report,sys_report_detail_type1_6_2_1,type,20,character varying(32),True
+report,sys_report_detail_type1_6_2_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_6_2_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_6_2_2,type,3,character varying(32),True
+report,sys_report_detail_type1_6_2_2,protocol,4,character varying(32),True
+report,sys_report_detail_type1_6_2_2,stimulus_level,5,character varying(32),True
+report,sys_report_detail_type1_6_2_2,stimulus_type,6,character varying(32),True
+report,sys_report_detail_type1_6_2_2,stimulus_rate,7,character varying(32),True
+report,sys_report_detail_type1_6_2_2,polarity,8,character varying(32),True
+report,sys_report_detail_type1_6_2_2,mask_level,9,character varying(32),True
+report,sys_report_detail_type1_6_2_2,noise_adj_sweeps,10,character varying(32),True
+report,sys_report_detail_type1_6_3_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_6_3_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_6_3_1,corr_coef,3,character varying(32),True
+report,sys_report_detail_type1_6_3_1,rn,4,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_1,5,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_1_s,6,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_2,7,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_3,8,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_4,9,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_5,10,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_5_s,11,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_1_3,12,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_3_5,13,character varying(32),True
+report,sys_report_detail_type1_6_3_1,time_1_5,14,character varying(32),True
+report,sys_report_detail_type1_6_3_1,amp_1_1_s,15,character varying(32),True
+report,sys_report_detail_type1_6_3_1,amp_5_5_s,16,character varying(32),True
+report,sys_report_detail_type1_6_3_1,ratio,17,character varying(32),True
+report,sys_report_detail_type1_6_3_1,ss,18,character varying(32),True
+report,sys_report_detail_type1_6_3_1,se,19,character varying(32),True
+report,sys_report_detail_type1_6_3_1,type,20,character varying(32),True
+report,sys_report_detail_type1_6_3_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_6_3_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_6_3_2,type,3,character varying(32),True
+report,sys_report_detail_type1_6_3_2,protocol,4,character varying(32),True
+report,sys_report_detail_type1_6_3_2,stimulus_level,5,character varying(32),True
+report,sys_report_detail_type1_6_3_2,stimulus_type,6,character varying(32),True
+report,sys_report_detail_type1_6_3_2,stimulus_rate,7,character varying(32),True
+report,sys_report_detail_type1_6_3_2,polarity,8,character varying(32),True
+report,sys_report_detail_type1_6_3_2,mask_level,9,character varying(32),True
+report,sys_report_detail_type1_6_3_2,noise_adj_sweeps,10,character varying(32),True
+report,sys_report_detail_type1_7,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_7,report_id,2,character varying(64),True
+report,sys_report_detail_type1_7,location,3,character varying(64),True
+report,sys_report_detail_type1_7,l1,4,character varying(32),True
+report,sys_report_detail_type1_7,l2,5,character varying(32),True
+report,sys_report_detail_type1_7,f1,6,character varying(32),True
+report,sys_report_detail_type1_7,f2,7,character varying(32),True
+report,sys_report_detail_type1_7,gm,8,character varying(32),True
+report,sys_report_detail_type1_7,dp,9,character varying(32),True
+report,sys_report_detail_type1_7,nf,10,character varying(32),True
+report,sys_report_detail_type1_7,dp_nf,11,character varying(32),True
+report,sys_report_detail_type1_7,time,12,timestamp(6) without time zone,True
+report,sys_report_detail_type1_9_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_9_1,report_id,2,character varying(64),True
+report,sys_report_detail_type1_9_1,location,3,character varying(64),True
+report,sys_report_detail_type1_9_1,db,4,character varying(32),True
+report,sys_report_detail_type1_9_1,hz500_value,5,character varying(32),True
+report,sys_report_detail_type1_9_1,hz1000_value,6,character varying(32),True
+report,sys_report_detail_type1_9_1,avg_threshold,7,character varying(32),True
+report,sys_report_detail_type1_9_1,hz2000_value,8,character varying(32),True
+report,sys_report_detail_type1_9_1,hz4000_value,9,character varying(32),True
+report,sys_report_detail_type1_9_1,hz500_percent,10,character varying(32),True
+report,sys_report_detail_type1_9_1,hz1000_percent,11,character varying(32),True
+report,sys_report_detail_type1_9_1,hz2000_percent,12,character varying(32),True
+report,sys_report_detail_type1_9_1,hz4000_percent,13,character varying(32),True
+report,sys_report_detail_type1_9_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type1_9_2,report_id,2,character varying(64),True
+report,sys_report_detail_type1_9_2,location,3,character varying(64),True
+report,sys_report_detail_type1_9_2,f2,4,character varying(32),True
+report,sys_report_detail_type1_9_2,l1,5,character varying(32),True
+report,sys_report_detail_type1_9_2,l2,6,character varying(32),True
+report,sys_report_detail_type1_9_2,dp,7,character varying(32),True
+report,sys_report_detail_type1_9_2,noise,8,character varying(32),True
+report,sys_report_detail_type1_9_2,snr,9,character varying(32),True
+report,sys_report_detail_type1_9_2,oae,10,character varying(32),True
+report,sys_report_detail_type2_0,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_0,report_id,2,character varying(64),True
+report,sys_report_detail_type2_0,ra,3,character varying(64),True
+report,sys_report_detail_type2_0,rh,4,character varying(32),True
+report,sys_report_detail_type2_0,rp,5,character varying(32),True
+report,sys_report_detail_type2_0,la,6,character varying(32),True
+report,sys_report_detail_type2_0,lh,7,character varying(32),True
+report,sys_report_detail_type2_0,lp,8,character varying(32),True
+report,sys_report_detail_type2_0,asym_rala,9,character varying(32),True
+report,sys_report_detail_type2_0,asym_rhlh,10,character varying(32),True
+report,sys_report_detail_type2_0,asym_rplp,11,character varying(32),True
+report,sys_report_detail_type2_0,asym_ralp,12,character varying(32),True
+report,sys_report_detail_type2_0,asym_larp,13,character varying(32),True
+report,sys_report_detail_type2_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_1,report_id,2,character varying(64),True
+report,sys_report_detail_type2_1,location,3,character varying(64),True
+report,sys_report_detail_type2_1,anterior,4,character varying(32),True
+report,sys_report_detail_type2_1,later,5,character varying(32),True
+report,sys_report_detail_type2_1,posterior,6,character varying(32),True
+report,sys_report_detail_type2_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_2,report_id,2,character varying(64),True
+report,sys_report_detail_type2_2,horizontal_gain,3,character varying(64),True
+report,sys_report_detail_type2_2,horizontal_shift,4,character varying(32),True
+report,sys_report_detail_type2_2,asymmetry,5,character varying(32),True
+report,sys_report_detail_type2_2,vat,6,character varying(32),True
+report,sys_report_detail_type2_2,horizontal_pathways,7,character varying(32),True
+report,sys_report_detail_type2_3,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_3,report_id,2,character varying(64),True
+report,sys_report_detail_type2_3,left_anterior,3,character varying(64),True
+report,sys_report_detail_type2_3,right_anterior,4,character varying(32),True
+report,sys_report_detail_type2_3,left_middle,5,character varying(32),True
+report,sys_report_detail_type2_3,right_middle,6,character varying(32),True
+report,sys_report_detail_type2_3,left_posterior,7,character varying(32),True
+report,sys_report_detail_type2_3,right_posterior,8,character varying(32),True
+report,sys_report_detail_type2_3,result,9,character varying(255),True
+report,sys_report_detail_type2_4,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_4,report_id,2,character varying(64),True
+report,sys_report_detail_type2_4,vemp,3,character varying(64),True
+report,sys_report_detail_type2_4,type,4,character varying(32),True
+report,sys_report_detail_type2_4,no,5,character varying(32),True
+report,sys_report_detail_type2_4,p1,6,character varying(32),True
+report,sys_report_detail_type2_4,n1,7,character varying(32),True
+report,sys_report_detail_type2_4,p1n1,8,character varying(32),True
+report,sys_report_detail_type2_4,nh1,9,character varying(32),True
+report,sys_report_detail_type2_4,ear,10,character varying(32),True
+report,sys_report_detail_type2_5,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_5,report_id,2,character varying(64),True
+report,sys_report_detail_type2_5,waveform_cp,3,character varying(64),True
+report,sys_report_detail_type2_5,waveform_dp,4,character varying(64),True
+report,sys_report_detail_type2_5,waveform_spv_total,5,character varying(64),True
+report,sys_report_detail_type2_5,waveform_fi,6,character varying(64),True
+report,sys_report_detail_type2_5,waveform_sn,7,character varying(64),True
+report,sys_report_detail_type2_5,right_hot,8,character varying(64),True
+report,sys_report_detail_type2_5,right_cool,9,character varying(64),True
+report,sys_report_detail_type2_5,left_hot,10,character varying(64),True
+report,sys_report_detail_type2_5,left_cool,11,character varying(64),True
+report,sys_report_detail_type2_5,result,12,character varying(255),True
+report,sys_report_detail_type2_6,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_6,report_id,2,character varying(64),True
+report,sys_report_detail_type2_6,location,3,character varying(64),True
+report,sys_report_detail_type2_6,type,4,character varying(64),True
+report,sys_report_detail_type2_6,asymmetry_p1n1,5,character varying(64),True
+report,sys_report_detail_type2_6,n,6,character varying(64),True
+report,sys_report_detail_type2_6,p1,7,character varying(64),True
+report,sys_report_detail_type2_6,n1,8,character varying(64),True
+report,sys_report_detail_type2_6,p1n1,9,character varying(64),True
+report,sys_report_detail_type2_7,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_7,report_id,2,character varying(64),True
+report,sys_report_detail_type2_7,cp,3,character varying(64),True
+report,sys_report_detail_type2_7,dp,4,character varying(64),True
+report,sys_report_detail_type2_7,spv_total,5,character varying(64),True
+report,sys_report_detail_type2_7,fi,6,character varying(64),True
+report,sys_report_detail_type2_7,sn,7,character varying(64),True
+report,sys_report_detail_type2_7,result,8,character varying(255),True
+report,sys_report_detail_type2_8,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type2_8,report_id,2,character varying(64),True
+report,sys_report_detail_type2_8,cp,3,character varying(64),True
+report,sys_report_detail_type2_8,dp,4,character varying(64),True
+report,sys_report_detail_type2_8,sn,5,character varying(64),True
+report,sys_report_detail_type2_8,result,6,character varying(64),True
+report,sys_report_detail_type2_8,right_hot,7,character varying(64),True
+report,sys_report_detail_type2_8,right_cool,8,character varying(64),True
+report,sys_report_detail_type2_8,left_hot,9,character varying(64),True
+report,sys_report_detail_type2_8,left_cool,10,character varying(64),True
+report,sys_report_detail_type3_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_1,report_id,2,character varying(64),True
+report,sys_report_detail_type3_1,nystagmus,3,character varying(64),True
+report,sys_report_detail_type3_1,direction,4,character varying(64),True
+report,sys_report_detail_type3_1,number,5,character varying(64),True
+report,sys_report_detail_type3_1,frequency,6,character varying(64),True
+report,sys_report_detail_type3_1,start_time,7,character varying(64),True
+report,sys_report_detail_type3_1,duration,8,character varying(64),True
+report,sys_report_detail_type3_1,slow_phase_velocity,9,character varying(64),True
+report,sys_report_detail_type3_1,fast_phase_velocity,10,character varying(64),True
+report,sys_report_detail_type3_1,cyclotorsion,11,character varying,True
+report,sys_report_detail_type3_3_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_1,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_1,composite,3,character varying(64),True
+report,sys_report_detail_type3_3_1,som,4,character varying(64),True
+report,sys_report_detail_type3_3_1,vis,5,character varying(64),True
+report,sys_report_detail_type3_3_1,vest,6,character varying(64),True
+report,sys_report_detail_type3_3_1,pref,7,character varying(64),True
+report,sys_report_detail_type3_3_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_2,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_2,latency_backward_left_m,3,character varying,True
+report,sys_report_detail_type3_3_2,latency_backward_left_l,4,character varying,True
+report,sys_report_detail_type3_3_2,latency_backward_right_m,5,character varying,True
+report,sys_report_detail_type3_3_2,latency_backward_right_l,6,character varying,True
+report,sys_report_detail_type3_3_2,composite,7,character varying,True
+report,sys_report_detail_type3_3_2,latency_forward_left_m,8,character varying,True
+report,sys_report_detail_type3_3_2,latency_forward_left_l,9,character varying,True
+report,sys_report_detail_type3_3_2,latency_forward_right_m,10,character varying,True
+report,sys_report_detail_type3_3_2,latency_forward_right_l,11,character varying,True
+report,sys_report_detail_type3_3_2,weight_symmetry_backward_s,12,character varying,True
+report,sys_report_detail_type3_3_2,weight_symmetry_backward_m,13,character varying,True
+report,sys_report_detail_type3_3_2,weight_symmetry_backward_l,14,character varying,True
+report,sys_report_detail_type3_3_2,weight_symmetry_forward_s,15,character varying,True
+report,sys_report_detail_type3_3_2,weight_symmetry_forward_m,16,character varying,True
+report,sys_report_detail_type3_3_2,weight_symmetry_forward_l,17,character varying,True
+report,sys_report_detail_type3_3_3,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_3,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_3,loss_left,3,character varying(64),True
+report,sys_report_detail_type3_3_3,loss_right,4,character varying(64),True
+report,sys_report_detail_type3_3_3,loss_symmetry_left,5,character varying(64),True
+report,sys_report_detail_type3_3_3,loss_symmetry_right,6,character varying(64),True
+report,sys_report_detail_type3_3_4_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_4_1,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_4_1,transition,3,character varying(64),True
+report,sys_report_detail_type3_3_4_1,rt,4,character varying(64),True
+report,sys_report_detail_type3_3_4_1,mvl,5,character varying(64),True
+report,sys_report_detail_type3_3_4_1,epe,6,character varying(64),True
+report,sys_report_detail_type3_3_4_1,mxe,7,character varying,True
+report,sys_report_detail_type3_3_4_1,dcl,8,character varying,True
+report,sys_report_detail_type3_3_4_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_4_2,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_4_2,type,3,character varying(64),True
+report,sys_report_detail_type3_3_4_2,forward,4,character varying(64),True
+report,sys_report_detail_type3_3_4_2,back,5,character varying(64),True
+report,sys_report_detail_type3_3_4_2,right_value,6,character varying(64),True
+report,sys_report_detail_type3_3_4_2,left_value,7,character varying,True
+report,sys_report_detail_type3_3_4_2,comp,8,character varying,True
+report,sys_report_detail_type3_3_5,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_5,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_5,firm_eo,3,character varying(64),True
+report,sys_report_detail_type3_3_5,firm_ec,4,character varying(64),True
+report,sys_report_detail_type3_3_5,foam_eo,5,character varying(64),True
+report,sys_report_detail_type3_3_5,foam_ec,6,character varying(64),True
+report,sys_report_detail_type3_3_5,comp,7,character varying,True
+report,sys_report_detail_type3_3_6,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_6,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_6,type,3,character varying(64),True
+report,sys_report_detail_type3_3_6,slow,4,character varying(64),True
+report,sys_report_detail_type3_3_6,mod,5,character varying(64),True
+report,sys_report_detail_type3_3_6,fast,6,character varying(64),True
+report,sys_report_detail_type3_3_6,comp,7,character varying,True
+report,sys_report_detail_type3_3_7,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type3_3_7,report_id,2,character varying(64),True
+report,sys_report_detail_type3_3_7,step_width,3,character varying(64),True
+report,sys_report_detail_type3_3_7,speed,4,character varying(64),True
+report,sys_report_detail_type3_3_7,end_sway,5,character varying(64),True
+report,sys_report_detail_type4_4,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type4_4,report_id,2,character varying(64),True
+report,sys_report_detail_type4_4,location,3,character varying(64),True
+report,sys_report_detail_type4_4,name,4,character varying(32),True
+report,sys_report_detail_type4_4,type,5,character varying(32),True
+report,sys_report_detail_type4_4,hz125,6,character varying(32),True
+report,sys_report_detail_type4_4,hz250,7,character varying(32),True
+report,sys_report_detail_type4_4,hz500,8,character varying(32),True
+report,sys_report_detail_type4_4,hz1000,9,character varying(32),True
+report,sys_report_detail_type4_4,hz1500,10,character varying(32),True
+report,sys_report_detail_type4_4,hz2000,11,character varying(32),True
+report,sys_report_detail_type4_4,hz3000,12,character varying(32),True
+report,sys_report_detail_type4_4,hz4000,13,character varying(32),True
+report,sys_report_detail_type4_4,hz6000,14,character varying(32),True
+report,sys_report_detail_type4_4,hz8000,15,character varying(32),True
+report,sys_report_detail_type4_4,hz125_mask,16,character varying(32),True
+report,sys_report_detail_type4_4,hz250_mask,17,character varying(32),True
+report,sys_report_detail_type4_4,hz500_mask,18,character varying(32),True
+report,sys_report_detail_type4_4,hz1000_mask,19,character varying(32),True
+report,sys_report_detail_type4_4,hz2000_mask,20,character varying(32),True
+report,sys_report_detail_type4_4,hz3000_mask,21,character varying(32),True
+report,sys_report_detail_type4_4,hz4000_mask,22,character varying(32),True
+report,sys_report_detail_type4_4,hz6000_mask,23,character varying(32),True
+report,sys_report_detail_type4_4,hz8000_mask,24,character varying(32),True
+report,sys_report_detail_type4_4,hz125_mask_value,25,character varying(32),True
+report,sys_report_detail_type4_4,hz250_mask_value,26,character varying(32),True
+report,sys_report_detail_type4_4,hz500_mask_value,27,character varying(32),True
+report,sys_report_detail_type4_4,hz1000_mask_value,28,character varying(32),True
+report,sys_report_detail_type4_4,hz1500_mask_value,29,character varying(32),True
+report,sys_report_detail_type4_4,hz2000_mask_value,30,character varying(32),True
+report,sys_report_detail_type4_4,hz3000_mask_value,31,character varying(32),True
+report,sys_report_detail_type4_4,hz4000_mask_value,32,character varying(32),True
+report,sys_report_detail_type4_4,hz6000_mask_value,33,character varying(32),True
+report,sys_report_detail_type4_4,hz8000_mask_value,34,character varying(32),True
+report,sys_report_detail_type4_4,hz1500_mask,35,character varying(32),True
+report,sys_report_detail_type4_4,hz750,36,character varying,True
+report,sys_report_detail_type4_4,hz750_mask,37,character varying,True
+report,sys_report_detail_type4_4,hz750_mask_value,38,character varying,True
+report,sys_report_detail_type4_4_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type4_4_2,report_id,2,character varying(64),True
+report,sys_report_detail_type4_4_2,ac_r,3,character varying(32),True
+report,sys_report_detail_type4_4_2,ac_l,4,character varying(32),True
+report,sys_report_detail_type4_4_2,ac_r_l,5,character varying(32),True
+report,sys_report_detail_type4_4_2,bc_r,6,character varying(32),True
+report,sys_report_detail_type4_4_2,bc_l,7,character varying(32),True
+report,sys_report_detail_type4_4_2,bc_r_l,8,character varying(32),True
+report,sys_report_detail_type5_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type5_1,report_id,2,character varying(64),True
+report,sys_report_detail_type5_1,location,3,character varying(64),True
+report,sys_report_detail_type5_1,name,4,character varying(32),True
+report,sys_report_detail_type5_1,type,5,character varying(32),True
+report,sys_report_detail_type5_1,hz125,6,character varying(32),True
+report,sys_report_detail_type5_1,hz250,7,character varying(32),True
+report,sys_report_detail_type5_1,hz500,8,character varying(32),True
+report,sys_report_detail_type5_1,hz1000,9,character varying(32),True
+report,sys_report_detail_type5_1,hz1500,10,character varying(32),True
+report,sys_report_detail_type5_1,hz2000,11,character varying(32),True
+report,sys_report_detail_type5_1,hz3000,12,character varying(32),True
+report,sys_report_detail_type5_1,hz4000,13,character varying(32),True
+report,sys_report_detail_type5_1,hz6000,14,character varying(32),True
+report,sys_report_detail_type5_1,hz8000,15,character varying(32),True
+report,sys_report_detail_type5_1,hz125_mask,16,character varying(32),True
+report,sys_report_detail_type5_1,hz250_mask,17,character varying(32),True
+report,sys_report_detail_type5_1,hz500_mask,18,character varying(32),True
+report,sys_report_detail_type5_1,hz1000_mask,19,character varying(32),True
+report,sys_report_detail_type5_1,hz2000_mask,20,character varying(32),True
+report,sys_report_detail_type5_1,hz3000_mask,21,character varying(32),True
+report,sys_report_detail_type5_1,hz4000_mask,22,character varying(32),True
+report,sys_report_detail_type5_1,hz6000_mask,23,character varying(32),True
+report,sys_report_detail_type5_1,hz8000_mask,24,character varying(32),True
+report,sys_report_detail_type5_1,hz125_mask_value,25,character varying(32),True
+report,sys_report_detail_type5_1,hz250_mask_value,26,character varying(32),True
+report,sys_report_detail_type5_1,hz500_mask_value,27,character varying(32),True
+report,sys_report_detail_type5_1,hz1000_mask_value,28,character varying(32),True
+report,sys_report_detail_type5_1,hz1500_mask_value,29,character varying(32),True
+report,sys_report_detail_type5_1,hz2000_mask_value,30,character varying(32),True
+report,sys_report_detail_type5_1,hz3000_mask_value,31,character varying(32),True
+report,sys_report_detail_type5_1,hz4000_mask_value,32,character varying(32),True
+report,sys_report_detail_type5_1,hz6000_mask_value,33,character varying(32),True
+report,sys_report_detail_type5_1,hz8000_mask_value,34,character varying(32),True
+report,sys_report_detail_type5_1,hz1500_mask,35,character varying(32),True
+report,sys_report_detail_type5_1,hz750,36,character varying,True
+report,sys_report_detail_type5_1,hz750_mask,37,character varying,True
+report,sys_report_detail_type5_1,hz750_mask_value,38,character varying,True
+report,sys_report_detail_type6_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type6_1,report_id,2,character varying(64),True
+report,sys_report_detail_type6_1,location,3,character varying(64),True
+report,sys_report_detail_type6_1,name,4,character varying(32),True
+report,sys_report_detail_type6_1,type,5,character varying(32),True
+report,sys_report_detail_type6_1,hz125,6,character varying(32),True
+report,sys_report_detail_type6_1,hz250,7,character varying(32),True
+report,sys_report_detail_type6_1,hz500,8,character varying(32),True
+report,sys_report_detail_type6_1,hz1000,9,character varying(32),True
+report,sys_report_detail_type6_1,hz2000,10,character varying(32),True
+report,sys_report_detail_type6_1,hz4000,11,character varying(32),True
+report,sys_report_detail_type6_1,hz8000,12,character varying(32),True
+report,sys_report_detail_type6_1,hz125_mask,13,character varying(32),True
+report,sys_report_detail_type6_1,hz250_mask,14,character varying(32),True
+report,sys_report_detail_type6_1,hz500_mask,15,character varying(32),True
+report,sys_report_detail_type6_1,hz1000_mask,16,character varying(32),True
+report,sys_report_detail_type6_1,hz2000_mask,17,character varying(32),True
+report,sys_report_detail_type6_1,hz4000_mask,18,character varying(32),True
+report,sys_report_detail_type6_1,hz8000_mask,19,character varying(32),True
+report,sys_report_detail_type6_1,hz125_mask_value,20,character varying(32),True
+report,sys_report_detail_type6_1,hz250_mask_value,21,character varying(32),True
+report,sys_report_detail_type6_1,hz500_mask_value,22,character varying(32),True
+report,sys_report_detail_type6_1,hz1000_mask_value,23,character varying(32),True
+report,sys_report_detail_type6_1,hz2000_mask_value,24,character varying(32),True
+report,sys_report_detail_type6_1,hz4000_mask_value,25,character varying(32),True
+report,sys_report_detail_type6_1,hz8000_mask_value,26,character varying(32),True
+report,sys_report_detail_type6_1,hz1500_mask,27,character varying(32),True
+report,sys_report_detail_type8_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type8_1,report_id,2,character varying(64),True
+report,sys_report_detail_type8_1,chief_complaint,3,character varying(64),True
+report,sys_report_detail_type8_1,clinical_diagnosis,4,character varying(255),True
+report,sys_report_detail_type8_1,check_finding,5,character varying(255),True
+report,sys_report_detail_type8_1,check_diagnosis,6,character varying(255),True
+report,sys_report_detail_type8_1,pathologic_diagnosis,7,character varying(255),True
+report,sys_report_detail_type8_1,biopsy_site,8,character varying(255),True
+report,sys_report_detail_type9_1,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type9_1,report_id,2,character varying(64),True
+report,sys_report_detail_type9_1,chief_complaint,3,character varying(255),True
+report,sys_report_detail_type9_1,influence_factor_1h_diet,4,character varying(255),True
+report,sys_report_detail_type9_1,influence_factor_3h_special_foot,5,character varying(255),True
+report,sys_report_detail_type9_1,influence_factor_3d_hormone_drug,6,character varying(255),True
+report,sys_report_detail_type9_1,influence_factor_1h_strenuous_exercise,7,character varying(255),True
+report,sys_report_detail_type9_1,influence_factor_1h_smoke,8,character varying(255),True
+report,sys_report_detail_type9_1,influence_factor_3d_use_antibiotics,9,character varying(255),True
+report,sys_report_detail_type9_1,test_result_feno,10,character varying(255),True
+report,sys_report_detail_type9_1,test_result_cano,11,character varying(255),True
+report,sys_report_detail_type9_1,test_result_nno,12,character varying(255),True
+report,sys_report_detail_type9_10,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type9_10,report_id,2,character varying(64),True
+report,sys_report_detail_type9_10,type,3,character varying(32),True
+report,sys_report_detail_type9_10,left_volume,4,character varying(64),True
+report,sys_report_detail_type9_10,left_avg_flow,5,character varying(64),True
+report,sys_report_detail_type9_10,left_peak_flow,6,character varying(64),True
+report,sys_report_detail_type9_10,right_avg_flow,7,character varying(64),True
+report,sys_report_detail_type9_10,right_peak_flow,8,character varying(64),True
+report,sys_report_detail_type9_10,right_volume,9,character varying(64),True
+report,sys_report_detail_type9_10,npr,10,character varying(64),True
+report,sys_report_detail_type9_10,time,11,character varying(64),True
+report,sys_report_detail_type9_10,outcome,12,character varying(64),True
+report,sys_report_detail_type9_10,test_time,13,character varying(64),True
+report,sys_report_detail_type9_2,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type9_2,report_id,2,character varying(64),True
+report,sys_report_detail_type9_2,smoke,3,character varying(255),True
+report,sys_report_detail_type9_2,diagnosis,4,character varying(255),True
+report,sys_report_detail_type9_2,drug,5,character varying(255),True
+report,sys_report_detail_type9_2,self_evaluation,6,character varying(255),True
+report,sys_report_detail_type9_2,threshold_test_left,7,character varying(255),True
+report,sys_report_detail_type9_2,threshold_test_right,8,character varying(255),True
+report,sys_report_detail_type9_2,threshold_test_both,9,character varying(255),True
+report,sys_report_detail_type9_2,distinguish_test_left,10,character varying(255),True
+report,sys_report_detail_type9_2,distinguish_test_right,11,character varying(255),True
+report,sys_report_detail_type9_2,distinguish_test_both,12,character varying(255),True
+report,sys_report_detail_type9_2,identify_test_left,13,character varying(255),True
+report,sys_report_detail_type9_2,identify_test_right,14,character varying(255),True
+report,sys_report_detail_type9_2,identify_test_both,15,character varying(255),True
+report,sys_report_detail_type9_5,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type9_5,report_id,2,character varying(64),True
+report,sys_report_detail_type9_5,smoke,3,character varying(255),True
+report,sys_report_detail_type9_5,diagnosis,4,character varying(255),True
+report,sys_report_detail_type9_5,drug,5,character varying(255),True
+report,sys_report_detail_type9_5,self_evaluation,6,character varying(255),True
+report,sys_report_detail_type9_5,threshold_test_left,7,character varying(255),True
+report,sys_report_detail_type9_5,threshold_test_right,8,character varying(255),True
+report,sys_report_detail_type9_5,threshold_test_both,9,character varying(255),True
+report,sys_report_detail_type9_5,distinguish_test_left,10,character varying(255),True
+report,sys_report_detail_type9_5,distinguish_test_right,11,character varying(255),True
+report,sys_report_detail_type9_5,distinguish_test_both,12,character varying(255),True
+report,sys_report_detail_type9_5,identify_test_left,13,character varying(255),True
+report,sys_report_detail_type9_5,identify_test_right,14,character varying(255),True
+report,sys_report_detail_type9_5,identify_test_both,15,character varying(255),True
+report,sys_report_detail_type9_9,report_detail_id,1,character varying(64),False
+report,sys_report_detail_type9_9,report_id,2,character varying(64),True
+report,sys_report_detail_type9_9,name,3,character varying(32),True
+report,sys_report_detail_type9_9,total_name,4,character varying(32),True
+report,sys_report_detail_type9_9,value,5,character varying(32),True
+report,sys_report_detail_type9_9,level,6,character varying(32),True
+report,sys_report_detail_type9_9,critical_value,7,character varying(32),True
+report,sys_report_detail_v2,report_detail_id,1,character varying,False
+report,sys_report_detail_v2,report_id,2,character varying,True
+report,sys_report_detail_v2,ocr_info,3,character varying,True
+report,sys_report_detail_v2,parse_info,4,character varying,True
+report,sys_report_detail_v2,before_modify_info,5,character varying,True
+report,sys_report_detail_v2,create_by,6,character varying,True
+report,sys_report_detail_v2,create_time,7,timestamp without time zone,True
+report,sys_report_detail_v2,update_by,8,character varying,True
+report,sys_report_detail_v2,update_time,9,timestamp without time zone,True
+report,sys_report_detail_v2,remark,10,character varying,True
+report,sys_report_share,report_id,1,character varying,False
+report,sys_report_share,report_path,2,character varying,True
+report,sys_report_share,create_by,3,character varying,True
+report,sys_report_share,create_time,4,timestamp without time zone,True
+report,sys_report_share,update_by,5,character varying,True
+report,sys_report_share,update_time,6,timestamp without time zone,True
+report,sys_report_v2,report_id,1,character varying(64),False
+report,sys_report_v2,patient_record_id,2,character varying(64),True
+report,sys_report_v2,patient_name,3,character varying(20),True
+report,sys_report_v2,patient_card,4,character varying(18),True
+report,sys_report_v2,visit_no,5,character varying(32),True
+report,sys_report_v2,dept_id,6,bigint,True
+report,sys_report_v2,device_id,7,bigint,True
+report,sys_report_v2,check_item_type,8,character varying(32),True
+report,sys_report_v2,check_item_hz,9,character varying(10),True
+report,sys_report_v2,report_code,10,character varying(64),True
+report,sys_report_v2,parse_device,11,character varying(32),True
+report,sys_report_v2,file_name,12,character varying(128),True
+report,sys_report_v2,file_type,13,character varying(32),True
+report,sys_report_v2,bus_status,14,bigint,True
+report,sys_report_v2,execute_dept_code,15,character varying(32),True
+report,sys_report_v2,execute_dept_name,16,character varying(32),True
+report,sys_report_v2,check_user,17,character varying(60),True
+report,sys_report_v2,check_sign,18,character varying(100),True
+report,sys_report_v2,check_time,19,timestamp without time zone,True
+report,sys_report_v2,report_user,20,character varying(60),True
+report,sys_report_v2,report_sign,21,character varying(100),True
+report,sys_report_v2,report_time,22,timestamp without time zone,True
+report,sys_report_v2,audit_user,23,character varying(60),True
+report,sys_report_v2,audit_sign,24,character varying(100),True
+report,sys_report_v2,audit_time,25,timestamp without time zone,True
+report,sys_report_v2,report_image_format,26,character varying(30),True
+report,sys_report_v2,report_image1,27,character varying(255),True
+report,sys_report_v2,report_image2,28,character varying(255),True
+report,sys_report_v2,report_image3,29,character varying(255),True
+report,sys_report_v2,report_image4,30,character varying(255),True
+report,sys_report_v2,conclusion,31,character varying(1000),True
+report,sys_report_v2,parse_conclusion,32,character varying(2000),True
+report,sys_report_v2,version,33,character varying(10),True
+report,sys_report_v2,del_flag,34,character(1),True
+report,sys_report_v2,remark,35,character varying(1000),True
+report,sys_report_v2,create_by,36,character varying(64),True
+report,sys_report_v2,create_time,37,timestamp(6) without time zone,True
+report,sys_report_v2,update_by,38,character varying(64),True
+report,sys_report_v2,update_time,39,timestamp(6) without time zone,True
+report,sys_report_v2,patient_id,40,character varying(32),True
+report,sys_report_v2,parse_status,41,character varying(2),True
+report,sys_report_v2,admission_type,42,character varying(2),True
+report,sys_report_v2,visit_num,43,integer,True
+report,sys_role,role_id,1,bigint,False
+report,sys_role,role_name,2,character varying(30),False
+report,sys_role,role_key,3,character varying(100),False
+report,sys_role,role_sort,4,integer,False
+report,sys_role,data_scope,5,character(1),True
+report,sys_role,status,6,character(1),False
+report,sys_role,del_flag,7,character(1),True
+report,sys_role,create_by,8,character varying(64),True
+report,sys_role,create_time,9,timestamp(6) without time zone,True
+report,sys_role,update_by,10,character varying(64),True
+report,sys_role,update_time,11,timestamp(6) without time zone,True
+report,sys_role,remark,12,character varying(255),True
+report,sys_role,menu_check_strictly,13,boolean,True
+report,sys_role,dept_check_strictly,14,boolean,True
+report,sys_role_dept,role_id,1,bigint,False
+report,sys_role_dept,dept_id,2,bigint,False
+report,sys_role_menu,role_id,1,bigint,False
+report,sys_role_menu,menu_id,2,bigint,False
+report,sys_schedule,schedule_id,1,character varying(64),False
+report,sys_schedule,patient_name,2,character varying(32),True
+report,sys_schedule,patient_card,3,character varying(32),True
+report,sys_schedule,patient_phone,4,character varying(32),True
+report,sys_schedule,schedule_date,5,timestamp(6) without time zone,True
+report,sys_schedule,schedule_time,6,character varying(32),True
+report,sys_schedule,operator_id,7,character varying(64),True
+report,sys_schedule,items,8,character varying(255),True
+report,sys_schedule,create_by,9,character varying(64),True
+report,sys_schedule,create_time,10,timestamp(6) without time zone,True
+report,sys_schedule,update_by,11,character varying(64),True
+report,sys_schedule,update_time,12,timestamp(6) without time zone,True
+report,sys_schedule,remark,13,character varying(500),True
+report,sys_schedule,dept_id,14,bigint,True
+report,sys_sign,sign_id,1,character varying(64),False
+report,sys_sign,user_id,2,integer,True
+report,sys_sign,sign_file,3,character varying(255),True
+report,sys_sign,create_by,4,character varying(30),True
+report,sys_sign,create_time,5,timestamp(6) without time zone,True
+report,sys_sign,update_by,6,character varying(30),True
+report,sys_sign,update_time,7,timestamp(6) without time zone,True
+report,sys_sign,ca_sign_base64,8,text,True
+report,sys_sign,ca_sign_file,9,character varying,True
+report,sys_sign_log,sign_log_id,1,character varying,False
+report,sys_sign_log,report_id,2,character varying,True
+report,sys_sign_log,sign_type,3,character varying,True
+report,sys_sign_log,bus_status,4,integer,True
+report,sys_sign_log,sign_name,5,character varying,True
+report,sys_sign_log,dept_id,6,character varying,True
+report,sys_sign_log,status,7,integer,True
+report,sys_sign_log,sign_time,8,timestamp without time zone,True
+report,sys_sign_log,create_by,9,character varying,True
+report,sys_sign_log,create_time,10,timestamp without time zone,True
+report,sys_sync_state,sync_id,1,character varying(32),False
+report,sys_sync_state,sync_time,2,timestamp(6) without time zone,True
+report,sys_sync_state,state,3,character varying(255),True
+report,sys_sync_state,name,4,character varying(255),True
+report,sys_user,user_id,1,bigint,False
+report,sys_user,dept_id,2,bigint,True
+report,sys_user,user_name,3,character varying(30),False
+report,sys_user,nick_name,4,character varying(30),False
+report,sys_user,user_type,5,character varying(2),True
+report,sys_user,email,6,character varying(50),True
+report,sys_user,phonenumber,7,character varying(11),True
+report,sys_user,sex,8,character(1),True
+report,sys_user,avatar,9,character varying(100),True
+report,sys_user,password,10,character varying(100),True
+report,sys_user,status,11,character(1),True
+report,sys_user,del_flag,12,character(1),True
+report,sys_user,login_ip,13,character varying(128),True
+report,sys_user,login_date,14,timestamp(6) without time zone,True
+report,sys_user,create_by,15,character varying(64),True
+report,sys_user,create_time,16,timestamp(6) without time zone,True
+report,sys_user,update_by,17,character varying(64),True
+report,sys_user,update_time,18,timestamp(6) without time zone,True
+report,sys_user,remark,19,character varying(500),True
+report,sys_user,id_card,20,character varying(30),True
+report,sys_user_post,user_id,1,bigint,False
+report,sys_user_post,post_id,2,bigint,False
+report,sys_user_role,user_id,1,bigint,False
+report,sys_user_role,role_id,2,bigint,False
+report,sysitem_vs_countitem,sys_item,1,character varying,True
+report,sysitem_vs_countitem,count_item,2,character varying,True
+report,t1,patient_name,1,character varying(32),True
+report,t1,create_time,2,timestamp(6) without time zone,True
+report,t1,parse_report_time,3,timestamp(6) without time zone,True
+report,t1,check_item_type,4,character varying(255),True
+report,t1,report_code,5,character varying(255),True
+report,t1,file_name,6,character varying(128),True
+report,v_clinic_item,patient_id,1,character varying,True
+report,v_clinic_item,patient_name,2,character varying,True
+report,v_clinic_item,patient_card,3,character varying,True
+report,v_clinic_item,patient_phone,4,character varying,True
+report,v_clinic_item,admission_type,5,character varying,True
+report,v_clinic_item,patient_sex,6,character varying,True
+report,v_clinic_item,patient_birth,7,character varying,True
+report,v_clinic_item,inp_no,8,character varying,True
+report,v_clinic_item,visit_time,9,character varying,True
+report,v_clinic_item,dept_id,10,character varying,True
+report,v_clinic_item,sub_dept_id,11,character varying,True
+report,v_clinic_item,bill_date,12,character varying,True
+report,v_clinic_item,del_flag,13,character varying,True
+report,v_clinic_item,create_by,14,character varying,True
+report,v_clinic_item,create_time,15,character varying,True
+report,v_clinic_item,update_by,16,character varying,True
+report,v_clinic_item,update_time,17,character varying,True
+report,visit_dz_1,patient_id,1,character varying(255),True
+report,visit_dz_1,patient_name,2,character varying(255),True
+report,visit_dz_1,create_time,3,character varying(255),True
+report,visit_dz_1,code,4,character varying(255),True
+report,visit_dz_1,item,5,character varying(255),True
+report,visit_dz_1,dept_name,6,character varying(255),True
+report,visit_dz_1,doctor,7,character varying(255),True
+report,visit_dz_1,医生,8,character varying(50),True

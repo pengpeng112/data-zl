@@ -1,0 +1,25 @@
+{
+ "source_code": "occupational_disease_sqlserver_10_10_8_96",
+ "system_code": "OCCUPATIONAL_DISEASE",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "TJDATABASE4",
+   "src_tables": 0,
+   "src_columns": 0,
+   "platform_tables": 291,
+   "platform_col_rows": 3205,
+   "delta_tables": -291,
+   "delta_columns": -3205
+  },
+  {
+   "schema": "tjdatabase4.dbo",
+   "src_tables": 538,
+   "src_columns": 3206,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 538,
+   "delta_columns": 3206
+  }
+ ]
+}

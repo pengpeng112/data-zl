@@ -1,0 +1,18 @@
+{
+ "statistics_time": "2026-09-28T05:55:42.864115+00:00",
+ "controls": 0,
+ "detectors": 0,
+ "issues": 0,
+ "observations": 0,
+ "revisions_existing": 0,
+ "controls_without_source_code": [],
+ "controls_needing_revision_snapshot": [],
+ "legacy_scope_issues_not_trusted_for_auto_verify": [],
+ "legacy_scope_issue_count": 0,
+ "notes": [
+  "历史 scope 无物理身份的旧单保留原样，列入待映射清单，不与 sk: 新链强合并",
+  "旧观测（latest_snapshot/summary_backfill）保留历史精度标记，不计可信自动复测证据",
+  "probe-finding 适配器写入的 scope 为对象描述文本，仅作历史证据"
+ ],
+ "apply": null
+}

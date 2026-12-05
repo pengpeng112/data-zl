@@ -1,0 +1,62 @@
+{
+ "generated_at": "2026-12-05T09:09:00.543619+00:00",
+ "checks": {
+  "tables_total": 19347,
+  "columns_total": 302397,
+  "sources_total": 41,
+  "colcnt_drift": 0,
+  "formal_relations": 1413,
+  "draft_reviews": 1012,
+  "graph": {
+   "orphan": 67,
+   "dup_keys": 2,
+   "multi_edges": 21,
+   "missing_phys": 5
+  },
+  "vd_total": 3328,
+  "vd_confirmed": 62,
+  "vd_conflicted": 4,
+  "vd_pii_hits": [],
+  "vd_long_or_json_codes": 7,
+  "confirmed_by_system": {
+   "HIS": 60,
+   "DATA_CENTER": 2
+  },
+  "key_systems_with_context": 12,
+  "risk_scan_blocked_lab_result": true,
+  "risk_scan_raw_keys": [
+   "blocked",
+   "risk_flags",
+   "risk_items"
+  ],
+  "identity_recent": [
+   {
+    "run_id": "RUN-1f4af046f721",
+    "started_at": "2026-12-05 02:00:03.785874+08",
+    "status": "failed",
+    "candidates_deactivate": 24,
+    "circuit_breaker_triggered": true,
+    "circuit_breaker_dimension": "max_deactivate"
+   },
+   {
+    "run_id": "RUN-9099a3957664",
+    "started_at": "2026-12-04 02:00:03.285753+08",
+    "status": "failed",
+    "candidates_deactivate": 24,
+    "circuit_breaker_triggered": true,
+    "circuit_breaker_dimension": "max_deactivate"
+   },
+   {
+    "run_id": "RUN-f9c6c651a93f",
+    "started_at": "2026-12-03 02:00:03.207783+08",
+    "status": "failed",
+    "candidates_deactivate": 24,
+    "circuit_breaker_triggered": true,
+    "circuit_breaker_dimension": "max_deactivate"
+   }
+  ],
+  "classifications_total": 321878,
+  "classifications_confirmed": 0,
+  "grants_pending": 0
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "source_code": "emergency_clinic_10_10_10_120",
+ "system_code": "EMERGENCY_CLINIC",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "CLINIC",
+   "src_tables": 169,
+   "src_columns": 1707,
+   "platform_tables": 198,
+   "platform_col_rows": 1707,
+   "delta_tables": -29,
+   "delta_columns": 0
+  },
+  {
+   "schema": "MEDCOMM",
+   "src_tables": 17,
+   "src_columns": 168,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 17,
+   "delta_columns": 168
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  }
+ ]
+}

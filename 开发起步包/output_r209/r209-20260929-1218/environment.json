@@ -1,0 +1,47 @@
+{
+  "run_id": "r209-20260929-1218",
+  "generated_at": "2026-09-29T12:33:00+08:00",
+  "timezone": "UTC+8 (Asia/Shanghai)",
+  "candidate": {
+    "git_head": "77eee5dcc6b3c91dd14dfec4177c3e7030109469",
+    "branch": "master",
+    "head_subject": "docs(r203): L0-L5+L4第一批全链证据入库…(2026-09-25)",
+    "note": "受测候选 = HEAD + 工作区WIP（208A/B包改动未提交）；WIP含76个脏/未跟踪条目",
+    "wip_hash_file": "SHA256SUMS_wip_gitobj.txt",
+    "wip_hash_lines": 357,
+    "domain_baseline": "domain_baseline.txt (14 files, layout/capture等他人域)"
+  },
+  "toolchain": {
+    "python": "3.14.4 (backend/.venv, 与系统一致)",
+    "node": "v25.2.1",
+    "pnpm": "11.9.0"
+  },
+  "prechecks": {
+    "check_doc_index": {"exit_code": 0, "error": 0, "warn": 0, "info": 26, "log": "logs/s0_check_doc_index.log"},
+    "check_test_environment": {
+      "state": "migration_ready",
+      "detail": "实连SELECT 1成功；127.0.0.1:15432复用语义",
+      "log": "logs/s0_env_probe.log"
+    }
+  },
+  "e1_database": {
+    "db": "data_asset_test",
+    "user": "postgres",
+    "server": "PostgreSQL 14.10 (10.10.8.83 经SSH隧道127.0.0.1:15432→127.0.0.1:5432)",
+    "separation": "与生产data_asset、快照库data_asset_test_r194分离",
+    "cleanable_basis": "db_guard规则：URL含test+库名含test+非拒绝清单（check_test_environment通过）",
+    "occupants": "5条idle连接(127.0.0.1, 始于09-23, 无活动事务)，不构成清理冲突",
+    "alembic_version": "a9b8c7d6e5f4",
+    "asset_table_count": 128,
+    "identity_evidence": "data_checks/s0_db_identity.json"
+  },
+  "inventory": {
+    "frontend_routes": {"route_objects": 57, "unique_paths": 57, "duplicate_paths": 0, "duplicate_names": 0, "module_files": 13, "file": "inventory/routes.json", "method": "regex抽取router/modules，以plan186Menus vitest交叉核对"},
+    "backend_apis": {"api_path_count": 410, "api_operation_count": 466, "file": "inventory/apis.json", "source": "app.openapi()（include_router为lazy包装，app.routes不可直接枚举）", "historical_reference_194": "73路由/434接口（仅参考，不作分母）"}
+  },
+  "boundaries": {
+    "not_connected": "未连接任何业务源库/生产API",
+    "production": "S7未批准不执行；生产仅只读回读也未请求",
+    "browser": "浏览器阶段前置：S2全量pytest清库后用本次合成种子重种（S0.6在S3落实）"
+  }
+}

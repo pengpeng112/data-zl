@@ -1,0 +1,65 @@
+{
+  "package_id": "PKG-DAY4-PRO",
+  "contract_version": "v2.0-20261113",
+  "run_id": "day4_run_20261116",
+  "stage": "S6",
+  "status": "PASS",
+  "started_at": "2026-11-16T10:37:30Z",
+  "finished_at": "2026-11-16T13:30:00Z",
+  "baseline_commit": "927bc7c",
+  "session": "pkg-day4-pro",
+  "handoff": {
+    "claim_scopes": [
+      "backend/app/api/v1/datasets.py",
+      "backend/app/api/v1/value_domains.py",
+      "backend/app/api/v1/relation_reviews.py",
+      "backend/app/services/governance_workbench_service.py",
+      "backend/tests/test_governance_workbench_pro_day4.py",
+      "frontend/src/views/asset/governance-workbench",
+      "frontend/src/api/datasets.ts",
+      "frontend/src/api/asset.ts",
+      "frontend/src/router/modules/standards.ts",
+      "frontend/tests",
+      "开发起步包/output_r215/day4_governance_workbench_pro"
+    ],
+    "released": true
+  },
+  "done": [
+    "D4-S0 状态机盘点：三主文件+relation_review_service+conftest 契约冻结；生产候选 evidence 实测形状 {name_signal,domain,comment}（270,787 条复核留档 baseline）",
+    "D4-S1 分类 SQL 分页（全筛选入 WHERE+稳定 id desc+offset/limit+total 同条件；旧 list 兼容默认 200/上限 500）+summary（三桶/等级/来源分组+维度不假加总）+batch-propose（force_review 全批预检+锁定复核+单事务）+batch-review（混自审整批 403+独立拒绝审计+任何冲突整批 409）",
+    "D4-S2 值域 column-groups（完整键分组+两段式聚合不放大计数+每来源累计口径）+batch-confirm（1-200 去重+冲突整批 409+deprecated 拒+confirmed 幂等 no_change+锁行防并发冲突）；静态路由先于 /{domain_id} 注册",
+    "D4-S3 关系风险分桶（SQL 共享谓词 risk>caution>safe+统计列表一致+分页前过滤；Python 精确解析器 JSON 信号未知归 caution）+approve/batch 同门禁（risk 硬拒 400/显式负信号须 risk_ack+reason/formal 不提升）",
+    "D4-S4 测试 31/31 全绿（≥22 矩阵全覆盖：350 条分页无重无漏/形状口径/职责分离闭环/护栏+并发两独立 DB session 锁线程/值域不放大+整批回滚+并发冲突/三桶优先级+防误转正）",
+    "D4-S5 前端三工作台组件+API 层+路由；vitest 新增 11 行为测试+全量 392/392；typecheck 双过；build 三预算 PASS（CSS 106.8/110.0——animate.css 全量 8.9KB gz 经 vite 别名重定向精简子集+quality 死规则 9 类清理，未动 13 保护文件）",
+    "D4-S5 浏览器双视口双角色：A 桌面提案→本人提案不可选→值域裁决+批量确认→zero_sample 知悉批准；B 窄视口批量通过；9 张非空截图（3 工作台×2 视口）+4 次数据库回读互证+零 5xx+零 pageerror+无溢出；本包进程已停",
+    "D4-S6 OpenAPI 只读 diff 审阅（6 新路径+2 GET 加参+3 schema 全预期）→--update-baseline 复核零漂移；contracts/api_contracts.md 定版；13 保护文件始末 SHA256 一致；修改文件 SHA256 清单 18 项"
+  ],
+  "waiting": [],
+  "evidence": [
+    "backend/tests/test_governance_workbench_pro_day4.py 31P",
+    "tests/plan193_db+plan127+值域+adversarial+security_audit+plan193 回归 174P",
+    "frontend/tests/governanceWorkbenchDay4.test.ts 11P（全量 392/392）",
+    "screenshots/01-09（3 工作台×2 视口）",
+    "contracts/api_contracts.md",
+    "browser/uvicorn_day4.log（零 5xx）+ browser/start_stack.sh（PID/清理命令）",
+    "修改文件SHA256.json（18 项）+ baseline/pre_edit_files_sha256.json + baseline/protected_files_sha256.json（末态 13/13 一致）"
+  ],
+  "current_wait": [
+    "Day5 依赖本包 summary/筛选参数契约（contracts/api_contracts.md §10）；无阻塞"
+  ],
+  "package_status": "LOCAL_VERIFIED_WITH_EXCEPTIONS",
+  "exceptions": [
+    "关系风险 SQL 谓词不解析 source_evidence/review_note 文本 JSON（PG14 无 pg_input_is_valid）：文本信号仅在审批门禁/行级解析器生效，列表桶按结构化事实分桶（门禁更严，防绕过已在测试+浏览器双验）",
+    "IAB 环境 Playwright 对 el-button click 恒超时：改 DOM click（Vue 事件正常触发）完成全部交互；属测试环境特性非产品缺陷",
+    "规模化性能另测：350 条仅证明分页正确性，生产 27 万存量性能未验证（计划明示不声称）"
+  ],
+  "stages": [
+    {"stage": "S0", "status": "PASS", "finished_at": "2026-11-16T11:10:00Z"},
+    {"stage": "S1", "status": "PASS", "finished_at": "2026-11-16T12:05:00Z"},
+    {"stage": "S2", "status": "PASS", "finished_at": "2026-11-16T12:05:00Z"},
+    {"stage": "S3", "status": "PASS", "finished_at": "2026-11-16T12:05:00Z"},
+    {"stage": "S4", "status": "PASS", "finished_at": "2026-11-16T12:20:00Z"},
+    {"stage": "S5", "status": "PASS", "finished_at": "2026-11-16T13:15:00Z"},
+    {"stage": "S6", "status": "PASS", "finished_at": "2026-11-16T13:30:00Z"}
+  ]
+}

@@ -1,0 +1,1232 @@
+﻿schema,table_name,constraint_name,type,definition
+db4ai,snapshot,snapshot_id_key,u,UNIQUE (id)
+db4ai,snapshot,snapshot_pkey,p,"PRIMARY KEY (schema, name)"
+dbms_alert,ora_alerts,ora_alert_signal,t,TRIGGER DEFERRABLE INITIALLY DEFERRED
+jhcdr,jhcdr_exam_report,pk_jhcdr_exam_report,p,"PRIMARY KEY (exam_apply_no, exam_no, patient_id, visit_id, hospital_no)"
+jhcdr,jhcdr_exam_report_items,pk_jhcdr_exam_report_items,p,"PRIMARY KEY (exam_no, exam_item_no, hospital_no, exam_apply_no)"
+jhcdr,jhcdr_inpat_execute_order,pk_jhcdr_inpat_execute_order,p,"PRIMARY KEY (patient_id, order_no, visit_id, order_sub_no, hospital_no, execute_orders_schedule)"
+jhcdr,jhcdr_inpat_order,pk_jhcdr_inpat_order,p,"PRIMARY KEY (patient_id, order_no, visit_id, order_sub_no, local_record_pk, hospital_no)"
+jhcdr,jhcdr_lab_report,pk_jhcdr_lab_report,p,"PRIMARY KEY (patient_id, visit_id, lab_apply_no, specimen_no, hospital_no, paritemno)"
+jhcdr,jhcdr_lab_report_items,pk_jhcdr_lab_report_items,p,"PRIMARY KEY (lab_apply_no, hospital_no, paritemno, specimen_no, item_no)"
+jhcdr,jhcdr_lab_report_microbe,pk_jhcdr_lab_report_microbe,p,"PRIMARY KEY (lab_apply_no, lab_item_code, hospital_no, resultno)"
+jhcdr,jhcdr_local_exam_item_dict,pk_jhcdr_local_exam_item_dict,p,"PRIMARY KEY (item_no, hospital_no)"
+jhcdr,jhcdr_local_lab_item_dict,pk_jhcdr_local_lab_item_dict,p,"PRIMARY KEY (item_no, hospital_no)"
+jhcdr,jhcdr_local_lab_subitem_dict,pk_jhcdr_local_lab_subitem,p,"PRIMARY KEY (item_no, subitem_no)"
+jhcdr,jhcdr_local_order_item_dict,pk_jhcdr_local_order_item_dict,p,"PRIMARY KEY (order_code, hospital_no)"
+jhcdr,jhcdr_local_order_type_dict,pk_jhcdr_local_order_type_dict,p,"PRIMARY KEY (order_type_code, hospital_no)"
+jhcdr,sys_export_schema_01,sys_c0034666,u,"UNIQUE (process_order, duplicate)"
+jhemr,adt_log,pk_adt_log,p,"PRIMARY KEY (ward_code, log_date_time, patient_id, visit_id, hospital_no, action)"
+jhemr,bed_rec,pk_bed_rec,p,"PRIMARY KEY (bed_no, ward_code, hospital_no)"
+jhemr,blood_transfusion,pk_blood_transfusion,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+jhemr,cchi_dict,pk_cchi_dict,p,PRIMARY KEY (id)
+jhemr,dc_cda_fileuploadrecord,pfileuploadrecord,p,"PRIMARY KEY (patient_id, visit_id, doctype, file_unique_id, hospital_no, projectcode)"
+jhemr,dc_cda_uploadrecord,puploadrecord,p,"PRIMARY KEY (patient_id, visit_id, projectcode, hospital_no)"
+jhemr,dept_antitheses_dict,pk_dept_antitheses_dict,p,"PRIMARY KEY (ward_code, dept_code)"
+jhemr,dept_dict,pk_dept_dict,p,"PRIMARY KEY (dept_code, hospital_no)"
+jhemr,diag_comparing,pk_diag_comparing,p,"PRIMARY KEY (diag_compare_group, visit_id, patient_id, hospital_no)"
+jhemr,diagnosis,pk_diagnosis,p,"PRIMARY KEY (diagnosis_type, diagnosis_no, patient_id, visit_id, id)"
+jhemr,diagnosis_b_dict,pk_diagnosis_b_dict,p,PRIMARY KEY (serial_no)
+jhemr,diagnosis_dict,pk_diagnosis_dict,p,"PRIMARY KEY (diagnosis_name, diagnosis_code, hospital_no)"
+jhemr,diagnosis_doct,pk_diagnosis_doct,p,"PRIMARY KEY (patient_id, diagnosis_no, diagnosis_type, visit_id, hospital_no)"
+jhemr,diagnosis_f_dict,pk_diagnosis_f_dict,p,PRIMARY KEY (serial_no)
+jhemr,diagnosis_fzk_dict,pk_diagnosis_fzk_dict,p,PRIMARY KEY (id)
+jhemr,diagnosis_kk,pk_diagnosis_kk,p,"PRIMARY KEY (diagnosis_code, event_name, hospital_no, user_name, user_id, dept_name)"
+jhemr,diagnosis_type_dict,pk_diagnosis_type_dict,p,"PRIMARY KEY (diagnosis_type_code, hospital_no)"
+jhemr,diagnosis_yb_dict,pk_yb_diagnosis,p,"PRIMARY KEY (diagnosis_code, diagnosis_name, hospital_no)"
+jhemr,diagnosis_z_dict,pk_diagnosis_z_dict,p,PRIMARY KEY (serial_no)
+jhemr,diagnostic_category,pk_diagnostic_category,p,"PRIMARY KEY (diagnosis_code, diagnosis_no, diagnosis_type, visit_id, patient_id, hospital_no)"
+jhemr,dict_operate_log,pk_dict_operate_log,p,"PRIMARY KEY (dict_name, oper_date)"
+jhemr,disease_type,pk_disease_type,p,PRIMARY KEY (item_code)
+jhemr,doctor_in_charge_log,pk_doctor_in_charge_log,p,PRIMARY KEY (id)
+jhemr,doctor_transfer_sql,pk_doctor_transfer_sql,p,"PRIMARY KEY (type_code, pat_type, show_flag, hospital_no, dept_code, display_order, dept_name)"
+jhemr,emr_adverse_event_info,pk_emr_adverse_event_info,p,PRIMARY KEY (event_id)
+jhemr,emr_blood_approve,pk_bloodapprove_record,p,PRIMARY KEY (approve_id)
+jhemr,emr_blood_reaction_detail,pk_emrblood,p,"PRIMARY KEY (patient_id, visit_id, times_no, elem_name)"
+jhemr,emr_blood_reaction_log,pk_emr_blood_reaction_log,p,PRIMARY KEY (commit_time)
+jhemr,emr_catalog_dict,pk_emr_catalog_dict,p,"PRIMARY KEY (catalog_code, hospital_no)"
+jhemr,emr_certificate_operation_log,pk_emr_certificate_log,p,"PRIMARY KEY (operation_date, certificate_no)"
+jhemr,emr_certificate_redserial_no,pk_emr_certificate_redserial,p,PRIMARY KEY (sect_id)
+jhemr,emr_certificate_serial_no,pk_emr_certificate_serial_no,p,PRIMARY KEY (sect_id)
+jhemr,emr_check_xml_node_content,pk_emr_check_xml_node_content,p,"PRIMARY KEY (findtext, mr_class, layerno)"
+jhemr,emr_consult_evaluate_answer,pk_emr_consult_evaluate_answer,p,"PRIMARY KEY (visit_id, patient_id, hospital_no, apply_time)"
+jhemr,emr_consult_hospital,pk_treament_hospital,p,"PRIMARY KEY (id, hospital_name)"
+jhemr,emr_contagion_diagnosis,pk_emr_contagion_diagnosis,p,"PRIMARY KEY (mr_code, diagnosis_code, hospital_no)"
+jhemr,emr_contagion_exam,pk_emr_contagion_exam,p,PRIMARY KEY (mr_code)
+jhemr,emr_contagion_operation,pk_emr_contagion_operation,p,"PRIMARY KEY (mr_class, operation_code, mr_code, hospital_no)"
+jhemr,emr_custom_columns_order,pk_emr_custom_columns_order,p,"PRIMARY KEY (application, user_id, columns_name, order_type)"
+jhemr,emr_custom_columns_order_dict,pk_emr_custom_columns_order_dict,p,"PRIMARY KEY (user_id, columns_name, order_type, application_id, columns_text)"
+jhemr,emr_dead_print_pic,pk_emr_dead_print_pic,p,"PRIMARY KEY (patient_id, visit_id)"
+jhemr,emr_dead_print_record,pk_print_patient_id,p,"PRIMARY KEY (patient_id, visit_id, print_times)"
+jhemr,emr_dead_reason_custom_dict,pk_emr_dead_reason_custom_dict,p,PRIMARY KEY (diagnosis_code)
+jhemr,emr_deadcertificate_no,pk_certificate_no,p,"PRIMARY KEY (certificate_no, sect_id)"
+jhemr,emr_deadcertificate_redno,pk_deadcertificate_no,p,"PRIMARY KEY (certificate_no, sect_id)"
+jhemr,emr_dept_clinic_icd,pk_emr_dept_clinic_icd,p,"PRIMARY KEY (diagnosis_name, diagnosis_code, hospital_no)"
+jhemr,emr_diagdetail_catalog_dict,pk_emr_diagdetail_catalog_dict,p,PRIMARY KEY (diagsort)
+jhemr,emr_diagnose_item_dict,pk_emr_diagnose_item_dict,p,"PRIMARY KEY (hospital_no, field_name, item_value)"
+jhemr,emr_diagtype_catalog_dict,pk_emr_diagtype_catalog_dict,p,"PRIMARY KEY (diag_type, file_type)"
+jhemr,emr_dict_detail,pk_emr_dict_detail,p,"PRIMARY KEY (dict_code, class_code, hospital_no)"
+jhemr,emr_dict_master,pk_emr_dict_master,p,PRIMARY KEY (class_code)
+jhemr,emr_doctor_custom_dict,pk_emr_doctor_custom_dict,p,"PRIMARY KEY (dept_code, hospital_no, serial_no)"
+jhemr,emr_doctor_group,pk_emr_doctor_group,p,"PRIMARY KEY (request_doctor_id, hospital_no)"
+jhemr,emr_event_file_elem,pk_emr_event_file_elem,p,PRIMARY KEY (event_id)
+jhemr,emr_event_master,pk_emr_event_master,p,PRIMARY KEY (event_id)
+jhemr,emr_first_page_button_list,pk_button_list1,p,PRIMARY KEY (button_id)
+jhemr,emr_first_page_button_list,pk_button_list2,u,"UNIQUE (button_name, belong_module, hospital_no)"
+jhemr,emr_first_page_column_dict,pk_emr_firstpage_column_dict,p,"PRIMARY KEY (controlno, control_type)"
+jhemr,emr_first_page_column_index,pk_emr_first_page_column_index,p,"PRIMARY KEY (control_type, hospital_no)"
+jhemr,emr_first_page_config,pk_emr_first_page_config,p,"PRIMARY KEY (type_code, item_code, item_no, hospital_no)"
+jhemr,emr_first_page_control_color,pk_first_page_config_dict,p,PRIMARY KEY (category)
+jhemr,emr_first_page_control_config,pk_first_page_control_config,p,PRIMARY KEY (control_id)
+jhemr,emr_first_page_diag_oper_fre,pk_emr_first_page_diag,p,"PRIMARY KEY (item_code, item_name, oper_id, dept_id, item_class, hospital_no)"
+jhemr,emr_first_page_item_dict,pk_emr_first_page_item_dict,p,"PRIMARY KEY (hospital_no, field_name, item_value)"
+jhemr,emr_first_page_print,pk_emr_first_page_print,p,"PRIMARY KEY (print_field_name, hospital_no)"
+jhemr,emr_first_page_print_log,pk_emr_first_page_print_log,p,"PRIMARY KEY (print_date, patient_id, visit_id, hospital_no)"
+jhemr,emr_first_page_qc_detail,pk_emr_first_page_qc_detail,p,"PRIMARY KEY (validate_pk, hospital_no, validate_id, validate_date)"
+jhemr,emr_first_page_qc_feedback,pk_emr_first_page_qc_feedback,p,"PRIMARY KEY (patient_id, visit_id, user_id, feedback_date, message_info)"
+jhemr,emr_first_page_qc_index,pk_emr_first_page_qc_index,p,"PRIMARY KEY (validate_pk, patient_id, visit_id, validate_date, hospital_no)"
+jhemr,emr_first_page_qc_index_log,pk_emr_first_page_qc_index_log,p,"PRIMARY KEY (validate_pk, patient_id, visit_id, validate_date, hospital_no)"
+jhemr,emr_first_page_qc_repository,pk_first_page_qc_repository,p,"PRIMARY KEY (hospital_no, validate_code, validate_class_code, validate_item_code)"
+jhemr,emr_first_page_thirdsource,pk_emr_first_page_thirdsource,p,PRIMARY KEY (configid)
+jhemr,emr_first_page_thirdsource_log,pk_thirdsource_log,p,"PRIMARY KEY (configid, patient_id, visit_id, hospital_no)"
+jhemr,emr_first_page_validate,pk_emr_first_page_validate,p,"PRIMARY KEY (validate_item, hospital_no, validate_id)"
+jhemr,emr_first_page_validate_type,pk_emr_first_page_val,p,PRIMARY KEY (validate_type_code)
+jhemr,emr_inandout_classifysum,pk_emr_inandout_classifysum,p,"PRIMARY KEY (patient_id, visit_id, file_no, hospital_no, inorout_name)"
+jhemr,emr_med_ref_chk_set,pk_emr_med_ref_chk_set,p,PRIMARY KEY (chk_id)
+jhemr,emr_med_rep_def_condi,pk_emr_med_rep_def_condi,p,"PRIMARY KEY (condiautoid, condimasterid, hospital_no)"
+jhemr,emr_med_rep_def_master,pk_emr_med_rep_def_master,p,"PRIMARY KEY (condimasterid, hospital_no)"
+jhemr,emr_med_rep_file_elem,pk_emr_med_rep_file_elem,p,"PRIMARY KEY (patient_id, visit_id, file_name, elem_no)"
+jhemr,emr_med_rep_fill_detail,pk_emr_med_rep_fill_detail,p,"PRIMARY KEY (mr_code, elem_name)"
+jhemr,emr_med_rep_fill_master,pk_emr_med_rep_fill_master,p,"PRIMARY KEY (mr_code, hospital_no)"
+jhemr,emr_monitor_patient_order,pk_emr_monitor_patient_order,p,"PRIMARY KEY (order_sub_no, order_no, order_code, visit_id, patient_id, hospital_no)"
+jhemr,emr_monitor_vs_clinic,pk_emr_monitor_vs_clinic,p,"PRIMARY KEY (clinic_item_code, monitor_order_code, hospital_no)"
+jhemr,emr_mr_borrow,pk_emr_mr_borrow,p,"PRIMARY KEY (apply_date, borrow_dept, borrow_doctor_id, patient_id, hospital_no)"
+jhemr,emr_mr_copy,pk_emr_mr_copy,p,"PRIMARY KEY (set_id, patient_id, visit_id, mr_class)"
+jhemr,emr_mr_setvip_log,pk_emr_mr_setvip_log,p,"PRIMARY KEY (id, hospital_no)"
+jhemr,emr_mr_vip_apply,pk_emr_mr_vip_apply,p,"PRIMARY KEY (patient_id, visit_id, apply_date_time, apply_user_id, hospital_no)"
+jhemr,emr_nurse_button_form_config,pk_emr_nurse_button_config,p,"PRIMARY KEY (button_name, mr_code, hospital_no)"
+jhemr,emr_nurse_ca_index,pk_emr_nurse_ca_index,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,emr_nurse_catalog_dict,pk_emr_nurse_catalog_dict,p,"PRIMARY KEY (catalog_code, mr_code, hospital_no)"
+jhemr,emr_nurse_elem_dict,pk_emr_nurse_elem_dict,p,"PRIMARY KEY (mr_code_print, elem_no, hospital_no)"
+jhemr,emr_nurse_elem_sum_config,pk_emr_nurse_elem_sum_config,p,"PRIMARY KEY (button_name, mr_code, hospital_no, elem_name, date_time)"
+jhemr,emr_nurse_emrfile_elem,pk_emr_nurse_emrfile_elem,p,"PRIMARY KEY (time_point, recording_date, elem_no, file_no, visit_id, patient_id, hospital_no)"
+jhemr,emr_nurse_emrfile_elem_log,pk_emr_nurse_emrfile_elem_log,p,"PRIMARY KEY (update_date, elem_name, file_no, visit_id, patient_id, hospital_no)"
+jhemr,emr_nurse_emrfile_index,pk_emr_nurse_emrfile_index,p,"PRIMARY KEY (file_no, visit_id, patient_id, hospital_no)"
+jhemr,emr_nurse_monitor_item_dict,pk_emr_nurse_monitor_item_dict,p,"PRIMARY KEY (item_code, item_name)"
+jhemr,emr_nurse_monitor_temp_dict,pk_emr_nurse_monitor_temp_dict,p,"PRIMARY KEY (item_code, item_name, monitor_times, time_point)"
+jhemr,emr_nurse_special_content,pk_emr_nurse_special_content,p,"PRIMARY KEY (in_time, content_id, item_name, visit_id, patient_id, hospital_no)"
+jhemr,emr_nurse_to_vital_signs_rec,pk_emr_nurse_to_vital_signs,p,"PRIMARY KEY (mr_code, vital_signs, units, vital_signs_no)"
+jhemr,emr_nurse_to_vital_time,pk_emr_nurse_to_vital_time,p,"PRIMARY KEY (time_in_form, time_in_db)"
+jhemr,emr_online_monitor,pk_emr_online_monitor,p,"PRIMARY KEY (monitor_no, item_code, visit_id, patient_id, hospital_no)"
+jhemr,emr_online_monitor_history,pk_emr_online_monitor_history,p,"PRIMARY KEY (monitor_no, item_code, visit_id, patient_id, hospital_no)"
+jhemr,emr_operation_maintain_config,pk_emr_operation_maintain,p,PRIMARY KEY (control_name)
+jhemr,emr_pad_input_dict,pk_emr_pad_input_dict,p,PRIMARY KEY (serial_no)
+jhemr,emr_pad_interface,pk_emr_pad_interface,p,"PRIMARY KEY (element_code, hospital_no)"
+jhemr,emr_paper_mr_borrow,pk_emr_paper_mr_borrow,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, borrow_date)"
+jhemr,emr_paper_mr_copy,pk_emr_paper_mr_copy,p,"PRIMARY KEY (patient_id, visit_id, copy_date, hospital_no)"
+jhemr,emr_paper_mr_copy_info,pk_emr_paper_mr_copy_info,p,"PRIMARY KEY (patient_id, visit_id, mrclass, copy_date, hospital_no)"
+jhemr,emr_paper_mr_copy_pic,pk_emr_paper_mr_copy_pic,p,"PRIMARY KEY (visit_id, patient_id, hospital_no, pic_no)"
+jhemr,emr_paper_mr_dict,pk_emr_paper_mr_dict,p,"PRIMARY KEY (item_id, children_item_id)"
+jhemr,emr_paper_mr_post,pk_emr_paper_mr_post,p,"PRIMARY KEY (patient_id, visit_id, register_date, hospital_no)"
+jhemr,emr_paper_post_delete_record,pk_dept_dict11,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhemr,emr_paper_type_group,pk_emr_paper_type_group,p,"PRIMARY KEY (id, item_id, children_item_id)"
+jhemr,emr_pat_antibiotics,pk_emr_pat_antibiotics,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, id)"
+jhemr,emr_pat_ca_index,pk_emr_pat_ca_index,p,PRIMARY KEY (serial_no)
+jhemr,emr_pat_ca_index_temp,pk_emr_pat_ca_index_temp,p,PRIMARY KEY (serial_no)
+jhemr,emr_pat_ca_log,idx_log,u,"UNIQUE (patient_id, topic, visit_id, serial_no, host_ip, sign_result, hospital_no, dept_code, sign_id, sign_name)"
+jhemr,emr_pat_ca_log,pk_ca_log,p,PRIMARY KEY (serial_no)
+jhemr,emr_pat_ca_patinfo,pk_cainfo,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, pat_type, pat_cardtype, pat_cardid, pat_name)"
+jhemr,emr_pat_ca_type_dict,pk_catype,p,"PRIMARY KEY (pat_code, pat_name, pat_type, hospital_no, dict_type)"
+jhemr,emr_pat_diagnosis_type,pk_emr_pat_diagnosis_type,p,"PRIMARY KEY (pat_diagnosis_type_class, pat_diagnosis_type_name, hospital_no)"
+jhemr,emr_replace_dict,pk_emr_replace_dict,p,"PRIMARY KEY (dept_code, findtext, targettext, source, target, hospital_no)"
+jhemr,emr_scanregistrationrecord,pk_scanrecord,p,"PRIMARY KEY (patient_id, visit_id, file_no)"
+jhemr,emr_structure_analyse_dict,pk_emr_structure_analyse_dict,p,"PRIMARY KEY (content, element, hospital_no)"
+jhemr,emr_templet_dept_dict,pk_emr_templet_dept_dict,p,PRIMARY KEY (templet_dept_code)
+jhemr,emr_treament_apply,pk_emr_treament_apply,p,"PRIMARY KEY (patient_id, visit_id, apply_dept_code, apply_date_time, plan_treat_dept_code, hospital_no)"
+jhemr,emr_treament_apply_master,pk_emr_treament_apply_master,p,PRIMARY KEY (applyid)
+jhemr,emr_treament_apply_work_plan,pk_emr_treament_apply_work,p,"PRIMARY KEY (dept_code, user_id, plan_date)"
+jhemr,emr_treament_dict,pk_emr_treament_dict,p,PRIMARY KEY (feedback_code)
+jhemr,emr_treament_feedback,pk_emr_treament_feedback,p,"PRIMARY KEY (apply_dept_code, treat_dept_code, apply_detail_id, applyid, feedback_code, feedback_type, feedback_name)"
+jhemr,emr_winform_templet,pk_emr_winform_templet,p,"PRIMARY KEY (page_no, hospital_no, page_type)"
+jhemr,event_list,pk_event_list,p,PRIMARY KEY (event_id)
+jhemr,exam_dict,pk_exam_dict,p,PRIMARY KEY (exam_name)
+jhemr,first_page_costs,pk_first_page_costs,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhemr,fu_master_index,pk_fu_master_index,p,"PRIMARY KEY (patient_id, hospital_no)"
+jhemr,fu_result_dict,pk_fu_result_dict,p,PRIMARY KEY (fu_result_type)
+jhemr,fu_type,pk_fu_type,p,PRIMARY KEY (fu_type_id)
+jhemr,fu_visit,pk_fu_visit,p,"PRIMARY KEY (patient_id, fu_times, hospital_no, out_or_in)"
+jhemr,goal_setting_table,pk_goal_setting_table,p,"PRIMARY KEY (settingid, hospital_no, sys_code)"
+jhemr,goal_setting_table_config,pk_goal_setting_table_config,p,PRIMARY KEY (settingid)
+jhemr,goal_view_setting,pk_goal_view_setting,p,"PRIMARY KEY (widget_id, control_name, hospital_no)"
+jhemr,grave_ward_detail,pk_grave_ward_detail,p,"PRIMARY KEY (patient_id, visit_id, ward_name, enter_time, hospital_no)"
+jhemr,hospital_branch_dict,pk_hospital_branch_dict,p,PRIMARY KEY (hospital_branch_code)
+jhemr,hospital_config,pk_hospital_config,p,PRIMARY KEY (hospital)
+jhemr,icu_dict_detail,pk_icu_dict_detail,p,"PRIMARY KEY (dict_code, class_code, hospital_no)"
+jhemr,icu_dict_master,pk_icu_dict_master,p,"PRIMARY KEY (class_code, hospital_no)"
+jhemr,icu_in_out_gross,pk_icu_in_out_gross,p,"PRIMARY KEY (gross_type, recording_date, visit_id, patient_id, hospital_no)"
+jhemr,icu_lab_result,pk_icu_lab_result,p,"PRIMARY KEY (file_no, recording_date, visit_id, patient_id, hospital_no)"
+jhemr,icu_mr_file_index,pk_icu_mr_file_index1,p,"PRIMARY KEY (record_date_time, file_no, visit_id, patient_id, hospital_no)"
+jhemr,icu_nurse_file_index,pk_icu_nurse_file_index,p,"PRIMARY KEY (file_no, nurse_type, recording_date, visit_id, patient_id, hospital_no)"
+jhemr,icu_pat_adt_visit,pk_icu_pat_adt_visit,p,"PRIMARY KEY (date_time_d, visit_id, patient_id, hospital_no)"
+jhemr,icu_pat_visit_inc,pk_icu_pat_visit_inc,p,"PRIMARY KEY (recording_date, visit_id, patient_id, hospital_no)"
+jhemr,icu_record,pk_icu_record,p,"PRIMARY KEY (record_date, dept_code)"
+jhemr,icu_special_content,pk_icu_special_content,p,"PRIMARY KEY (in_time, content_id, item_name, visit_id, patient_id, hospital_no)"
+jhemr,jh_doctor_shift_record,pk_jh_doctor_shift_record,p,PRIMARY KEY (id)
+jhemr,jh_doctor_shift_record_bjkq,pk_jh_doctor_shift_record_bjkq,p,PRIMARY KEY (id)
+jhemr,jh_doctor_shift_record_del,pk_jh_doctor_shift_record_del,p,"PRIMARY KEY (record_date, pat_type, shift_class, patient_id, visit_id, bed_label, del_date_time)"
+jhemr,jh_doctor_title,pk_jh_doctor_title,p,"PRIMARY KEY (title_dept_code, title_date)"
+jhemr,jhai_diag_oper_frequen,pk_jhai_diag_oper_frequen,p,"PRIMARY KEY (item_code, item_name, oper_id, oper_type, item_class, hospital_no)"
+jhemr,jharea_qc_error_detail,pk_jharea_qc_error_detail,p,"PRIMARY KEY (hospital_no, patient_id, visit_id, task_no, error_no, clinic_type)"
+jhemr,jharea_qc_score,pk_jharea_qc_score,p,"PRIMARY KEY (task_no, patient_id, visit_id, hospital_no)"
+jhemr,jharea_qc_task_detail,pk_jharea_qc_task_detail,p,"PRIMARY KEY (hospital_no, task_no, patient_id, visit_id)"
+jhemr,jharea_qc_task_master,pk_jharea_qc_task_master,p,"PRIMARY KEY (hospital_no, task_no)"
+jhemr,jharea_qc_users,pk_jharea_qc_user,p,"PRIMARY KEY (hospital_no, user_id, start_date_time)"
+jhemr,jharea_qc_users_log,pk_jharea_qc_users_log,p,"PRIMARY KEY (hospital_no, user_id, start_date_time)"
+jhemr,jhauth_dept_group,pk_jhauth_dept_group,p,"PRIMARY KEY (dept_group_id, hospital_no)"
+jhemr,jhauth_dept_group_vs_dept,pk_jhauth_dept_group_vs_dept,p,"PRIMARY KEY (dept_group_id, dept_code, hospital_no)"
+jhemr,jhauth_medical_group_dict,pk_jhauth_medical_group_dict,p,"PRIMARY KEY (group_id, hospital_no, dept_code)"
+jhemr,jhauth_role_dict,pk_jhauth_role_dict,p,PRIMARY KEY (role_id)
+jhemr,jhauth_role_group,pk_jhauth_role_group,p,"PRIMARY KEY (role_group_id, hospital_no)"
+jhemr,jhauth_role_group_vs_role,pk_jhauth_role_group_vs_role,p,"PRIMARY KEY (role_group_id, role_id, hospital_no)"
+jhemr,jhauth_role_permission_dict,pk_jhauth_role_permission_dict,p,"PRIMARY KEY (role_permission_id, permission_type)"
+jhemr,jhauth_role_vs_catalog_dict,pk_jhauth_role_vs_catalog_dict,p,"PRIMARY KEY (role_id, catalog_code)"
+jhemr,jhauth_role_vs_ips_syscode,pk_jhauth_role_vs_ips_syscode,p,"PRIMARY KEY (ip_start, ip_end)"
+jhemr,jhauth_secret_dict,pk_jhauth_secret_dict,p,PRIMARY KEY (secret_level)
+jhemr,jhauth_user_ca_dict,pk_jhauth_user_ca_dict,p,PRIMARY KEY (certificate)
+jhemr,jhauth_user_type,pk_jhauth_user_type,p,"PRIMARY KEY (user_type, hospital_no)"
+jhemr,jhauth_user_vs_education,pk_jhauth_doc_vs_stu,p,"PRIMARY KEY (user_id, sub_user_id, hospital_no, start_time)"
+jhemr,jhauth_user_vs_group,pk_jhauth_user_vs_group,p,"PRIMARY KEY (user_id, group_id, hospital_no)"
+jhemr,jhauth_user_vs_permission,pk_jhauth_user_vs_permission,p,"PRIMARY KEY (user_id, permission_no, hospital_no)"
+jhemr,jhauth_user_vs_role,pk_jhauth_user_vs_role,p,"PRIMARY KEY (user_id, role_id, hospital_no)"
+jhemr,jhauth_user_vs_role_group,pk_jhauth_user_vs_role_group,p,"PRIMARY KEY (user_id, role_group_id, hospital_no)"
+jhemr,jhauth_user_vs_role_log,pk_jhauth_user_vs_role_log,p,"PRIMARY KEY (user_id, role_id, hospital_no, start_date_time)"
+jhemr,jhbd_cv_index,pk_jhbd_cv_index,p,PRIMARY KEY (cv_code)
+jhemr,jhbd_cv_items,pk_jhbd_cv_items,p,"PRIMARY KEY (cv_code, cv_value, cv_version)"
+jhemr,jhbd_cv_versions,pk_jhbd_cv_versions,p,"PRIMARY KEY (cv_code, cv_version)"
+jhemr,jhbd_de_dictionary,pk_jhbd_de_dictionary,p,PRIMARY KEY (id)
+jhemr,jhbd_de_index,pk_jhbd_de_index,p,PRIMARY KEY (de_code)
+jhemr,jhbd_dg_index,pk_jhbd_dg_index,p,PRIMARY KEY (dg_code)
+jhemr,jhbd_dg_vs_de,pk_jhbd_dg_vs_de,p,"PRIMARY KEY (dg_order_num, dg_code)"
+jhemr,jhbd_dg_vs_template,pk_jhbd_dg_vs_template,p,"PRIMARY KEY (template_code, dg_code)"
+jhemr,jhbd_ds_index,pk_jhbd_ds_index,p,PRIMARY KEY (ds_code)
+jhemr,jhbd_ds_versions,pk_jhbd_ds_versions,p,"PRIMARY KEY (ds_code, ds_version)"
+jhemr,jhbd_ds_vs_de,pk_jhbd_ds_vs_de,p,"PRIMARY KEY (ds_internal_code, ds_version)"
+jhemr,jhbd_fpaq_custom_query,pk_jhbd_fpaq_custom_query,p,"PRIMARY KEY (fpaq_filecode, hospital_no)"
+jhemr,jhbd_fpaq_custom_queryleft,pk_jhbd_fpaq_custom_queryleft,p,"PRIMARY KEY (fpaq_filecode, fpaq_filed_show_name, fpaq_filed_name, hospital_no)"
+jhemr,jhbd_fpaq_custom_queryright,pk_jhbd_fpaq_custom_queryright,p,"PRIMARY KEY (fpaq_filecode, fpaq_query_item, fpaq_symbol, hospital_no)"
+jhemr,jhbd_fpaq_field_query_dict,pk_first_page_query_dict,p,"PRIMARY KEY (fpaq_dict_name, fpaq_item_id)"
+jhemr,jhbd_fpaq_field_setting,pk_jhbd_fpaq_field_setting,p,"PRIMARY KEY (fpaq_owner, fpaq_table_name, fpaq_column_name, hospital_no)"
+jhemr,jhbd_spa_pat_alergy,pk_jhbd_spa_pat_alergy,p,"PRIMARY KEY (alergy_code, visit_id, patient_id, hospital_no)"
+jhemr,jhbr_report_list,pk_jhbr_report_list,p,PRIMARY KEY (report_id)
+jhemr,jhbr_report_list_params,pk_jhbr_report_list_params,p,"PRIMARY KEY (report_id, placeholder, params_code)"
+jhemr,jhbr_report_vs_group,pk_jhbr_report_vs_group,p,"PRIMARY KEY (report_id, group_id)"
+jhemr,jhbr_report_vs_role,pk_jhbr_report_vs_role,p,"PRIMARY KEY (role_id, report_id, hospital_no)"
+jhemr,jhcard_sd_ami,pk_jhcard_sd_ami,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_arthroplasty,pk_jhcard_sd_arthroplasty,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_cabg,pk_jhcard_sd_cabg,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_cabg_bridges,pk_jhcard_sd_cabg_bridges,p,"PRIMARY KEY (card_id, id)"
+jhemr,jhcard_sd_cap,pk_jhcard_sd_cap,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_child,pk_jhcard_sd_child,p,"PRIMARY KEY (item_class, item_code, card_id)"
+jhemr,jhcard_sd_copd,pk_jhcard_sd_copd,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_cs,pk_jhsd_cs_message,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_delete_reason,pk_jhcard_sd_delete_reason,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_dict,pk_jhcard_sd_dict,p,"PRIMARY KEY (item_code, item_class)"
+jhemr,jhcard_sd_explain_dict,pk_explain,p,"PRIMARY KEY (explain_class, id)"
+jhemr,jhcard_sd_export_configure,pk_sd_export,p,"PRIMARY KEY (field_name, caption, column_order, singleill_code)"
+jhemr,jhcard_sd_hf,pk_jhsd_hf_message,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_master_index,pk_jhcard_sd_master_index,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_pneumonia,pk_jhsd_pneumonia_message,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_ppodvt,pk_jhsd_ppodvt_message,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_ppoi,pk_jhsd_ppoi_message,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_query_config,pk_jhcard_sd_query_config,p,PRIMARY KEY (sn)
+jhemr,jhcard_sd_score,pk_socrd,p,"PRIMARY KEY (class_name, item_id)"
+jhemr,jhcard_sd_singledis_detial,pk_jhsd_singledis_dia_detial,p,"PRIMARY KEY (singlediseases_code, singlediagnosis_code, diagnosis_code)"
+jhemr,jhcard_sd_singledisease_dept,pk_jhsd_singlediseases_dept,p,"PRIMARY KEY (singlediseases_code, dept_code, hospital_no)"
+jhemr,jhcard_sd_singlediseases,pk_jhsd_singlediseases_dict,p,PRIMARY KEY (singlediseases_code)
+jhemr,jhcard_sd_singleill_reason,pk_jhcard_sd_singleill_reason,p,"PRIMARY KEY (patient_id, visit_id, singleill_code)"
+jhemr,jhcard_sd_singlereason_dict,pk_jhsd_singledis_reason_dict,p,"PRIMARY KEY (singlediseases_name, singlediseases_code, fixed_reason_code)"
+jhemr,jhcard_sd_stk,pk_jhsd_stk_message,p,PRIMARY KEY (card_id)
+jhemr,jhcard_sd_vs_dict,pk_vs_dict,p,"PRIMARY KEY (item_class, local_code, standard_code)"
+jhemr,jhcdr_emr_form_data_element,pk_jhcdr_emr_form_data_element,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id, de_code)"
+jhemr,jhcdr_inpat_vital_signs,pk_jhcdr_inpat_vital_signs1,p,"PRIMARY KEY (patient_id, visit_id, baby_no, hospital_no, time_point, recording_date, vital_signs)"
+jhemr,jhcdr_interface_tree_module,pk_jhcdr_interface_tree_module,p,"PRIMARY KEY (tree_code, parent_code)"
+jhemr,jhcdr_local_order_type_vs_de,pk_jhcdr_local_order_typevsde,p,"PRIMARY KEY (order_type_code, de_code, hospital_no)"
+jhemr,jhcdr_monitor_order_temp,pk_jhcdr_monitor_order_temp,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, dept_code, source_system_identity)"
+jhemr,jhcdr_operation,pk_jhcdr_operation,p,"PRIMARY KEY (narcosis_no, hospital_no)"
+jhemr,jhcdr_syn_client_config,pk_jhcdr_syn_client_config,p,"PRIMARY KEY (code, hospital_no, type, outp_or_inp)"
+jhemr,jhcdr_syn_service_config,pk_jhcdr_syn_service_config,p,"PRIMARY KEY (hospital_no, type_code, item_code, outp_or_inp, item_no)"
+jhemr,jhcgcard_aids_content,pk_jhcg_aids_content_primary,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_back_card_log,pk_jhcg_back_card_log,p,"PRIMARY KEY (card_id, card_no)"
+jhemr,jhcgcard_card_type,pk_jhcgcard_type_dict,p,"PRIMARY KEY (card_type, hospital_no)"
+jhemr,jhcgcard_ccv_content,pk_jhcgcard_ccv_content,p,"PRIMARY KEY (patient_id, visit_id, num)"
+jhemr,jhcgcard_chronic_card,pk_chronic,p,"PRIMARY KEY (patient_id, visit_id, num)"
+jhemr,jhcgcard_death_card,pk_death,p,"PRIMARY KEY (patient_id, visit_id, num)"
+jhemr,jhcgcard_diag_card,pk_jhcgcard_diag_card,p,"PRIMARY KEY (diagnosis_code, hospital_no, card_type)"
+jhemr,jhcgcard_disease_diagtype,pk_jhcgcard_disease_diagtype,p,"PRIMARY KEY (disease_code, tips, hospital_no, diag_type)"
+jhemr,jhcgcard_disease_name,pk_jhcgcard_disease_name,p,PRIMARY KEY (disease_code)
+jhemr,jhcgcard_drc_content,pk_jhcgcard_drc_content,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_file_index,pk_jhcgcard_file_index,p,"PRIMARY KEY (patient_id, visit_id, card_id)"
+jhemr,jhcgcard_file_oper_log,pk_jhcgcard_file_oper_log,p,"PRIMARY KEY (card_id, user_id, modify_date_time)"
+jhemr,jhcgcard_foodborne_content,pk_jhcgcard_foodborne_content,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_foodborne_info,pk_jhcgcard_foodborne_info,p,"PRIMARY KEY (card_id, no)"
+jhemr,jhcgcard_foodborne_sample,pk_jhcgcard_foodborne_sample,p,"PRIMARY KEY (card_id, no)"
+jhemr,jhcgcard_hb_content,pk_jhcg_hb_content_primary,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_infection_anti_drug,pk_jhcgcard_anti_drug,p,"PRIMARY KEY (card_id, antibacterial_druy)"
+jhemr,jhcgcard_infection_card,pk_jhcgcard_infection_card,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_infection_operation,pk_jhcgcard_infection_oper,p,"PRIMARY KEY (card_id, operating_date, operation_code)"
+jhemr,jhcgcard_infection_site,pk_jhcgcard_infection_site,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_main_content,pk_jhcg_main_content_primary,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_med_diag_vs_card,pk_jhcgcard_med_diag_vs_card,p,"PRIMARY KEY (visit_id, diagnosis_code, card_type, patient_id, hospital_no)"
+jhemr,jhcgcard_report_data,pk_jhcgcard_report_data,p,"PRIMARY KEY (report_date, report_dept, hospital_no)"
+jhemr,jhcgcard_sex_content,pk_jhcgcard_sex_content,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_tb_content,pk_jhcg_tb_content,p,PRIMARY KEY (card_id)
+jhemr,jhcgcard_venereal_content,pk_jhcgcard_venereal_content,p,PRIMARY KEY (card_id)
+jhemr,jhclinics_preview,pk_jhclinics_preview,p,"PRIMARY KEY (patient_id, de_code)"
+jhemr,jhcon_defect_control,pk_jhcon_defect_control,p,PRIMARY KEY (type_id)
+jhemr,jhcon_diagnosis_control,pk_jhcon_diagnosis_control,p,PRIMARY KEY (type_id)
+jhemr,jhcon_lack_control,pk_jhcon_lack_control,p,PRIMARY KEY (type_id)
+jhemr,jhcon_state_control,pk_jhcon_state_control,p,"PRIMARY KEY (type_id, type_note)"
+jhemr,jhconfig_action,pk_jhconfig_action,p,"PRIMARY KEY (api_code, action_code)"
+jhemr,jhconfig_action_result,pk_jhconfig_action_result,p,"PRIMARY KEY (patient_id, visit_id, api_code, action_code, action_result_code, action_return_code)"
+jhemr,jhconfig_action_return,pk_jhconfig_action_return,p,"PRIMARY KEY (api_code, action_code, action_return_code)"
+jhemr,jhconfig_webservice_invoke,pk_jhconfig_webservice_invoke,p,"PRIMARY KEY (id, hospital_no)"
+jhemr,jhcriticalvalues,pk_jhcriticalvalues,p,PRIMARY KEY (criticalvalues_no)
+jhemr,jhdata_elementsource,pk_jhdata_elementsource,p,PRIMARY KEY (id)
+jhemr,jhdead_cerno,pk_jhdead_cerno,p,"PRIMARY KEY (year, cerno_type)"
+jhemr,jhdead_cerno_patient,pk_jhdead_cerno_patient,p,PRIMARY KEY (patient_cerid)
+jhemr,jhdead_certificate,pk_jhdead_certificate,p,PRIMARY KEY (cerid)
+jhemr,jhdead_certificate,uq_jhdead_certificate,u,UNIQUE (cecno)
+jhemr,jhdead_certificate_operate,pk_jhdead_certificate_operate,p,PRIMARY KEY (operate_id)
+jhemr,jhdead_dict,pk_jhdead_dict,p,PRIMARY KEY (dict_id)
+jhemr,jhdead_dict_type,pk_jhdead_dict_type,p,PRIMARY KEY (dict_type_id)
+jhemr,jhdead_reprint,pk_jhdead_reprint,p,PRIMARY KEY (reprint_id)
+jhemr,jhdead_setting,pk_jhdead_setting,p,PRIMARY KEY (name)
+jhemr,jhdg_enter_criterion,pk_jhdg_enter_criterion,p,"PRIMARY KEY (dg_code, dg_sub_code, diag_oper_code, diag_oper_name)"
+jhemr,jhdg_extended_prop_class,pk_jhdg_extended_prop_class,p,PRIMARY KEY (dg_ext_prop_code)
+jhemr,jhdg_extended_prop_details,pk_jhdg_extended_prop_details,p,"PRIMARY KEY (serial_no, dg_ext_prop_code)"
+jhemr,jhdg_extended_prop_items,pk_jhdg_extended_prop_items,p,"PRIMARY KEY (dg_code, dg_sub_code, dg_ext_prop_code, map_item_code)"
+jhemr,jhdg_hos_bzcontrast,pk_jhdg_hos_bzcontrast,p,"PRIMARY KEY (id, hos_diagcode, hos_diagdesc)"
+jhemr,jhdg_hos_icdcontrast,pk_jhdg_hos_icdcontrast,p,"PRIMARY KEY (id, hos_opercode, hos_opername)"
+jhemr,jhdg_key_indicators,pk_jhdg_key_indicators,p,"PRIMARY KEY (dg_code, dg_sub_code, indicator_code)"
+jhemr,jhdg_master_index,pk_jhdg_master_index,p,"PRIMARY KEY (dg_code, dg_sub_code)"
+jhemr,jhdg_nursing_plan,pk_jhdg_nursing_plan,p,"PRIMARY KEY (dg_code, dg_sub_code, plan_code)"
+jhemr,jhdg_problem_list,pk_jhdg_problem_list,p,"PRIMARY KEY (dg_code, dg_sub_code, problem_code)"
+jhemr,jhdg_treatment_plan,pk_jhdg_treatment_plan,p,"PRIMARY KEY (dg_code, dg_sub_code, plan_code)"
+jhemr,jhdg_vs_druglist,pk_jhdg_vs_druglist,p,"PRIMARY KEY (dg_code, dg_sub_code, de_code)"
+jhemr,jhdict_clinic_vs_dept,pk_jhdict_clinic_vs_dept,p,"PRIMARY KEY (dept_code, hospital_no, serial_no)"
+jhemr,jhdict_icd_vs_clinic,pk_jhdict_icd_vs_clinic,p,PRIMARY KEY (serial_no)
+jhemr,jhdict_items,pk_jhdict_items,p,PRIMARY KEY (dict_code)
+jhemr,jhdict_master_index,pk_jhdict_master_index,p,PRIMARY KEY (dict_table)
+jhemr,jhdict_operation_vs_clinic,pk_jhdict_operation_vs_clinic,p,PRIMARY KEY (serial_no)
+jhemr,jhdoct_transfer_record,pk_jhdoct_transfer_record,p,"PRIMARY KEY (patient_id, visit_id, shift_date_time, dept_code)"
+jhemr,jhdoctorvsoperationdict,pk_jhdoctorvsoperationdict,p,"PRIMARY KEY (id, doctor_id)"
+jhemr,jhdoctorvsoperationlevel,pk_jhdoctorvsoperationlevel,p,"PRIMARY KEY (id, doctor_id)"
+jhemr,jhdr_basic_dict,pk_jhdr_basic_dict,p,"PRIMARY KEY (dict_class, field_value, field_name)"
+jhemr,jhdr_basic_dict_level,pk_jhdr_basic_dict_level,p,"PRIMARY KEY (dict_class, field_value)"
+jhemr,jhdr_log,pk_jhdr_log,p,PRIMARY KEY (token)
+jhemr,jhdr_rc020_icd_bj,pk_jhdr_rc020_icd_bj,p,"PRIMARY KEY (diagnosis_code, diagnosis_name)"
+jhemr,jhdr_rc020_icd_qg,pk_jhdr_rc020_icd_qg,p,"PRIMARY KEY (diagnosis_code, diagnosis_name)"
+jhemr,jhdr_rc021_icd_bj,pk_jhdr_rc021_icd_bj,p,"PRIMARY KEY (item_name, item_code)"
+jhemr,jhdr_rc021_icd_qg,pk_jhdr_rc021_icd_qg,p,"PRIMARY KEY (morphology_code, morphology_name)"
+jhemr,jhdr_rc021_vs_icd,pk_jhdr_rc021_vs_icd,p,"PRIMARY KEY (hospital_morphology, standard_morphology)"
+jhemr,jhdr_rc022_icd_9_norm,pk_jhdr_rc022_icd_9_norm,p,"PRIMARY KEY (operation_code, operation_name)"
+jhemr,jhdr_temp,pk_jhdr_temp,p,"PRIMARY KEY (p2, p3)"
+jhemr,jhdr_temp_date,pk_jhdr_temp_date,p,"PRIMARY KEY (patient_id, visit_id)"
+jhemr,jhdr_vs_dept,pk_jhdr_vs_dept,p,"PRIMARY KEY (dept_code_hqms, dept_code_hospital)"
+jhemr,jhdr_vs_diagnosis,pk_jhdr_vs_diagnosis,p,"PRIMARY KEY (diagnosis_code_hospital, diagnosis_code_hqms)"
+jhemr,jhdr_vs_dict,pk_jhdr_vs_dict,p,"PRIMARY KEY (local_code, hqms_item_code, hqms_vs_type)"
+jhemr,jhdr_vs_operation,pk_jhdr_vs_operation,p,"PRIMARY KEY (operation_code_hqms, operation_code_hospital)"
+jhemr,jhdsis_anesthesia_approve_log,pk_anesthesia_approve_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_anesthesia_flag_dict,pk_jhdsis_anesthesia_flag_dict,p,PRIMARY KEY (anes_flag_code)
+jhemr,jhdsis_approve_record,pk_jhdsis_approve_record,p,"PRIMARY KEY (hospital_no, operation_apply_no)"
+jhemr,jhdsis_basic_project,pk_jhdsis_basic_project,p,"PRIMARY KEY (hospital_no, disease_code, operation_stage, project_code)"
+jhemr,jhdsis_bring_oper_apply,pk_jhdsis_bring_oper_apply,p,"PRIMARY KEY (patient_id, hospital_no, visit_id)"
+jhemr,jhdsis_disease_dict,pk_jhdsis_disease_dict,p,"PRIMARY KEY (hospital_no, disease_code)"
+jhemr,jhdsis_disease_factortype_dict,pk_factortype_dict,p,"PRIMARY KEY (reason_type_code, hospital_no)"
+jhemr,jhdsis_disease_reason_dict,pr_reason,p,"PRIMARY KEY (reason_code, hospital_no)"
+jhemr,jhdsis_exclude_diag,pk_jhdsis_exclude_diag,p,"PRIMARY KEY (hospital_no, disease_code, exclude_diags_code)"
+jhemr,jhdsis_inform_recore,pk_jhdsis_inform_recore,p,PRIMARY KEY (guid)
+jhemr,jhdsis_oper_specification,pk_jhdsis_oper_specification,p,"PRIMARY KEY (hospital_no, disease_code)"
+jhemr,jhdsis_operation_status_log,pk_jhdsis_operation_status_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_operator_approve_log,pk_jhdsis_operator_approve_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_permid_dept,pk_jhdsis_permid_dept,p,"PRIMARY KEY (disease_code, hospital_no, dept_code)"
+jhemr,jhdsis_permid_dept_log,pk_jhdsis_permid_dept_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_permid_diag,pk_jhdsis_permid_diag,p,"PRIMARY KEY (hospital_no, disease_code, diagnosis_code)"
+jhemr,jhdsis_permid_diag_log,pk_jhdsis_permid_diag_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_permid_operation,pk_jhdsis_permid_operation,p,"PRIMARY KEY (hospital_no, disease_code, operation_code)"
+jhemr,jhdsis_permid_operation_log,pk_jhdsis_permid_operation_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_permid_patient,pk_jhdsis_permid_patient,p,"PRIMARY KEY (hospital_no, disease_code)"
+jhemr,jhdsis_permid_user,pk_jhdsis_permid_user,p,"PRIMARY KEY (hospital_no, disease_code, operation_user_id)"
+jhemr,jhdsis_permid_user_log,pk_jhdsis_permid_user_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_project_dict,pk_jhdsis_project_dict,p,"PRIMARY KEY (hospital_no, project_code)"
+jhemr,jhdsis_push_appoint_log,pk_jhdsis_push_appoint_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_register_appoint,pk_jhdsis_register_appoint,p,"PRIMARY KEY (register_id, hospital_no)"
+jhemr,jhdsis_register_operation,pk_jhdsis_register_operation,p,"PRIMARY KEY (hospital_no, register_id, operation_code)"
+jhemr,jhdsis_review_item,pk_jhdsis_review_item,p,"PRIMARY KEY (hospital_no, disease_code, item_code)"
+jhemr,jhdsis_review_oper_log,pk_jhdsis_review_oper_log,p,PRIMARY KEY (guid)
+jhemr,jhdsis_user_apply,pk_jhdsis_user_apply,p,"PRIMARY KEY (hospital_no, apply_id)"
+jhemr,jhdsis_user_apply_log,pk_jhdsis_user_apply_log,p,PRIMARY KEY (guid)
+jhemr,jhemr_assistant_formula,pk_jhemr_assistant_formula,p,"PRIMARY KEY (lable, id)"
+jhemr,jhemr_autofile_queue,pk_jhemr_autofile_queue,p,"PRIMARY KEY (serial_no, patient_id, visit_id, mr_code)"
+jhemr,jhemr_autofile_queue_dg,pk_jhemr_autofile_gd,p,"PRIMARY KEY (id, q_no)"
+jhemr,jhemr_disease_name_dict,pk_jhemr_disease_name_dict,p,PRIMARY KEY (id)
+jhemr,jhemr_first_page_check_log,pk_first_page_check,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, unique_id)"
+jhemr,jhemr_formula_unit,pk_jhemr_formula_unit,p,"PRIMARY KEY (assistantformulaid, itemname)"
+jhemr,jhemr_monitor_type,pk_jhemr_monitor_type,p,"PRIMARY KEY (code_id, code_name, hospital_no)"
+jhemr,jhemr_qc_diagnose_order,pk_diagnosis_code,p,PRIMARY KEY (diagnosis_code)
+jhemr,jhemr_quality_name_dict,pk_quality_number,p,PRIMARY KEY (quality_number)
+jhemr,jhemr_role_menu,pk_jhemr_role_menu,p,"PRIMARY KEY (id, role, app_class_type)"
+jhemr,jhemr_user_qc_rights,pk_quality_control_idct,p,"PRIMARY KEY (user_id, dept_code)"
+jhemr,jhemr_web_anonymity,pk_jhemr_web_anonymity,p,PRIMARY KEY (id)
+jhemr,jhextra_operation_appointse,pk_operation_appointse,p,PRIMARY KEY (operation_id)
+jhemr,jhextra_operation_plan_diag,pk_operation_sszd,p,"PRIMARY KEY (operation_id, diagnosis_id)"
+jhemr,jhextra_operation_plan_oper,pk_operation_nssst,p,"PRIMARY KEY (operation_id, operation_code)"
+jhemr,jhextra_operation_surgery,pk_operation_ssszst,p,"PRIMARY KEY (operation_id, user_id, role_id)"
+jhemr,jhextra_qxt_baby,pk_jhextra_qxt_baby,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, recorddatetime)"
+jhemr,jhextra_qxt_children,pk_jhextra_qxt_children,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, nianling)"
+jhemr,jhextra_qxt_preterm,pk_jhextra_qxt_preterm,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, nianling)"
+jhemr,jhextra_qxt_settings,pk_jhextra_qxt_settings,p,PRIMARY KEY (id)
+jhemr,jhinpat_diagnose_group,pk_jhinpat_diagnose_group,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_type, diagnosis_no, diagnosis_date, hospital_no)"
+jhemr,jhinpat_doctor_diag_path,pk_jhinpat_doctor_diag_path,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_type, diagnosis_no, hospital_no)"
+jhemr,jhinpat_grade_detail,pk_jhinpat_grade_detail,p,"PRIMARY KEY (patient_id, visit_id, error_code, dept_code, score_date, hospital_no)"
+jhemr,jhinpat_grade_detail_history,pk_jhinpat_grade_d_history,p,"PRIMARY KEY (patient_id, visit_id, error_code, dept_code, score_date)"
+jhemr,jhinpat_grade_master,pk_jhinpat_grade_master,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, score_date, dept_code)"
+jhemr,jhinpat_grade_master_history,pk_jhinpat_grade_m_history,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, score_date, dept_code)"
+jhemr,jhinpat_maintain_apply,pk_jhinpat_maintain_apply,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, maintain_apply_time)"
+jhemr,jhinpat_monitorcompute_log,pk_jhinpat_monitorcompute_log,p,"PRIMARY KEY (com_start_time, hospital_no, compute_item)"
+jhemr,jhinpat_mr_grading_class,pk_jhinpat_mr_grading_class,p,PRIMARY KEY (grading_class_code)
+jhemr,jhinpat_mr_grading_class_other,pk__mr_grading_class_other,p,PRIMARY KEY (grading_class_code)
+jhemr,jhinpat_mr_grading_items,pk_jhinpat_mr_grading_items,p,"PRIMARY KEY (grading_class_code, grading_item_code)"
+jhemr,jhinpat_mr_grading_vs_tclass,pk_mr_grading_vs_tclass,p,"PRIMARY KEY (grading_class_code, mr_class_code)"
+jhemr,jhinpat_mr_monitor_items,pk_jhinpat_mr_monitor_items,p,PRIMARY KEY (monitor_item_code)
+jhemr,jhinpat_mr_monitor_log,pk_jhinpat_mr_monitor_log,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, enter_date, monitor_item_code)"
+jhemr,jhinpat_mr_monitor_mrcommit,pk_jhinpat_mr_monitor_mrfinish,p,"PRIMARY KEY (monitor_code, action_monitor_code)"
+jhemr,jhinpat_mr_monitor_order,pk_jhinpat_mr_monitor_order,p,"PRIMARY KEY (monitor_item_code, order_code, hospital_no, create_date_time)"
+jhemr,jhinpat_mr_monitor_vs_item,pk_jhinpat_mr_monitor_vs_item,p,"PRIMARY KEY (monitor_item_code, relate_item_code)"
+jhemr,jhinpat_mr_on_line,pk_jhinpat_mr_on_line,p,"PRIMARY KEY (patient_id, visit_id, dept_code, doctor_or_nurser_flag, request_date_time, hospital_no)"
+jhemr,jhinpat_mr_on_line_log,pk_jhinpat_mr_on_line_log,p,"PRIMARY KEY (patient_id, visit_id, request_date_time, dept_code, doctor_or_nurser_flag, hospital_no, log_date_time)"
+jhemr,jhinpat_nurse_diag_path,pk_jhinpat_nurse_diag_path,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_type, diagnosis_no, hospital_no)"
+jhemr,jhinpat_pat_visit_relation,pk_jhinpat_pat_visit_relation,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, related_patient_id, related_visit_id)"
+jhemr,jhinpat_remind_item_dict,pk_jhinpat_remind_item_dict,p,PRIMARY KEY (remind_item_code)
+jhemr,jhinpat_scale_score,pk_jhinpat_scale_score,p,"PRIMARY KEY (patient_id, visit_id, score_date_time, scalescore_code, baby_no)"
+jhemr,jhinpat_scale_score_items,pk_jhinpat_scale_score_items,p,"PRIMARY KEY (patient_id, visit_id, score_date_time, scalescore_code, baby_no, de_code, cv_value)"
+jhemr,jhinpat_synchronous_log,pk_jhinpat_synchronous_log,p,"PRIMARY KEY (syn_start_time, data_source, hospital_no)"
+jhemr,jhinpattemperature_config,pk_jhinpattemperature_config,p,"PRIMARY KEY (baby_flag, dept_code)"
+jhemr,jhinpattemperature_config,pk_jhinpattemperature_config1,u,UNIQUE (record_unique_id)
+jhemr,jhkbs_diagnosis_basis,pk_jhkbs_diagnosis_basis,p,"PRIMARY KEY (dg_code, dg_sub_code, diagnosis_basis_name, id, hospital_no)"
+jhemr,jhkbs_diff_diagnosis,pk_jhkbs_diff_diagnosis,p,"PRIMARY KEY (dg_code, dg_sub_code, diagnosis_code, id, hospital_no)"
+jhemr,jhkbs_manipulate_records,pk_jhkbs_manipulate_records,p,"PRIMARY KEY (dg_code, dg_sub_code, manipulate_code, id, hospital_no)"
+jhemr,jhkbs_nurse_records,pk_jhkbs_nurse_records,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,jhkbs_operation_records,pk_jhkbs_operation_records,p,"PRIMARY KEY (dg_code, dg_sub_code, operation_code, id, hospital_no)"
+jhemr,jhkbs_scalescore_index,pk_jhkbs_scalescore_index,p,PRIMARY KEY (scalescore_code)
+jhemr,jhkbs_specification_class,pk_jhkbs_specification_class,p,PRIMARY KEY (kbs_spec_class_code)
+jhemr,jhkbs_specification_content,pk_jhkbs_specification_content,p,"PRIMARY KEY (kbs_spec_class_code, item_id)"
+jhemr,jhkbs_specification_index,pk_jhkbs_specification_index,p,"PRIMARY KEY (kbs_spec_class_code, item_id)"
+jhemr,jhlog_exception,pk_jhlog_exception,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,jhlog_login,pk_jhlog_login,p,"PRIMARY KEY (user_id, hospital_no, sys_code)"
+jhemr,jhlog_login_detail,pk_jhlog_login_detail,p,"PRIMARY KEY (user_id, login_time, hospital_no, logts)"
+jhemr,jhlog_login_detail_log,pk_log_detail,p,PRIMARY KEY (log_id)
+jhemr,jhlog_mr_borrow_view,pk_jhlog_mr_borrow_view,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,jhlog_operate_data,pk_jhlog_operate_data,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,jhlog_operate_function,pk_jhlog_operate_function,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,jhlog_operation_file,pk_jhlog_operation_file,p,"PRIMARY KEY (file_unique_id, operation_user_id, operation_date)"
+jhemr,jhlog_service_call,pk_jhlog_service_call,p,PRIMARY KEY (event_id)
+jhemr,jhlog_tree_module,pk_jhlog_tree_module,p,PRIMARY KEY (tree_code)
+jhemr,jhlog_updatepro,pk_upid,p,PRIMARY KEY (log_id)
+jhemr,jhlog_updatepro_detail,pk_upd,p,PRIMARY KEY (log_id)
+jhemr,jhlog_updatepro_detail_log,pk_updl,p,PRIMARY KEY (log_id)
+jhemr,jhlog_updatepro_log,pk_lupid,p,PRIMARY KEY (log_id)
+jhemr,jhlog_view_patient,pk_jhlog_view_patient,p,PRIMARY KEY (serial_no)
+jhemr,jhmqmc_auto_compu_record,pk_jhmqmc_auto_compu_record,p,"PRIMARY KEY (hospital_no, table_en, column_en, report_date)"
+jhemr,jhmqmc_general_sql,pk_jhmqmc_general_sql,p,PRIMARY KEY (sql_no)
+jhemr,jhmqmc_hos_infection,pk_jhmqmc_hos_infection,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_inpat_mortality,pk_jhmqmc_inpat_mortality,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_op_complication,pk_jhmqmc_op_complication,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_patient_safety,pk_jhmqmc_patient_safety,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_patients_return,pk_jhmqmc_patients_return,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_performance,pk_jhmqmc_performance,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_rational_use_drug,pk_jhmqmc_rational_use_drug,p,"PRIMARY KEY (hospital_no, report_date)"
+jhemr,jhmqmc_report_master,pk_jhmqmc_report_master,p,"PRIMARY KEY (hospital_no, report_date, report_type)"
+jhemr,jhmqmc_report_vs_canvas,pk_jhmqmc_report_vs_canvas,p,"PRIMARY KEY (canvas_id, hospital_no)"
+jhemr,jhmqmc_table_columns_config,pk_jhmqmc_table_columns_config,p,"PRIMARY KEY (table_en, column_en, hospital_no)"
+jhemr,jhmr_allergyinfield_config,pk_jhmr_allergyinfield_config,p,PRIMARY KEY (id)
+jhemr,jhmr_app_catalog_dict,pk_jhmr_app_catalog_dict,p,"PRIMARY KEY (app_class, catalog_code)"
+jhemr,jhmr_app_catalog_vs_tclass,pk_jhmr_app_catalog_vs_tclass,p,"PRIMARY KEY (app_class, catalog_code, mr_class_code)"
+jhemr,jhmr_card_apply_edit,pk_jhmr_card_apply_edit,p,PRIMARY KEY (file_unique_id)
+jhemr,jhmr_card_cancelled_reason,pk_jhmr_card_cancelled_reason,p,PRIMARY KEY (file_unique_id)
+jhemr,jhmr_card_del_reason,pk_jhmr_card_del_reason,p,PRIMARY KEY (file_unique_id)
+jhemr,jhmr_card_menu_config,pk_jhmr_card_menu_config,p,"PRIMARY KEY (mr_status, mr_type)"
+jhemr,jhmr_card_menu_dict,pk_jhmr_card_menu_dict,p,PRIMARY KEY (mr_status)
+jhemr,jhmr_check_mediacl,pk_jhmr_check_mediacl,p,"PRIMARY KEY (mr_class, patient_type, is_use)"
+jhemr,jhmr_config_anonymous,pk_jhmr_config_anonymous,p,PRIMARY KEY (element_name)
+jhemr,jhmr_convert_xml_index,pk_jhmr_convert_xml_index,p,"PRIMARY KEY (main_message_code, sub_message_code)"
+jhemr,jhmr_convert_xml_items,pk_jhmr_convert_xml_items,p,"PRIMARY KEY (main_message_code, sub_message_code, placeholder_number)"
+jhemr,jhmr_core_menu_dict,pk_jhmr_core_menu_dict,p,PRIMARY KEY (menu_id)
+jhemr,jhmr_famlify_history_rx,pk_jhmr_famlify_history_rx,p,PRIMARY KEY (file_unique_id)
+jhemr,jhmr_file_apply_approval,pk_jhmr_file_apply_approval,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id, hospital_no, apply_file_type)"
+jhemr,jhmr_file_apply_approval,pk_jhmr_file_apply_approval_1,u,"UNIQUE (file_unique_id, hospital_no)"
+jhemr,jhmr_file_apply_hcv_approval,pk_jhmr_file_apply_hcv,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id, hospital_no, apply_file_type)"
+jhemr,jhmr_file_apply_hcv_approval,pk_jhmr_file_apply_hcv_1,u,"UNIQUE (file_unique_id, hospital_no)"
+jhemr,jhmr_file_button_sel,pk_jhmr_file_button_sel,p,"PRIMARY KEY (file_unique_id, mr_code)"
+jhemr,jhmr_file_ca_app_index,pk_jhmr_file_ca_app_index,p,PRIMARY KEY (serial_no)
+jhemr,jhmr_file_ca_index,pk_file_caindex,p,PRIMARY KEY (serial_no)
+jhemr,jhmr_file_card_record,pk_jhmr_file_card_record,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id)"
+jhemr,jhmr_file_change_creator,pk_jhmr_file_change_creator,p,"PRIMARY KEY (file_unique_id, change_date_time)"
+jhemr,jhmr_file_content_img_pdf,pk_jhmr_file_content_img_pdf,u,UNIQUE (file_unique_id)
+jhemr,jhmr_file_content_pdf_third,pk_jhmr_file_content_pdf_third,p,"PRIMARY KEY (patient_id, visit_id, file_no)"
+jhemr,jhmr_file_cum_autofile_config,pk_autofile_config,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_autofile_templt,pk_autofile_templt,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_buttonevent,pk_btnname,p,PRIMARY KEY (button_name)
+jhemr,jhmr_file_cum_calog,pk_cum_calog,p,"PRIMARY KEY (file_unique_id, create_date_time)"
+jhemr,jhmr_file_cum_computeelement,pk_computeelement,p,"PRIMARY KEY (element_name, element_code, mr_code)"
+jhemr,jhmr_file_cum_computeelement,pk_computeelement_id,u,UNIQUE (id)
+jhemr,jhmr_file_cum_config,pk_file_cum_config_id,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_config_detail,pk_file_cum_config_detail_id,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_content_dg,pk_cum_content_dg,p,"PRIMARY KEY (file_unique_id, patient_id, visit_id, element_name)"
+jhemr,jhmr_file_cum_dicfroms,pk_jhmr_file_cum_dicfroms,p,"PRIMARY KEY (element_code, element_name)"
+jhemr,jhmr_file_cum_element_qc_log,pk_element_qc_log,p,"PRIMARY KEY (elementverift_id, file_unique_id, element_name)"
+jhemr,jhmr_file_cum_element_qc_log,pk_jhmr_file_cum_element,u,UNIQUE (id)
+jhemr,jhmr_file_cum_elementsource,pk_jhmr_file_cum_elementsource,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_elementverift,p_k_id,u,UNIQUE (id)
+jhemr,jhmr_file_cum_elementverift,pk_element_name_mr_class_code,p,"PRIMARY KEY (element_name, mr_class, mr_code)"
+jhemr,jhmr_file_cum_fileverify,pk_jhmr_file_cum_fileverify,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_keyword,pk_jhmr_file_cum_keyword_id,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_log,pk_jhmr_file_cum_log,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_pack_detail,pk_templetpack_detail,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_service_config,service_config_pk_id,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_templetpack,pk_templetpack,p,PRIMARY KEY (id)
+jhemr,jhmr_file_cum_vs_dict,pk_cum_vs_dict,p,"PRIMARY KEY (file_unique_id, element_content, element_codes)"
+jhemr,jhmr_file_flag_dict,pk_jhmr_file_flag_dict,p,PRIMARY KEY (file_flag)
+jhemr,jhmr_file_form_index,pk1_jhmr_file_form_index,u,UNIQUE (file_unique_id)
+jhemr,jhmr_file_form_index,pk_jhmr_file_form_index,p,"PRIMARY KEY (patient_id, visit_id, file_no, hospital_no, file_visit_type, baby_no)"
+jhemr,jhmr_file_index,pk_jhmr_file_index,p,"PRIMARY KEY (patient_id, visit_id, file_no, hospital_no, file_visit_type, baby_no)"
+jhemr,jhmr_file_index,pk_jhmr_file_index_1,u,"UNIQUE (file_unique_id, hospital_no, file_v5_flag)"
+jhemr,jhmr_file_index_export_apply,pk_file_index_export_apply,p,"PRIMARY KEY (apply_date_time, file_unique_id, apply_user_id)"
+jhemr,jhmr_file_index_vs_ope_history,pk_jhmr_file_ind_vs_o_history,p,"PRIMARY KEY (patient_id, visit_id, operation_no, file_visit_type, file_unique_id)"
+jhemr,jhmr_file_index_vs_operation,pk_jhmr_file_index_vs_oper,p,"PRIMARY KEY (patient_id, visit_id, operation_no, file_visit_type, file_unique_id)"
+jhemr,jhmr_file_maintain_apply,pk_jhmr_file_maintain_apply,p,"PRIMARY KEY (file_unique_id, maintain_apply_time)"
+jhemr,jhmr_file_nurse_shift_index,pk_jhmr_file_nurse_shift_index,p,"PRIMARY KEY (hospital_no, dept_code, file_no)"
+jhemr,jhmr_file_open,pk_jhmr_file_open,p,"PRIMARY KEY (file_unique_id, user_id, open_time)"
+jhemr,jhmr_file_oper_ex_log,pk_jhmr_file_oper_ex_log,p,PRIMARY KEY (guid)
+jhemr,jhmr_file_oper_ex_type,pk_jhmr_file_oper_ex_type,p,"PRIMARY KEY (type_master_code, type_sub_code)"
+jhemr,jhmr_file_oper_log,pk_jhmr_file_oper_log,p,"PRIMARY KEY (user_id, modify_date_time, file_unique_id, logts)"
+jhemr,jhmr_file_oper_log_history,pk_jhmr_file_oper_log_history,p,"PRIMARY KEY (file_unique_id, user_id, modify_date_time)"
+jhemr,jhmr_file_patient_pdf,pk_patient_pdf,p,"PRIMARY KEY (pdf_id, file_unique_id, hospital_no)"
+jhemr,jhmr_file_patient_pdf,un_index2,u,"UNIQUE (patient_id, visit_id, create_time, file_unique_id, inp_no, ca_unique_id, pdf_id, delete_flag, hospital_no)"
+jhemr,jhmr_file_patient_pdf_log,pk_index1,p,"PRIMARY KEY (pdf_id, file_unique_id, hospital_no)"
+jhemr,jhmr_file_patient_pdf_log,un_index1,u,"UNIQUE (file_unique_id, patient_id, visit_id, inp_no, hospital_no, create_time)"
+jhemr,jhmr_file_print_log,pk_jhmr_file_print_log,p,"PRIMARY KEY (file_unique_id, print_time, user_id, logts)"
+jhemr,jhmr_file_print_log_history,pk_jhmr_file_print_log_history,p,"PRIMARY KEY (file_unique_id, print_time, user_id)"
+jhemr,jhmr_file_scan,pk_mr_file_scan,p,PRIMARY KEY (file_unique_id)
+jhemr,jhmr_file_sign_style_dic,primaryid,p,PRIMARY KEY (id)
+jhemr,jhmr_file_sign_validation,pk_sign_status,p,PRIMARY KEY (serial_no)
+jhemr,jhmr_file_user_oper_dict,pk_jhmr_file_user_oper_dict,p,PRIMARY KEY (user_oper)
+jhemr,jhmr_file_visit_type_dict,pk_jhmr_file_visit_type_dict,p,PRIMARY KEY (file_visit_type)
+jhemr,jhmr_file_visit_type_vs_dg,pk_jhmr_file_visit_type_vs_dg,p,"PRIMARY KEY (file_visit_type, dg_code)"
+jhemr,jhmr_give_up_smoke_fllowup,pk_jhmr_give_up_smoke_fllowup,p,"PRIMARY KEY (fllow_id, guid)"
+jhemr,jhmr_give_up_smoke_history,pk_jhmr_give_up_smoke_history,p,"PRIMARY KEY (guid, answer_name)"
+jhemr,jhmr_give_up_smoke_record,pk_give_up_smoke_record,p,PRIMARY KEY (guid)
+jhemr,jhmr_livingstate,pk_jhmr_livingstate,p,"PRIMARY KEY (parent_id, visit_id, clevel, id, hospital_no, parent)"
+jhemr,jhmr_macro_or_replace_config,pk_jhmr_macro_or_replace,p,PRIMARY KEY (id)
+jhemr,jhmr_med_audit_msg,pk_jhmr_med_audit_msg,p,"PRIMARY KEY (file_unique_id, unpass_date)"
+jhemr,jhmr_med_diag_vs_card,pk_jhmr_med_diag_vs_card,p,"PRIMARY KEY (diagnosis_code, mr_code, patient_id, visit_id)"
+jhemr,jhmr_med_ref_chk_set,pk_jhmr_med_ref_chk_set,p,"PRIMARY KEY (chk_id, hospital_no)"
+jhemr,jhmr_med_ref_dept_contagion,pk_jhmr_med_ref_dept_contagion,p,"PRIMARY KEY (dept_code, mr_code)"
+jhemr,jhmr_med_rep_fill_detail,pk_jhmr_med_rep_fill_detail,p,PRIMARY KEY (de_code)
+jhemr,jhmr_medicare_verify,pk_jhmr_medicare_verify,p,PRIMARY KEY (id)
+jhemr,jhmr_medication_history,pk_jhmr_medication_history,p,"PRIMARY KEY (patient_id, visit_id, add_apply_time, user_id, hospital_no)"
+jhemr,jhmr_mergerpatid_log,pk_jhmr_mergerpatid_log,p,"PRIMARY KEY (ser_number, new_patient_id, new_visit_id, old_patient_id, old_visit_id)"
+jhemr,jhmr_message_error_log,pk_jhmr_message_error_log,p,"PRIMARY KEY (message_id, hospital_no)"
+jhemr,jhmr_message_log,pk_jhmr_message_log,p,"PRIMARY KEY (class_code, mess_data_count, message_id, hospital_no)"
+jhemr,jhmr_message_other_type,pk_jhmr_message_other_type,p,PRIMARY KEY (other_class_code)
+jhemr,jhmr_message_record,pk_jhemr_message_data,p,"PRIMARY KEY (class_code, class_name, to_user_id, hospital_no, message_id)"
+jhemr,jhmr_message_type,pk_jhmr_message_type,p,"PRIMARY KEY (class_code, class_name, hospital_no, is_enable)"
+jhemr,jhmr_microelement_config,pk_jhmr_microelement_config,p,"PRIMARY KEY (element_name, table_name)"
+jhemr,jhmr_monitor_limit_log,pk_jhmr_monitor_limit_log,p,"PRIMARY KEY (patient_id, visit_id, monitor_code, apply_date_time, hospital_no)"
+jhemr,jhmr_mr_urge_log,pk_jhmr_mr_urge_log,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id, hospital_no, urge_date)"
+jhemr,jhmr_mrreceivesignholiday,pk_jhmr_mrreceivesignholiday,p,"PRIMARY KEY (holidaydate, type)"
+jhemr,jhmr_node_content,pk_jhmr_node_content,p,"PRIMARY KEY (his_register_pk, node, user_id, order_no)"
+jhemr,jhmr_nonconformity_items,pk_nonconformity_items,p,PRIMARY KEY (id)
+jhemr,jhmr_nurse_monitor_dict,pk_jhmr_nurse_monitor_dict,p,"PRIMARY KEY (order_no, hospital_no, dept_code, monitor_type, time_point)"
+jhemr,jhmr_pad_dev_event,pk_jhmr_pad_dev_event,p,PRIMARY KEY (event_code)
+jhemr,jhmr_pat_log,pk_jhmr_pat_log,p,"PRIMARY KEY (patient_id, visit_id, log_num)"
+jhemr,jhmr_pat_visit_showinfo,pk_jhmr_pat_visit_showinfo,p,"PRIMARY KEY (patient_id, visit_id)"
+jhemr,jhmr_patinfo_config,pk_jhmr_patinfo_config,p,"PRIMARY KEY (id, hospital_no)"
+jhemr,jhmr_patinfo_param,pk_jhmr_patinfo_param,p,"PRIMARY KEY (id, app_id)"
+jhemr,jhmr_pic_file_index,pk_jhmr_pic_file_index,p,"PRIMARY KEY (patient_id, visit_id)"
+jhemr,jhmr_print_catalog_dict,pk_jhmr_print_catalog_dict,p,"PRIMARY KEY (app_class, print_code)"
+jhemr,jhmr_print_catalog_vs_tclass,pk_jhmr_print_ctg_vs_tclass,p,"PRIMARY KEY (app_class, print_code, mr_class_code)"
+jhemr,jhmr_query_condition_vs_user,pk_jhmr_query_condition,p,PRIMARY KEY (query_code)
+jhemr,jhmr_quick_dept_dict,pk_jhmr_quick_dept_dict,p,PRIMARY KEY (dept_code)
+jhemr,jhmr_quick_elem_dict,pk_jhmr_quick_elem_dict,p,PRIMARY KEY (mr_code)
+jhemr,jhmr_quick_query_index,pk_jhmr_quick_query_index,p,PRIMARY KEY (serial_no)
+jhemr,jhmr_quick_templet_dict,pk_jhmr_quick_templet_dict,p,PRIMARY KEY (mr_code)
+jhemr,jhmr_record_file,pk_jhmr_record_file,p,PRIMARY KEY (record_id)
+jhemr,jhmr_rect_item_history,pk_jhmr_rect_item_history,p,"PRIMARY KEY (rectification_item_no, rectification_unique_id, grading_item_code)"
+jhemr,jhmr_rectification,pk_jhmr_rectification,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, rectification_date_time, file_visit_type)"
+jhemr,jhmr_rectification_history,pk_jhmr_rectification_history,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, rectification_date_time, file_visit_type)"
+jhemr,jhmr_rectification_item,pk_jhmr_rectification_item,p,"PRIMARY KEY (rectification_item_no, rectification_unique_id, grading_item_code)"
+jhemr,jhmr_rectification_item_other,pk_jhmr_rec_item_other,p,"PRIMARY KEY (grading_item_code, rectification_unique_id, rectification_item_no)"
+jhemr,jhmr_rectification_item_out,pk_jhmr_rectification_item_out,p,"PRIMARY KEY (rectification_item_no, rectification_unique_id, grading_item_code)"
+jhemr,jhmr_rectification_mark,pk_jhmr_rectification_mark,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, rectification_item_no)"
+jhemr,jhmr_rectification_msg_log,pk_jhmr_rectification_msg_log,p,PRIMARY KEY (msg_id)
+jhemr,jhmr_rectification_open_log,pk_qc_date_time,p,"PRIMARY KEY (file_unique_id, qc_date_time, rectification_level, patient_id, visit_id, hospital_no)"
+jhemr,jhmr_rectification_other,pk_jhmr_rectification_other,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, rectification_date_time, file_visit_type)"
+jhemr,jhmr_rectification_out,pk_jhmr_rectification_out,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, rectification_date_time, file_visit_type)"
+jhemr,jhmr_rectification_task,pk_jhmr_rectification_task,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhemr,jhmr_sequestration_first_page,pk_sequestration_first_page,p,"PRIMARY KEY (patient_id, visit_id, sequestration_date, inp_no, hospital_no)"
+jhemr,jhmr_sequestration_log,pk_jhmr_sequestration_log,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id, sequestration_date, hospital_no)"
+jhemr,jhmr_sql_setting,pk_jhmr_sql_setting,p,"PRIMARY KEY (id, hospital_no)"
+jhemr,jhmr_statistics_menu_config,pk_jhmr_statistics_menu_config,p,"PRIMARY KEY (role_id, menu_id)"
+jhemr,jhmr_syncdata_config,pk_jhmr_syncdata_config,p,"PRIMARY KEY (ser_number, othersys_sql, oursys_table_name)"
+jhemr,jhmr_templet_bat_tools,pk_jhmr_templet_bat_tools,p,"PRIMARY KEY (bat_type, elem_name)"
+jhemr,jhmr_templet_cancel_reason,pk_jhmr_templet_cancel_reason,p,"PRIMARY KEY (cancel_reason, cancel_time, cancel_user_name)"
+jhemr,jhmr_templet_card_vs_dept,pk_jhmr_templet_mrcardvsdept,p,"PRIMARY KEY (dept_code, mr_code)"
+jhemr,jhmr_templet_class,pk_jhmr_templet_class,p,PRIMARY KEY (mr_class_code)
+jhemr,jhmr_templet_content,pk_jhmr_templet_content,p,PRIMARY KEY (templet_unique_id)
+jhemr,jhmr_templet_content_dg,pk_jhmr_templet_content_dg,p,"PRIMARY KEY (id, mr_code)"
+jhemr,jhmr_templet_content_history,pk_jhmr_templet_his_content,p,"PRIMARY KEY (templet_unique_id, cur_version)"
+jhemr,jhmr_templet_content_log,pk_jhmr_templet_content_log,p,"PRIMARY KEY (templet_unique_id, log_date_time)"
+jhemr,jhmr_templet_delete_record,pk_jhmr_templet_delete_record,p,"PRIMARY KEY (mr_code, delete_date_time, hospital_no)"
+jhemr,jhmr_templet_doc_signelem,idx_a,u,"UNIQUE (mr_code, sign_showname, sign_elem, date_elem, show_order, resign)"
+jhemr,jhmr_templet_doc_signelem,pk_jhdoc_signelem,p,"PRIMARY KEY (mr_code, sign_elem)"
+jhemr,jhmr_templet_index,pk_jhmr_templet_index,p,"PRIMARY KEY (mr_code, hospital_no)"
+jhemr,jhmr_templet_index,pk_jhmr_templet_index_1,u,UNIQUE (templet_unique_id)
+jhemr,jhmr_templet_oper_log,pk_jhmr_templet_oper_log,p,"PRIMARY KEY (templet_unique_id, user_id, modify_date_time)"
+jhemr,jhmr_templet_pat_signelem_beifen,jhmr_templet_pat_signelem_beifen_pkey,p,"PRIMARY KEY (mr_code, sign_elem)"
+jhemr,jhmr_templet_read_or_write,pk_jhmr_templet_read_or_write,p,"PRIMARY KEY (mr_code, user_id)"
+jhemr,jhmr_templet_register_item,pk_jhmr_templet_register_item,p,"PRIMARY KEY (item_name, item_type)"
+jhemr,jhmr_templet_segment_index,pk_jhmr_templet_seg_index,p,"PRIMARY KEY (mr_code, hospital_no)"
+jhemr,jhmr_templet_segment_index,pk_jhmr_templet_seg_index_1,u,UNIQUE (templet_unique_id)
+jhemr,jhmr_templet_self_bat_log,pk_jhmr_templet_self_bat_log,p,"PRIMARY KEY (templet_unique_id, oper_date_time)"
+jhemr,jhmr_templet_share_record,pk_jhmr_templet_share_record,p,"PRIMARY KEY (mr_code, share_mr_code)"
+jhemr,jhmr_templet_transfer_log,pk_templet_tsfer_log_id,p,PRIMARY KEY (id)
+jhemr,jhmr_templet_vs_dept,pk_jhmr_templet_vs_dept,p,"PRIMARY KEY (dept_code, hospital_no, dg_code, dg_sub_code, mr_code)"
+jhemr,jhmr_templet_vs_jhdg,pk_jhmr_templet_vs_jhdg,p,"PRIMARY KEY (mr_code, dg_code, dg_sub_code)"
+jhemr,jhmr_templet_vs_user,pk_jhmr_templet_vs_user,p,"PRIMARY KEY (mr_code, file_visit_type, user_id, hospital_no, catalog_code)"
+jhemr,jhmr_templet_vs_widget,pk_jhmr_templet_vs_widget,p,PRIMARY KEY (prog_internal_code)
+jhemr,jhmr_templet_vs_workflow,pk_jhmr_templet_vs_workflow,p,"PRIMARY KEY (step_id, widget_id, canvas_or_role)"
+jhemr,jhmr_terminal_score,pk_jhmr_terminal_score,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, file_visit_type, clinic_type, score_unique_id, score_date_time)"
+jhemr,jhmr_terminal_score_item,pk_jhmr_terminal_score_item,p,"PRIMARY KEY (grading_item_code, score_unique_id)"
+jhemr,jhmr_yb_dict,pk_jhmr_yb_dict,p,"PRIMARY KEY (field_name, yb_code, yb_name, hospital_no)"
+jhemr,jhmrcardmanager_config,pk_jhmrcardmanager_config,p,"PRIMARY KEY (widget_name, widget_name_sub)"
+jhemr,jhms_stat_result_items,pk_jhms_stat_result_items,p,"PRIMARY KEY (scheme_id, ds_code, node_no)"
+jhemr,jhms_stat_scheme,pk_jhms_stat_scheme,p,"PRIMARY KEY (scheme_id, hospital_no)"
+jhemr,jhms_stat_scheme_items,pk_jhms_stat_scheme_items,p,"PRIMARY KEY (node_no, ds_code, scheme_id, hospital_no)"
+jhemr,jhms_stat_statistic_search,pk_jhms_stat_statistic_search,p,PRIMARY KEY (id)
+jhemr,jhms_stat_templet,pk_jhms_stat_templet,p,"PRIMARY KEY (scheme_id, mr_class_code)"
+jhemr,jhnis_comm_data_index,pk_jhnis_comm_data_index,p,PRIMARY KEY (rec_main_id)
+jhemr,jhnis_data_flow_rec,pk_jhnis_data_flow_rec,p,PRIMARY KEY (flow_rec_id)
+jhemr,jhnis_pat_archive_rec,pk_jhnis_pat_archive_rec,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhemr,jhnism_master_watch_statistics,pk_master_watch_statistics,p,"PRIMARY KEY (dept_code, record_date)"
+jhemr,jhois_system_log,pk_jhois_system_log,p,PRIMARY KEY (log_id)
+jhemr,jhoperation_schedule,pk_jhoperation_schedule,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, operationflow)"
+jhemr,jhoperationlevel,pk_jhoperationlevel,p,PRIMARY KEY (scale_id)
+jhemr,jhoutpat_visit,pk_jhoutpat_visit,p,"PRIMARY KEY (hospital_no, patient_id, visit_id)"
+jhemr,jhoutpat_visit,un_jhoutpat_visit,u,UNIQUE (his_register_pk)
+jhemr,jhpa_pat_allergy,pk_jhpa_pat_allergy,p,"PRIMARY KEY (alergy_code, visit_id, patient_id, hospital_no)"
+jhemr,jhpat_diagnosis_expand,pk_jhpat_diagnosis_expand,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_type, diagnosis_no, diagnosis_sub_no, diagnosis_type_name, hospital_no, diagnosis_flag)"
+jhemr,jhpat_extend_app,pk_jhpat_extend_app,p,PRIMARY KEY (app_code)
+jhemr,jhpat_prev_alergy,pk_jhpat_prev_alergy,p,"PRIMARY KEY (patient_id, alergy_name, visit_type, visit_date_time, hospital_no, alergy_date)"
+jhemr,jhpat_prev_complained,pk_jhpat_prev_complained,p,"PRIMARY KEY (patient_id, visit_type, visit_date_time, hospital_no)"
+jhemr,jhpat_prev_diagnose,pk_jhpat_prev_diagnose,p,"PRIMARY KEY (patient_id, diagnosis_no, visit_type, visit_date_time, hospital_no)"
+jhemr,jhpat_prev_drugs,pk_jhpat_prev_drugs,p,"PRIMARY KEY (hospital_no, patient_id, visit_type, visit_date_time, start_date_time, drug_name)"
+jhemr,jhpat_prev_operation,pk_jhpat_prev_operation,p,"PRIMARY KEY (patient_id, hospital_no, operation_no, visit_type, visit_date_time)"
+jhemr,jhpat_prev_reactions,pk_jhpat_prev_reactions,p,"PRIMARY KEY (hospital_no, patient_id, visit_type, visit_date_time, reaction_symptoms, reaction_date_time)"
+jhemr,jhpedigreechart,pk_jhpedigreechart,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, generation_no, order_no)"
+jhemr,jhpix_address,pk_jhpix_address,p,PRIMARY KEY (pix_address_id)
+jhemr,jhpix_entity_index,pk_pix_entity_index,p,PRIMARY KEY (pix_entity_index_id)
+jhemr,jhpix_index,pk_jhpix_index,p,PRIMARY KEY (index_id)
+jhemr,jhpix_index,uk_jhpix_index,u,UNIQUE (tablename)
+jhemr,jhpix_merge_log,pk_jhpix_merge_log,p,PRIMARY KEY (merge_log_id)
+jhemr,jhpix_pat_address,pk_jhpix_pat_address,p,PRIMARY KEY (pix_pat_address_id)
+jhemr,jhpix_pat_cross_ref,pk_jhpix_pat_cross_ref,p,PRIMARY KEY (pix_pat_cross_ref_id)
+jhemr,jhpix_pat_identity,pk_jhpix_pat_identity,p,PRIMARY KEY (pix_pat_identity_id)
+jhemr,jhpix_pat_master_index,pk_jhpix_pat_master_index,p,PRIMARY KEY (pix_patient_id)
+jhemr,jhpix_pat_master_index_log,pk_jhpix_pat_master_index_log,p,"PRIMARY KEY (pix_patient_id, update_time, operator)"
+jhemr,jhpix_pat_visit,pk_jhpix_pat_visit,p,"PRIMARY KEY (pix_visit_id, pix_patient_id, hospital_no)"
+jhemr,jhpix_pat_visit_relation,pk_jhpix_pat_visit_relation,p,"PRIMARY KEY (pix_visit_id, pix_patient_id, related_pix_patient_id, related_pix_visit_id)"
+jhemr,jhsd_algorithm_marks,pk_jhsd_algorithm_marks,p,PRIMARY KEY (code)
+jhemr,jhsd_disease_dept,pk_jhsd_disease_dept,p,"PRIMARY KEY (disease_id, dept_code)"
+jhemr,jhsd_disease_diagnosis,pk_jhsd_disease_diagnosis,p,"PRIMARY KEY (disease_id, diagnosis_code, hospital_no)"
+jhemr,jhsd_disease_diagnosis_desc,pk_jhsd_disease_diagnosis_desc,p,"PRIMARY KEY (disease_id, rule_id, diagnosis_desc)"
+jhemr,jhsd_disease_dict,pk_jhsd_disease_dict,p,PRIMARY KEY (disease_id)
+jhemr,jhsd_disease_dict_datasource,pk_jhsd_disease_dict_datasou,p,"PRIMARY KEY (disease_id, disease_datasource_no)"
+jhemr,jhsd_disease_dict_type,pk_jhsd_disease_dict_type,p,PRIMARY KEY (jhsd_type_code)
+jhemr,jhsd_disease_elem_dict,pk_jhsd_disease_elem_dict,p,"PRIMARY KEY (disease_id, elem_code)"
+jhemr,jhsd_disease_elem_verificate,pk_jhsd_disease_elem_ver,p,"PRIMARY KEY (disease_id, elem_code, validate_type, validate_relation, validate_value)"
+jhemr,jhsd_disease_operation_type,pk_jhsd_disease_operation_type,p,"PRIMARY KEY (disease_id, operation_type_code)"
+jhemr,jhsd_disease_query_item,pk_jhsd_disease_query_item,p,"PRIMARY KEY (project_id, sdaq_item_code, sdaq_symbol, item_no)"
+jhemr,jhsd_disease_query_project,pk_jhsd_disease_query_project,p,PRIMARY KEY (project_id)
+jhemr,jhsd_disease_query_result_item,pk_jhsd_disease_query_result_i,p,"PRIMARY KEY (project_id, sdaq_result_item_code)"
+jhemr,jhsd_disease_querydz_item,pk_jhsd_disease_querydz_item,p,"PRIMARY KEY (project_id, elem_code)"
+jhemr,jhsd_disease_reason_dict,pk_jhsd_disease_reason_dict,p,"PRIMARY KEY (disease_id, reason_code)"
+jhemr,jhsd_disease_report_dict,pk_jhsd_disease_report_dict,p,"PRIMARY KEY (disease_id, report_elem_code, version)"
+jhemr,jhsd_disease_report_dict_items,pk_jhsddisease_report_dictitem,p,"PRIMARY KEY (disease_id, report_elem_code, version)"
+jhemr,jhsd_disease_rule,pk_jhsd_disease_rule,p,PRIMARY KEY (disease_id)
+jhemr,jhsd_elem_items_emr_map,pk_jhsd_elem_items_emr_map,p,"PRIMARY KEY (disease_id, elem_code, cv_code, cv_value, map_type, map_value)"
+jhemr,jhsd_emr_online_monitor,pk_jhsd_message,p,"PRIMARY KEY (patient_id, visit_id, disease_id, rule_no, hospital_no)"
+jhemr,jhsd_monitor_elem_dict,pk_jhsd_monitor_elem_dict,p,PRIMARY KEY (elem_code)
+jhemr,jhsd_monitor_history,pk_jhsd_monitor_history,p,"PRIMARY KEY (patient_id, visit_id, disease_id, rule_no, hospital_no)"
+jhemr,jhsd_operation_type_dict,pk_jhsd_operation_type_dict,p,PRIMARY KEY (operation_type_code)
+jhemr,jhsd_operation_type_operation,pk_operation_type_operation,p,"PRIMARY KEY (operation_type_code, operation_code, hospital_no)"
+jhemr,jhsd_pat_experience_evaluation,pk_jhsd_pat_experience_evaluation,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhemr,jhsd_patient_disease_delete,pk_jhsd_patient_disease_delete,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, disease_uniq_id, report_date)"
+jhemr,jhsd_patient_disease_elem,pk_jhsd_patient_disease_elem,p,"PRIMARY KEY (elem_code, disease_uniq_id)"
+jhemr,jhsd_patient_disease_index,pk_jhsd_patient_disease_index,p,PRIMARY KEY (disease_uniq_id)
+jhemr,jhsd_patient_disease_index_bak,pk_jhsd_patient_disease_index_bak,p,PRIMARY KEY (disease_uniq_id)
+jhemr,jhsd_patient_disease_unreport,pk_jhsd_patient_disease,p,PRIMARY KEY (disease_uniq_id)
+jhemr,jhsd_qc_elem_type_dict,pk_jhsd_qc_elem_type_dict,p,PRIMARY KEY (elem_type)
+jhemr,jhsd_qc_rule_item,pk_jhsd_qc_rule_item,p,"PRIMARY KEY (disease_id, rule_no, item_no, item_type)"
+jhemr,jhsd_qc_rule_master,pk_jhsd_qc_rule_master,p,"PRIMARY KEY (disease_id, rule_no)"
+jhemr,jhsd_report_elem_dict,pk_jhsd_report_elem_dict,p,"PRIMARY KEY (disease_id, excel_position)"
+jhemr,jhsd_statistics_index_class,pk_jhsd_statistics_index_class,p,"PRIMARY KEY (hospital_no, disease_id, template_code, class_code)"
+jhemr,jhsd_statistics_index_elem,pk_jhsd_statistics_index_elem,p,"PRIMARY KEY (hospital_no, disease_id, template_code, elem_code)"
+jhemr,jhsd_statistics_index_fac,pk_jhsd_statistics_index_fac,p,"PRIMARY KEY (hospital_no, disease_id, template_code, elem_code, factor_code)"
+jhemr,jhsd_statistics_index_facitem,pk_jhsd_statistics_index_faci,p,"PRIMARY KEY (hospital_no, disease_id, template_code, elem_code, factor_code, item_code)"
+jhemr,jhsd_statistics_index_template,pk_jhsd_statistics_index_temp,p,"PRIMARY KEY (hospital_no, disease_id, template_code)"
+jhemr,jhsd_tree_algorithm_class,pk_jhsd_tree_algorithm_class,p,"PRIMARY KEY (code, parent_code)"
+jhemr,jhsharedict,pk_f,p,"PRIMARY KEY (item_class, item_code, item_name)"
+jhemr,jhsys_app_config,pk_jhsys_app_config,p,PRIMARY KEY (id)
+jhemr,jhsys_app_param,pk_jhsys_app_param,p,PRIMARY KEY (id)
+jhemr,jhsys_app_param_dict,pk_jhsys_app_param_dict,p,"PRIMARY KEY (id, app_id)"
+jhemr,jhsys_canvas,pk_jhsys_canvas,p,PRIMARY KEY (canvas_id)
+jhemr,jhsys_canvas_user_layout,pk_jhsys_canvas_user_layout,p,"PRIMARY KEY (canvas_id, widget_id, user_id)"
+jhemr,jhsys_canvas_vs_widget,pk_jhsys_canvas_vs_widget,p,"PRIMARY KEY (canvas_id, widget_id)"
+jhemr,jhsys_canvas_vs_widget_plan,pk_jhsys_canvas_vs_widget_plan,p,"PRIMARY KEY (canvas_id, widget_id)"
+jhemr,jhsys_dev_diagnosis_event,pk_jhsys_dev_diagnosis_event,p,"PRIMARY KEY (dept_code, hospital_no)"
+jhemr,jhsys_dev_event,pk_jhsys_dev_event,p,PRIMARY KEY (event_code)
+jhemr,jhsys_dict,pk_jhsys_dict,p,PRIMARY KEY (sys_code)
+jhemr,jhsys_domains,pk_jhsys_domains,p,"PRIMARY KEY (domainname, ipaddress, hospital_no)"
+jhemr,jhsys_error_dict,pk_jhsys_error_dict,p,PRIMARY KEY (sys_error_code)
+jhemr,jhsys_file_dict,pk_jhsys_file_dict,p,"PRIMARY KEY (file_name, sys_code)"
+jhemr,jhsys_file_upload,pk_jhsys_file_upload,p,"PRIMARY KEY (file_name, distribute_no, last_update, hospital_no)"
+jhemr,jhsys_file_upload_beifen,pk_jhsys_file_upload_beifen,p,"PRIMARY KEY (file_name, last_update, hospital_no, distribute_no)"
+jhemr,jhsys_float_tab,pk_jhsys_float_tab,p,PRIMARY KEY (event_code)
+jhemr,jhsys_message_record,pk_jhsys_message_record,p,PRIMARY KEY (message_id)
+jhemr,jhsys_message_record_read,pk_jhsys_message_record_read,p,"PRIMARY KEY (message_id, to_userid)"
+jhemr,jhsys_message_type,pk_jhsys_message_type,p,PRIMARY KEY (message_type_code)
+jhemr,jhsys_return_advoice,pk_jhsys_return_advoice,p,PRIMARY KEY (advice_id)
+jhemr,jhsys_return_attachment,pk_jhsys_return_attachment,p,PRIMARY KEY (advice_id)
+jhemr,jhsys_role_vs_canvas,pk_jhsys_role_vs_canvas,p,"PRIMARY KEY (role_id, canvas_id)"
+jhemr,jhsys_role_vs_permission,pk_jhsys_role_vs_permission,p,"PRIMARY KEY (role_id, permission_no)"
+jhemr,jhsys_sub_obj_dict,pk_jhsys_sub_obj_dict,p,PRIMARY KEY (object_no)
+jhemr,jhsys_sub_obj_property,pk_jhsys_obj_property,p,PRIMARY KEY (property_no)
+jhemr,jhsys_sub_permission_dict,pk_jhsys_sub_permission_dict,p,PRIMARY KEY (permission_no)
+jhemr,jhsys_sub_perssion_vs_obj,pk_jhsys_sub_perssion_vs_obj,p,"PRIMARY KEY (permission_no, object_no, property_no)"
+jhemr,jhsys_tables,pk_jhsys_tables,p,"PRIMARY KEY (table_name, tablespace_name, record_date)"
+jhemr,jhsys_widget_vs_widget,pk_jhsys_widget_vs_widget,p,"PRIMARY KEY (widget_id, inner_widget_id, canvas_id)"
+jhemr,jhsys_widgets,pk_jhsys_widgets,p,"PRIMARY KEY (widget_class_name, widget_file_name)"
+jhemr,jhsys_widgets_doc,pk_jhsys_widgets_doc,p,PRIMARY KEY (id)
+jhemr,jhsys_workflow,pk_jhsys_workflow,p,PRIMARY KEY (flow_id)
+jhemr,jhsys_workflow_group,pk_jhsys_workflow_group,p,"PRIMARY KEY (workflow_group_id, workflow_group_name)"
+jhemr,jhsys_workflow_status_dict,pk_jhsys_workflow_status_dict,p,PRIMARY KEY (status_id)
+jhemr,jhsys_workflow_step,pk_jhsys_workflow_step,p,PRIMARY KEY (step_id)
+jhemr,jhsys_workflow_step_log,pk_jhsys_workflow_step_log,p,"PRIMARY KEY (step_id, approve_user_id, approve_date_time, bussiness_keys_values)"
+jhemr,jhvte_dept,pk_dept,p,"PRIMARY KEY (dept_code, dept_name)"
+jhemr,jhvte_dynamicvalues,pk_dynamic,p,PRIMARY KEY (id)
+jhemr,jhvte_indicators_statistical,pk_jhvte_zb,p,"PRIMARY KEY (patient_id, visit_id, admission_date_time, discharge_date_time, dept_admission_to, dept_discharge_from, indicators_type, hospital_no)"
+jhemr,jhvte_info_master,pk_index_name,p,"PRIMARY KEY (patient_id, visit_id, access_id, file_no, vtype, flag, assess_date)"
+jhemr,jhwd_workdays,pk_jhwd_workdays,p,"PRIMARY KEY (years, mounth)"
+jhemr,jhwpn_dict_configuration,pk_jhwpn_dict_configuration,p,"PRIMARY KEY (dict_code, dept_code, hospital_no)"
+jhemr,jhwpn_dict_time_detail,pk_jhwpn_dict_time_detail,p,"PRIMARY KEY (dict_code, dict_name, start_time, end_time)"
+jhemr,jhwpn_work_plan_detail,pk_jhwpn_work_plan_detail,p,"PRIMARY KEY (dept_code, serial_no, work_type, work_date, user_id)"
+jhemr,jhwpn_work_plan_master,pk_jhwpn_work_plan_master,p,"PRIMARY KEY (serial_no, dept_code)"
+jhemr,jhwt42_zd_items,pk_jhwt42_zd_items,p,"PRIMARY KEY (zd_code, item_code, item_name)"
+jhemr,jhwt_temp_04,pk_jhwt_temp_04,p,"PRIMARY KEY (zycs, bah)"
+jhemr,jhwt_temp_041,pk_jhwt_temp_041,p,"PRIMARY KEY (zycs, bah)"
+jhemr,jhwt_temp_042,pk_jhwt_temp_042,p,"PRIMARY KEY (zycs, bah)"
+jhemr,jhwt_vs_dictionary,pk_jhwt_vs_dictionary,p,"PRIMARY KEY (zd_code, stander_code, local_code)"
+jhemr,jhwt_zd_items,pk_jhwt_zd_items,p,"PRIMARY KEY (zd_code, item_code, item_name)"
+jhemr,medical_safety,pk_medical_safety,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, id)"
+jhemr,mr_barcode_print_log,pk_mr_barcode_print_log,p,"PRIMARY KEY (print_date, patient_id, visit_id, hospital_no)"
+jhemr,mr_file_callback_record,pk_mr_file_callback_record,p,"PRIMARY KEY (patient_id, visit_id, file_unique_id, hospital_no, apply_date_time)"
+jhemr,mr_file_index,pk_mr_file_index,p,"PRIMARY KEY (file_no, visit_id, patient_id, hospital_no)"
+jhemr,mr_file_index_callback,pk_mr_file_index_callback,p,"PRIMARY KEY (patient_id, visit_id, apply_date_time, hospital_no, clinic_type)"
+jhemr,mr_file_index_callback_midlle,pk_mr_callback_middle,p,"PRIMARY KEY (patient_id, visit_id, apply_date_time, hospital_no, clinic_type)"
+jhemr,mr_file_index_edit_apply,pk_mr_file_index_edit_apply,p,"PRIMARY KEY (apply_date_time, file_no, visit_id, patient_id, hospital_no)"
+jhemr,mr_finished_index_callback,pk_mr_finished_index_callback,p,"PRIMARY KEY (patient_id, visit_id, status, hospital_no, apply_typy)"
+jhemr,mr_on_line,pk_mr_on_line,p,"PRIMARY KEY (dept_code, visit_id, patient_id, hospital_no)"
+jhemr,mr_on_line_commit,pk_mr_on_line_commit,p,"PRIMARY KEY (dept_code, visit_id, patient_id, hospital_no)"
+jhemr,mr_templet_index,pk_mr_templet_index1,p,"PRIMARY KEY (hospital_code, templet_id, hospital_no)"
+jhemr,mr_workday_set,pk_mr_workday_set,p,PRIMARY KEY (set_date)
+jhemr,new_baby_record,pk_new_baby_record,p,"PRIMARY KEY (record_date, dept_code, baby_weight)"
+jhemr,operation,pk_operation,p,"PRIMARY KEY (patient_id, visit_id, operation_no, file_visit_type, display_no)"
+jhemr,operation_contrast_dict,pk_operation_contrast_dict,p,"PRIMARY KEY (operation_code, operation_name)"
+jhemr,operation_dict,pk_operation_dict,p,"PRIMARY KEY (operation_code, operation_name, hospital_no)"
+jhemr,operation_dict_catalog,pk_operation_dict_catalog,p,"PRIMARY KEY (operation_code, operation_name)"
+jhemr,operation_dict_code,pk_operation_dict_code,p,"PRIMARY KEY (operation_code, operation_name, hospital_no)"
+jhemr,operation_dict_lincha_yibao,pk_operation_dict_lincha_yibao,p,"PRIMARY KEY (operation_code, operation_name)"
+jhemr,pat_delivery,pk_pat_delivery,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhemr,pat_diagnosis,pk_pat_diagnosis,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_type, diagnosis_sub_no, diagnosis_no, diagnosis_type_name, hospital_no, diagnosis_flag)"
+jhemr,pat_diagnosis_action,pk_pat_diagnosis_action,p,"PRIMARY KEY (api_code, action_code)"
+jhemr,pat_diagnosis_action_result,pk_pat_diagnosis_action_result,p,"PRIMARY KEY (patient_id, visit_id, api_code, action_code, action_result_code, action_return_code)"
+jhemr,pat_diagnosis_action_return,pk_pat_diagnosis_action_return,p,"PRIMARY KEY (api_code, action_code, action_return_code)"
+jhemr,pat_diagnosis_api,pk_pat_diagnosis_api,p,PRIMARY KEY (api_code)
+jhemr,pat_diagnosis_log,pk_pat_diagnosis_log,p,"PRIMARY KEY (pat_diagnosis_guid, operation_state)"
+jhemr,pat_diagnosis_message,pk_pat_diagnosis_message,p,PRIMARY KEY (diagnosis_code)
+jhemr,pat_emr_first_page_cda,pk_pat_emr_first_page_cda,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, mr_code)"
+jhemr,pat_emr_first_page_html,pk_pat_emr_first_page_html,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, mr_code)"
+jhemr,pat_instrument_use,pk_pat_instrument_use,p,"PRIMARY KEY (patient_id, visit_id, instrument_use_no, hospital_no)"
+jhemr,pat_master_index,pk_pat_master_index,p,"PRIMARY KEY (patient_id, hospital_no)"
+jhemr,pat_neonatus_info,pk_pat_neonatus_info,p,"PRIMARY KEY (patient_id, visit_id)"
+jhemr,pat_pain_record,pk_pat_pain_record,p,"PRIMARY KEY (patient_id, visit_id, time_point, vital_sign)"
+jhemr,pat_physical_restraint,pk_pat_physical_restraint,p,"PRIMARY KEY (patient_id, visit_id, restraint_no, hospital_no)"
+jhemr,pat_pressure_sore,pk_pat_pressure_sore,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, pressure_part, pressure_type)"
+jhemr,pat_tumour,pk_pat_tumour,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+jhemr,pat_tumour_detail,pk_pat_tumour_detail,p,"PRIMARY KEY (detail_no, visit_id, patient_id, hospital_no)"
+jhemr,pat_visit,pk_pat_visit,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+jhemr,pat_visit1,pk_pat_visit1,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+jhemr,pat_visit_20250522,pk_pat_visit_0522,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+jhemr,pat_visit_baby,pk_pat_visit_baby,p,"PRIMARY KEY (baby_no, visit_id, patient_id, hospital_no)"
+jhemr,pat_visit_dead,pk_pat_visit_dead1,p,"PRIMARY KEY (patient_id, visit_id, create_times)"
+jhemr,pat_visit_dead_audit_info,pk_pat_visit_dead_audit_info,p,"PRIMARY KEY (patient_id, visit_id, certificate_no)"
+jhemr,pat_visit_dead_bak,pk_pat_visit_dead,p,"PRIMARY KEY (patient_id, visit_id, create_times)"
+jhemr,pat_visit_mental,pk_pat_visit_mental,p,"PRIMARY KEY (patient_id, visit_id, mental_id, hospital_no)"
+jhemr,pat_visit_tcaoad,pk_pat_visit_tcaoad,p,"PRIMARY KEY (visit_id, patient_id, tcaoad_id, hospital_no)"
+jhemr,pat_visit_treat_fl,pk_pat_visit_treat_fl,p,"PRIMARY KEY (visit_id, patient_id, fl_id, hospital_no)"
+jhemr,pat_visit_treat_hl,pk_pat_visit_treat_hl,p,"PRIMARY KEY (visit_id, patient_id, hl_id, hospital_no)"
+jhemr,pats_in_hospital,pk_pats_in_hospital,p,"PRIMARY KEY (patient_id, hospital_no, visit_id)"
+jhemr,qulity_validate_vs_type,pk_qulity_validate_type,p,"PRIMARY KEY (hospital_no, validate_id, info_id, plan_id)"
+jhemr,sexual_character_dict,pk_sexual_character_dict,p,"PRIMARY KEY (sexual_name, sexual_character)"
+jhemr,spec_symbol_dict,pk_spec_symbol_dict,p,"PRIMARY KEY (symbol, dept_code)"
+jhemr,sys_export_full_01,sys_c0034665,u,"UNIQUE (process_order, duplicate)"
+jhemr,sys_export_tablespace_01,sys_c0034734,u,"UNIQUE (process_order, duplicate)"
+jhemr,user_dept,pk_user_dept,p,"PRIMARY KEY (user_dept, user_id, hospital_no)"
+jhemr,users,pk_users,p,"PRIMARY KEY (db_user, hospital_no)"
+jhemr,users_alter_group_log,pk_users_alter_group_log,p,"PRIMARY KEY (user_id, log_sn, hospital_no)"
+jhemr,users_auths,pk_auth_id,p,PRIMARY KEY (id)
+jhemr,users_ca,pk_users_ca,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhemr,users_ca_app,pk_users_ca_app,p,PRIMARY KEY (serial_no)
+jhemr,users_ca_expand,pk_ca_expand,p,PRIMARY KEY (serial_no)
+jhemr,users_certificate,pk_users_certificate,p,PRIMARY KEY (id)
+jhemr,users_certificate_file,pk_users_certificate_file,p,PRIMARY KEY (id)
+jhemr,users_control_global,pk_global,p,PRIMARY KEY (global_id)
+jhemr,users_control_mode,pk_usersignway,p,"PRIMARY KEY (user_id, hospital_no)"
+jhemr,users_control_mode_log,pk_logid,p,"PRIMARY KEY (logid, last_modify_date)"
+jhemr,users_ip_manager,pk_ip,p,"PRIMARY KEY (serial_no, user_id, hospital_no)"
+jhemr,users_pic,pk_users_pic,p,"PRIMARY KEY (user_id, hospital_no)"
+jhemr,users_pic_modify_log,pk_users_pic_modify_log,p,"PRIMARY KEY (user_id, log_sn, hospital_no)"
+jhemr,users_sign_way,pk_sign_way,p,"PRIMARY KEY (user_id, hospital_no)"
+jhemr,users_sublogin,pk_sublogin,p,"PRIMARY KEY (user_id, hospital_no, login_way, file_visit_type)"
+jhemr,users_subsign,pk_subsign,p,"PRIMARY KEY (user_id, sign_way, file_visit_type, hospital_no)"
+jhemr,validate_area_dept,pk_validate_area_dept,p,"PRIMARY KEY (hospital_no, plan_id)"
+jhemr,validate_area_dept,unique_validate_area_dept1,u,"UNIQUE (plan_id, validate_type_code, validate_area, validate_dept, save_or_print, hospital_no)"
+jhemr,validate_info_type_dict,pk_validate_info_type_dict,p,"PRIMARY KEY (info_id, hospital_no)"
+jhemr,validate_info_type_dict,unique_validate_info_type_dict,u,"UNIQUE (plan_id, validate_info_type_code, hospital_no)"
+jhemr,validate_type_dict,pk_validate_type_dict,p,"PRIMARY KEY (validate_type_code, hospital_no)"
+jhemr,valuechangelog,pk_valuechangelog,p,"PRIMARY KEY (changetime, patient_id, visit_id)"
+jhemr,vital_birth_rec,pk_vital_birth_rec,p,"PRIMARY KEY (patient_id, visit_id, recording_date, time_point, vital_signs, hospital_no)"
+jhemr,vital_signs_config,pk_vital_signs_config,p,"PRIMARY KEY (signs_show, signs_no_show, signs_value_condition, signs_condition, signs_no_condition, hospital_no)"
+jhemr,vital_signs_dict,pk_vital_signs_dict,p,"PRIMARY KEY (vital_signs, vital_signs_no, hospital_no)"
+jhemr,vital_signs_modify_log,pk_vital_signs_modify_log,p,"PRIMARY KEY (patient_id, visit_id, time_point, vital_signs, modify_date_time, modify_type, hospital_no)"
+jhemr,vital_signs_print_log,pk_vital_signs_print_log,p,"PRIMARY KEY (patient_id, visit_id, page_no, hospital_no)"
+jhemr,vital_signs_rec,pk_vital_signs_rec,p,"PRIMARY KEY (patient_id, visit_id, recording_date, time_point, vital_signs, hospital_no, baby_no)"
+jhemr,win_templet_group,pk_win_templet_group,p,"PRIMARY KEY (page_no, project_id, data_type)"
+jhemr,xtoemrlog,pk_xtoemrlog,p,"PRIMARY KEY (event_id, hospital_no)"
+jhemr,疾病编码映射表,疾病编码映射表_pkey,p,"PRIMARY KEY (""主键id"")"
+jhfile,jhcdr_ehr_data_element,pk_jhcdr_ehr,p,"PRIMARY KEY (hospital_no, patient_id, visit_id, dg_code, dg_sub_no, de_code, de_sub_no)"
+jhfile,jhcdr_emr_data_element,pk_jhcdr_emr_data_element,p,"PRIMARY KEY (file_unique_id, element_index)"
+jhfile,jhmr_file_content,pk_jhmr_file_content,p,PRIMARY KEY (file_unique_id)
+jhfile,jhmr_file_content_cda,pk_jhmr_file_content_cda,p,PRIMARY KEY (file_unique_id)
+jhfile,jhmr_file_content_dg,pk_jhmr_file_content_dg,p,"PRIMARY KEY (file_unique_id, dg_code)"
+jhfile,jhmr_file_content_dg_format,pk_jhmr_file_content_dg_format,p,"PRIMARY KEY (file_unique_id, dg_code)"
+jhfile,jhmr_file_content_htm,pk_jhmr_file_content_htm,p,PRIMARY KEY (file_unique_id)
+jhfile,jhmr_file_content_img_pdf,pk_jhmr_file_content_img_pdf,u,UNIQUE (file_unique_id)
+jhfile,jhmr_file_content_log,pk_jhmr_file_content_log,p,"PRIMARY KEY (log_date_time, file_unique_id)"
+jhfile,jhmr_file_content_text,pk_jhmr_file_content_text,p,PRIMARY KEY (file_unique_id)
+jhnis,jhcdr_lab_report_sampling,pk_jhcdr_lab_report_samping,p,"PRIMARY KEY (patient_id, visit_id, lab_apply_no, hospital_no)"
+jhnis,jhicu_dict_evaluation_score,pk_jhicu_dict_evaluation_score,p,PRIMARY KEY (evaluation_score_id)
+jhnis,jhicu_es_vs_class,pk_jhicu_es_vs_class,p,"PRIMARY KEY (evaluation_score_id, hospital_no)"
+jhnis,jhicu_evalution_score_history,pk_jhicu_evalution_score_histo,p,PRIMARY KEY (evaluation_score_history_id)
+jhnis,jhicu_log_operation,pk_jhicu_log_operation,p,PRIMARY KEY (log_id)
+jhnis,jhmht_eva_modules,pk_jhmht_eva_modules,p,"PRIMARY KEY (mod_title, hospital_no)"
+jhnis,jhnis_administration_relation,pk_jhnis_administration_re,p,"PRIMARY KEY (ja_code, ja_type, ja_administration, hospital_no)"
+jhnis,jhnis_adverse_event_evaluation,pk_jhnis_adverse_evaluation,p,"PRIMARY KEY (rec_main_id, display_order, evaluation_date)"
+jhnis,jhnis_adverse_event_index,pk_jhnis_adverse_event_index,p,PRIMARY KEY (rec_main_id)
+jhnis,jhnis_adverse_event_statistics,pk_adverse_event_statistics,p,"PRIMARY KEY (template_id, de_code, hospital_no)"
+jhnis,jhnis_adverse_event_vs_dept,pk_jhnis_adverse_event_vs_dept,p,"PRIMARY KEY (dept_code, hospital_no, event_name)"
+jhnis,jhnis_blood_manage_detail,pk_jhnis_blood_manage_detail,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, apply_no, ingredients_code, donation_code)"
+jhnis,jhnis_blood_manage_index,pk_jhnis_blood_manage_index,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, apply_no)"
+jhnis,jhnis_blood_manage_round,pk_jhnis_blood_manage_round,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, apply_no, ingredients_code, donation_code, round_user_time)"
+jhnis,jhnis_business_rule_content,pk_jhnis_business_rule_content,p,"PRIMARY KEY (hospital_no, ward_code, serial_no, care_item_code, rule_code)"
+jhnis,jhnis_business_rule_define,pk_jhnis_business_rule_define,p,"PRIMARY KEY (hospital_no, ward_code, rule_code, serial_no)"
+jhnis,jhnis_business_rule_dict,pk_jhnis_business_rule_dict,p,"PRIMARY KEY (hospital_no, rule_code)"
+jhnis,jhnis_ca_data_rec,pk_jhnis_ca_data_rec1,p,"PRIMARY KEY (serial_no, hospital_no)"
+jhnis,jhnis_care_item_category_dict,pk_jhnis_care_item_category_di,p,"PRIMARY KEY (category_id, hospital_no, ward_code, template_type)"
+jhnis,jhnis_care_items_config,pk_jhnis_care_items_config,p,"PRIMARY KEY (care_item_code, hospital_no)"
+jhnis,jhnis_care_items_vs_dept,pk_jhnis_care_items_vs_dept,p,"PRIMARY KEY (care_item_code, category_id, hospital_no, ward_code, template_type)"
+jhnis,jhnis_care_main,pk_jhnis_care_main,p,PRIMARY KEY (care_main_index)
+jhnis,jhnis_cdadoc_de_compare,pk_jhnis_cdadoc_de_compare,p,"PRIMARY KEY (doc_id, de_code, hospital_no, node_path)"
+jhnis,jhnis_cdadoc_type,pk_jhnis_cdadoc_type,p,"PRIMARY KEY (doc_id, doc_type)"
+jhnis,jhnis_comm_data_config,pk_jhnis_comm_data_config,p,PRIMARY KEY (b_id)
+jhnis,jhnis_comm_data_detail,pk_jhnis_comm_data_detail,p,PRIMARY KEY (case_id)
+jhnis,jhnis_comm_data_elem,pk_jhnis_comm_data_elem,p,"PRIMARY KEY (b_id, c_id)"
+jhnis,jhnis_comm_data_index,pk_jhnis_comm_data_index,p,PRIMARY KEY (rec_main_id)
+jhnis,jhnis_custom_columns,pk_jhnis_custom_columns,p,"PRIMARY KEY (app_module, column_fieldname, hospital_no, ward_code)"
+jhnis,jhnis_custom_dict_detail,pk_jhnis_custom_dict_detail,p,"PRIMARY KEY (dict_code, hospital_no, ward_code, de_code)"
+jhnis,jhnis_data_sync_log,pk_jhnis_data_sync_log,p,"PRIMARY KEY (task_name, sync_start_time, hosptial_no)"
+jhnis,jhnis_data_trasfer_command,pk_jhnis_data_trasfer_command,p,"PRIMARY KEY (commandid, hospital_no)"
+jhnis,jhnis_data_trasfer_param,pk_jhnis_data_trasfer_param,p,"PRIMARY KEY (commandid, hospital_no, param_id)"
+jhnis,jhnis_data_trasfer_provider,pk_jhnis_data_trasfer_provider,p,"PRIMARY KEY (providerid, hospital_no)"
+jhnis,jhnis_de_template_detail,pk_jhnis_de_template_detail,p,PRIMARY KEY (case_id)
+jhnis,jhnis_dict_detail,pk_jhnis_dict_detail,p,"PRIMARY KEY (class_code, dict_code, hospital_no)"
+jhnis,jhnis_dict_master,pk_jhnis_dict_master,p,"PRIMARY KEY (class_code, hospital_no)"
+jhnis,jhnis_doc_file_rec,pk_jhnis_doc_file_rec,p,"PRIMARY KEY (patient_id, visit_id, baby_no, hospital_no, doc_type, doc_id, page_num)"
+jhnis,jhnis_doc_menu,pk_jhnis_doc_menu,p,"PRIMARY KEY (menu_code, ward_code, hospital_no)"
+jhnis,jhnis_doc_patient_flag,pk_jhnis_doc_patient_flag,p,"PRIMARY KEY (patient_id, visit_id, baby_no, doc_type, doc_id)"
+jhnis,jhnis_document_record_relation,pk_document,p,"PRIMARY KEY (de_code, temp_id, relation__id)"
+jhnis,jhnis_emr_template_column,pkjhnis_emr_template_column,p,"PRIMARY KEY (module_print_code, module_code, mr_code, print_table_name, flied_name, hospital_no)"
+jhnis,jhnis_emr_template_column_dict,pk_template_column_dict,p,"PRIMARY KEY (module_code, module_print_code, mr_code, flied_name)"
+jhnis,jhnis_emr_template_config,pkjhnis_emr_template_config,p,"PRIMARY KEY (module_print_code, module_code, hospital_no)"
+jhnis,jhnis_emr_template_param,pkjhnis_emr_template_param,p,"PRIMARY KEY (module_print_code, module_code, mr_code, param_code, hospital_no)"
+jhnis,jhnis_evaluation_ca_info,pk_jhnis_evaluation_ca_info,p,"PRIMARY KEY (evaluation_score_history_id, record_id)"
+jhnis,jhnis_evaluation_risk_config,pk_evaluation_risk_config,p,"PRIMARY KEY (eva_id, level_code)"
+jhnis,jhnis_evaluation_vs_dept,pk_jhnis_evaluation_vs_dept,p,"PRIMARY KEY (evaluation_score_id, dept_code, hospital_no)"
+jhnis,jhnis_evaluation_writeback,pk_jhnis_evaluation_writeback,p,"PRIMARY KEY (evaluation_score_id, de_code, item_type)"
+jhnis,jhnis_execute_order_round,pk_jhnis_execute_order_round,p,"PRIMARY KEY (patient_id, visit_id, order_no, hospital_no, round_date)"
+jhnis,jhnis_file_open_log,pk_jhnis_file_open_log,p,PRIMARY KEY (id)
+jhnis,jhnis_follow_up_visit,pk_jhnis_follow_up_visit,p,"PRIMARY KEY (patient_id, visit_id, plan_fu_date_time, hospital_no)"
+jhnis,jhnis_frequency_dict,pk_jhnis_frequency_dict,p,PRIMARY KEY (frequency_code)
+jhnis,jhnis_frequency_dict_po,pk_jhnis_frequency_dict_po,p,"PRIMARY KEY (item_code, item_time, item_type)"
+jhnis,jhnis_health_edu_elem,pk_jhnis_health_edu_elem,p,"PRIMARY KEY (record_unique_id, illness_id, item_id, hospital_no, state)"
+jhnis,jhnis_health_edu_illness_dict,pk_jhnis_health_edu_illness_di,p,"PRIMARY KEY (hospital_no, ward_code, illness_id)"
+jhnis,jhnis_health_edu_index,pk_jhnis_health_edu_index,p,"PRIMARY KEY (hospital_no, patient_id, visit_id, record_unique_id)"
+jhnis,jhnis_health_edu_item_dict,pk_jhnis_health_edu_item_dict,p,"PRIMARY KEY (hospital_no, illness_id, item_id)"
+jhnis,jhnis_health_edu_type,pk_jhnis_health_edu_type,p,"PRIMARY KEY (type_code, hospital_no)"
+jhnis,jhnis_holiday_detail,pk_jhnis_holiday_detail,p,PRIMARY KEY (id)
+jhnis,jhnis_holiday_manage,pk_jhnis_holiday_manage,p,PRIMARY KEY (id)
+jhnis,jhnis_inpat_nursing_plan,pk_jhnis_inpat_nursing_plan,p,"PRIMARY KEY (patient_id, visit_id, baby_no, hospital_no, plan_date_time, nursing_plan_id)"
+jhnis,jhnis_inpat_vital_signs,pk_jhnis_inpat_vital_signs,p,PRIMARY KEY (record_unique_id)
+jhnis,jhnis_insulin_print,pk_jhnis_insulin_print,p,"PRIMARY KEY (patient_id, visit_id, printime, order_no, hospital_no)"
+jhnis,jhnis_item_vs_ward,pk_jhnis_item_vs_ward,p,"PRIMARY KEY (item_id, item_type, ward_code, hospital_no)"
+jhnis,jhnis_lab_report_bar_code,pk_jhnis_lab_report_bar_code,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, lab_apply_no, bar_code)"
+jhnis,jhnis_level_order,pk_jhnis_level_order,p,"PRIMARY KEY (rec_main_id, hospital_no)"
+jhnis,jhnis_mews_config,pk_jhnis_mews_config,p,"PRIMARY KEY (dept_code, hospital_no, elem_code)"
+jhnis,jhnis_mews_detail,pk_jhnis_mews_detail,p,"PRIMARY KEY (patient_id, visit_id, file_no, elem_code, hospital_no)"
+jhnis,jhnis_mews_index,pk_jhnis_mews_index,p,"PRIMARY KEY (patient_id, visit_id, file_no, hospital_no)"
+jhnis,jhnis_mews_pat_master,pk_jhnis_mews_pat_master,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+jhnis,jhnis_nurse_board_items,pk_jhnis_nurse_board_items,p,"PRIMARY KEY (dept_code, item_code, hospital_no)"
+jhnis,jhnis_nurse_board_record,pk_jhnis_nurse_board_record,p,"PRIMARY KEY (dept_code, item_code, record_date, hospital_no)"
+jhnis,jhnis_nurse_doc_remind,pk_jhnis_nurse_doc_remind,p,"PRIMARY KEY (r_id, hospital_no, ward_code)"
+jhnis,jhnis_nurse_eva_measure,pk_jhnis_nurse_eva_measure,p,"PRIMARY KEY (evaluation_score_id, nurse_measure_id, hospital_no, risk_level_name)"
+jhnis,jhnis_nurse_goal_manage,pk_jhnis_nurse_goal_manage,p,"PRIMARY KEY (file_no, hospital_no)"
+jhnis,jhnis_nurse_inout_item,pk_jhnis_nurse_inout_item,p,"PRIMARY KEY (mr_code_print, hospital_no, elem_name)"
+jhnis,jhnis_nurse_patients,pk_jhnis_nurse_patients,p,"PRIMARY KEY (user_id, dept_code, patient_id)"
+jhnis,jhnis_nurse_rec_define,pk_jhnis_nurse_rec_define,p,"PRIMARY KEY (mr_code, elem_no, hospital_no)"
+jhnis,jhnis_nurse_rec_define_master,pk_jhnis_nurse_rec_define_mast,p,"PRIMARY KEY (mr_code, hospital_no)"
+jhnis,jhnis_nurse_shift,pk_jhnis_nurse_shift,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, ward_code, shift_class, pat_status, caption_date_time, state)"
+jhnis,jhnis_nurse_shift_details,pk_jhnis_nurse_shift_details,p,"PRIMARY KEY (patient_id, visit_id, row_id, column_code, hospital_no)"
+jhnis,jhnis_nurse_shift_risk_index,pk_nurse_shift_risk_index,p,"PRIMARY KEY (dict_code, opera_type, opera_time)"
+jhnis,jhnis_nurse_template_dept,pk_nurse_template_dept,p,"PRIMARY KEY (ward_code, mr_code, hospital_no)"
+jhnis,jhnis_nurse_transfer,pk_jhnis_nurse_transerf,p,"PRIMARY KEY (round_id, in_dept_code)"
+jhnis,jhnis_nursing_group,pk_jhnis_nursing_group,p,"PRIMARY KEY (hospital_no, ward_code, group_no)"
+jhnis,jhnis_nursing_group_vs_bed,pk_jhnis_nursing_group_vs_bed,p,"PRIMARY KEY (hospital_no, ward_code, group_no, bed_label)"
+jhnis,jhnis_nursing_plan_dict,pk_jhnis_nursing_plan_dict,p,"PRIMARY KEY (nursing_plan_id, hospital_no, plan_ill_id, nursing_plan_sub_id)"
+jhnis,jhnis_nursing_plan_illness,pk_jhnis_nursing_plan_illness,p,"PRIMARY KEY (plan_ill_id, hospital_no)"
+jhnis,jhnis_nursing_user_vs_bed,pk_nursing_group_vs_patient,p,"PRIMARY KEY (hospital_no, ward_code, group_no, nurse_id, bed_label)"
+jhnis,jhnis_operation_process,pk_jhnis_operation_process,p,"PRIMARY KEY (patient_id, visit_id, baby_no, operation_no, sub_id, hospital_no)"
+jhnis,jhnis_operation_rec,pk_jhnis_operation_rec,p,"PRIMARY KEY (patient_id, visit_id, operation_no, baby_no, hospital_no)"
+jhnis,jhnis_outlier_remind_config,pk_outlier_remind_config,p,"PRIMARY KEY (care_item_code, ward_code, hospital_no)"
+jhnis,jhnis_patient_ext_info,pk_jhnis_patient_ext_info,p,"PRIMARY KEY (patient_id, visit_id, ext_class, hospital_no)"
+jhnis,jhnis_pats_treatment_pic,pk_jhnis_pats_treatment_pic,p,"PRIMARY KEY (patient_id, visit_id, baby_no, hospital_no)"
+jhnis,jhnis_print_log,pk_jhnis_print_log,p,"PRIMARY KEY (patient_id, visit_id, baby_no, print_date_time, print_type, ward_code, hospital_no)"
+jhnis,jhnis_print_template,pk_report_template,p,"PRIMARY KEY (report_id, hospital_no, ward_code)"
+jhnis,jhnis_satisfaction_config,pk_jhnis_satisfaction_config,p,PRIMARY KEY (surcey_code)
+jhnis,jhnis_satisfaction_survey,pk_jhnis_satisfaction_survey,p,"PRIMARY KEY (record_id, hospital_no)"
+jhnis,jhnis_schedul_detail_obj,pk_jhnis_schedul_detail_obj,p,"PRIMARY KEY (objcode, deptcode, schedulyear, schedulweek, usercode)"
+jhnis,jhnis_shared_data_rec,pk_jhnis_shared_main_rec,p,PRIMARY KEY (rec_id)
+jhnis,jhnis_shared_template_relation,pk_jhnis_shared_temprelation,p,PRIMARY KEY (rec_id)
+jhnis,jhnis_spserch_config,pk_jhnis_spserch_config,p,PRIMARY KEY (s_id)
+jhnis,jhnis_statistical_category,pk_jhnis_statistical_category,p,"PRIMARY KEY (hospital_no, statistical_category_id)"
+jhnis,jhnis_statistical_catevsuser,pk_jhnis_statistical_catevs,p,"PRIMARY KEY (hospital_no, statistical_category_id, user_id)"
+jhnis,jhnis_statistical_rec,pk_jhnis_statistical_rec,p,"PRIMARY KEY (hospital_no, ward_code, statistical_category_id, item_code, recording_date)"
+jhnis,jhnis_statistical_templet_d,pk_jhnis_statistical_templet_d,p,"PRIMARY KEY (hospital_no, id)"
+jhnis,jhnis_statistical_templet_form,pk_jhnis_statistical_templet_f,p,"PRIMARY KEY (hospital_no, statistical_category_id, template_id)"
+jhnis,jhnis_statistical_templet_m,pk_jhnis_statistical_templet_m,p,"PRIMARY KEY (hospital_no, statistical_category_id)"
+jhnis,jhnis_statistical_templet_q,pk_jhnis_statistical_templet_q,p,"PRIMARY KEY (hospital_no, statistical_category_id, query_id, parameter_name)"
+jhnis,jhnis_temperature_items,pk_jhnis_temperature_items,p,"PRIMARY KEY (care_item_code, template_type, hospital_no)"
+jhnis,jhnis_template_de_sql,pk_jhnis_template_de_sql,p,"PRIMARY KEY (de_code, mr_code, hospital_no)"
+jhnis,jhnis_tube_care_record,pk_jhnis_tube_care_record,p,PRIMARY KEY (care_record_id)
+jhnis,jhnis_tube_dict_body,pk_jhnistube_dict_body,p,PRIMARY KEY (body_part_id)
+jhnis,jhnis_tube_dict_memo,pk_jhnis_tube_dict_memo,p,PRIMARY KEY (memo_id)
+jhnis,jhnis_tube_dict_tube,pk_jhnistube_dict_tube,p,PRIMARY KEY (tube_id)
+jhnis,jhnis_tube_manage,pk_jhnistube_manage,p,PRIMARY KEY (tube_manage_id)
+jhnis,jhnis_tube_vs_body,pk_jhnistube_vs_body,p,PRIMARY KEY (id)
+jhnis,jhnis_vital_custom_items,pk_jhnis_vital_custom_items,p,"PRIMARY KEY (item_code, hospital_no)"
+jhnis,jhnis_vital_custom_items_dept,pk_jhnis_vital_custom_items_de,p,"PRIMARY KEY (item_code, ward_code, hospital_no)"
+jhnis,jhnis_vital_wholeentry,pk_jhnis_vital_wholeentry,p,"PRIMARY KEY (hospital_no, ward_code, vital_signs_no, temp_type)"
+jhnis,jhnis_vte_ca_info,pk_jhnis_vte_ca_info,p,"PRIMARY KEY (patient_id, visit_id, baby_no, record_id, hospital_no)"
+jhnis,jhnis_vte_day_config,pk_jhnis_vte_day_config,p,"PRIMARY KEY (dict_code, hospital_no)"
+jhnis,jhnis_vte_item_config,pk_jhnis_vte_item_config,p,"PRIMARY KEY (item_code, hospital_no)"
+jhnis,jhnis_vte_item_detail,pk_jhnis_vte_item_detail,p,"PRIMARY KEY (elem_code, hospital_no)"
+jhnis,jhnis_vte_item_dict,pk_jhnis_vte_item_dict,p,"PRIMARY KEY (item_code, hospital_no)"
+jhnis,jhnis_vte_level_config,pk_jhnis_vte_level_config,p,"PRIMARY KEY (level_code, hospital_no)"
+jhnis,jhnis_vte_level_measure,pk_jhnis_vte_level_measure,p,"PRIMARY KEY (level_code, hospital_no, measure_code)"
+jhnis,jhnis_vte_pat_master,pk_jhnis_vte_pat_master,p,"PRIMARY KEY (patient_id, visit_id, baby_no)"
+jhnis,jhnis_vte_rec_detail,pk_jhnis_vte_rec_detail,p,"PRIMARY KEY (patient_id, visit_id, baby_no, record_id, item_name, hospital_no)"
+jhnis,jhnis_vte_rec_detail_log,pk_jhnis_vte_rec_detail_log,p,"PRIMARY KEY (patient_id, visit_id, baby_no, record_id, hospital_no, record_sub_id)"
+jhnis,jhnis_vte_rec_master,pk_jhnis_vte_rec_master,p,"PRIMARY KEY (patient_id, visit_id, baby_no, record_id, hospital_no)"
+jhnis,jhnis_vte_temp_dict,pk_jhnis_vte_temp_dict,p,PRIMARY KEY (template_id)
+jhnis,jhnis_work_statistics_detail,pk_work_statistics_detail,p,"PRIMARY KEY (item_code, recording_date, patient_id, visit_id, work_user_id, working_date_time, hospital_no)"
+jhnis,jhnis_work_statistics_items,pk_jhnis_work_statistics_items,p,"PRIMARY KEY (item_code, ward_code, hospital_no)"
+jhnis,jhnis_work_statistics_rec,pk_jhnis_work_statistics_rec,p,"PRIMARY KEY (item_code, recording_date, state, ward_code, hospital_no)"
+jhnis,jhnis_work_statistics_source,pk_jhnis_work_source,p,"PRIMARY KEY (source_name, ward_code, hospital_no)"
+jhnis,jhnis_work_statistics_template,pk_work_statistics_template,p,"PRIMARY KEY (report_id, ward_code, hospital_no)"
+jhnis,jhnism__hospital_config,pk_jhnism__hospital_config,p,PRIMARY KEY (hospital)
+jhnis,jhnism__users,pk_jhnism__users,p,"PRIMARY KEY (staff_id, hospital_no)"
+jhnis,jhnism_ae_academic_position,pk_jhnism_ae_academic_position,p,"PRIMARY KEY (hospital_no, dept_code, academic_position_id)"
+jhnis,jhnism_ae_attending_local_snt,pk_jhnism_ae_attending_local_s,p,"PRIMARY KEY (hospital_no, dept_code, local_snt_id)"
+jhnis,jhnism_ae_attending_situation,pk_jhnism_ae_attending_situati,p,"PRIMARY KEY (hospital_no, dept_code, meeting_id)"
+jhnis,jhnism_ae_conference_agenda,pk_jhnism_ae_conference_agenda,p,"PRIMARY KEY (hospital_no, dept_code, meeting_id, conference_agenda_id)"
+jhnis,jhnism_ae_conference_content,pk_jhnism_ae_conference_conten,p,"PRIMARY KEY (hospital_no, dept_code, meeting_id, conference_content_id)"
+jhnis,jhnism_ae_continue_edu_program,pk_jhnism_ae_continue_edu_prog,p,"PRIMARY KEY (hospital_no, dept_code, local_snt_id)"
+jhnis,jhnism_ae_espe_training_abroad,pk_jhnism_ae_espe_training_abr,p,"PRIMARY KEY (hospital_no, dept_code, training_abroad_id)"
+jhnis,jhnism_ae_grassrootunits_insp,pk_jhnism_ae_grassrootunits_in,p,"PRIMARY KEY (hospital_no, dept_code, inspect_id)"
+jhnis,jhnism_ae_guest_participants,pk_jhnism_ae_guest_participant,p,"PRIMARY KEY (hospital_no, dept_code, meeting_id, staff_id)"
+jhnis,jhnism_ae_instruction,pk_jhnism_ae_instruction,p,"PRIMARY KEY (hospital_no, dept_code, instruction_id)"
+jhnis,jhnism_ae_meeting_basic_info,pk_jhnism_ae_meeting_basic_inf,p,"PRIMARY KEY (hospital_no, dept_code, meeting_id)"
+jhnis,jhnism_ae_military_non_tasks,pk_jhnism_ae_military_non_task,p,"PRIMARY KEY (hospital_no, dept_code, military_non_tasks_id)"
+jhnis,jhnism_ae_monographs,pk_jhnism_ae_monographs,p,"PRIMARY KEY (hospital_no, dept_code, monograph_id)"
+jhnis,jhnism_ae_monographs_editor,pk_jhnism_ae_monographs_editor,p,"PRIMARY KEY (hospital_no, dept_code, monograph_id, staff_id)"
+jhnis,jhnism_ae_proceedings_paper,pk_jhnism_ae_proceedings_paper,p,"PRIMARY KEY (hospital_no, dept_code, meeting_id, proceedings_paper_id)"
+jhnis,jhnism_ae_range_milit_lectures,pk_jhnism_ae_range_milit_lectu,p,"PRIMARY KEY (hospital_no, dept_code, lectures_id)"
+jhnis,jhnism_ae_technical_help,pk_jhnism_ae_technical_help,p,"PRIMARY KEY (hospital_no, dept_code, technical_help_id)"
+jhnis,jhnism_annex_rec,pk_jhnism_annex_rec,p,"PRIMARY KEY (hospital_no, action_id, serial_no)"
+jhnis,jhnism_auth_module,pk_jhnism_auth_module,p,"PRIMARY KEY (hospital_no, module_id)"
+jhnis,jhnism_auth_module_permission,pk_jhnism_auth_modul_925163555,p,"PRIMARY KEY (hospital_no, id)"
+jhnis,jhnism_auth_permission,pk_jhnism_auth_permission,p,"PRIMARY KEY (hospital_no, permission_id)"
+jhnis,jhnism_auth_role_module_perm,pk_jhnism_auth_role__902283058,p,"PRIMARY KEY (hospital_no, id)"
+jhnis,jhnism_blood_trans_adv_react,pk_jhnism_blood_trans_adv_reac,p,"PRIMARY KEY (hospital_no, action_id)"
+jhnis,jhnism_datasources_detail,pk_jhnism_datasources_detail,p,PRIMARY KEY (detail_code)
+jhnis,jhnism_datasources_index,pk_jhnism_datasources_index,p,"PRIMARY KEY (datasources_code, datasources_type)"
+jhnis,jhnism_dept_consultation,pk_jhnism_dept_consultation,p,"PRIMARY KEY (action_id, dept_code)"
+jhnis,jhnism_dept_dict,pk_jhnism_dept_dict,p,"PRIMARY KEY (dept_code, hospital_no)"
+jhnis,jhnism_dept_head,pk_jhnism_dept_head,p,"PRIMARY KEY (hospital_no, dept_code)"
+jhnis,jhnism_dept_head_wards,pk_jhnism_dept_head_wards,p,"PRIMARY KEY (hospital_no, head_dept_id, ward_code)"
+jhnis,jhnism_dept_participant_list,pk_jhnism_dept_participant_lis,p,"PRIMARY KEY (staff_id, action_type, hospital_no, action_id)"
+jhnis,jhnism_dept_vs_kpi_sys,pk_jhnism_dept_vs_kpi_sys,p,"PRIMARY KEY (hospital_no, dept_code, sys_code)"
+jhnis,jhnism_dept_vs_wards,pk_jhnism_dept_vs_wards,p,"PRIMARY KEY (hospital_no, dept_code, ward_code)"
+jhnis,jhnism_dept_vs_wards_master,pk_jhnism_dept_vs_wards_master,p,"PRIMARY KEY (hospital_no, dept_code)"
+jhnis,jhnism_dept_work_book,pk_jhnism_dept_work_book,p,"PRIMARY KEY (hospital_no, action_id)"
+jhnis,jhnism_dept_work_book_details,pk_work_book_details,p,"PRIMARY KEY (hospital_no, action_id, increase_filed)"
+jhnis,jhnism_dict_body,pk_jhnism_dict_body,p,PRIMARY KEY (body_part_id)
+jhnis,jhnism_dict_bodypoints,pk_jhnism_dict_bodypoints,p,"PRIMARY KEY (body_part_id, body_part_x, body_part_y, state)"
+jhnis,jhnism_document_annex_info,pk_jhnism_document_annex_info,p,"PRIMARY KEY (document_id, partition_no)"
+jhnis,jhnism_document_info,pk_document_info,p,"PRIMARY KEY (staff_id, hospital_no, document_id)"
+jhnis,jhnism_document_menus_info,pk_document_menus_info,p,PRIMARY KEY (menus_id)
+jhnis,jhnism_document_operation_info,pk_document_operation_info,p,PRIMARY KEY (operation_id)
+jhnis,jhnism_document_public_type,pk_jhnism_document_public_type,p,"PRIMARY KEY (key, value)"
+jhnis,jhnism_edu_master,pk_jhnism_edu_master,p,PRIMARY KEY (edu_id)
+jhnis,jhnism_edu_nurse_rec,pk_jhnism_edu_nurse_rec,p,"PRIMARY KEY (examine_id, staff_id)"
+jhnis,jhnism_equipment_instrument,pk_jhnism_equipment_instrument,p,"PRIMARY KEY (hospital_no, instrument_id)"
+jhnis,jhnism_equipment_maintenance,pk_jhnism_equipment_maintenanc,p,"PRIMARY KEY (hospital_no, maintenance_id)"
+jhnis,jhnism_kpi_check_detail,pk_jhnism_kpi_check_detail,p,"PRIMARY KEY (hospital_no, check_no, dict_code, item_code)"
+jhnis,jhnism_kpi_dict,pk_jhnism_kpi_dict,p,"PRIMARY KEY (hospital_no, dict_code)"
+jhnis,jhnism_kpi_dict_dept,pk_jhnism_kpi_dict_dept,p,PRIMARY KEY (configid)
+jhnis,jhnism_kpi_item,pk_jhnism_kpi_item,p,"PRIMARY KEY (hospital_no, dict_code, item_code)"
+jhnis,jhnism_kpi_sys,pk_jhnism_kpi_sys,p,"PRIMARY KEY (hospital_no, sys_code)"
+jhnis,jhnism_kpi_sys_vs_dict,pk_jhnism_kpi_sys_vs_dict,p,"PRIMARY KEY (hospital_no, sys_code, dict_code)"
+jhnis,jhnism_master_dept_vs_item,pk_jhnism_master_dept_vs_item,p,"PRIMARY KEY (hospital_no, group_code, dept_type, dept_code, item_code)"
+jhnis,jhnism_master_watch_dept,pk_jhnism_master_watch_dept,p,"PRIMARY KEY (hospital_no, group_code, dept_type, dept_code)"
+jhnis,jhnism_master_watch_qc,pk_jhnism_master_watch_qc,p,"PRIMARY KEY (hospital_no, action_id, group_code, dept_type, dept_code, item_code)"
+jhnis,jhnism_master_watch_rec,pk_jhnism_master_watch_rec,p,"PRIMARY KEY (hospital_no, action_id)"
+jhnis,jhnism_master_watch_rec_dept,pk_jhnism_master_watch_rec_dep,p,"PRIMARY KEY (hospital_no, action_id, group_code, dept_type, dept_code)"
+jhnis,jhnism_night_nurse_rounds_qc,pk_jhnism_night_nurse_rounds_q,p,"PRIMARY KEY (hospital_no, action_id, item_code)"
+jhnis,jhnism_night_nurse_rounds_rec,pk_jhnism_night_nurse_rounds_r,p,"PRIMARY KEY (hospital_no, action_id)"
+jhnis,jhnism_night_nurse_rounds_sta,pk_jhnism_night_nurse_rounds_s,p,"PRIMARY KEY (hospital_no, action_id, dept_code)"
+jhnis,jhnism_nsr_awards,pk_jhnism_nsr_awards,p,"PRIMARY KEY (hospital_no, dept_code, awards_id)"
+jhnis,jhnism_nsr_awards_complete,pk_jhnism_nsr_awards_complete,p,"PRIMARY KEY (hospital_no, dept_code, awards_id, complete_unit_id)"
+jhnis,jhnism_nsr_awards_involved,pk_jhnism_nsr_awards_involved,p,"PRIMARY KEY (hospital_no, dept_code, awards_id, staff_id)"
+jhnis,jhnism_nsr_obtained_patents,pk_jhnism_nsr_obtained_patents,p,"PRIMARY KEY (hospital_no, dept_code, patents_id)"
+jhnis,jhnism_nsr_subjects_ilis,pk_jhnism_nsr_subjects_ilis,p,"PRIMARY KEY (hospital_no, dept_code, subjects_teaching_id)"
+jhnis,jhnism_nsr_subjects_teaching,pk_jhnism_nsr_subjects_teachin,p,"PRIMARY KEY (hospital_no, dept_code, subjects_teaching_id)"
+jhnis,jhnism_nurse_info,pk_jhnism_nurse_info,p,"PRIMARY KEY (staff_id, hospital_no)"
+jhnis,jhnism_nurse_vacate,pk_jhnism_nurse_vacate,p,PRIMARY KEY (jnv_id)
+jhnis,jhnism_nursing_consulta_record,pk_jhnism_nursing_consulta_rec,p,"PRIMARY KEY (hospital_no, apply_action_id, record_id)"
+jhnis,jhnism_nursing_consultation,pk_jhnism_nursing_consultation,p,"PRIMARY KEY (hospital_no, apply_action_id)"
+jhnis,jhnism_nursing_quality_dict,pk_jhnism_nursing_quality_dict,p,"PRIMARY KEY (hospital_no, index_code)"
+jhnis,jhnism_nursing_quality_master,pk_jhnism_nursing_master,p,"PRIMARY KEY (hospital_no, check_no)"
+jhnis,jhnism_nursing_quality_sys,pk_jhnism_nursing_quality_sys,p,"PRIMARY KEY (hospital_no, sys_code)"
+jhnis,jhnism_nursing_rounds,pk_jhnism_nursing_rounds,p,"PRIMARY KEY (hospital_no, action_id)"
+jhnis,jhnism_paper_rec,pk_jhnism_paper_rec,p,"PRIMARY KEY (hospital_no, staff_id, paper_title)"
+jhnis,jhnism_parameter,pk_jhnism_parameter,p,"PRIMARY KEY (parameter_code, parameter_name, parameter_bi_name)"
+jhnis,jhnism_parameter_datasources,pk_jhnism_parameter_datasource,p,"PRIMARY KEY (datasources_code, parameter_code)"
+jhnis,jhnism_participant_list,pk_jhnism_participant_list,p,"PRIMARY KEY (staff_id, hospital_no, action_id)"
+jhnis,jhnism_pat_adverse_event,pk_jhnism_pat_adverse_event,p,"PRIMARY KEY (hospital_no, dept_code, patient_id, visit_id, event_id)"
+jhnis,jhnism_pat_adverse_event_signs,pk_jhnism_pat_adverse_event_si,p,"PRIMARY KEY (hospital_no, event_id, action_type, action_date)"
+jhnis,jhnism_pat_bedsore_part_lapse,pk_jhnism_pat_bedsore_part_lap,p,PRIMARY KEY (lapse_date)
+jhnis,jhnism_pat_bedsore_part_rec,pk_jhnism_pat_bedsore_part_rec,p,PRIMARY KEY (bedsore_rec_id)
+jhnis,jhnism_pat_bedsore_rec,pk_jhnism_pat_bedsore_rec,p,PRIMARY KEY (rec_id)
+jhnis,jhnism_pat_nursing_bug,pk_jhnism_pat_nursing_bug,p,"PRIMARY KEY (hospital_no, dept_code, patient_id, visit_id, bug_id)"
+jhnis,jhnism_pat_nursing_bug_signs,pk_jhnism_pat_nursing_bug_sign,p,"PRIMARY KEY (hospital_no, bug_id, bug_class, action_date)"
+jhnis,jhnism_pat_rescue_rec,pk_jhnism_pat_rescue_rec,p,"PRIMARY KEY (hospital_no, action_id)"
+jhnis,jhnism_per_nurse_score_d,pk_jhnism_per_nurse_score_d,p,"PRIMARY KEY (performance_id, dict_code, item_code)"
+jhnis,jhnism_per_nurse_score_m,pk_jhnism_per_nurse_score_m,p,"PRIMARY KEY (hospital_no, performance_id)"
+jhnis,jhnism_perfor_appraisal_detail,pk_jhnism_perfor_appraisal_det,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_perfor_appraisal_weight,pk_jhnism_perfor_appraisal_wei,p,"PRIMARY KEY (hospital_no, dept_code, performance_weight_type, performance_weight_code)"
+jhnis,jhnism_performance_appraisal,pk_jhnism_performance_appraisa,p,"PRIMARY KEY (hospital_no, performance_id)"
+jhnis,jhnism_performance_fixed,pk_jhnism_performance_fixed,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_performance_grade,pk_jhnism_performance_grade,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_performance_post,pk_jhnism_performance_post,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_performance_score_detai,pk_jhnism_performance_score_de,p,"PRIMARY KEY (hospital_no, performance_id, staff_id, dict_code, item_code)"
+jhnis,jhnism_performance_score_maste,pk_jhnism_performance_score_ma,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_performance_shift,pk_jhnism_performance_shift,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_performance_workload,pk_jhnism_performance_workload,p,"PRIMARY KEY (hospital_no, performance_id, staff_id)"
+jhnis,jhnism_plan_rec,pk_jhnism_plan_rec,p,"PRIMARY KEY (hospital_no, dept_code, plan_id, plan_date, time_rng)"
+jhnis,jhnism_plan_summary,pk_jhnism_plan_summary,p,"PRIMARY KEY (hospital_no, dept_code, plan_date, time_rng)"
+jhnis,jhnism_qa_relations,pk_jhnism_qa_relations,p,PRIMARY KEY (relation_id)
+jhnis,jhnism_quality_check_detail,pk_jhnism_quality_check_detail,p,"PRIMARY KEY (hospital_no, check_no, item_code)"
+jhnis,jhnism_quality_check_details,pk_jhnism_quality_check_detai,p,"PRIMARY KEY (hospital_no, check_no, dict_code, item_code)"
+jhnis,jhnism_quality_check_evalu_ds,pk_jhnism_quality_check_evalu_,p,"PRIMARY KEY (hospital_no, evaluation_code, dict_code, item_code)"
+jhnis,jhnism_quality_check_evaluate,pk_jhnism_quality_check_evalua,p,"PRIMARY KEY (hospital_no, evaluation_code)"
+jhnis,jhnism_quality_check_exclusive,pk_jhnism_quality_check_exclus,p,"PRIMARY KEY (hospital_no, check_no, dict_code, item_code)"
+jhnis,jhnism_quality_check_master,pk_jhnism_quality_check_master,p,"PRIMARY KEY (hospital_no, check_no)"
+jhnis,jhnism_quality_check_plan,pk_jhnism_quality_check_plan,p,"PRIMARY KEY (hospital_no, sys_code, dict_code, check_plan_code)"
+jhnis,jhnism_quality_check_sample,pk_jhnism_quality_check_sample,p,"PRIMARY KEY (hospital_no, check_no)"
+jhnis,jhnism_quality_check_staffs,pk_jhnism_quality_check_staffs,p,"PRIMARY KEY (hospital_no, check_no, dict_code, item_code, staff_id)"
+jhnis,jhnism_quality_continual_detai,pk_jhnism_quality_continual_de,p,"PRIMARY KEY (hospital_no, continual_improvement_code, check_grade, dict_code, item_code)"
+jhnis,jhnism_quality_continual_ds,pk_jhnism_quality_continual_ds,p,"PRIMARY KEY (hospital_no, continual_improvement_code, dict_code, item_code)"
+jhnis,jhnism_quality_continual_impro,pk_jhnism_quality_continual_im,p,"PRIMARY KEY (hospital_no, continual_improvement_code)"
+jhnis,jhnism_quality_continual_track,pk_jhnism_quality_continual_tr,p,"PRIMARY KEY (hospital_no, continual_improvement_code, continual_impro_track_code)"
+jhnis,jhnism_quality_feedback,pk_jhnism_quality_feedback,p,"PRIMARY KEY (supervision_ward_code, file_no, hospital_no)"
+jhnis,jhnism_quality_improve,pk_jhnism_quality_improve,p,"PRIMARY KEY (supervision_ward_code, file_no, file_sub_no, hospital_no)"
+jhnis,jhnism_quality_item,pk_jhnism_quality_item,p,"PRIMARY KEY (hospital_no, index_code, item_code)"
+jhnis,jhnism_quality_organize_member,pk_jhnism_quality_organize_mem,p,"PRIMARY KEY (hospital_no, organization_code, dept_code, staff_id)"
+jhnis,jhnism_quality_organize_name,pk_jhnism_quality_organize_nam,p,"PRIMARY KEY (hospital_no, organization_code)"
+jhnis,jhnism_quality_organize_stand,pk_jhnism_quality_organize_sta,p,"PRIMARY KEY (hospital_no, organization_code, dict_code)"
+jhnis,jhnism_quality_perform_master,pk_jhnism_quality_perform_mast,p,"PRIMARY KEY (hospital_no, performance_id)"
+jhnis,jhnism_quality_sys_check_plan,pk_jhnism_quality_sys_check_pl,p,"PRIMARY KEY (hospital_no, sys_code, check_class, start_time)"
+jhnis,jhnism_quality_sys_config,pk_jhnism_quality_sys_config,p,"PRIMARY KEY (hospital_no, sys_code, index_code)"
+jhnis,jhnism_quality_target_value,pk_jhnism_quality_target_value,p,"PRIMARY KEY (hospital_no, weight_id)"
+jhnis,jhnism_quality_weight_config,pk_jhnism_quality_weight_confi,p,"PRIMARY KEY (hospital_no, weight_id)"
+jhnis,jhnism_report,pk_jhnism_report,p,PRIMARY KEY (report_code)
+jhnis,jhnism_report_data,pk_jhnism_report_data,p,PRIMARY KEY (data_code)
+jhnis,jhnism_report_parameter,pk_jhnism_report_parameter,p,"PRIMARY KEY (report_code, parameter_code)"
+jhnis,jhnism_report_role,pk_jhnism_report_role,p,"PRIMARY KEY (report_code, role_code)"
+jhnis,jhnism_report_role_history,pk_jhnism_report_role_history,p,"PRIMARY KEY (history_code, role_code, report_code)"
+jhnis,jhnism_report_user_scan,pk_jhnism_report_user_scan,p,"PRIMARY KEY (scan_code, user_code, report_code, role_code, hospital_no)"
+jhnis,jhnism_res_check_detail,pk_jhnism_res_check_detail,p,"PRIMARY KEY (hospital_no, dept_code, check_id, res_code)"
+jhnis,jhnism_res_check_list,pk_jhnism_res_check_list,p,"PRIMARY KEY (hospital_no, dept_code, res_code)"
+jhnis,jhnism_res_check_rec,pk_jhnism_res_check_rec,p,"PRIMARY KEY (hospital_no, dept_code, check_id)"
+jhnis,jhnism_schedul_attendance_reg,pk_jhnism_schedul_attendance_r,p,PRIMARY KEY (attendance_code)
+jhnis,jhnism_schedul_flexible,pk_jhnism_schedul_flexible,p,"PRIMARY KEY (staff_id, record_date, sf_id)"
+jhnis,jhnism_schedul_paid_leave,pk_jhnism_schedul_paid_leave,p,PRIMARY KEY (paid_leave_code)
+jhnis,jhnism_schedul_print_config,pk_jhnism_schedul_print_config,p,PRIMARY KEY (print_code)
+jhnis,jhnism_scheduling,pk_jhnism_scheduling,p,PRIMARY KEY (schedulcode)
+jhnis,jhnism_scheduling_attendance,pk_jhnism_schedule_attendance,p,PRIMARY KEY (attendance_code)
+jhnis,jhnism_scheduling_detail,pk_jhnism_scheduling_detail,p,PRIMARY KEY (detailcode)
+jhnis,jhnism_scheduling_group,pk_jhnism_scheduling_group,p,"PRIMARY KEY (hospital_no, ward_code, group_no, user_id, schedule_year, schedule_week)"
+jhnis,jhnism_scheduling_holiday,pk_jhnism_scheduling_holiday,p,PRIMARY KEY (holiday_id)
+jhnis,jhnism_scheduling_holiday_deta,pk_jhnism_scheduling_holiday_d,p,"PRIMARY KEY (holiday_id, shift_id)"
+jhnis,jhnism_sensitive_index_config,pk_jhnism_sensitive_config,p,PRIMARY KEY (index_id)
+jhnis,jhnism_sensitive_index_detail,pk_jhnism_sensitive_detail,p,"PRIMARY KEY (rec_id, item_code, index_id)"
+jhnis,jhnism_sensitive_index_rec,pk_jhnism_sensitive_index_rec,p,"PRIMARY KEY (dept_code, index_type, peroid_type, rec_id)"
+jhnis,jhnism_staff_assess,pk_jhnism_staff_assess,p,"PRIMARY KEY (hospital_no, check_no)"
+jhnis,jhnism_staff_basic_info,pk_jhnism_staff_basic_info,p,"PRIMARY KEY (staff_id, hospital_no)"
+jhnis,jhnism_staff_certification,pk_jhnism_staff_certification,p,"PRIMARY KEY (staff_id, hospital_no, certification_id)"
+jhnis,jhnism_staff_deploy_master,pk_jhnism_staff_deploy_master,p,"PRIMARY KEY (hospital_no, deploy_id)"
+jhnis,jhnism_staff_duty_info,pk_jhnism_staff_duty_info,p,PRIMARY KEY (pk_id)
+jhnis,jhnism_staff_edu_info,pk_jhnism_staff_edu_info,p,"PRIMARY KEY (hospital_no, staff_id, edu_code)"
+jhnis,jhnism_staff_group,pk_jhnism_staff_group,p,"PRIMARY KEY (groupcode, deleteflag)"
+jhnis,jhnism_staff_group_user,pk_jhnism_staff_group_user,p,"PRIMARY KEY (groupcode, usercode)"
+jhnis,jhnism_staff_language_ability,pk_jhnism_staff_language_abili,p,"PRIMARY KEY (staff_id, hospital_no, language_id, ability_level_id)"
+jhnis,jhnism_staff_promotion_info,pk_jhnism_staff_promotion_info,p,PRIMARY KEY (id)
+jhnis,jhnism_staff_rank_info,pk_jhnism_staff_rank_info,p,PRIMARY KEY (pk_id)
+jhnis,jhnism_staff_round,pk_jhnism_staff_round,p,"PRIMARY KEY (hospital_no, dept_code, staff_id, guid_code)"
+jhnis,jhnism_staff_scheduling,pk_jhnism_staff_scheduling,p,PRIMARY KEY (shiftscode)
+jhnis,jhnism_staff_scheduling_dept,pk_jhnism_staff_scheduling_de,p,"PRIMARY KEY (shiftscode, deptcode, hospital_no)"
+jhnis,jhnism_staff_shift_rec,pk_jhnism_staff_shift_rec,p,"PRIMARY KEY (hospital_no, staff_id, transfer_id)"
+jhnis,jhnism_staff_teacher,pk_jhnism_staff_teacher,p,PRIMARY KEY (id)
+jhnis,jhnism_staff_work_info,pk_jhnism_staff_work_info,p,PRIMARY KEY (id)
+jhnis,jhnism_staff_worksetting,pk_jhnism_staff_worksetting,p,"PRIMARY KEY (workcode, workid, deleteflag)"
+jhnis,jhnism_sysconfig,pk_jhnism_sysconfig,p,"PRIMARY KEY (configcode, configkey)"
+jhnis,jhnism_table_record_change_log,pk_jhnism_table_record_change_,p,"PRIMARY KEY (edu_level, change_col_name, modify_date)"
+jhnis,jhnism_templet_print_detail,pk_jhnism_templet_print_detail,p,"PRIMARY KEY (hospital_no, print_code, content_sql_columns_name)"
+jhnis,jhnism_test_course,pk_jhnism_test_course,p,"PRIMARY KEY (hospital_no, exam_course_id)"
+jhnis,jhnism_test_diff_coefficient,pk_jhnism_test_diff_coefficien,p,"PRIMARY KEY (hospital_no, test_paper_plan_id, test_questions_type, difficulty_coefficient_id)"
+jhnis,jhnism_test_paper_answer,pk_jhnism_test_paper_answer,p,"PRIMARY KEY (hospital_no, test_paper_id, test_questions_id, test_answer_id)"
+jhnis,jhnism_test_paper_detail,pk_jhnism_test_paper_detail,p,"PRIMARY KEY (hospital_no, test_paper_id, test_questions_id)"
+jhnis,jhnism_test_paper_item_type,pk_jhnism_test_paper_item_type,p,"PRIMARY KEY (hospital_no, test_paper_id, test_questions_type_id)"
+jhnis,jhnism_test_paper_master,pk_jhnism_test_paper_master,p,"PRIMARY KEY (hospital_no, test_paper_id)"
+jhnis,jhnism_test_paper_plan,pk_jhnism_test_paper_plan,p,"PRIMARY KEY (hospital_no, test_paper_plan_id)"
+jhnis,jhnism_test_paper_plan_categ,pk_jhnism_test_paper_plan_cate,p,"PRIMARY KEY (hospital_no, test_paper_plan_id, pro_category_id)"
+jhnis,jhnism_test_paper_plan_detail,pk_jhnism_test_paper_plan_deta,p,"PRIMARY KEY (hospital_no, test_paper_plan_id, test_questions_type)"
+jhnis,jhnism_test_professional_categ,pk_jhnism_test_professional_ca,p,"PRIMARY KEY (hospital_no, pro_category_id)"
+jhnis,jhnism_test_questions,pk_jhnism_test_questions,p,"PRIMARY KEY (hospital_no, test_questions_id)"
+jhnis,jhnism_test_questions_answer,pk_jhnism_test_questions_answe,p,"PRIMARY KEY (hospital_no, test_questions_id, test_answer_id)"
+jhnis,jhnism_test_rec,pk_jhnism_test_rec,p,"PRIMARY KEY (hospital_no, test_type, test_code)"
+jhnis,jhnism_test_rec_answer,pk_jhnism_test_rec_answer,p,"PRIMARY KEY (hospital_no, test_type, test_code, staff_id, test_questions_id, test_answer_id, test_questions_codes)"
+jhnis,jhnism_test_rec_detail,pk_jhnism_test_rec_detail,p,"PRIMARY KEY (hospital_no, test_type, test_code, staff_id, test_questions_id, test_questions_codes)"
+jhnis,jhnism_test_rec_evaluation,pk_jhnism_test_rec_evaluation,p,"PRIMARY KEY (hospital_no, test_type, test_code, evaluation_code)"
+jhnis,jhnism_test_rec_limit_dept,pk_jhnism_test_rec_limit_dept,p,"PRIMARY KEY (hospital_no, test_type, test_code, dept_code)"
+jhnis,jhnism_test_rec_limit_edu_lev,pk_jhnism_test_rec_limit_edu_l,p,"PRIMARY KEY (hospital_no, test_type, test_code, edu_level_code)"
+jhnis,jhnism_test_rec_limit_ip,pk_jhnism_test_rec_limit_ip,p,"PRIMARY KEY (hospital_no, test_type, test_code, test_session_code)"
+jhnis,jhnism_test_rec_limit_staff,pk_jhnism_test_rec_limit_staff,p,"PRIMARY KEY (hospital_no, test_type, test_code, dept_code, staff_id)"
+jhnis,jhnism_test_rec_limit_title,pk_jhnism_test_rec_limit_title,p,"PRIMARY KEY (hospital_no, test_type, test_code, title_code)"
+jhnis,jhnism_test_rec_limit_type,pk_jhnism_test_rec_limit_type,p,"PRIMARY KEY (hospital_no, test_type, test_code, personnel_type_code)"
+jhnis,jhnism_test_rec_master,pk_jhnism_test_rec_master,p,"PRIMARY KEY (hospital_no, test_type, test_code, staff_id)"
+jhnis,jhnism_test_rec_master_evalu,pk_jhnism_test_rec_master_eval,p,"PRIMARY KEY (hospital_no, test_type, test_code, staff_id, evaluation_code)"
+jhnis,jhnism_test_rec_v_drill_dept_m,pk_jhnism_test_rec_v_drill_dep,p,"PRIMARY KEY (hospital_no, test_type, test_code, train_drill_code)"
+jhnis,jhnism_test_rec_v_drill_nurs_m,pk_jhnism_test_rec_v_drill_nur,p,"PRIMARY KEY (hospital_no, test_type, test_code, train_drill_code)"
+jhnis,jhnism_test_rec_v_plan_dept_d,pk_jhnism_test_rec_v_plan_dep_,p,"PRIMARY KEY (hospital_no, test_type, test_code, train_plan_dept_code, train_plan_item_code)"
+jhnis,jhnism_test_rec_v_plan_dept_m,pk_jhnism_test_rec_v_plan_dept,p,"PRIMARY KEY (hospital_no, test_type, test_code, train_plan_dept_code)"
+jhnis,jhnism_test_rec_v_plan_nurse_d,pk_jhnism_test_rec_v_plan_nur_,p,"PRIMARY KEY (hospital_no, test_type, test_code, train_plan_nurse_code, train_plan_item_code)"
+jhnis,jhnism_test_rec_v_plan_nurse_m,pk_jhnism_test_rec_v_plan_nurs,p,"PRIMARY KEY (hospital_no, test_type, test_code, train_plan_nurse_code)"
+jhnis,jhnism_test_score,pk_jhnism_test_score,p,"PRIMARY KEY (hospital_no, test_code, test_item_code)"
+jhnis,jhnism_train_and_drill_dept,pk_jhnism_train_and_drill_dept,p,PRIMARY KEY (train_drill_code)
+jhnis,jhnism_train_and_drill_nursing,pk_jhnism_train_and_drill_nurs,p,PRIMARY KEY (train_drill_code)
+jhnis,jhnism_train_evaluation_dept,pk_jhnism_train_evaluation_dep,p,PRIMARY KEY (evaluation_code)
+jhnis,jhnism_train_evaluation_part,pk_jhnism_train_evaluation_par,p,"PRIMARY KEY (evaluation_code, train_drill_code, staff_id)"
+jhnis,jhnism_train_morning_questions,pk_jhnism_train_morning_questi,p,PRIMARY KEY (morning_questions_code)
+jhnis,jhnism_train_participant_list,pk_jhnism_train_participant_li,p,"PRIMARY KEY (train_drill_code, staff_id)"
+jhnis,jhnism_train_plan_dept_detail,pk_jhnism_train_plan_dept_deta,p,"PRIMARY KEY (train_plan_dept_code, train_plan_item_code)"
+jhnis,jhnism_train_plan_dept_master,pk_jhnism_train_plan_dept_mast,p,PRIMARY KEY (train_plan_dept_code)
+jhnis,jhnism_train_plan_nurse_detail,pk_jhnism_train_plan_nurse_det,p,"PRIMARY KEY (train_plan_nurse_code, train_plan_item_code)"
+jhnis,jhnism_train_plan_nurse_master,pk_jhnism_train_plan_nurse_mas,p,PRIMARY KEY (train_plan_nurse_code)
+jhnis,jhnism_train_rec,pk_jhnism_train_rec,p,"PRIMARY KEY (hospital_no, staff_id, start_date)"
+jhnis,jhnism_work_plan,pk_jhnism_work_plan,p,PRIMARY KEY (plan_id)
+jhnis,jhnism_work_plan_comment,pk_jhnism_work_plan_comment,p,PRIMARY KEY (comment_id)
+jhnis,jhnism_work_plan_content,pk_jhnism_work_plan_content,p,PRIMARY KEY (content_id)
+jhnis,jhnism_work_plan_operation,pk_jhnism_work_plan_operation,p,PRIMARY KEY (operation_id)
+jhnis,jhnism_work_plan_summary,pk_jhnism_work_plan_summary,p,PRIMARY KEY (summary_id)
+jhnis,jhnism_work_plan_view,pk_jhnism_work_plan_view,p,PRIMARY KEY (view_id)
+jhnis,jhnism_work_plan_vs_executor,pk_jhnism_work_plan_vs_executo,p,PRIMARY KEY (executor_id)
+jhnis,jhois_de_info_detail,pk_jhois_de_info_detail,p,PRIMARY KEY (case_seq)
+jhnis,jhois_de_info_detail_his,pk_jhois_de_info_detail_his,p,PRIMARY KEY (rec_id)
+jhnis,jhois_de_info_main,pk_jhois_de_info_main,p,PRIMARY KEY (case_seq)
+jhnis,jhois_de_sql,pk_jhois_de_sql,p,"PRIMARY KEY (de_code, template_id)"
+jhnis,jhois_template_index,pk_jhois_templet_index,p,PRIMARY KEY (template_id)
+jhnis,vital_signs_rec_his,pk_vital_signs_rec_his,p,"PRIMARY KEY (patient_id, visit_id, recording_date, time_point, vital_signs, baby_no)"
+report,dept_maintenance,pk_dept_maintenance,p,"PRIMARY KEY (dept_code, hospital_no)"
+report,r_blood_transfusion,pk_r_blood_transfusion,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+report,r_diag_comparing,pk_r_diag_comparing,p,"PRIMARY KEY (patient_id, visit_id, diag_compare_group)"
+report,r_diagnosis_baby,pk_r_diagnosis_baby,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_no)"
+report,r_diagnosis_doct,pk_r_diagnosis_doct,p,"PRIMARY KEY (patient_id, visit_id, diagnosis_type, diagnosis_no, hospital_no)"
+report,r_emr_pat_antibiotics,pk_r_emr_pat_antibiotics,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, id)"
+report,r_grave_ward_detail,pk_r_grave_ward_detail,p,"PRIMARY KEY (patient_id, visit_id, ward_name, enter_time, hospital_no)"
+report,r_jhinpat_fee_detail_items38,pk_r_fee_detail_items38,p,"PRIMARY KEY (patient_id, visit_id, hospital_no)"
+report,r_operation_doct,pk_r_operation_doct,p,"PRIMARY KEY (patient_id, visit_id, operation_no, hospital_no, display_no)"
+report,r_operation_doct_shushi,pk_r_operation_doct_shushi,p,"PRIMARY KEY (patient_id, visit_id, operation_no, operation_shushi_no, hospital_no, operation_type)"
+report,r_pat_delivery,pk_r_pat_delivery,p,"PRIMARY KEY (patient_id, hospital_no, visit_id)"
+report,r_pat_instrument_use,pk_r_pat_instrument_use,p,"PRIMARY KEY (patient_id, visit_id, instrument_use_no, hospital_no)"
+report,r_pat_master_index,pk_r_pat_master_index,p,"PRIMARY KEY (patient_id, hospital_no)"
+report,r_pat_neonatus_info,pk_r_pat_neonatus_info,p,"PRIMARY KEY (patient_id, visit_id)"
+report,r_pat_physical_restraint,pk_r_pat_physical_restraint,p,"PRIMARY KEY (patient_id, visit_id, restraint_no, hospital_no)"
+report,r_pat_pressure_sore,pk_r_pat_pressure_sore,p,"PRIMARY KEY (patient_id, visit_id, hospital_no, pressure_part, pressure_type)"
+report,r_pat_tumour,pk_r_pat_tumour,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+report,r_pat_tumour_detail,pk_r_pat_tumour_detail,p,"PRIMARY KEY (detail_no, visit_id, patient_id, hospital_no)"
+report,r_pat_visit,pk_r_pat_visit,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+report,r_pat_visit1,pk_r_pat_visit1,p,"PRIMARY KEY (visit_id, patient_id, hospital_no)"
+report,r_pat_visit_consult,pk_r_pat_visit_consult,p,"PRIMARY KEY (patient_id, visit_id, consult_no)"
+report,r_pat_visit_mental,pk_r_pat_visit_mental,p,"PRIMARY KEY (patient_id, visit_id, mental_id, hospital_no)"
+report,r_pat_visit_tcaoad,pk_r_pat_visit_tcaoad,p,"PRIMARY KEY (visit_id, patient_id, tcaoad_id, hospital_no)"
+report,r_pat_visit_treat_fl,pk_r_pat_visit_treat_fl,p,"PRIMARY KEY (visit_id, patient_id, fl_id, hospital_no)"
+report,r_pat_visit_treat_hl,pk_r_pat_visit_treat_hl,p,"PRIMARY KEY (visit_id, patient_id, hl_id, hospital_no)"
+report,set_boh_dict_detail,pk_set_boh_dict_detail,p,"PRIMARY KEY (boh_dict_id, boh_dict_name, item_code)"
+report,set_report_hospital_config,pk_set_report_hospital_config,p,PRIMARY KEY (xml_attribute_name)
+report,stat_doctorwork,pk_stat_doctorwork,p,PRIMARY KEY (id)
+report,stat_oupdoctor,pk_stat_oupdoctor,p,PRIMARY KEY (id)
+report,stat_ouppatient,pk_stat_ouppatient,p,PRIMARY KEY (id)
+report,stat_query_item_dict,pk_stat_query_item_dict,p,"PRIMARY KEY (field_name, field_comment, table_name)"
+report,stat_sickroom,pk_stat_sickroom,p,PRIMARY KEY (id)
+report,stat_users,pk_r_users,p,"PRIMARY KEY (user_id, hospital_no)"

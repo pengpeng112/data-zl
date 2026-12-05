@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "started_at": "2026-11-18T23:02:37.916170+00:00",
+    "db_url_host": "127.0.0.1:15432/data_asset_test",
+    "total_inserted": 270787,
+    "distribution": {
+      "undecided_candidate": 262841,
+      "rule_matched_candidate": 6424,
+      "unknown_candidate": 880,
+      "confirmed": 400,
+      "pending_approval": 242
+    },
+    "note": "进程内 TestClient 全链耗时（SQL+序列化，不含网络）；p 单位 ms"
+  },
+  "scenarios": [
+    {
+      "name": "summary",
+      "path": "/api/v1/datasets/classifications/summary",
+      "runs": 20,
+      "p50_ms": 707.2,
+      "p95_ms": 753.4,
+      "min_ms": 663.7,
+      "max_ms": 756.9,
+      "mean_ms": 714.1,
+      "statement_plans": [
+        {
+          "sql_headline": "SELECT (SELECT count(*) AS count_1 FROM (SELECT DISTINCT asset.asset_ds_classifications.object_type AS object_type, asset.asset_ds_classifications.object_ref AS object_ref FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR) AS anon_1) AS objects, count(*) FILTER (WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR AND asset.asset",
+          "plan": "Finalize Aggregate  (cost=59658.74..59658.75 rows=1 width=24) (actual rows=1 loops=1)\n  Buffers: shared hit=72193\n  InitPlan 1 (returns $0)\n    ->  Aggregate  (cost=45312.88..45312.89 rows=1 width=8) (actual rows=1 loops=1)\n          Buffers: shared hit=61386\n          ->  Unique  (cost=0.42..41931.09 rows=270543 width=27) (actual rows=270545 loops=1)\n                Buffers: shared hit=61386\n                ->  Index Only Scan using uq_ds_cls_single_active on asset_ds_classifications asset_ds_classifications_1  (cost=0.42..40578.38 rows=270543 width=27) (actual rows=270545 loops=1)\n                      Heap Fetches: 270545\n                      Buffers: shared hit=61386\n  ->  Gather  (cost=14345.63..14345.84 rows=2 width=16) (actual rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10807\n        ->  Partial Aggregate  (cost=13345.63..13345.64 rows=1 width=16) (actual rows=1 loops=3)\n              Buffers: shared hit=10807\n              ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..11935.28 rows=112828 width=16) (actual rows=90262 loops=3)\n                    Buffers: shared hit=10807\nPlanning Time: 0.153 ms\nExecution Time: 223.582 ms",
+          "execution_ms": "223.582"
+        },
+        {
+          "sql_headline": "SELECT coalesce(asset.asset_ds_classifications.object_physical_key ->> %(object_physical_key_1)s::VARCHAR, %(coalesce_2)s::VARCHAR) AS coalesce_1, count(*) AS count_1 FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR GROUP BY coalesce(asset.asset_ds_classifications.object_physical_key ->> %(object_physical_key_1)s::VARCHAR, %(coalesce_2)s::VARC",
+          "plan": "HashAggregate  (cost=36427.09..43507.71 rows=270543 width=40) (actual rows=1 loops=1)\n  Group Key: COALESCE((object_physical_key ->> 'source_code'::text), 'unknown'::text)\n  Planned Partitions: 16  Batches: 1  Memory Usage: 793kB\n  Buffers: shared hit=10807\n  ->  Seq Scan on asset_ds_classifications  (cost=0.00..14868.19 rows=270543 width=32) (actual rows=270545 loops=1)\n        Filter: (status = 'active'::text)\n        Rows Removed by Filter: 242\n        Buffers: shared hit=10807\nPlanning Time: 0.116 ms\nExecution Time: 198.965 ms",
+          "execution_ms": "198.965"
+        },
+        {
+          "sql_headline": "SELECT CASE WHEN (asset.asset_ds_classifications.evidence IS NULL) THEN %(param_1)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence) != %(jsonb_typeof_1)s::VARCHAR) THEN %(param_2)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence -> %(evidence_1)s::VARCHAR) = %(jsonb_typeof_2)s::VARCHAR AND (asset.asset_ds_classifications.evidence ->> %(evidence_2)s::VARCHAR",
+          "plan": "Finalize GroupAggregate  (cost=25589.88..25590.59 rows=2 width=40) (actual rows=3 loops=1)\n  Group Key: (CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)\n  Buffers: shared hit=10823\n  ->  Gather Merge  (cost=25589.88..25590.35 rows=4 width=40) (actual rows=9 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10823\n        ->  Sort  (cost=24589.86..24589.86 rows=2 width=40) (actual rows=3 loops=3)\n              Sort Key: (CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)\n              Sort Method: quicksort  Memory: 25kB\n              Buffers: shared hit=10823\n              Worker 0:  Sort Method: quicksort  Memory: 25kB\n              Worker 1:  Sort Method: quicksort  Memory: 25kB\n              ->  Partial HashAggregate  (cost=24589.62..24589.85 rows=2 width=40) (actual rows=3 loops=3)\n                    Group Key: CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END\n                    Batches: 1  Memory Usage: 24kB\n                    Buffers: shared hit=10807\n                    Worker 0:  Batches: 1  Memory Usage: 24kB\n                    Worker 1:  Batches: 1  Memory Usage: 24kB\n                    ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..24027.29 rows=112467 width=32) (actual rows=90048 loops=3)\n                          Filter: ((status = 'active'::text) AND (label_source = 'candidate'::text))\n                          Rows Removed by Filter: 214\n                          Buffers: shared hit=10807\nPlanning Time: 0.234 ms\nExecution Time: 195.908 ms",
+          "execution_ms": "195.908"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_ds_classifications.protection_level, count(*) AS count_1 FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR GROUP BY asset.asset_ds_classifications.protection_level",
+          "plan": "Finalize GroupAggregate  (cost=13781.06..13781.82 rows=3 width=11) (actual rows=3 loops=1)\n  Group Key: protection_level\n  Buffers: shared hit=10823\n  ->  Gather Merge  (cost=13781.06..13781.76 rows=6 width=11) (actual rows=9 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10823\n        ->  Sort  (cost=12781.03..12781.04 rows=3 width=11) (actual rows=3 loops=3)\n              Sort Key: protection_level\n              Sort Method: quicksort  Memory: 25kB\n              Buffers: shared hit=10823\n              Worker 0:  Sort Method: quicksort  Memory: 25kB\n              Worker 1:  Sort Method: quicksort  Memory: 25kB\n              ->  Partial HashAggregate  (cost=12780.98..12781.01 rows=3 width=11) (actual rows=3 loops=3)\n                    Group Key: protection_level\n                    Batches: 1  Memory Usage: 24kB\n                    Buffers: shared hit=10807\n                    Worker 0:  Batches: 1  Memory Usage: 24kB\n                    Worker 1:  Batches: 1  Memory Usage: 24kB\n                    ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..12217.35 rows=112726 width=3) (actual rows=90182 loops=3)\n                          Filter: (status = 'active'::text)\n                          Rows Removed by Filter: 81\n                          Buffers: shared hit=10807\nPlanning Time: 0.126 ms\nExecution Time: 46.804 ms",
+          "execution_ms": "46.804"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_api_keys.id, asset.asset_api_keys.key_name, asset.asset_api_keys.token, asset.asset_api_keys.token_hash, asset.asset_api_keys.enabled, asset.asset_api_keys.user_identifier, asset.asset_api_keys.expires_at, asset.asset_api_keys.created_at, asset.asset_api_keys.last_used_at FROM asset.asset_api_keys WHERE asset.asset_api_keys.enabled IS true AND (asset.asset_api_keys.token_hash = ",
+          "plan": "Bitmap Heap Scan on asset_api_keys  (cost=8.31..13.66 rows=1 width=154) (actual rows=1 loops=1)\n  Recheck Cond: ((token_hash = 'e23a2093a2c71627ee35754a70b943b2bccd92df14772a99e118fcbffb5ef2ad'::text) OR (token = 'test-token-p5-auth-2026'::text))\n  Filter: (enabled IS TRUE)\n  Heap Blocks: exact=1\n  Buffers: shared hit=3\n  ->  BitmapOr  (cost=8.31..8.31 rows=2 width=0) (actual rows=0 loops=1)\n        Buffers: shared hit=2\n        ->  Bitmap Index Scan on ix_asset_api_keys_token_hash  (cost=0.00..4.16 rows=1 width=0) (actual rows=1 loops=1)\n              Index Cond: (token_hash = 'e23a2093a2c71627ee35754a70b943b2bccd92df14772a99e118fcbffb5ef2ad'::text)\n              Buffers: shared hit=1\n        ->  Bitmap Index Scan on asset_api_keys_token_key  (cost=0.00..4.16 rows=1 width=0) (actual rows=0 loops=1)\n              Index Cond: (token = 'test-token-p5-auth-2026'::text)\n              Buffers: shared hit=1\nPlanning Time: 0.085 ms\nExecution Time: 0.046 ms",
+          "execution_ms": "0.046"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_user_roles.id, asset.asset_user_roles.user_identifier, asset.asset_user_roles.role_code, asset.asset_user_roles.source, asset.asset_user_roles.request_id, asset.asset_user_roles.status, asset.asset_user_roles.granted_by, asset.asset_user_roles.granted_at, asset.asset_user_roles.valid_from, asset.asset_user_roles.expires_at FROM asset.asset_user_roles WHERE asset.asset_user_roles",
+          "plan": "Index Scan using ix_asset_user_roles_user_status on asset_user_roles  (cost=0.15..8.18 rows=1 width=115) (actual rows=1 loops=1)\n  Index Cond: ((user_identifier = 'test-admin-p5'::text) AND (status = 'active'::text))\n  Filter: (((valid_from IS NULL) OR (valid_from <= '2026-11-19 07:02:58.28333+08'::timestamp with time zone)) AND ((expires_at IS NULL) OR (expires_at > '2026-11-19 07:02:58.28333+08'::timestamp with time zone)))\n  Buffers: shared hit=2\nPlanning Time: 0.069 ms\nExecution Time: 0.028 ms",
+          "execution_ms": "0.028"
+        }
+      ]
+    },
+    {
+      "name": "rule_matched_p1",
+      "path": "/api/v1/datasets/classifications?match_mode=rule_matched&limit=50&offset=0&paged=true",
+      "runs": 20,
+      "p50_ms": 636.7,
+      "p95_ms": 662.0,
+      "min_ms": 621.2,
+      "max_ms": 667.1,
+      "mean_ms": 638.5,
+      "statement_plans": [
+        {
+          "sql_headline": "SELECT asset.asset_ds_classifications.id, asset.asset_ds_classifications.object_type, asset.asset_ds_classifications.object_ref, asset.asset_ds_classifications.labels, asset.asset_ds_classifications.protection_level, asset.asset_ds_classifications.status, asset.asset_ds_classifications.version, asset.asset_ds_classifications.prev_version, asset.asset_ds_classifications.classified_by, asset.asset_d",
+          "plan": "Limit  (cost=0.42..1717.83 rows=50 width=393) (actual rows=50 loops=1)\n  Buffers: shared hit=13221\n  ->  Index Scan Backward using asset_ds_classifications_pkey on asset_ds_classifications  (cost=0.42..46507.77 rows=1354 width=393) (actual rows=50 loops=1)\n        Filter: ((CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)::text = 'rule_matched'::text)\n        Rows Removed by Filter: 264363\n        Buffers: shared hit=13221\nPlanning Time: 0.232 ms\nExecution Time: 418.881 ms",
+          "execution_ms": "418.881"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ds_classifications WHERE CASE WHEN (asset.asset_ds_classifications.evidence IS NULL) THEN %(param_1)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence) != %(jsonb_typeof_1)s::VARCHAR) THEN %(param_2)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence -> %(evidence_1)s::VARCHAR) = %(jsonb_typeof_2)s::VARCHAR AND (asset",
+          "plan": "Finalize Aggregate  (cost=24783.79..24783.80 rows=1 width=8) (actual rows=1 loops=1)\n  Buffers: shared hit=10807\n  ->  Gather  (cost=24783.57..24783.78 rows=2 width=8) (actual rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10807\n        ->  Partial Aggregate  (cost=23783.57..23783.58 rows=1 width=8) (actual rows=1 loops=3)\n              Buffers: shared hit=10807\n              ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..23782.16 rows=564 width=0) (actual rows=2141 loops=3)\n                    Filter: ((CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)::text = 'rule_matched'::text)\n                    Rows Removed by Filter: 88121\n                    Buffers: shared hit=10807\nPlanning Time: 0.120 ms\nExecution Time: 142.280 ms",
+          "execution_ms": "142.280"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_api_keys.id, asset.asset_api_keys.key_name, asset.asset_api_keys.token, asset.asset_api_keys.token_hash, asset.asset_api_keys.enabled, asset.asset_api_keys.user_identifier, asset.asset_api_keys.expires_at, asset.asset_api_keys.created_at, asset.asset_api_keys.last_used_at FROM asset.asset_api_keys WHERE asset.asset_api_keys.enabled IS true AND (asset.asset_api_keys.token_hash = ",
+          "plan": "Seq Scan on asset_api_keys  (cost=0.00..1.01 rows=1 width=154) (actual rows=1 loops=1)\n  Filter: ((enabled IS TRUE) AND ((token_hash = 'e23a2093a2c71627ee35754a70b943b2bccd92df14772a99e118fcbffb5ef2ad'::text) OR (token = 'test-token-p5-auth-2026'::text)))\n  Buffers: shared hit=1\nPlanning Time: 0.093 ms\nExecution Time: 0.027 ms",
+          "execution_ms": "0.027"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_user_roles.id, asset.asset_user_roles.user_identifier, asset.asset_user_roles.role_code, asset.asset_user_roles.source, asset.asset_user_roles.request_id, asset.asset_user_roles.status, asset.asset_user_roles.granted_by, asset.asset_user_roles.granted_at, asset.asset_user_roles.valid_from, asset.asset_user_roles.expires_at FROM asset.asset_user_roles WHERE asset.asset_user_roles",
+          "plan": "Seq Scan on asset_user_roles  (cost=0.00..1.02 rows=1 width=115) (actual rows=1 loops=1)\n  Filter: (((valid_from IS NULL) OR (valid_from <= '2026-11-19 07:03:15.232078+08'::timestamp with time zone)) AND ((expires_at IS NULL) OR (expires_at > '2026-11-19 07:03:15.232078+08'::timestamp with time zone)) AND (user_identifier = 'test-admin-p5'::text) AND (status = 'active'::text))\n  Buffers: shared hit=1\nPlanning Time: 0.061 ms\nExecution Time: 0.019 ms",
+          "execution_ms": "0.019"
+        }
+      ]
+    },
+    {
+      "name": "undecided_deep_offset250k",
+      "path": "/api/v1/datasets/classifications?match_mode=undecided&limit=50&offset=250000&paged=true",
+      "runs": 20,
+      "p50_ms": 772.2,
+      "p95_ms": 874.2,
+      "min_ms": 724.4,
+      "max_ms": 880.6,
+      "mean_ms": 782.7,
+      "statement_plans": [
+        {
+          "sql_headline": "SELECT asset.asset_ds_classifications.id, asset.asset_ds_classifications.object_type, asset.asset_ds_classifications.object_ref, asset.asset_ds_classifications.labels, asset.asset_ds_classifications.protection_level, asset.asset_ds_classifications.status, asset.asset_ds_classifications.version, asset.asset_ds_classifications.prev_version, asset.asset_ds_classifications.classified_by, asset.asset_d",
+          "plan": "Limit  (cost=25055.19..25055.41 rows=1 width=393) (actual rows=50 loops=1)\n  Buffers: shared hit=10883, temp read=9038 written=9460\n  ->  Gather Merge  (cost=24807.96..25055.19 rows=1128 width=393) (actual rows=250050 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10883, temp read=9038 written=9460\n        ->  Result  (cost=23807.94..23872.80 rows=564 width=393) (actual rows=83366 loops=3)\n              Buffers: shared hit=10883, temp read=9038 written=9460\n              ->  Sort  (cost=23807.94..23809.35 rows=564 width=361) (actual rows=83366 loops=3)\n                    Sort Key: id DESC\n                    Sort Method: external merge  Disk: 24552kB\n                    Buffers: shared hit=10883, temp read=9038 written=9460\n                    Worker 0:  Sort Method: external merge  Disk: 25392kB\n                    Worker 1:  Sort Method: external merge  Disk: 25464kB\n                    ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..23782.16 rows=564 width=361) (actual rows=87614 loops=3)\n                          Filter: ((CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)::text = 'undecided'::text)\n                          Rows Removed by Filter: 2649\n                          Buffers: shared hit=10807\nPlanning Time: 0.281 ms\nExecution Time: 537.733 ms",
+          "execution_ms": "537.733"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ds_classifications WHERE CASE WHEN (asset.asset_ds_classifications.evidence IS NULL) THEN %(param_1)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence) != %(jsonb_typeof_1)s::VARCHAR) THEN %(param_2)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence -> %(evidence_1)s::VARCHAR) = %(jsonb_typeof_2)s::VARCHAR AND (asset",
+          "plan": "Finalize Aggregate  (cost=24783.79..24783.80 rows=1 width=8) (actual rows=1 loops=1)\n  Buffers: shared hit=10807\n  ->  Gather  (cost=24783.57..24783.78 rows=2 width=8) (actual rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10807\n        ->  Partial Aggregate  (cost=23783.57..23783.58 rows=1 width=8) (actual rows=1 loops=3)\n              Buffers: shared hit=10807\n              ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..23782.16 rows=564 width=0) (actual rows=87614 loops=3)\n                    Filter: ((CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)::text = 'undecided'::text)\n                    Rows Removed by Filter: 2649\n                    Buffers: shared hit=10807\nPlanning Time: 0.127 ms\nExecution Time: 156.585 ms",
+          "execution_ms": "156.585"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_api_keys.id, asset.asset_api_keys.key_name, asset.asset_api_keys.token, asset.asset_api_keys.token_hash, asset.asset_api_keys.enabled, asset.asset_api_keys.user_identifier, asset.asset_api_keys.expires_at, asset.asset_api_keys.created_at, asset.asset_api_keys.last_used_at FROM asset.asset_api_keys WHERE asset.asset_api_keys.enabled IS true AND (asset.asset_api_keys.token_hash = ",
+          "plan": "Seq Scan on asset_api_keys  (cost=0.00..1.01 rows=1 width=154) (actual rows=1 loops=1)\n  Filter: ((enabled IS TRUE) AND ((token_hash = 'e23a2093a2c71627ee35754a70b943b2bccd92df14772a99e118fcbffb5ef2ad'::text) OR (token = 'test-token-p5-auth-2026'::text)))\n  Buffers: shared hit=1\nPlanning Time: 0.095 ms\nExecution Time: 0.035 ms",
+          "execution_ms": "0.035"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_user_roles.id, asset.asset_user_roles.user_identifier, asset.asset_user_roles.role_code, asset.asset_user_roles.source, asset.asset_user_roles.request_id, asset.asset_user_roles.status, asset.asset_user_roles.granted_by, asset.asset_user_roles.granted_at, asset.asset_user_roles.valid_from, asset.asset_user_roles.expires_at FROM asset.asset_user_roles WHERE asset.asset_user_roles",
+          "plan": "Seq Scan on asset_user_roles  (cost=0.00..1.02 rows=1 width=115) (actual rows=1 loops=1)\n  Filter: (((valid_from IS NULL) OR (valid_from <= '2026-11-19 07:03:30.836759+08'::timestamp with time zone)) AND ((expires_at IS NULL) OR (expires_at > '2026-11-19 07:03:30.836759+08'::timestamp with time zone)) AND (user_identifier = 'test-admin-p5'::text) AND (status = 'active'::text))\n  Buffers: shared hit=1\nPlanning Time: 0.063 ms\nExecution Time: 0.020 ms",
+          "execution_ms": "0.020"
+        }
+      ]
+    },
+    {
+      "name": "keyword_COL_123",
+      "path": "/api/v1/datasets/classifications?keyword=COL_123&limit=50&paged=true",
+      "runs": 20,
+      "p50_ms": 1245.0,
+      "p95_ms": 1319.7,
+      "min_ms": 1214.5,
+      "max_ms": 1376.8,
+      "mean_ms": 1254.3,
+      "statement_plans": [
+        {
+          "sql_headline": "SELECT asset.asset_ds_classifications.id, asset.asset_ds_classifications.object_type, asset.asset_ds_classifications.object_ref, asset.asset_ds_classifications.labels, asset.asset_ds_classifications.protection_level, asset.asset_ds_classifications.status, asset.asset_ds_classifications.version, asset.asset_ds_classifications.prev_version, asset.asset_ds_classifications.classified_by, asset.asset_d",
+          "plan": "Limit  (cost=0.42..3549.61 rows=50 width=393) (actual rows=50 loops=1)\n  Buffers: shared hit=7884\n  ->  Index Scan Backward using asset_ds_classifications_pkey on asset_ds_classifications  (cost=0.42..24063.89 rows=339 width=393) (actual rows=50 loops=1)\n        Filter: ((object_ref ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'table_name'::text) ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'column_name'::text) ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'schema_name'::text) ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'source_code'::text) ~~* '%COL_123%'::text))\n        Rows Removed by Filter: 146788\n        Buffers: shared hit=7884\nPlanning Time: 0.292 ms\nExecution Time: 746.890 ms",
+          "execution_ms": "746.890"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.object_ref ILIKE %(object_ref_1)s::VARCHAR OR (asset.asset_ds_classifications.object_physical_key ->> %(object_physical_key_1)s::VARCHAR) ILIKE %(param_1)s::VARCHAR OR (asset.asset_ds_classifications.object_physical_key ->> %(object_physical_key_2)s::VARCHAR) ILIKE %(param_2)s::VARCHAR OR (asset.ass",
+          "plan": "Finalize Aggregate  (cost=15474.46..15474.47 rows=1 width=8) (actual rows=1 loops=1)\n  Buffers: shared hit=10807\n  ->  Gather  (cost=15474.25..15474.46 rows=2 width=8) (actual rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10807\n        ->  Partial Aggregate  (cost=14474.25..14474.26 rows=1 width=8) (actual rows=1 loops=3)\n              Buffers: shared hit=10807\n              ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..14473.89 rows=141 width=0) (actual rows=370 loops=3)\n                    Filter: ((object_ref ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'table_name'::text) ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'column_name'::text) ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'schema_name'::text) ~~* '%COL_123%'::text) OR ((object_physical_key ->> 'source_code'::text) ~~* '%COL_123%'::text))\n                    Rows Removed by Filter: 89892\n                    Buffers: shared hit=10807\nPlanning Time: 0.218 ms\nExecution Time: 449.847 ms",
+          "execution_ms": "449.847"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_api_keys.id, asset.asset_api_keys.key_name, asset.asset_api_keys.token, asset.asset_api_keys.token_hash, asset.asset_api_keys.enabled, asset.asset_api_keys.user_identifier, asset.asset_api_keys.expires_at, asset.asset_api_keys.created_at, asset.asset_api_keys.last_used_at FROM asset.asset_api_keys WHERE asset.asset_api_keys.enabled IS true AND (asset.asset_api_keys.token_hash = ",
+          "plan": "Seq Scan on asset_api_keys  (cost=0.00..1.01 rows=1 width=154) (actual rows=1 loops=1)\n  Filter: ((enabled IS TRUE) AND ((token_hash = 'e23a2093a2c71627ee35754a70b943b2bccd92df14772a99e118fcbffb5ef2ad'::text) OR (token = 'test-token-p5-auth-2026'::text)))\n  Buffers: shared hit=1\nPlanning Time: 0.095 ms\nExecution Time: 0.036 ms",
+          "execution_ms": "0.036"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_user_roles.id, asset.asset_user_roles.user_identifier, asset.asset_user_roles.role_code, asset.asset_user_roles.source, asset.asset_user_roles.request_id, asset.asset_user_roles.status, asset.asset_user_roles.granted_by, asset.asset_user_roles.granted_at, asset.asset_user_roles.valid_from, asset.asset_user_roles.expires_at FROM asset.asset_user_roles WHERE asset.asset_user_roles",
+          "plan": "Seq Scan on asset_user_roles  (cost=0.00..1.02 rows=1 width=115) (actual rows=1 loops=1)\n  Filter: (((valid_from IS NULL) OR (valid_from <= '2026-11-19 07:03:50.949196+08'::timestamp with time zone)) AND ((expires_at IS NULL) OR (expires_at > '2026-11-19 07:03:50.949196+08'::timestamp with time zone)) AND (user_identifier = 'test-admin-p5'::text) AND (status = 'active'::text))\n  Buffers: shared hit=1\nPlanning Time: 0.072 ms\nExecution Time: 0.023 ms",
+          "execution_ms": "0.023"
+        }
+      ]
+    },
+    {
+      "name": "dashboard_summary_pulse",
+      "path": "/api/v1/dashboard/summary",
+      "runs": 10,
+      "p50_ms": 740.4,
+      "p95_ms": 845.6,
+      "min_ms": 695.6,
+      "max_ms": 846.5,
+      "mean_ms": 764.7,
+      "statement_plans": [
+        {
+          "sql_headline": "SELECT CASE WHEN (asset.asset_ds_classifications.evidence IS NULL) THEN %(param_1)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence) != %(jsonb_typeof_1)s::VARCHAR) THEN %(param_2)s::VARCHAR WHEN (jsonb_typeof(asset.asset_ds_classifications.evidence -> %(evidence_1)s::VARCHAR) = %(jsonb_typeof_2)s::VARCHAR AND (asset.asset_ds_classifications.evidence ->> %(evidence_2)s::VARCHAR",
+          "plan": "Finalize GroupAggregate  (cost=25589.87..25590.59 rows=2 width=40) (actual rows=3 loops=1)\n  Group Key: (CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)\n  Buffers: shared hit=10823\n  ->  Gather Merge  (cost=25589.87..25590.34 rows=4 width=40) (actual rows=9 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10823\n        ->  Sort  (cost=24589.85..24589.86 rows=2 width=40) (actual rows=3 loops=3)\n              Sort Key: (CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END)\n              Sort Method: quicksort  Memory: 25kB\n              Buffers: shared hit=10823\n              Worker 0:  Sort Method: quicksort  Memory: 25kB\n              Worker 1:  Sort Method: quicksort  Memory: 25kB\n              ->  Partial HashAggregate  (cost=24589.62..24589.84 rows=2 width=40) (actual rows=3 loops=3)\n                    Group Key: CASE WHEN (evidence IS NULL) THEN 'unknown'::character varying WHEN (jsonb_typeof(evidence) <> 'object'::text) THEN 'unknown'::character varying WHEN (((jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) AND ((evidence ->> 'name_signal'::text) = 'true'::text)) OR ((jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'domain'::text), ''::text)) <> ''::text)) OR ((jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) AND (btrim(COALESCE((evidence ->> 'comment'::text), ''::text)) <> ''::text))) THEN 'rule_matched'::character varying WHEN (((jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) AND ((evidence ->> 'no_rule_hit'::text) = 'true'::text)) OR ((evidence ->> 'suggestion_level'::text) = 'undecided'::text) OR (jsonb_typeof((evidence -> 'name_signal'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'domain'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'comment'::text)) = 'string'::text) OR (jsonb_typeof((evidence -> 'no_rule_hit'::text)) = 'boolean'::text) OR (jsonb_typeof((evidence -> 'suggestion_level'::text)) = 'string'::text)) THEN 'undecided'::character varying ELSE 'unknown'::character varying END\n                    Batches: 1  Memory Usage: 24kB\n                    Buffers: shared hit=10807\n                    Worker 0:  Batches: 1  Memory Usage: 24kB\n                    Worker 1:  Batches: 1  Memory Usage: 24kB\n                    ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..24027.28 rows=112467 width=32) (actual rows=90048 loops=3)\n                          Filter: ((status = 'active'::text) AND (label_source = 'candidate'::text))\n                          Rows Removed by Filter: 214\n                          Buffers: shared hit=10807\nPlanning Time: 0.230 ms\nExecution Time: 199.819 ms",
+          "execution_ms": "199.819"
+        },
+        {
+          "sql_headline": "SELECT coalesce(asset.asset_ds_classifications.object_physical_key ->> %(object_physical_key_1)s::VARCHAR, %(coalesce_2)s::VARCHAR) AS coalesce_1, count(*) AS count_1 FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR GROUP BY coalesce(asset.asset_ds_classifications.object_physical_key ->> %(object_physical_key_1)s::VARCHAR, %(coalesce_2)s::VARC",
+          "plan": "HashAggregate  (cost=36427.00..43507.59 rows=270542 width=40) (actual rows=1 loops=1)\n  Group Key: COALESCE((object_physical_key ->> 'source_code'::text), 'unknown'::text)\n  Planned Partitions: 16  Batches: 1  Memory Usage: 793kB\n  Buffers: shared hit=10807\n  ->  Seq Scan on asset_ds_classifications  (cost=0.00..14868.18 rows=270542 width=32) (actual rows=270545 loops=1)\n        Filter: (status = 'active'::text)\n        Rows Removed by Filter: 242\n        Buffers: shared hit=10807\nPlanning Time: 0.127 ms\nExecution Time: 184.228 ms",
+          "execution_ms": "184.228"
+        },
+        {
+          "sql_headline": "SELECT (SELECT count(*) AS count_1 FROM (SELECT DISTINCT asset.asset_ds_classifications.object_type AS object_type, asset.asset_ds_classifications.object_ref AS object_ref FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR) AS anon_1) AS objects, count(*) FILTER (WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR AND asset.asset",
+          "plan": "Finalize Aggregate  (cost=34678.96..34678.97 rows=1 width=24) (actual rows=1 loops=1)\n  Buffers: shared hit=13667\n  InitPlan 1 (returns $0)\n    ->  Aggregate  (cost=20333.10..20333.11 rows=1 width=8) (actual rows=1 loops=1)\n          Buffers: shared hit=2860\n          ->  Unique  (cost=0.42..16951.33 rows=270542 width=27) (actual rows=270545 loops=1)\n                Buffers: shared hit=2860\n                ->  Index Only Scan using uq_ds_cls_single_active on asset_ds_classifications asset_ds_classifications_1  (cost=0.42..15598.61 rows=270542 width=27) (actual rows=270545 loops=1)\n                      Heap Fetches: 51\n                      Buffers: shared hit=2860\n  ->  Gather  (cost=14345.62..14345.84 rows=2 width=16) (actual rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10807\n        ->  Partial Aggregate  (cost=13345.62..13345.64 rows=1 width=16) (actual rows=1 loops=3)\n              Buffers: shared hit=10807\n              ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..11935.27 rows=112828 width=16) (actual rows=90262 loops=3)\n                    Buffers: shared hit=10807\nPlanning Time: 0.138 ms\nExecution Time: 146.529 ms",
+          "execution_ms": "146.529"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_ds_classifications.protection_level, count(*) AS count_1 FROM asset.asset_ds_classifications WHERE asset.asset_ds_classifications.status = %(status_1)s::VARCHAR GROUP BY asset.asset_ds_classifications.protection_level",
+          "plan": "Finalize GroupAggregate  (cost=13781.05..13781.81 rows=3 width=11) (actual rows=3 loops=1)\n  Group Key: protection_level\n  Buffers: shared hit=10823\n  ->  Gather Merge  (cost=13781.05..13781.75 rows=6 width=11) (actual rows=9 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        Buffers: shared hit=10823\n        ->  Sort  (cost=12781.03..12781.04 rows=3 width=11) (actual rows=3 loops=3)\n              Sort Key: protection_level\n              Sort Method: quicksort  Memory: 25kB\n              Buffers: shared hit=10823\n              Worker 0:  Sort Method: quicksort  Memory: 25kB\n              Worker 1:  Sort Method: quicksort  Memory: 25kB\n              ->  Partial HashAggregate  (cost=12780.97..12781.00 rows=3 width=11) (actual rows=3 loops=3)\n                    Group Key: protection_level\n                    Batches: 1  Memory Usage: 24kB\n                    Buffers: shared hit=10807\n                    Worker 0:  Batches: 1  Memory Usage: 24kB\n                    Worker 1:  Batches: 1  Memory Usage: 24kB\n                    ->  Parallel Seq Scan on asset_ds_classifications  (cost=0.00..12217.34 rows=112726 width=3) (actual rows=90182 loops=3)\n                          Filter: (status = 'active'::text)\n                          Rows Removed by Filter: 81\n                          Buffers: shared hit=10807\nPlanning Time: 0.116 ms\nExecution Time: 47.053 ms",
+          "execution_ms": "47.053"
+        },
+        {
+          "sql_headline": "SELECT CASE WHEN (btrim(coalesce(asset_relation_reviews.from_table, '')) = '' OR btrim(coalesce(asset_relation_reviews.to_table, '')) = '') THEN %(param_1)s::VARCHAR WHEN (coalesce(cardinality(array_remove(string_to_array(regexp_replace(translate(upper(coalesce(coalesce(asset_relation_reviews.from_columns, ''), '')), '+|;', ',,'), '\\s', '', 'g'), ','), '')), 0) = 0 OR coalesce(cardinality(array_re",
+          "plan": "HashAggregate  (cost=75.06..113.65 rows=90 width=40) (actual rows=0 loops=1)\n  Group Key: CASE WHEN ((btrim(COALESCE(asset_relation_reviews.from_table, ''::text)) = ''::text) OR (btrim(COALESCE(asset_relation_reviews.to_table, ''::text)) = ''::text)) THEN 'risk'::character varying WHEN ((COALESCE(cardinality(array_remove(string_to_array(regexp_replace(translate(upper(COALESCE(COALESCE(asset_relation_reviews.from_columns, ''::text), ''::text)), '+|;'::text, ',,'::text), '\\s'::text, ''::text, 'g'::text), ','::text), ''::text)), 0) = 0) OR (COALESCE(cardinality(array_remove(string_to_array(regexp_replace(translate(upper(COALESCE(COALESCE(asset_relation_reviews.to_columns, ''::text), ''::text)), '+|;'::text, ',,'::text), '\\s'::text, ''::text, 'g'::text), ','::text), ''::text)), 0) = 0) OR (COALESCE(cardinality(array_remove(string_to_array(regexp_replace(translate(upper(COALESCE(COALESCE(asset_relation_reviews.from_columns, ''::text), ''::text)), '+|;'::text, ',,'::text), '\\s'::text, ''::text, 'g'::text), ','::text), ''::text)), 0) <> COALESCE(cardinality(array_remove(string_to_array(regexp_replace(translate(upper(COALESCE(COALESCE(asset_relation_reviews.to_columns, ''::text), ''::text)), '+|;'::text, ',,'::text), '\\s'::text, ''::text, 'g'::text), ','::text), ''::text)), 0))) THEN 'risk'::character varying WHEN (SubPlan 5) THEN 'risk'::character varying WHEN (upper(COALESCE(asset_relation_reviews.validation_status, ''::text)) <> ALL ('{SAMPLE_PASS,SAMPLE_VERIFIED,VERIFIED}'::text[])) THEN 'caution'::character varying WHEN (((SubPlan 6) <> 1) OR ((SubPlan 7) <> 1)) THEN 'caution'::character varying ELSE 'safe'::character varying END\n  Batches: 1  Memory Usage: 24kB\n  ->  Seq Scan on asset_relation_reviews  (cost=0.00..74.31 rows=150 width=32) (actual rows=0 loops=1)\n        SubPlan 5\n          ->  Seq Scan on asset_relations _ar  (cost=0.31..0.31 rows=1 width=0) (never executed)\n                Filter: ((upper(btrim(COALESCE(from_table, ''::text))) = upper(btrim(COALESCE(asset_relation_reviews.to_table, ''::text)))) AND (upper(btrim(COALESCE(to_table, ''::text))) = upper(btrim(COALESCE(asset_relation_reviews.from_table, ''::text)))) AND ((SubPlan 1) = $2) AND ((SubPlan 3) = $5))\n                InitPlan 2 (returns $2)\n                  ->  Aggregate  (cost=0.14..0.15 rows=1 width=32) (never executed)\n                        ->  Function Scan on unnest d_1  (cost=0.02..0.12 rows=10 width=32) (never executed)\n                InitPlan 4 (returns $5)\n                  ->  Aggregate  (cost=0.14..0.15 rows=1 width=32) (never executed)\n                        ->  Function Scan on unnest d_3  (cost=0.02..0.12 rows=10 width=32) (never executed)\n                SubPlan 1\n                  ->  Aggregate  (cost=0.14..0.15 rows=1 width=32) (never executed)\n                        ->  Function Scan on unnest d  (cost=0.02..0.12 rows=10 width=32) (never executed)\n                SubPlan 3\n                  ->  Aggregate  (cost=0.14..0.15 rows=1 width=32) (never executed)\n                        ->  Function Scan on unnest d_2  (cost=0.02..0.12 rows=10 width=32) (never executed)\n        SubPlan 6\n          ->  Aggregate  (cost=0.00..0.01 rows=1 width=8) (never executed)\n                ->  Seq Scan on asset_tables _t  (cost=0.00..0.00 rows=1 width=0) (never executed)\n                      Filter: ((upper(((COALESCE(schema_name, ''::text) || '.'::text) || upper(COALESCE(table_name, ''::text)))) = upper(btrim(COALESCE(asset_relation_reviews.from_table, ''::text)))) OR (upper(COALESCE(table_name, ''::text)) = upper(btrim(COALESCE(asset_relation_reviews.from_table, ''::text)))))\n        SubPlan 7\n          ->  Aggregate  (cost=0.00..0.01 rows=1 width=8) (never executed)\n                ->  Seq Scan on asset_tables _t_1  (cost=0.00..0.00 rows=1 width=0) (never executed)\n                      Filter: ((upper(((COALESCE(schema_name, ''::text) || '.'::text) || upper(COALESCE(table_name, ''::text)))) = upper(btrim(COALESCE(asset_relation_reviews.to_table, ''::text)))) OR (upper(COALESCE(table_name, ''::text)) = upper(btrim(COALESCE(asset_relation_reviews.to_table, ''::text)))))\nPlanning:\n  Buffers: shared hit=9\nPlanning Time: 0.466 ms\nExecution Time: 0.115 ms",
+          "execution_ms": "0.115"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_column_value_domains",
+          "plan": "Aggregate  (cost=14.12..14.13 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_column_value_domains  (cost=0.00..13.30 rows=330 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.120 ms\nExecution Time: 0.032 ms",
+          "execution_ms": "0.032"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_tables.domain, count(*) AS count_1 FROM asset.asset_tables WHERE asset.asset_tables.domain IS NOT NULL AND asset.asset_tables.domain != %(domain_1)s::VARCHAR GROUP BY asset.asset_tables.domain ORDER BY count(*) DESC LIMIT %(param_1)s::INTEGER",
+          "plan": "Limit  (cost=0.03..0.03 rows=1 width=13) (actual rows=0 loops=1)\n  ->  Sort  (cost=0.03..0.03 rows=1 width=13) (actual rows=0 loops=1)\n        Sort Key: (count(*)) DESC\n        Sort Method: quicksort  Memory: 25kB\n        ->  HashAggregate  (cost=0.01..0.01 rows=1 width=13) (actual rows=0 loops=1)\n              Group Key: domain\n              Batches: 1  Memory Usage: 24kB\n              ->  Seq Scan on asset_tables  (cost=0.00..0.00 rows=1 width=5) (actual rows=0 loops=1)\n                    Filter: ((domain IS NOT NULL) AND (domain <> ''::text))\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.058 ms\nExecution Time: 0.028 ms",
+          "execution_ms": "0.028"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_api_keys.id, asset.asset_api_keys.key_name, asset.asset_api_keys.token, asset.asset_api_keys.token_hash, asset.asset_api_keys.enabled, asset.asset_api_keys.user_identifier, asset.asset_api_keys.expires_at, asset.asset_api_keys.created_at, asset.asset_api_keys.last_used_at FROM asset.asset_api_keys WHERE asset.asset_api_keys.enabled IS true AND (asset.asset_api_keys.token_hash = ",
+          "plan": "Seq Scan on asset_api_keys  (cost=0.00..1.01 rows=1 width=154) (actual rows=1 loops=1)\n  Filter: ((enabled IS TRUE) AND ((token_hash = 'e23a2093a2c71627ee35754a70b943b2bccd92df14772a99e118fcbffb5ef2ad'::text) OR (token = 'test-token-p5-auth-2026'::text)))\n  Buffers: shared hit=1\nPlanning Time: 0.064 ms\nExecution Time: 0.027 ms",
+          "execution_ms": "0.027"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_quality_findings WHERE asset.asset_quality_findings.status IN (%(status_1_1)s::VARCHAR, %(status_1_2)s::VARCHAR)",
+          "plan": "Aggregate  (cost=9.65..9.66 rows=1 width=8) (actual rows=1 loops=1)\n  Buffers: shared hit=4\n  ->  Bitmap Heap Scan on asset_quality_findings  (cost=4.30..9.64 rows=2 width=0) (actual rows=0 loops=1)\n        Recheck Cond: (status = ANY ('{open,acknowledged}'::text[]))\n        Buffers: shared hit=4\n        ->  Bitmap Index Scan on idx_asset_quality_findings_status  (cost=0.00..4.30 rows=2 width=0) (actual rows=0 loops=1)\n              Index Cond: (status = ANY ('{open,acknowledged}'::text[]))\n              Buffers: shared hit=4\nPlanning:\n  Buffers: shared hit=3\nPlanning Time: 0.060 ms\nExecution Time: 0.026 ms",
+          "execution_ms": "0.026"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_ai_tool_calls.tool_name, count(*) AS count_1 FROM asset.asset_ai_tool_calls GROUP BY asset.asset_ai_tool_calls.tool_name ORDER BY count(*) DESC LIMIT %(param_1)s::INTEGER",
+          "plan": "Limit  (cost=23.05..23.07 rows=8 width=40) (actual rows=0 loops=1)\n  ->  Sort  (cost=23.05..23.55 rows=200 width=40) (actual rows=0 loops=1)\n        Sort Key: (count(*)) DESC\n        Sort Method: quicksort  Memory: 25kB\n        ->  HashAggregate  (cost=17.05..19.05 rows=200 width=40) (actual rows=0 loops=1)\n              Group Key: tool_name\n              Batches: 1  Memory Usage: 40kB\n              ->  Seq Scan on asset_ai_tool_calls  (cost=0.00..14.70 rows=470 width=32) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.040 ms\nExecution Time: 0.025 ms",
+          "execution_ms": "0.025"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_quality_issues WHERE asset.asset_quality_issues.status IN (%(status_1_1)s::VARCHAR, %(status_1_2)s::VARCHAR)",
+          "plan": "Aggregate  (cost=9.63..9.64 rows=1 width=8) (actual rows=1 loops=1)\n  Buffers: shared hit=4\n  ->  Bitmap Heap Scan on asset_quality_issues  (cost=4.29..9.63 rows=2 width=0) (actual rows=0 loops=1)\n        Recheck Cond: ((status)::text = ANY ('{resolved,accepted_risk}'::text[]))\n        Buffers: shared hit=4\n        ->  Bitmap Index Scan on ix_asset_quality_issues_status  (cost=0.00..4.28 rows=2 width=0) (actual rows=0 loops=1)\n              Index Cond: ((status)::text = ANY ('{resolved,accepted_risk}'::text[]))\n              Buffers: shared hit=4\nPlanning:\n  Buffers: shared hit=9\nPlanning Time: 0.076 ms\nExecution Time: 0.025 ms",
+          "execution_ms": "0.025"
+        },
+        {
+          "sql_headline": "SELECT count(distinct(asset.asset_tables.domain)) AS count_1 FROM asset.asset_tables WHERE asset.asset_tables.domain IS NOT NULL",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_tables  (cost=0.00..0.00 rows=1 width=5) (actual rows=0 loops=1)\n        Filter: (domain IS NOT NULL)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.034 ms\nExecution Time: 0.023 ms",
+          "execution_ms": "0.023"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_relations.confidence, count(*) AS count_1 FROM asset.asset_relations GROUP BY asset.asset_relations.confidence ORDER BY count(*) DESC",
+          "plan": "Sort  (cost=0.03..0.03 rows=1 width=10) (actual rows=0 loops=1)\n  Sort Key: (count(*)) DESC\n  Sort Method: quicksort  Memory: 25kB\n  ->  HashAggregate  (cost=0.01..0.01 rows=1 width=10) (actual rows=0 loops=1)\n        Group Key: confidence\n        Batches: 1  Memory Usage: 24kB\n        ->  Seq Scan on asset_relations  (cost=0.00..0.00 rows=1 width=2) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.047 ms\nExecution Time: 0.023 ms",
+          "execution_ms": "0.023"
+        },
+        {
+          "sql_headline": "SELECT coalesce(asset.asset_tables.schema_name, asset.asset_tables.namespace_name, %(coalesce_1)s::VARCHAR) AS schema_key, count(*) AS cnt FROM asset.asset_tables GROUP BY coalesce(asset.asset_tables.schema_name, asset.asset_tables.namespace_name, %(coalesce_1)s::VARCHAR) ORDER BY count(*) DESC LIMIT %(param_1)s::INTEGER",
+          "plan": "Limit  (cost=0.03..0.03 rows=1 width=40) (actual rows=0 loops=1)\n  ->  Sort  (cost=0.03..0.03 rows=1 width=40) (actual rows=0 loops=1)\n        Sort Key: (count(*)) DESC\n        Sort Method: quicksort  Memory: 25kB\n        ->  HashAggregate  (cost=0.01..0.01 rows=1 width=40) (actual rows=0 loops=1)\n              Group Key: COALESCE(schema_name, namespace_name, '?'::text)\n              Batches: 1  Memory Usage: 24kB\n              ->  Seq Scan on asset_tables  (cost=0.00..0.00 rows=1 width=32) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.046 ms\nExecution Time: 0.023 ms",
+          "execution_ms": "0.023"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_column_value_domains WHERE asset.asset_column_value_domains.conflict_status = %(conflict_status_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=8.38..8.39 rows=1 width=8) (actual rows=1 loops=1)\n  Buffers: shared hit=1\n  ->  Index Only Scan using ix_asset_column_value_domains_status on asset_column_value_domains  (cost=0.15..8.38 rows=1 width=0) (actual rows=0 loops=1)\n        Index Cond: (conflict_status = 'conflicted'::text)\n        Heap Fetches: 0\n        Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.058 ms\nExecution Time: 0.023 ms",
+          "execution_ms": "0.023"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_relation_reviews.review_status, count(*) AS count_1 FROM asset.asset_relation_reviews GROUP BY asset.asset_relation_reviews.review_status",
+          "plan": "HashAggregate  (cost=12.25..12.55 rows=30 width=14) (actual rows=0 loops=1)\n  Group Key: review_status\n  Batches: 1  Memory Usage: 24kB\n  ->  Seq Scan on asset_relation_reviews  (cost=0.00..11.50 rows=150 width=6) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.046 ms\nExecution Time: 0.023 ms",
+          "execution_ms": "0.023"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_quality_issues.status, count(*) AS count_1 FROM asset.asset_quality_issues GROUP BY asset.asset_quality_issues.status",
+          "plan": "HashAggregate  (cost=10.15..10.25 rows=10 width=58) (actual rows=0 loops=1)\n  Group Key: status\n  Batches: 1  Memory Usage: 24kB\n  ->  Seq Scan on asset_quality_issues  (cost=0.00..10.10 rows=10 width=50) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=9\nPlanning Time: 0.065 ms\nExecution Time: 0.022 ms",
+          "execution_ms": "0.022"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_relations WHERE lower(coalesce(asset.asset_relations.relation_layer, %(coalesce_1)s::VARCHAR)) = %(lower_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_relations  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: (lower(COALESCE(relation_layer, 'formal'::text)) = 'formal'::text)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.068 ms\nExecution Time: 0.022 ms",
+          "execution_ms": "0.022"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_ai_quality_jobs.status, count(*) AS count_1 FROM asset.asset_ai_quality_jobs GROUP BY asset.asset_ai_quality_jobs.status",
+          "plan": "HashAggregate  (cost=12.40..14.00 rows=160 width=40) (actual rows=0 loops=1)\n  Group Key: status\n  Batches: 1  Memory Usage: 40kB\n  ->  Seq Scan on asset_ai_quality_jobs  (cost=0.00..11.60 rows=160 width=32) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.044 ms\nExecution Time: 0.021 ms",
+          "execution_ms": "0.021"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_column_value_domains WHERE asset.asset_column_value_domains.status = %(status_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=14.95..14.96 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_column_value_domains  (cost=0.00..14.12 rows=330 width=0) (actual rows=0 loops=1)\n        Filter: (status = 'confirmed'::text)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.063 ms\nExecution Time: 0.021 ms",
+          "execution_ms": "0.021"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_relation_reviews",
+          "plan": "Aggregate  (cost=11.88..11.88 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_relation_reviews  (cost=0.00..11.50 rows=150 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.064 ms\nExecution Time: 0.020 ms",
+          "execution_ms": "0.020"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_user_roles.id, asset.asset_user_roles.user_identifier, asset.asset_user_roles.role_code, asset.asset_user_roles.source, asset.asset_user_roles.request_id, asset.asset_user_roles.status, asset.asset_user_roles.granted_by, asset.asset_user_roles.granted_at, asset.asset_user_roles.valid_from, asset.asset_user_roles.expires_at FROM asset.asset_user_roles WHERE asset.asset_user_roles",
+          "plan": "Seq Scan on asset_user_roles  (cost=0.00..1.02 rows=1 width=115) (actual rows=1 loops=1)\n  Filter: (((valid_from IS NULL) OR (valid_from <= '2026-11-19 07:04:19.944355+08'::timestamp with time zone)) AND ((expires_at IS NULL) OR (expires_at > '2026-11-19 07:04:19.944355+08'::timestamp with time zone)) AND (user_identifier = 'test-admin-p5'::text) AND (status = 'active'::text))\n  Buffers: shared hit=1\nPlanning Time: 0.060 ms\nExecution Time: 0.019 ms",
+          "execution_ms": "0.019"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_tables",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_tables  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.064 ms\nExecution Time: 0.019 ms",
+          "execution_ms": "0.019"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_quality_issues WHERE (asset.asset_quality_issues.status NOT IN (%(status_1_1)s::VARCHAR, %(status_1_2)s::VARCHAR, %(status_1_3)s::VARCHAR, %(status_1_4)s::VARCHAR, %(status_1_5)s::VARCHAR))",
+          "plan": "Aggregate  (cost=10.17..10.18 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_quality_issues  (cost=0.00..10.16 rows=5 width=0) (actual rows=0 loops=1)\n        Filter: ((status)::text <> ALL ('{resolved,accepted_risk,false_positive,duplicate,cancelled}'::text[]))\nPlanning:\n  Buffers: shared hit=9\nPlanning Time: 0.098 ms\nExecution Time: 0.019 ms",
+          "execution_ms": "0.019"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_data_sources WHERE asset.asset_data_sources.enabled IS true",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_data_sources  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: (enabled IS TRUE)\nPlanning:\n  Buffers: shared hit=7\nPlanning Time: 0.057 ms\nExecution Time: 0.018 ms",
+          "execution_ms": "0.018"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_quality_issues",
+          "plan": "Aggregate  (cost=10.12..10.13 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_quality_issues  (cost=0.00..10.10 rows=10 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=9\nPlanning Time: 0.078 ms\nExecution Time: 0.018 ms",
+          "execution_ms": "0.018"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_data_sources",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_data_sources  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=7\nPlanning Time: 0.047 ms\nExecution Time: 0.017 ms",
+          "execution_ms": "0.017"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_columns",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_columns  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.031 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_relations",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_relations  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.048 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_systems",
+          "plan": "Aggregate  (cost=0.00..0.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_systems  (cost=0.00..0.00 rows=1 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.047 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_identity_persons",
+          "plan": "Aggregate  (cost=11.62..11.63 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_identity_persons  (cost=0.00..11.30 rows=130 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.044 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_identity_sync_diffs WHERE asset.asset_identity_sync_diffs.status = %(status_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=13.00..13.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_identity_sync_diffs  (cost=0.00..13.00 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: (status = 'open'::text)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.037 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_quality_rules WHERE asset.asset_quality_rules.enabled IS true",
+          "plan": "Aggregate  (cost=11.55..11.56 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_quality_rules  (cost=0.00..11.40 rows=62 width=0) (actual rows=0 loops=1)\n        Filter: (enabled IS TRUE)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.042 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_tool_calls WHERE asset.asset_ai_tool_calls.tool_name = %(tool_name_1)s::VARCHAR AND asset.asset_ai_tool_calls.called_at >= %(called_at_1)s::TIMESTAMP WITH TIME ZONE",
+          "plan": "Aggregate  (cost=17.05..17.06 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_tool_calls  (cost=0.00..17.05 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: ((called_at >= '2026-11-12 07:04:19.996547+08'::timestamp with time zone) AND (tool_name = 'ai_sql_generate'::text))\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.034 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_govern_audit_logs WHERE asset.asset_govern_audit_logs.module = %(module_1)s::VARCHAR AND asset.asset_govern_audit_logs.entity_type = %(entity_type_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=15.10..15.11 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_govern_audit_logs  (cost=0.00..15.10 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: ((module = 'ai'::text) AND (entity_type = 'ai_asset_ask'::text))\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.043 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_govern_audit_logs WHERE asset.asset_govern_audit_logs.module = %(module_1)s::VARCHAR AND asset.asset_govern_audit_logs.entity_type = %(entity_type_1)s::VARCHAR AND asset.asset_govern_audit_logs.created_at >= %(created_at_1)s::TIMESTAMP WITH TIME ZONE",
+          "plan": "Aggregate  (cost=15.95..15.96 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_govern_audit_logs  (cost=0.00..15.95 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: ((created_at >= '2026-11-12 07:04:20.003183+08'::timestamp with time zone) AND (module = 'ai'::text) AND (entity_type = 'ai_asset_ask'::text))\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.058 ms\nExecution Time: 0.016 ms",
+          "execution_ms": "0.016"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_metadata_snapshots",
+          "plan": "Aggregate  (cost=14.50..14.51 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_metadata_snapshots  (cost=0.00..13.60 rows=360 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.037 ms\nExecution Time: 0.015 ms",
+          "execution_ms": "0.015"
+        },
+        {
+          "sql_headline": "SELECT asset.asset_quality_check_runs.id, asset.asset_quality_check_runs.task_id, asset.asset_quality_check_runs.system_code, asset.asset_quality_check_runs.source_code, asset.asset_quality_check_runs.started_at, asset.asset_quality_check_runs.finished_at, asset.asset_quality_check_runs.triggered_by, asset.asset_quality_check_runs.total_rules, asset.asset_quality_check_runs.total_findings, asset.a",
+          "plan": "Limit  (cost=0.15..0.29 rows=1 width=212) (actual rows=0 loops=1)\n  Buffers: shared hit=1\n  ->  Index Scan Backward using asset_quality_check_runs_pkey on asset_quality_check_runs  (cost=0.15..49.25 rows=340 width=212) (actual rows=0 loops=1)\n        Buffers: shared hit=1\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.045 ms\nExecution Time: 0.015 ms",
+          "execution_ms": "0.015"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_tool_calls WHERE asset.asset_ai_tool_calls.tool_name = %(tool_name_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=15.88..15.89 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_tool_calls  (cost=0.00..15.88 rows=2 width=0) (actual rows=0 loops=1)\n        Filter: (tool_name = 'ai_sql_generate'::text)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.035 ms\nExecution Time: 0.015 ms",
+          "execution_ms": "0.015"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_tool_calls WHERE asset.asset_ai_tool_calls.tool_name = %(tool_name_1)s::VARCHAR AND asset.asset_ai_tool_calls.response_summary LIKE %(response_summary_1)s::VARCHAR",
+          "plan": "Aggregate  (cost=17.05..17.06 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_tool_calls  (cost=0.00..17.05 rows=1 width=0) (actual rows=0 loops=1)\n        Filter: ((response_summary ~~ 'generated=%'::text) AND (tool_name = 'ai_sql_generate'::text))\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.038 ms\nExecution Time: 0.015 ms",
+          "execution_ms": "0.015"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_quality_jobs",
+          "plan": "Aggregate  (cost=12.00..12.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_quality_jobs  (cost=0.00..11.60 rows=160 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.050 ms\nExecution Time: 0.015 ms",
+          "execution_ms": "0.015"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_quality_results",
+          "plan": "Aggregate  (cost=12.88..12.88 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_quality_results  (cost=0.00..12.30 rows=230 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.038 ms\nExecution Time: 0.015 ms",
+          "execution_ms": "0.015"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_identity_departments",
+          "plan": "Aggregate  (cost=13.00..13.01 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_identity_departments  (cost=0.00..12.40 rows=240 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=2\nPlanning Time: 0.039 ms\nExecution Time: 0.014 ms",
+          "execution_ms": "0.014"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_tool_calls",
+          "plan": "Aggregate  (cost=15.88..15.88 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_tool_calls  (cost=0.00..14.70 rows=470 width=0) (actual rows=0 loops=1)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.029 ms\nExecution Time: 0.014 ms",
+          "execution_ms": "0.014"
+        },
+        {
+          "sql_headline": "SELECT count(*) AS count_1 FROM asset.asset_ai_tool_calls WHERE asset.asset_ai_tool_calls.called_at >= %(called_at_1)s::TIMESTAMP WITH TIME ZONE",
+          "plan": "Aggregate  (cost=16.27..16.28 rows=1 width=8) (actual rows=1 loops=1)\n  ->  Seq Scan on asset_ai_tool_calls  (cost=0.00..15.88 rows=157 width=0) (actual rows=0 loops=1)\n        Filter: (called_at >= '2026-11-12 07:04:20.048524+08'::timestamp with time zone)\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 0.030 ms\nExecution Time: 0.014 ms",
+          "execution_ms": "0.014"
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "deleted_rows": 270787,
+    "finished_at": "2026-11-18T23:04:28.644878+00:00"
+  }
+}

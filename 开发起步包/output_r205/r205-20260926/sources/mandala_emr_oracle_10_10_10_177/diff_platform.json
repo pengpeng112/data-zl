@@ -1,0 +1,34 @@
+{
+ "source_code": "mandala_emr_oracle_10_10_10_177",
+ "system_code": "MANDALA_EMR",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "BEEPAT",
+   "src_tables": 29,
+   "src_columns": 227,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 29,
+   "delta_columns": 227
+  },
+  {
+   "schema": "EMR",
+   "src_tables": 1060,
+   "src_columns": 29269,
+   "platform_tables": 1354,
+   "platform_col_rows": 29269,
+   "delta_tables": -294,
+   "delta_columns": 0
+  },
+  {
+   "schema": "SCOTT",
+   "src_tables": 4,
+   "src_columns": 18,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 4,
+   "delta_columns": 18
+  }
+ ]
+}

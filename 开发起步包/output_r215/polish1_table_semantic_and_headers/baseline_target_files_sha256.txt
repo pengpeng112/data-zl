@@ -1,0 +1,12 @@
+# 待改文件起始 SHA256 2026-11-21 10:59:13 HEAD=169d6f8
+89693bcf9dc53e5805371ec4e901ca60247fdef6338b1f63c96c653a2600fe12 *frontend/src/views/asset/governance-workbench/index.vue
+35080de5e7150176f194f94de2ddafbad7fbbb73bb1caee792c23fe6056427af *frontend/src/views/asset/relation-review/index.vue
+033b0aca0fb6382b49bccda7f8b116b7e67e8fc2e8ec486bf3177b7d917ce80c *frontend/src/views/asset/relation-recipes/index.vue
+32b12c60dc0f2c7592df5c5581993da692b7c5287d1ce4acdf615a2e78edbdda *frontend/src/views/asset/ai-context/index.vue
+7f3c48aef43453915410673fb4e7a9351a751aee154d8f12ca26b43dca3e5e47 *frontend/src/views/identity/authorizations/index.vue
+087d6602b0c4f9ee63937f707188cc43e2520268465e25f3dcf214d41724eb25 *frontend/src/views/ops/tools/index.vue
+e43535f4d81392d4f011199ca0e976b82da801753252067baa51d5bde64df787 *frontend/src/views/asset/table-detail/index.vue
+666c449a4884fe8ba0a70350a05dda0011ae9474041329b47ca6ab52b4918e73 *frontend/src/views/asset/governance-workbench/ValueDomainColumnCluster.vue
+7ef01282984f4d5bf85194ff501ff35b5e5632a99821c479ab9c3a1f19f35cdf *frontend/src/views/asset/ai-sql/components/ReAiCopilotInline.vue
+27f46ead00c0642bb06274fe41b7c8aa0fd026ac56b897d7f871309130197b1f *backend/app/schemas/asset.py
+2aefdd81d6215f5a4178615a88f6b3a156327a8d9e80164c68586edf770c6fb5 *backend/app/api/v1/tables.py

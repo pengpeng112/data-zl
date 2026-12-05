@@ -1,0 +1,46 @@
+{
+ "generated_at": "2026-11-22T16:59:04+08:00",
+ "normalize_rule": "UPPER(schema).UPPER(table)+列名排序大写；正式关系缺 schema 时按 T1 唯一映射补全（裸表名全库唯一才映射）",
+ "draft_total": 903,
+ "buckets": {
+  "B_MANUAL_REVIEW": 811,
+  "C_MISSING_META": 68,
+  "C_COLUMN_MISMATCH": 6,
+  "C_DUP_FORMAL": 1,
+  "C_DUP_DRAFT": 5,
+  "A_RECOMMEND_APPROVE": 12
+ },
+ "normalize_failed": 0,
+ "approved_no_promote": [
+  {
+   "id": 711,
+   "from": "HIS.OUTP_MR_DIAG_DESC",
+   "to": "HIS.OUTP_TREAT_REC",
+   "reason": "两端键重复"
+  },
+  {
+   "id": 721,
+   "from": "HIS.OUTP_MR",
+   "to": "HIS.OUTP_MR_DIAG_DESC",
+   "reason": "两端键重复"
+  },
+  {
+   "id": 729,
+   "from": "OUTPADM.CLINIC_INDEX",
+   "to": "COMM.CLINIC_TYPE_SETTING",
+   "reason": "两端键重复"
+  },
+  {
+   "id": 766,
+   "from": "COMM.OFFICIAL_DRUG_CATALOG",
+   "to": "COMM.OFFICIAL_DRUG_CATALOG_CLASS",
+   "reason": "零样本"
+  },
+  {
+   "id": 817,
+   "from": "PHARMACY.DRUG_PROVIDE_APPLICATION",
+   "to": "PHARMACY.DRUG_STOCK",
+   "reason": "两端键重复"
+  }
+ ]
+}

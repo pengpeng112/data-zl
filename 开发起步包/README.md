@@ -57,9 +57,10 @@
 | 历史阶段计划/历史决策原则 | 本组历史入口及原专项 | 不恢复旧提示词，先读后继入口与当前55 |
 | 历史归档 | _archive/ | 原路径/哈希/替代入口可追溯，禁止直接执行旧授权 |
 | 源码与工具 | backend/frontend/deploy/tools/drivers | 不随文档归档搬动运行依赖 |
-| 临时与构建 | _scratch/artifacts/缓存 | 核进程、归属和Git忽略后处理 |
+| 临时与构建 | _scratch/artifacts/缓存 | 临时命令用 `tools/with_task_temp.py`，退出后清理本次临时目录。既有材料核归属、引用和进程后处理 |
 | 受限本机材料 | 取数/.ssh/工具隐藏目录 | 遵守脱敏、凭据和工具固定路径规则 |
-| 跨仓库 | 根目录三仓库三份 md | 地图是 L2 事实源；检查提示词是归档跳转；问题清单是历史评审 |
+| 跨仓库 | [三仓库互通地图](../三仓库互通地图.md)、[跨项目查找和引用 SQL](../取数/START_HERE.md#跨项目查找和引用-sql) | 地图是 L2 事实源，SQL 入口用于找平台版本及本机历史线索，两份旧提示词根路径为归档跳转 |
+| ODS 抽取专题与服务器连接 | `../ODS抽取与服务器连接/`（仓库根） | 当前；DataX-Web（10.10.9.169）抽取链路、跳板登录与只读核查、JHEMR 同步执行计划（待批准）；连接权威口径见 216 |
 | 外部案例 | `梁志刚数据治理(1).pdf` | 别院数据集实践，不覆盖 40 号口径和 55 |
 | 后续 AI 物理索引 | 根 `INDEX.md`「物理目录」 | 只回答去哪读。完成状态仍以 55 和本文件分组为准 |
 
@@ -73,6 +74,9 @@
 | P0 | `215_系统可扩展性与工程治理改进执行计划.md` + `output_r215/` | **Day1–Day5 & Fix1–Fix3 本地隔离全绿**（2026-11-19，未提交 Git） | 工程可扩展性基线与演进合同；收官报告见 `output_r215/fix3_zero_failure_and_scale_closure/总收官验收报告_DAY1至FIX3.md` |
 | P0 | `204_启动入口与文档分层整理及持续维护执行计划.md` | **当前** | 文档维护规范与 §8 跨 AI/跨模型协作占用协议（`tools/ai_handoff.py`） |
 | P0 | `205_全系统数据库只读再探索与差量分析长任务计划.md` | **执行中**（当前范围见 55） | 全系统只读差量再探索；剩余范围以 55 和原 checkpoint 为准，禁止恢复旧重采/旧授权 |
+| P0 | `222_全系统数据资产对齐与深度治理分批执行计划.md` | **T1–T6 主体已执行，2026-11-23 复核勘误并收口转 `223`**（见 `output_r222/222_交接任务文档.md` §0） | 承接 `r205`/`219` 元数据回灌、HIS 方案甲收敛、13 源值域采集与关系体检；复核查出的脚本/资产包缺陷及未闭环项统一交由 `223` 承接 |
+| P0 | `223_222缺陷返工与平台全链路完善分批执行计划.md` | **R1–R5 主体已执行并移交 `224`（2026-12-05）** | 面向执行 AI 的 5 批次（R1–R5）返工与热更新 SOP；执行产出在 `output_r223/`，剩余磁盘/工作台修复/签批与真终验转 `224` 闭环 |
+| P0 | `224_生产磁盘治理工作台修复与223终验闭环分批执行计划.md` | **PLAN_READY（2026-12-05 已获用户 D1–D6 拍板授权 B0→B3）** | 8.83 磁盘止血、工作台 4 处缺陷修复与安全化发布、本地 920 文件分域提交、值域脚本根治与 253 行回填、D4 数据裁决、身份方案 A 恢复、真全链路终验及 exports `0E0W` 闭环 |
 | P0 | `40_数据治理复核口径与方法记录.md` / 同号结果 JSON | **当前** | 表清洗、强制保留、待确认清零、B/C 关系采纳、D 跨系统延后——用户确认口径 |
 | P0 | `48_跳板机与HIS连接交接说明.md` | **当前** | 8.83 公钥 SSH、跳板机与 Oracle thick 模式连接规范 |
 | 外迁 | `189_三甲复审上报视图2025年扩窗与JHEMR衔接整改计划.md` + 同号 `_结果.json` | **已外迁 E 盘**（2026-11-04） | 全部三甲上报工作已独立至 E 盘三甲工作区（见 `AGENTS.md` 及 `55` 顶部映射）；本仓不再执行 `output_r189/` 抽取任务，仅保留受控连接基础设施 |
@@ -217,6 +221,9 @@
 | `215_系统可扩展性与工程治理改进执行计划.md` | **终态：批次1+批次2 完成（2026-10-13，LOCAL_VERIFIED）**：批次1 E1-E4（Git 基线/advisory lock/调度总闸/文案统一，10 提交）；批次2 E5-E12（9 提交）——E5 AI 上下文缓存（新键弃 manifest_hash、命中留档、迁移 d3e5f6a7b8c9、清理挂调度器）/E6 调度只读看板（ops-board+前端三件套）/E7 通知接线（lay-notice→quality-notifications）/E8 OpenAPI 快照 diff 工具+基线/E9 /health 扩展（alembic 对拍+worker 心跳）+request_id 成功日志+perf_patrol 七端点巡检/E10 两占位项显式降级决策/E11 路由侧巨石切分（graph/systems 门面化，OpenAPI 零漂移）/E12 ruff 最小门禁（118 文件存量豁免）。遗留=服务侧三巨石切片+调度 4-C 多实例（显式后续）。证据 output_r215/ | round-12 方案 v2 终稿（三方互查共识）的执行合同；批次2 明细与其遗留见 output_r215/执行报告.md；依据 review/round-12/方案.md |
 | `output_r215/` | 证据目录（215 批次2，2026-10-13） | 执行报告.md（E5-E12 分条明细+验收记录+遗留）；checkpoint.json；openapi_baseline.json（E8 基线，420 路径/201 schema）；perf_patrol/（E9 七端点 p50/p95 实测，全 200） |
 | `output_r215/任务包修订_20261113/` | 当前计划配套（PLAN_READY，未执行开发） | `Day2至Day5_长任务执行计划_修订版.md`：基于当前源码与桌面原稿修订四包S0—S6、权限/事务/身份/预算边界及隔离库与浏览器验收；`现状核查依据.json`：本轮目录4E+5W、测试环境pure_logic_ready、源码指纹与原稿指纹。Day1成果沿用`output_r215/day1_nav_and_debt_cleanup/执行报告.md`，不覆盖215旧checkpoint；后续按包目录各自续跑 |
+| `output_r222/` | 证据目录（222 全周期 T1–T6，2026-11-22~23 执行） | checkpoint.json（`HANDED_OVER_TO_223_AND_224`）；scripts/（体检/差量dry-run+apply/候选筛选/安全采集器/导入器/T5清洗/只读验证 9 件）；t1_platform_audit/（systems_matrix/0列表/列漂移/NULL端点映射/HIS分裂/本地差集 + raw 值域与关系原始数据）；t2_metadata_sync/（dry-run 报告+schema_map+insert_preview+redline+**T2-Phase2B写入审批清单.md**）；t2_apply/（备份回执 1.2GB+apply 回执+二次收敛差量清单）；t3_vd_batch1/（T3 六系统 candidates/collected/summary/import 预览+**T3活源采集审批包.md**）；t4_vd_batch2/（T4 七系统同构+**T4活源采集审批包.md**）；t5_relations/（FK清洗/结构候选/统一体检+**一页纸关系复核总包.md**）；t6_closure/（**操作清单.md**+**外部阻塞与DBA协作工单.md**+final_parity_report.json+只读基线+阶段状态）；`222_交接任务文档.md`（整体交接与不确定项） |
+| `output_r223/` | 证据目录（223 R1–R5，2026-12-05 执行并移交 224） | `checkpoint.json`（`HANDED_OVER_TO_224`）、`223_总执行交接与核查总账.md`、`223_完成情况说明_20261205.md`、`r1_rework/`、`r2_vd_enrichment/`、`r2b_vd_followup/`（决策包 A-v3、CORE2DB 工单）、`r3_relations/`（关系复核总包 v2）、`r4_platform_upgrade/`（identity 诊断、图谱清理计划、overlay 恢复记录）、`r5_closure/`（外部工单终版、资产包 pre_r5 备份）、`scripts/` |
+| `output_r224/` | 证据与交接目录（224 B0–B3，2026-12-05 待执行） | `checkpoint.json`（`current_batch=B0`、D1–D6 授权登记）、`224_总执行交接与核查总账.md`、`PROMPT_224_分批执行提示词.md`（B0–B3 与终验核查 5 段一键提示词） |
 | `213_前端界面布局核查与美化整改执行计划.md` | 历史20项整改+复拍已收口（2026-10-07）；**2026-10-24增量复审F01—F08已整改并本地隔离环境验收收口（2026-10-26）** | 16 页实拍 24 图确认 20 项缺陷（P0×2+P1×7+P2×7+P3×4+BD-01 后端配套）→ F01—F06 整改 → 10-04 复核修订；2026-10-07 普通 Chrome（1600×900、生产构建 preview）复拍 18/18 页通过、DEF-02 不复现关闭；证据 output_r213/ + output_r214/screenshots/（20 张有效复拍），screenshots-fixed 不再作为通过证据。新增[增量复审及一次性整改执行计划](output_r213/ui_review_20261024/前端界面与功能菜单增量复审及一次性整改执行计划.md)：首次改密弹窗、运行总览/调度状态、技术文案、查询详情入口、顶栏可访问性、通知跨页关闭、42页×2视口补验——**2026-10-26执行完毕**：F01—F08全修复（13前端文件+permissions.py两显示名，133目录/默认权限不变），42页×2视口84项+10交互全PASS，vitest 356/356/typecheck双过/build三预算过，[执行报告](output_r213/ui_review_20261024/执行报告.md)+验收结果.json+after/1600|1366截图84张；仅本地隔离环境验收，生产须另批 |
 | `output_r213/` | 证据目录（213 界面核查+整改；含2026-10-24增量复审执行包） | screenshots/ 整改前；screenshots-fixed/ 第一次执行截图（复核判定多数无效，已被 output_r214/screenshots/ 复拍取代）；seed_notes.sql；执行报告.md §7；`ui_review_20261024/`=复审证据.json+9张截图+F01—F08一次性整改计划+超详细执行提示词；2026-10-26执行产物：执行报告.md+验收结果.json+after/（1600×42+1366×42+interactions 9+F01两张）+seeds/seed_samples.py+scripts/（扫描jsonl与汇总脚本），2026-10-24件为整改前基线不覆盖 |
 
@@ -308,6 +315,8 @@
 
 `_archive/` 只保存被替代的阶段计划、交接说明和历史快照，不删除原始证据。归档原因和日期见 `_archive/README.md`。
 
+2026-12-02：根级历史评审原文归入 `_archive/cross_repo_prompts_20261002/`，原路径作跳转。原文哈希与依据见 [归档记录](_archive/README.md)。
+
 2026-11-21 目录整理归档：`55` 顶部 R189 外迁前长段历史切片（`startup_history_20261121/r189外迁前55号片段_20261121.md`）、`_scratch/restore_r189/` 备份 Markdown 4 份、`2026-09` 历史会话导出 12 份（`session_exports_20260919/`）以及 `artifacts/` 2026-09 纯文本 QA/实验报告（`qa_and_experiments_202609/`）已迁入 `_archive/`；冗余 tar.gz/截图/构建缓存已清理，`.md`/`.xlsx` 历史演进见证全数保留。
 
 2026-10-02第二批：179/183/202原文迁入 `_archive/plan_history_20261002-b2/`，原路径与章节锚点保留；哈希与引用、替代/回退见 `output_r204/r204-20261002-b2/archive_manifest.json`。
@@ -327,6 +336,21 @@
 
 ## 目录更新记录
 
+> 2026-12-05b：**完成 `223` 三方交叉复核并新增 `224_生产磁盘治理工作台修复与223终验闭环分批执行计划.md`（PLAN_READY，已获用户 D1–D6 拍板授权 B0→B3）**——经 `8.83` 现场只读实测与本机 `codex`（read-only 沙箱）审查定位 P0 磁盘 `92%`（5.3G free）、工作台 4 处代码缺陷（`RelationRiskWorkbench` 批审未接入 & `asset.relation.review`/`relation:review` 错配、旧复核页 `updated` 失真、值域批确认未拦占位 & `deprecated` 锁前竞态）、S121 `main.py` overlay 隐患、签批 0 痕迹、`identity_nightly` 26 晚熔断、`collect_vd_safe.py` 未修、R5 `s52_fullchain_check.json` 时点与跳测盲区及 4 份状态文件互斥表述。同步建立 `output_r224/` 三件套交接包（`checkpoint.json`、`224_总执行交接与核查总账.md`、`PROMPT_224_分批执行提示词.md`），拉齐 `output_r222/checkpoint.json`、`output_r223/checkpoint.json`、`55` 与本文件登记（`222`/`223` 均改为 `HANDED_OVER_*` 消除互斥 ALL_DONE）。全程零业务代码修改、零生产写入、零 Git 提交、13 保护文件 0 diff。
+
+> 2026-12-05：**223 号 R1–R5 执行收官**——R1 元数据返工（表 19,347/列 302,397/关系 1,413/漂移 0）、R2+R2b 值域（回退 r222 跨字典错配 253 行 + JHEMR 补义 434 行 + TRANSFUSION 37 行）、R3 关系草稿 +109（全 draft）、R4 诊断+分类候选 +51,090 + 生产发布 `data-asset:r223-20261205`（overlay 12 文件恢复教训已修订 223 计划 §4.3）、R5 仿真全绿与资产包 5 文件 manifest ok。新增 `output_r223/`（各批执行记录/trace/决策包 A-v3/关系复核总包 v2/外部工单终版/`scripts/` 12 个脚本/**完成情况说明 `223_完成情况说明_20261205.md`**）；`AGENTS.md` 值域段新增 HIS 药品采购口径（2026-11-27 用户确认）；`55`/`187` 各更新 12-05 快照。生产签批未检出痕迹待用户复查（confirmed/approved 零新增）。
+
+> 2026-12-04：新增仓库根专题目录 `ODS抽取与服务器连接/`（用户要求）——沉淀 DataX-Web（10.10.9.169）→ODS 抽取链路说明、经 8.83 跳板机登录 9.169 与网页端口转发的做法（口令零落盘）、只读核查套路与当前健康快照；《JHEMR抽取同步问题清单与优化执行计划》自 `取数/exports/61、JHEMR抽取同步优化/` 迁入该目录（61 号目录留跳转说明，`_INDEX.md` 61 行改指向）；根 `INDEX.md` 物理目录表与路由表、`216` §2 接入凭证表各加一行指针。计划内容未执行（待批准）。
+
+> 2026-12-02：将 Codex、ZCode、Antigravity、OpenCode 的启动路由收敛至根 `AGENTS.md`，补充正式程序与 SQL 的归位和命名规则。新增 `tools/with_task_temp.py` 按命令清理本次临时目录。跨项目 SQL 入口接入三仓库地图和平台查询版本接口，本机取数索引补登记 45–55 中缺少的 10 个任务，45 和 46 号按交付、SQL、原始材料归位并核对 7 份原件哈希。2026-08-27 根级评审原文按哈希归档并保留跳转。
+
+> 2026-11-23c：**深度核查修订 `223` 号计划为 v2、按用户 Q1–Q6 拍板落档授权并同步 `148` 号**——① 对 `output_r222/scripts/` 4 份脚本补全去重与 CLI 参数（修正 `lis` 1,195 / `ecg` 57 / `cardionet` 2 重复行、`t2_sync` 来源 1 尾部空格误回灌与 `LEFT JOIN column_count`、`collect_vd_safe`/`import_vd_safe`/`t5_ingest_fk_and_discover` 路径与预算参数），`py_compile` 全绿；② 严格按用户 Q4 裁决仅将 `148_病案首页关键值域与离院方式口径字典.md` 中 8 处章节标题 `（HIS_SOURCE）` 改为 `（HIS）`，保留全部表格与 §5/§6 业务章节；③ 将 `223` 号升级为 **v2**（共修正 12 处实测隐患：锁定 R4 基底镜像 `r212d-lob-20261105` 并**强制 `--exclude` + `sha256sum` 校验保护线上 6 个 `reporting_pipeline`/`t1_daily_run` 热补文件**、前端发布前同步 `deploy/scripts/release_frontend.sh`、S4.1 改调 `select_deactivate_candidates`、S3.2 升级精确 `constraint_type='R'` Oracle 父键 SQL、去除 `DW.SHEETS` 伪缺陷、补充 `HIS/AnyImage` 121 条分类护栏与 10 条确定 NULL 关系 ID，并写入 §0.5 四件套强制留痕协议与极简复制提示词）。全程零写生产 PG、零连业务源库、零 Git 提交、13 保护文件 0 diff。
+
+> 2026-11-23b：**完成 222 独立复核与只读全流程仿真，修复本地缺陷并新增 `223_222缺陷返工与平台全链路完善分批执行计划.md`（PLAN_READY，待按批授权）**——① 只读核查 `10.10.8.83`（19,143 表 / 278,758 列 / 1,413 关系 / 3,230 pending）与本地交接文档，定位 9 项缺陷/误判（`t2_sync_platform_metadata.py` 2 处大小写 Bug 致漏导 `JHEMR` 808 表/`LIS` 723 表/`ECG`；`t5_ingest_fk_and_discover.py` 四元组键错配致误弃 493 条 FK；`collect_vd_safe.py` `.split(".")` 与 `1142` 熔断致 `TRANSFUSION`/`CORE2DB` 假阻塞；`PACS` `id=2998` 原始 JSON 脏值与 `import_vd_safe.py` 硬编码 operator；离线资产包滞后与 3 个 `.bak` 残留；U4 `HIS / AnyImage.dbo.FXJCPT_ESB_BS25016` 尾部空格脏重复；`column_count` 3,244 漂移；U1 为 464+37=501 算术误解；全链路仿真暴露 `r186` 缺 Day4 批量工作台与 Risk Scan v2、`identity_nightly` 自 11-18 连续 6 晚因 `max_deactivate=24` 失败、图谱 67 孤儿/2 重复键与 2,317 纯占位 pending）；② 本轮直接清除了 3 个 `.bak`、只读重导 `value_domains.json` 并过 `manifest --verify`（`checked=5`, `ok=true`, `pii_hits=[]`），修复 `output_r222/scripts/` 4 份脚本并通过 `py_compile`，同步更新 `187`（含 31 系统实测表与 `HIS_SOURCE→HIS` 收敛表）、`output_r222/222_交接任务文档.md`（§0 勘误）、`output_r222/checkpoint.json` 与 `55`；③ 新增 `223` 号 R1–R5 五批次傻瓜化 SOP 与复制即用提示词。全程零写生产 PG、零连业务源库、零 Git 提交、13 受保护文件 0 diff。
+
+> 2026-11-23：**222 全周期 T1–T6 执行收官（经用户 2026-11-22'批准'）**——T1 体检/文档拉齐/决策包、T2-2A 差量 dry-run 与 T2-2B 写入（HIS 方案甲 1,514 行、NULL 端点 759 补齐、元数据 246 表/23,032 列、column_count 11,473 重算、资产包重导双端 0 差异、manifest/pii 干净、value_domains 重导 HIS_SOURCE=0、方案甲文档联动）、T3 五源与 T4 七源活采写 pending 1,666 行（13 源审计守恒，TRANSFUSION/CORE2DB 两源阻塞留工单）、T5 FK 清洗 kept=0 实算+结构候选 105+草稿体检 A12/B916/C80、T6 工单/操作清单/S6.3 双端 0 差异对账/S6.4 方案生效验证（HIS 1,445 表/49 端点/confirmed 20）。终版 ALL_DONE 待用户平台操作（值域确认/裁决+草稿批驳，见 t6_closure/操作清单.md）与两源阻塞处置；整体交接与不确定项见 `output_r222/222_交接任务文档.md`。
+> 2026-11-21c：222 号计划核查修订为 v2——核对生产连接器源码、8.83 备份环境、r205 逐源 schema 与 FK 文件后修正 26 处问题（r205 与平台 schema 大小写/库前缀不一致需映射、排除 hisbase 与 Oracle 示例 schema、pg_dump 改宿主机、取消代码改动改数据层方案、连接器已内置只读与超时不可自发 SET、敏感列改整词匹配、Tier C 一律跳过、701 FK 中 560 条缺父列需清洗、T6 治理终态改由用户在平台界面操作等），明细见 222 §10；未执行任何批次。
+> 2026-11-21b：新增《222_全系统数据资产对齐与深度治理分批执行计划.md》——基于 `10.10.8.83` 平台库（38 系统/41 源/18,897 表/255,726 列/1,413 关系/948 草稿/1,590 值域）与本地离线资产包/r205/219 只读实测编制 6 批次（T1–T6，每批 1.5–2.5h）傻瓜式执行 SOP：覆盖 `187`/`216` 对齐、4 冲突与高频值域裁决包、`HIS`/`HIS_SOURCE` 身份收敛、769 NULL 关系系统码补齐、`r205`+`219`+6 表差量白名单回灌、两批 13 临床/ODS 库分级限流值域活采（硬编码 25+ 超大表黑名单/15s 超时/单线程/三级表规模闸）、701 声明外键与 903 草稿去重分桶及人工签批落地验收；同步登记 README 与 55，未执行写库或 Git 提交。
 > 2026-11-21：全仓启动文件收敛、冗余包清理、多 AI 新建文书自动整理条款与历史见证归档——① 删除 `artifacts/`/`backend/var/*.tar.gz`/`ds_export_artifacts/`/`_scratch/` 冗余构建与历史临时脚本（累计释放 1061.73 MB，`.md`/`.xlsx` 升级记录零删除），保留计划 205 在用快照与 2026-11 脚本；将 27 份历史会话/QA/R189 碎片明文归档至 `_archive/`；② 更新 `55`（补录 `PKG-FIX-1`～`FIX-3` 全绿收官，收敛 R189 长段并留 `_archive/startup_history_20261121/` 片段）；③ 重组本文件顶部为“系统历史升级演进总览 + 当前活跃入口 + 历史升级阶段计划与报告（原位保留）”并补充目录维护协议第 6 条；④ 收敛 `INDEX.md`/`AGENTS.md`/`CLAUDE.md`/`backend/AGENTS.md`/`frontend/AGENTS.md`、`.agents/skills/*`、全局 `sjzc` 及 `216`，统一多 AI `ai_handoff` + `git status` 防撞机制、追加所有 AI 顺带规范用户新建文书条款、同步 `tools/register_doc.py` 锚点及 `.gitignore` 私有工具目录排除（`/.zcodeignore`、`/.v2c/`、`/.video_agent/`、`/.workbuddy/`）。
 > 2026-11-19：PKG-FIX-3 执行完成（LOCAL_VERIFIED_FULL_GREEN，仅隔离库演练）——新增 `output_r215/fix3_zero_failure_and_scale_closure/总收官验收报告_DAY1至FIX3.md`；清理全部 35 项历史环境阻塞、1 项时钟敏感与 P3/P4 残余问题，实测真实 PG 全量 pytest 2723P/0F/0E、vitest 432/432、build 三预算绿、270k 规模清单 p50 <1.5s，13 保护文件一致。未提交 Git。
 > 2026-11-16：PKG-DAY4-PRO 执行完成（LOCAL_VERIFIED_WITH_EXCEPTIONS，仅隔离库演练）——新增 `output_r215/day4_governance_workbench_pro/`（checkpoint/执行报告/契约定版/SHA256 清单/截图×9/浏览器 seed）；后端新增 services/governance_workbench_service.py 与 datasets/value-domains/relation-reviews 6 新端点（分类分页 summary/批提案/批审、值域 column-groups/batch-confirm、关系 risk-buckets）+approve/batch 风险门禁；前端新增 asset/governance-workbench 三页签工作台（+1 菜单，plan186Menus 42→43）；CSS 预算经 animate.css 别名精简+quality 死规则清理恢复至 106.8/110.0。真实PG 31P+回归 174P/vitest 392P/浏览器双视口双角色/OpenAPI 零漂移/13 保护文件一致。未提交 git。

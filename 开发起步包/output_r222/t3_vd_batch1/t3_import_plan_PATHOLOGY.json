@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:02:49.906916+00:00",
+ "source": "PATHOLOGY",
+ "mode": "dry-run",
+ "collected_results": 35,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 38,
+  "null_or_empty": 35
+ },
+ "by_column": []
+}

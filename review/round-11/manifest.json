@@ -1,0 +1,37 @@
+{
+  "round": 11,
+  "created_at": "2026-10-06 15:12:42",
+  "tool": "tools/multi_ai_evidence.py",
+  "ais": {
+    "codex": {
+      "status": "absent",
+      "files": [],
+      "reason": "额度耗尽(usage limit)，2026-10-06 15:22，恢复时间20:15；已消耗144,644 token未产出最终答复"
+    },
+    "kimi": {
+      "status": "present",
+      "files": [
+        {
+          "file": "审查_kimi.raw",
+          "normalized_to": "审查_kimi",
+          "sha256_raw": "635ebcdd2abf0181bf44023a07725e2cb291995e6d4051b43e7fddb0c700b912",
+          "bytes": 7170
+        }
+      ],
+      "reason": ""
+    },
+    "grok": {
+      "status": "present",
+      "files": [
+        {
+          "file": "审查_grok.raw",
+          "normalized_to": "审查_grok",
+          "sha256_raw": "406144f6000167aa5f1761e71a262760a393256e5d1696e70e136dca54f3ad28",
+          "bytes": 12703
+        }
+      ],
+      "reason": ""
+    }
+  },
+  "note": "本 manifest 只登记文件级证据（哈希/在席/缺席），不载结论；终审归人工。"
+}

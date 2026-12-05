@@ -1,0 +1,23 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "emergency_clinic_10_10_10_120",
+ "engine": "oracle",
+ "note": "R3 pilot: oracle 复证（188 S2 指纹可比）；运行须加 --limit-schemas CLINIC",
+ "budget": {
+  "batch_objects": 10,
+  "row_cap": 500,
+  "statement_timeout_ms": 10000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 1000,
+  "pause_seconds": 0,
+  "max_statements_per_source": 14,
+  "max_db_seconds_per_source": 60.0,
+  "max_wall_seconds_per_source": 300.0,
+  "definition_max_bytes": 65536,
+  "max_space_objects": 5,
+  "max_definitions": 1
+ },
+ "dsn": "10.10.10.120:1521/clinic",
+ "_limit_schemas": "CLINIC"
+}

@@ -1,0 +1,83 @@
+{
+ "plan_ref": "开发起步包/224_生产磁盘治理工作台修复与223终验闭环分批执行计划.md",
+ "plan_version": "v1-20261205",
+ "run_id": "r224-20261205",
+ "created_at": "2026-12-05T20:15:00+08:00",
+ "updated_at": "2026-12-05T21:40:00+08:00",
+ "user_approvals_20261205": {
+  "D1_disk_cleanup_8_83": "approved_keep_r1_r4hot_and_r223_r212d_ubuntu_images",
+  "D2_identity_nightly": "plan_A_user_workbench_adjudication_no_threshold_change",
+  "D3_workbench_4_fixes_and_release": "approved_b1_fix_and_hotpatch",
+  "D4_data_rulings": {
+   "jhemr_147_L0": "keep_pending",
+   "pacs_7_short_json_id_3016_3022": "keep_as_enum_whitelist",
+   "r3_87_unprobed_struct_drafts": "withdraw_with_backup_and_audit",
+   "r3_296_existing_drafts": "upgrade_confidence_A_after_full_key_recheck_keep_draft",
+   "r3_13_self_fk": "insert_as_draft"
+  },
+  "D5_local_git_commits": "approved_local_commit_only_no_push_no_tag",
+  "D6_exports_47_to_62_24w": "approved_cleanup_to_0E0W_keep_originals"
+ },
+ "verified_baseline_20261205": {
+  "disk_root": "60G/69G (92%, 5.3G free)",
+  "prod_image": "data-asset:r223-20261205",
+  "overlay_files": 12,
+  "openapi_paths": 438,
+  "tables": 19347,
+  "columns": 302397,
+  "formal_relations": 1413,
+  "null_relations": 5,
+  "draft_reviews": 1012,
+  "value_domains": 3328,
+  "vd_confirmed": 62,
+  "vd_conflicted": 4,
+  "classifications": 321878,
+  "cls_confirmed": 0,
+  "max_audit_id": 3824,
+  "identity_cb_consecutive_nights": 26,
+  "uncommitted_files": 920
+ },
+ "current_batch": "B1",
+ "batches": {
+  "B0": {
+   "status": "DONE",
+   "finished_at": "2026-12-05T21:40:00+08:00",
+   "backup_check": "r1=b6305b6e2092e19d / r4hot=7b5a08f509fa2e58 双在，与 223 留痕一致",
+   "deleted": "3 中间 dump(5.1G) + 7 孤儿容器 + 悬空层(104MB) + 100 旧镜像（dry-run 校验白名单/引用保护后执行，100删/0败）",
+   "disk": "93%(5.0G) → 76%(17G)，净释 ~12G",
+   "gate": {
+    "free_ge_15g": true,
+    "usage_lt_75pct": false,
+    "usage": "76% 差 1pp——剩余可回收全在 D1 保留清单，不越红线",
+    "healthy": true,
+    "health_200": true,
+    "overlay": "OVERLAY_OK count=12"
+   },
+   "docs": {
+    "187": "页首/§0/纠偏块/§1 说明/§1 表体/专项注记 六处刷新（SQL 实测矩阵不手填）",
+    "223_plan_43": "标签统一 ${RELEASE_TAG} + 回滚补 overlay 三步"
+   },
+   "trace": "output_r224/b0_disk_and_sync/execution_trace.json",
+   "record": "output_r224/b0_disk_and_sync/执行记录_B0.md"
+  },
+  "B1": {
+   "status": "PENDING",
+   "evidence_dir": "开发起步包/output_r224/b1_workbench_fix_and_release/"
+  },
+  "B2": {
+   "status": "PENDING",
+   "evidence_dir": "开发起步包/output_r224/b2_data_and_signoff/"
+  },
+  "B3": {
+   "status": "PENDING",
+   "evidence_dir": "开发起步包/output_r224/b3_closure/"
+  }
+ },
+ "last_safe_step": "2026-12-05：224 计划与三件套交接包已就绪（已获 D1–D6 拍板授权）；待按 B0→B1→B2→用户签批→B3 顺序执行",
+ "open_gates": [
+  "B0：8.83 磁盘清理至 <75% + 刷新 187 + 修正 223 §4.3",
+  "B1：修复工作台 4 处 Bug + S121 main.py 安全挂载 + 本地测试/分域提交 + 上线 r224",
+  "B2：修 collect_vd_safe/import_vd_safe + 夜间重采回填 253 行 + 落定 D4 四项裁决 + 引导用户完成工作台签批",
+  "B3：方案 A 解除 identity_nightly 26 晚熔断 + 签批精准对账 + 真全链路终验 + exports 24 告警清零(0E0W)"
+ ]
+}

@@ -1,0 +1,179 @@
+{
+  "stage": "PLAN_ONLY",
+  "product_tests_executed": false,
+  "checks": [
+    {
+      "check": "frozen_existing_dirty_and_protected",
+      "passed": true,
+      "detail": {
+        "count": 80,
+        "changed": []
+      }
+    },
+    {
+      "check": "211_系统需求任务偏离核查与架构完善改进执行计划.md:category",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "211_系统需求任务偏离核查与架构完善改进执行计划.md:registered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "211_系统需求任务偏离核查与架构完善改进执行计划.md:prompt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "211_系统需求任务偏离核查与架构完善改进执行计划.md:not_claimed_executed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "211_系统需求任务偏离核查与架构完善改进执行计划.md:fences_balanced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "211_系统需求任务偏离核查与架构完善改进执行计划.md:explicit_local_links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "212_整改后前后端全栈与判断准确性详细测试执行计划.md:category",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_整改后前后端全栈与判断准确性详细测试执行计划.md:registered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_整改后前后端全栈与判断准确性详细测试执行计划.md:prompt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_整改后前后端全栈与判断准确性详细测试执行计划.md:not_claimed_executed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_整改后前后端全栈与判断准确性详细测试执行计划.md:fences_balanced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_整改后前后端全栈与判断准确性详细测试执行计划.md:explicit_local_links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "55_plan_only_and_current_router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "211_latest_requirement_scope_rule",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_oracle_not_implementation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "212_F_case_groups",
+      "passed": true,
+      "detail": {
+        "actual": 18,
+        "expected": 18
+      }
+    },
+    {
+      "check": "212_B_case_groups",
+      "passed": true,
+      "detail": {
+        "actual": 20,
+        "expected": 20
+      }
+    },
+    {
+      "check": "212_D_case_groups",
+      "passed": true,
+      "detail": {
+        "actual": 14,
+        "expected": 14
+      }
+    },
+    {
+      "check": "212_A_case_groups",
+      "passed": true,
+      "detail": {
+        "actual": 16,
+        "expected": 16
+      }
+    },
+    {
+      "check": "212_O_case_groups",
+      "passed": true,
+      "detail": {
+        "actual": 12,
+        "expected": 12
+      }
+    },
+    {
+      "check": "eight_required_journeys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "environment_safety_and_no_unconditional_integration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "doc_index",
+      "passed": true,
+      "detail": {
+        "body_numbers": 136,
+        "companion_numbers": 61,
+        "outdirs": 33,
+        "archived_numbers": 71,
+        "readme_covered_numbers": 162,
+        "findings": {
+          "error": 0,
+          "warn": 0,
+          "info": 28
+        }
+      }
+    },
+    {
+      "check": "task_scope_git_diff_whitespace",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": 25,
+  "total": 25,
+  "unrelated_workspace_whitespace": {
+    "exit_code": 2,
+    "detail": "backend/app/api/v1/quality_controls.py:775: new blank line at EOF.",
+    "action": "Reported only; frozen other-agent file unchanged."
+  },
+  "documents": [
+    {
+      "file": "211_系统需求任务偏离核查与架构完善改进执行计划.md",
+      "bytes": 25997,
+      "sha256": "aa3b55100f5e65bd794517933a50859d19823f68cd284de20b4bf5b7113a3fd9"
+    },
+    {
+      "file": "212_整改后前后端全栈与判断准确性详细测试执行计划.md",
+      "bytes": 43841,
+      "sha256": "9ad75d4e0a47db13eaa17500709d2ecf47981850963c10076487508c880ae6cc"
+    }
+  ]
+}

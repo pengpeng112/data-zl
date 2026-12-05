@@ -1,0 +1,13 @@
+关键词：ai-sql
+
+【前端页面 1】
+  5分  /asset/ai-sql  AI辅助编写  → frontend/src/views/asset/ai-sql/index.vue  auths=ai.context.read  api=asset
+
+【后端 API 0】
+  （无）
+
+【模型文件 0】
+  （无）
+
+【编号文档 0】
+  （无）

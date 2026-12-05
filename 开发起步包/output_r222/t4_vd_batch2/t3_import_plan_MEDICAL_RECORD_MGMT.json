@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:13:19.977075+00:00",
+ "source": "MEDICAL_RECORD_MGMT",
+ "mode": "dry-run",
+ "collected_results": 98,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 69,
+  "null_or_empty": 51
+ },
+ "by_column": []
+}

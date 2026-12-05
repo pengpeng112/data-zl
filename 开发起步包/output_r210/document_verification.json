@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-01T09:26:52.077371+00:00",
+  "checks": {
+    "category_first_line": true,
+    "tasks_S0_S10": true,
+    "findings_F01_F14": true,
+    "acceptance_T01_T36": true,
+    "history_U01_U10": true,
+    "code_fences_balanced": true,
+    "references_exist": true,
+    "aggregate_sensitivity_reconciles": true,
+    "per_system_reconciles": true,
+    "confirmed_readonly": true,
+    "protected_domain_unchanged": true,
+    "new_files_no_private_key_or_password": true
+  },
+  "passed": true,
+  "pure_logic_test": {
+    "command": "backend/.venv/Scripts/python.exe -m pytest tests/plan193/ -q",
+    "passed": 16,
+    "failed": 0,
+    "database_connections": 0
+  },
+  "database_integration": "NOT_RUN: no verified isolated APP_TEST_DB_URL",
+  "production_changes": 0
+}

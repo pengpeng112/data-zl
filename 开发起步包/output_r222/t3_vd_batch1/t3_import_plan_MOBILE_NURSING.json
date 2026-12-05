@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:07:32.388843+00:00",
+ "source": "MOBILE_NURSING",
+ "mode": "dry-run",
+ "collected_results": 96,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 461,
+  "null_or_empty": 27
+ },
+ "by_column": []
+}

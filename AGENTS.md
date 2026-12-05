@@ -6,6 +6,7 @@
 ### 启动阅读与时效
 
 - `INDEX.md` 只指路；本文件管统一规则；`README.md` 管目录；`55` 管未完成入口，旧总览与 `_archive/` 不作当前依据。
+- Codex、ZCode、Antigravity、OpenCode 从仓库根打开并共用本文件。Claude 由根 `CLAUDE.md` 导入。换模型沿用同一规则。处理代码前显式补读对应目录的 `AGENTS.md`。跨项目只找 SQL 时按 [取数入口](取数/START_HERE.md#跨项目查找和引用-sql) 缩小阅读范围。
 - 目标未明确前禁自动连库、扫全库或生产动作；已收口批次刷新 `checkpoint` 禁将完成态与旧卡点并存，缺证据标“待核实”。
 - 分类归档依 `204`，只读再探索依 `205`（定源/窗口/范围/通道与超时）；编号正文保稳定路径，有引用/替代/哈希依据才归档。
 
@@ -81,6 +82,7 @@
    - 离院方式 `PAT_VISIT.DISCHARGE_DISPOSITION`：4=非医嘱离院、5=死亡（2025-04 前老系统 3=死亡/5=自愿，2025-05 起 5=死亡；勿混 `COMM.DISCHARGE_DISPOSITION_DICT` 治疗结果字典；`DEATH_DATE_TIME` 源端不填）。
    - 手术急诊标志 `OPERATION.OPERATION_EMER_INDICATOR`：2=急诊手术（1=择期）。
    - 病理在 ODS `BL` schema；门诊疾病谱用 `OUTPDOCT.OUTP_MR_DIAG_DESC`；麻醉台数用 `MED_OPERATION_MASTER`+`OPER_STATUS>=35`。
+   - 药品采购入库（2026-11-27 用户确认）：HIS `DRUG_USER.MED_IN_MASTER`（采购入库主表对象）+ `MED_IN_DETAIL`（采购入库明细对象），经 `IN_BILLNO+IN_KIND` 关联，数据 2025-07 起实时写入（明细价 `TRADE_PRICE`/量 `IN_QUANTITY`/批号 `BATCH_NO`）；采购计划为 `MED_IN_PLAN`(+`_DETAIL`)；`PHARMACY.BUY_DRUG_PLAN`=旧采购信息表、`PHARMACY.DRUG_PURCHASE`=空表，勿用作采购取数（已入平台值域 trap）。`IN_KIND` 类型字典=`DRUG_USER.MED_DICT_INTYPE`（17 码已入平台值域 confirmed 2026-11-27）：zcrk=正常入库、dbrk=调拨入库(药房)、yfsl=申请发药、bzzhrk=包装转换入库、yktk=药库退库、pypk=盘盈盘亏、tjcxrk/tjcxck=调价冲销入/出库、YKCX=药库冲销、czrk=冲账入库、ksrk=科室入库、kstk=科室退库、ksxhtk=科室消耗退库、tjce=调价差额、zjsl=制剂申领、zjth=制剂退回；纯采购取数过滤用 `IN_KIND='zcrk'`。
 7. **`EXAM_REPORT` 无 `PATIENT_ID`**：必须经 `EXAM_NO` 关联 `EXAM_MASTER`。
 8. **HIS 万能主键**：`PATIENT_ID + VISIT_ID`（住院）/ `OUTPATIENT_NUM`（门诊）；检验 `TEST_NO`、检查 `EXAM_NO`。
 9. **跨库 DBLINK**：前置机已建 `sjzx` 指向 ODS，可 `SELECT ... FROM V_EMR_xxx@sjzx`。
@@ -93,17 +95,20 @@
 
 ## 5. 取数导出、交付口气与文档维护
 
-- **导出目录**：执行器导出放仓库外受控目录；可交付脱敏结果与 SQL 归集至 `取数/exports/<序号、任务名>/`（最大序号 +1，中文命名、文件头注数据源与口径、核 gitignore、清理/合并中间 SQL）。
-- **交付口气（2026-10-13）**：按同事交接写完整句子，写清时间/系统/科室/条数/排除与空列原因；禁 AI 腔与假署名；`query_code`/`run_id`/哈希仅放 SQL 头或内部备注。导出保留模板列，用户明示指定的列优先。
-- **文档维护（仅编辑 `开发起步包/` 时执行）**：改前只读检查 `python tools/check_doc_index.py`（审阅只报告）；新增 4 步：`register_doc.py` 取号 → 首行 `> 类别：` → 登记 README → 记更新记录；废弃只迁 `_archive/` 不删，双向记录并核零引用。
+- **导出目录**：执行器导出放仓库外；交付结果与 SQL 归集至 `取数/exports/<序号、中文名>/`（先 `check_doc_index.py --next-export` 取号、查 `取数/exports/_INDEX.md` 复用口径、45 号起复杂任务按 `01_对外交付/02_SQL与口径/03_原始与过程/` 分层，SQL 带标准头、核 gitignore）。
+- **交付口气（2026-10-13）**：按同事交接写清时间/系统/科室/条数/排除与空列原因；禁 AI 腔与假署名；`query_code`/`run_id`/哈希仅放 SQL 头或内部备注。导出保留模板列，用户指定列优先。
+- **文档维护（仅编辑 `开发起步包/`）**：改前只读跑 `python tools/check_doc_index.py`（审阅只报告）；新增 4 步：`register_doc.py` 取号 → 首行 `> 类别：` → 登记 README → 记更新记录；废弃迁 `_archive/` 不删，双向记录并核零引用。
 - **新建文件与用户文书自动规范（所有 AI 强制）**：
-  - 开发新建文件禁堆仓库根（临时脚本→`_scratch/`、构建/离线包→`artifacts/`、后端探查→`backend/scripts/`，禁平行总表）。
-  - 用户在根目录、`开发起步包/` 或任务目录新放入文书/需求/表格（`.md`/`.xlsx`/`.docx`/`.pdf`）交 AI 处理时，主任务顺带整理：① **归位**：取数→`取数/exports/<序号+1、中文任务名>/`，开发文档→`开发起步包/`（`register_doc.py` 取号 `NN_中文.md`），草稿→`_scratch/`，外部原件留原样并在 README 注出处；② **规范**：Markdown 补 `> 类别：` 与日期/来源/状态、去 AI 腔、脱敏凭据明细，数据/SQL 注数据源与口径；③ **登记**：同步 `README.md` 及「目录更新记录」并跑 `check_doc_index.py`（0E0W）。**红线**：原件保留不删，旧版只迁 `_archive/`，不动无关历史文件。
+  - **正式程序**随业务放进 `backend/`、`frontend/` 或 `deploy/` 对应模块；可复用的后端脚本放 `backend/scripts/`，仓库通用工具放 `tools/`。沿用相邻模块命名，新的 Python 工具用 `snake_case.py`。
+  - **正式 SQL**随取数任务入 `取数/exports/`，文件名用 `<来源系统>_<业务主题>.sql` 并保留标准文件头。长期跨项目复用沿用平台 `query_code@version`；迁移、初始化 SQL 跟随代码既有目录和命名规则。
+  - **临时文件**放 `_scratch/`，构建/离线包放 `artifacts/`。需要临时目录的命令用 `python tools/with_task_temp.py -- <命令>`，确需系统临时盘时用 `--system-temp`。命令将正式成果写到上述固定位置，任务临时目录随命令退出自动清理。
+  - **任务收尾**核对交付路径、补原索引、清理本任务可重建的缓存。已被替代的文档核对原路径、引用、替代入口和哈希后归档，原路径仍被引用时保留跳转。历史原件、未提交成果、其他任务临时文件及 AI 私有目录按原归属保留，归属不明先查证。
+  - 用户新放入文书/需求/表格（`.md`/`.xlsx`/`.docx`/`.pdf`）交 AI 处理时，主任务顺带整理：① **归位**：取数→`取数/exports/<序号+1、中文任务名>/`，开发文档→`开发起步包/`（`register_doc.py` 取号 `NN_中文.md`），草稿→`_scratch/`，外部原件留原样注出处；② **规范**：Markdown 补 `> 类别：` 与日期/来源/状态、去 AI 腔、脱敏凭据明细，数据/SQL 注数据源与口径；③ **登记**：同步 `README.md` 及「目录更新记录」并跑 `check_doc_index.py`（0E0W）。**红线**：原件保留不删，旧版只迁 `_archive/`，不动无关历史文件。
 
 ## 6. 代码修改、验证、阻塞与回复
 
-- **编码**：只改明确需求，不扩边界/不覆盖他人改动/禁过度封装 wrapper，复用既有实现与标准库，引新依赖先确认；修错先定位根因，留既有注释。
+- **编码**：只改明确需求，不扩边界/不覆盖他人改动/禁过度封装 wrapper，复用现有实现与标准库，引新依赖先确认；修错先定位根因，留既有注释。
   - **后端**（`backend/AGENTS.md`）：`asset` 单 schema + `asset_<模块>_<实体>`；留 4 旧 MVP 表；Alembic 手写禁 autogenerate；AI 工具仅调只读端点+审计，禁接 `asset_action_executors`。
   - **前端**（`frontend/AGENTS.md`）：`pure-admin-thin` + Vue3 + TS；**必用 pnpm**；留既有路径（`/relations/{id}/review`、`/dict-medical/*`）；`typecheck` 过 `tsc --noEmit` 与 `vue-tsc`。
-- **验证与阻塞**：按影响选最小验证，只修本轮引入失败，禁改断言绕过；连续 3 次同类失败或 ~30 秒无进展立即停手报阻塞。根级 `pytest` 会 `TRUNCATE`，运行前核清在跑进程与 `APP_TEST_DB_URL=data_asset_test`。常用验证：`.venv\Scripts\python.exe -m pytest tests/ -q`、`python tools/check_migrations_tracked.py`、`pnpm run typecheck && pnpm run build && pnpm exec vitest run`。
+- **验证与阻塞**：按影响选最小验证，只修本轮引入失败，禁改断言绕过；连续 3 次同类失败或 ~30 秒无进展即停手报阻塞。根级 `pytest` 会 `TRUNCATE`，跑前核清在跑进程与 `APP_TEST_DB_URL=data_asset_test`。常用：`.venv\Scripts\python.exe -m pytest tests/ -q`、`python tools/check_migrations_tracked.py`、`pnpm run typecheck && pnpm run build && pnpm exec vitest run`。
 - **回复格式**：结论先行、简洁直白，仅陈述本轮实测输出或已读文件事实；修改、风险、未验及受阻项分节列清。

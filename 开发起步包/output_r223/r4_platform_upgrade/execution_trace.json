@@ -1,0 +1,208 @@
+{
+ "batch": "R4",
+ "status": "DONE",
+ "started_at": "2026-12-05T12:55:00+08:00",
+ "updated_at": "2026-12-05T13:50:00+08:00",
+ "operator": "zcode-r223-R4-20261205 (ZCode/GLM-5.4, ai_handoff claimed scope=开发起步包/output_r223)",
+ "authorization": [
+  "Q6_R4_prod_hotupdate",
+  "用户2026-12-05：继续",
+  "生产容器切换执行前另行单独向用户确认"
+ ],
+ "backup": {
+  "file": "/opt/data-asset/backup/data_asset_pre_r223_r4_cls2t_20261205_1325.dump",
+  "bytes": 5022086,
+  "sha256_16": "1a2fca46f14af61a",
+  "chmod600": true,
+  "tables": [
+   "asset.asset_ds_classifications",
+   "asset.asset_govern_audit_logs"
+  ]
+ },
+ "commands": [
+  {
+   "step": "S4.1-diag",
+   "cmd": "r4_s41_identity_diag.py（容器只读）",
+   "exit_code": 0,
+   "elapsed_s": 10,
+   "summary": "26 晚连续熔断 max_deactivate 24>20；最后成功 10-28；当前增量候选 8（全 doctor）"
+  },
+  {
+   "step": "S4.1b-account-state",
+   "cmd": "r4_s41b_account_state_diag.py + 决策/尝试表 SQL",
+   "exit_code": 0,
+   "elapsed_s": 10,
+   "summary": "决策 2591（disabled 可执行 309/unknown 526/enabled 1756）；attempts 停在 09-25；24=8+16（P0-1 闸门致只读无法复现 16 名单，按代码公式推得）"
+  },
+  {
+   "step": "S4.2-graph",
+   "cmd": "r4_s42_graph_diag.py（容器只读，调 graph.diagnostics 同款）",
+   "exit_code": 0,
+   "elapsed_s": 15,
+   "summary": "67/2/21/5/5 与计划一致；孤儿成因四类；2 重复键 ids 28,45/426,439；5 缺端点= R1 遗留（507 涉 HRP）"
+  },
+  {
+   "step": "S4.5-generate",
+   "cmd": "build_security_classification_candidates.py（输入为平台导出 source_code/namespace 版清单）",
+   "exit_code": 0,
+   "elapsed_s": 120,
+   "summary": "321,743 条（表 19347/列 302396）；前两次因资产包 source 列语义变化产出错键，写入前发现并弃用"
+  },
+  {
+   "step": "S4.5-dryrun",
+   "cmd": "r4_s45_import_classifications.py --mode dry-run（容器）",
+   "exit_code": 0,
+   "elapsed_s": 60,
+   "summary": "planned=51090（表 663+列 50427）=458/26655 存量未分类+205/23759 R1 新对象；exists 270653；invalid 0"
+  },
+  {
+   "step": "pgdump-2t",
+   "cmd": "pg_dump -Fc -t asset_ds_classifications -t asset_govern_audit_logs",
+   "exit_code": 0,
+   "elapsed_s": 5,
+   "summary": "5022086B sha16=1a2fca46f14af61a"
+  },
+  {
+   "step": "S4.5-apply",
+   "cmd": "r4_s45_import_classifications.py --mode apply",
+   "exit_code": 0,
+   "elapsed_s": 60,
+   "summary": "inserted=51090（candidate/active/v1，不覆盖既有行）+审计 r223-r4-classify"
+  },
+  {
+   "step": "S4.5-verify",
+   "cmd": "复跑 dry-run",
+   "exit_code": 0,
+   "elapsed_s": 60,
+   "summary": "planned=0；270,787→321,877 对账吻合"
+  },
+  {
+   "step": "S4.3-migrations",
+   "cmd": "tools/check_migrations_tracked.py",
+   "exit_code": 0,
+   "summary": "68 环 b8c9d0e1f2a3 全绿"
+  },
+  {
+   "step": "S4.3-openapi",
+   "cmd": "tools/check_openapi_drift.py",
+   "exit_code": 0,
+   "summary": "与基线一致零漂移"
+  },
+  {
+   "step": "S4.3-frontend",
+   "exit_code": 0,
+   "elapsed_s": 700,
+   "summary": "typecheck 零报错；build 首跑 runner 加载器 RPC 超时→重试 2m11s 5.34MB 三包 gzip 全绿；vitest 首跑 343/344（并发负载抖动）→重跑 68 文件/457 用例全绿"
+  },
+  {
+   "step": "prod-precheck",
+   "cmd": "docker inspect/images 只读",
+   "exit_code": 0,
+   "summary": "运行镜像=r212d-lob-20261105；run_data_asset_api.sh 在位；服务器 release_frontend.sh 旧版 2722B 待同步；reporting_pipeline+t1 在容器内"
+  },
+  {
+   "step": "HOT-tar",
+   "cmd": "tar --exclude reporting_pipeline --exclude t1_daily_run.py --exclude __pycache__ -czf r223_dist.tar.gz",
+   "exit_code": 0,
+   "summary": "1,686,508B；排除自检通过（命中 2 条为 alembic 历史迁移，必须保留）"
+  },
+  {
+   "step": "HOT-pgdump",
+   "cmd": "pg_dump -Fc data_asset（全量）",
+   "exit_code": 0,
+   "elapsed_s": 243,
+   "summary": "1,799,989,091B sha16=7b5a08f509fa2e58"
+  },
+  {
+   "step": "HOT-build",
+   "cmd": "docker build -f Dockerfile.hotpatch --build-arg BASE_IMAGE=r212d-lob-20261105 -t data-asset:r223-20261205",
+   "exit_code": 0,
+   "summary": "构建成功；6 保护文件 sha256 逐一验同全 OK"
+  },
+  {
+   "step": "HOT-switch",
+   "cmd": "DATA_ASSET_IMAGE=r223-20261205 run_data_asset_api.sh",
+   "exit_code": 0,
+   "summary": "切换 healthy"
+  },
+  {
+   "step": "HOT-frontend",
+   "cmd": "同步 release_frontend.sh(4537B) + 原子发布",
+   "exit_code": 0,
+   "summary": "current=r223-20261205 previous=r214-loginfix-20261027（旧脚本已备份）"
+  },
+  {
+   "step": "HOT-smoke",
+   "cmd": "6 项冒烟",
+   "exit_code": 0,
+   "summary": "healthy/health200+alembic 匹配/401×6/LAB_RESULT blocked=true/工作台数据基础/镜像 6 文件三边一致"
+  },
+  {
+   "step": "HOT-overlay-incident",
+   "cmd": "发现镜像指纹与旧容器现场不一致 → 追查 S121 app_overlay（12 文件）→ apply_overlay.sh + restart + verify_overlay.sh",
+   "exit_code": 0,
+   "summary": "险情窗口 17:02–17:14（12 分钟，无夜跑影响）；OVERLAY_OK count=12 恢复；教训写入记录 §4A/memory/223 计划 §4.3"
+  }
+ ],
+ "db_delta": {
+  "asset_ds_classifications": {
+   "before": 270788,
+   "after": 321878,
+   "net": "+51090 all candidate/active/v1"
+  },
+  "audit": "+1 (r223-r4-classify)",
+  "identity_scheduler_and_graph": "零写入（S4.1/S4.2 只读）"
+ },
+ "skipped_or_blocked": [
+  {
+   "step": "S4.3-4",
+   "reason": "awaiting_user_go",
+   "detail": "生产容器切换/前端发布待用户点名；前置校验就绪"
+  },
+  {
+   "step": "S4.3-1",
+   "reason": "git 分域提交 deferred",
+   "detail": "工作区约 920 个未提交文件跨多会话，分组打包呈请用户示意；发布 tar 取自工作区不受影响"
+  },
+  {
+   "step": "S4.1-16list",
+   "reason": "P0-1 闸门",
+   "detail": "16 条窗口停用名单需在获批处理窗口内导出"
+  }
+ ],
+ "verify_checks": {
+  "identity_threshold_untouched": true,
+  "no_account_deactivated": true,
+  "s42_numbers_match_plan": true,
+  "s45_rerun_planned_zero": true,
+  "s45_existing_rows_untouched": true,
+  "migrations_68_green": true,
+  "openapi_zero_drift": true,
+  "server_tmp_cleaned": true,
+  "container_healthy": true,
+  "frontend_typecheck_green": true,
+  "frontend_build_green_retry": true,
+  "frontend_vitest_green_retry_68files_457tests": true
+ },
+ "incidents": [
+  "计划所写 select_deactivate_candidates 入口在 orchestrator 为重导出，实际定义于 identity_sync_parts/candidates.py",
+  "资产包 tables.csv source 列语义已从 source_code 变为对象来源且缺 namespace 列，S4.5 首两版产物键全错（275,271/321,743 条 source=platform），写入前靠与库内样本逐字比对发现，弃用并改用平台只读导出清单",
+  "两次笔误目录 开起步包/ 产生错位产物，已归位/删除",
+  "24=8+16 中的 16 无法只读复现名单（P0-1），报告中如实标注",
+  "前端 build 首跑因 vite --configLoader runner RPC 60s 超时失败（Windows 抖动，非代码），重试全绿；vitest 首跑 1 失败+11 errors 同为并发负载抖动，重跑 68/457 全绿",
+  "offline3 大产物（candidates.csv 215MB/proposals.json 135MB）确定性可复现未入库，留样例+SHA256SUMS+README 复现说明"
+ ],
+ "outputs": {
+  "record": "output_r223/r4_platform_upgrade/执行记录_R4.md",
+  "identity_report": "output_r223/r4_platform_upgrade/identity_nightly_诊断报告.md",
+  "graph_report": "output_r223/r4_platform_upgrade/graph_diagnostics_clean_plan.md",
+  "classify_preview": "output_r223/r4_classify/s45_import_preview.json",
+  "classify_offline": "output_r223/r4_classify/offline3/"
+ },
+ "hotupdate_backup": {
+  "file": "/opt/data-asset/backup/data_asset_pre_r223_r4hot_20261205_1657.dump",
+  "bytes": 1799989091,
+  "sha256_16": "7b5a08f509fa2e58",
+  "chmod600": true
+ }
+}

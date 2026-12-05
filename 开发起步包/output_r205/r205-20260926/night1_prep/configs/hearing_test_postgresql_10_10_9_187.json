@@ -1,0 +1,24 @@
+{
+ "run_id": "r205-20260926",
+ "source_code": "hearing_test_postgresql_10_10_9_187",
+ "engine": "postgresql",
+ "budget": {
+  "batch_objects": 50,
+  "row_cap": 2000,
+  "statement_timeout_ms": 15000,
+  "lock_timeout_ms": 1000,
+  "throttle_seconds": 2.0,
+  "pause_every": 50,
+  "pause_seconds": 60.0,
+  "max_statements_per_source": 500,
+  "max_db_seconds_per_source": 600.0,
+  "max_wall_seconds_per_source": 2700.0,
+  "definition_max_bytes": 262144,
+  "max_space_objects": 400,
+  "max_definitions": 200
+ },
+ "note": "W5 B类差量（HuaChainSQL 容错）",
+ "host": "10.10.9.187",
+ "port": 15432,
+ "database": "report"
+}

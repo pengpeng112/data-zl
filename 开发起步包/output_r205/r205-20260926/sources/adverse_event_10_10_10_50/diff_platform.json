@@ -1,0 +1,88 @@
+{
+ "source_code": "adverse_event_10_10_10_50",
+ "system_code": "ADVERSE_EVENT",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "mas",
+   "src_tables": 65,
+   "src_columns": 940,
+   "platform_tables": 65,
+   "platform_col_rows": 940,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "mas_activiti",
+   "src_tables": 25,
+   "src_columns": 265,
+   "platform_tables": 25,
+   "platform_col_rows": 265,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "mds",
+   "src_tables": 312,
+   "src_columns": 3594,
+   "platform_tables": 312,
+   "platform_col_rows": 3594,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "pitaya_bi",
+   "src_tables": 26,
+   "src_columns": 416,
+   "platform_tables": 26,
+   "platform_col_rows": 416,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "pitaya_cmi",
+   "src_tables": 33,
+   "src_columns": 450,
+   "platform_tables": 33,
+   "platform_col_rows": 450,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "pitaya_gtt",
+   "src_tables": 10,
+   "src_columns": 138,
+   "platform_tables": 10,
+   "platform_col_rows": 138,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "pitaya_identity",
+   "src_tables": 23,
+   "src_columns": 329,
+   "platform_tables": 23,
+   "platform_col_rows": 329,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "pitaya_rule",
+   "src_tables": 1,
+   "src_columns": 34,
+   "platform_tables": 1,
+   "platform_col_rows": 34,
+   "delta_tables": 0,
+   "delta_columns": 0
+  },
+  {
+   "schema": "qds",
+   "src_tables": 128,
+   "src_columns": 8,
+   "platform_tables": 128,
+   "platform_col_rows": 8,
+   "delta_tables": 0,
+   "delta_columns": 0
+  }
+ ]
+}

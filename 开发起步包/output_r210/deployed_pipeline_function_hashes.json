@@ -1,0 +1,22 @@
+{
+  "coverage_by_source_year": {
+    "local": "e17478310a6fa6b2c8057169e50c67da4516ebe901c50b6d18e4026ab058f282",
+    "deployed": "ef4d1cdb39e32a642f17e684789bb882350bfbd25b5d93fd8d36754215c2cd35",
+    "same": false
+  },
+  "freeze_version": {
+    "local": "b401008513751497a23847b6a182c235b4ebdf728a1c04d6faa3510bc4edb9d8",
+    "deployed": "92b813eb2ddaf047677cb613a4915e87ff9c4c4d6998914c998f23e6286c962f",
+    "same": false
+  },
+  "publish_version": {
+    "local": "041b6279c76d10718ab5b81b2bab110cf2030764b3c04880a21716534d6e3bd0",
+    "deployed": "bbff0088b10fa3911ee89593a146ac36a6d21e4d9b201a2e7f1863a4c09213c3",
+    "same": false
+  },
+  "revoke_version": {
+    "local": "8672e2f6636cf1de69ef2c2b499b14dfa0f8bb0df0a57edc6a5f14d697fe7e3c",
+    "deployed": "3aa47dd468c09b8cb52724d8c3757ee191b2563c3a78f56d8c23b804103d46e6",
+    "same": false
+  }
+}

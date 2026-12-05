@@ -1,0 +1,90 @@
+{
+ "package_id": "PKG-DAY5-PRO",
+ "contract_version": "v2.0-20261113",
+ "run_id": "day5_run_20261116",
+ "stage": "S6",
+ "status": "PASS_WITH_EXCEPTIONS",
+ "started_at": "2026-11-16T14:22:27Z",
+ "finished_at": "2026-11-17T10:35:00Z",
+ "baseline_commit": "927bc7c",
+ "session": "pkg-day5-pro",
+ "handoff": {
+  "claim_scopes": [
+   "backend/app/services/quality_execution_service.py",
+   "backend/app/services/quality_execution_parts",
+   "backend/app/services/jhemr_identity_adapter.py",
+   "backend/app/services/jhemr_identity_parts",
+   "backend/app/services/identity_sync_orchestrator.py",
+   "backend/app/services/identity_sync_parts",
+   "backend/app/api/v1/tables.py",
+   "backend/app/services/cockpit_stats_service.py",
+   "backend/tests/test_cockpit_pro_day5.py",
+   "backend/tests/test_service_split_day5.py",
+   "frontend/src/views/welcome",
+   "frontend/src/api/asset.ts",
+   "frontend/tests",
+   "frontend/src/views/asset/governance-workbench",
+   "开发起步包/output_r215/day5_cockpit_and_full_closure"
+  ],
+  "released": true,
+  "note": "release 在全量 pytest 收尾+报告定稿后执行"
+ },
+ "done": [
+  "D5-S0 符号扫描（AST：198 可解析/104 不可静态解析/8 字符串靶点）+影响域基线 441P；13 保护文件冻结；隔离库隧道+probe=migration_ready",
+  "D5-S1 三服务拆分：quality 1534→377（parts 11 模块）、jhemr 1729→130（Mixin×4+单一类身份）、orchestrator 2437→847（5 patch 靶点留门面+parts 延迟导入门面）；回归 164P+367P+150P 全绿；守卫 test_service_split_day5 10P（is 身份/patch 对抗/行数/无 exec/白名单不变）",
+  "D5-S2 驾驶舱：cockpit_stats_service（dashboard_assets 搬运口径不变+ai_governance_pulse 六节逐节故障隔离/rollback 恢复会话）；tables.py 625→483 + /dashboard/ai-pulse 新端点；统计字典定版（成功口径/审计事件/实际状态聚合/真实枚举/交叉维度注明/不假加总）；governance_progress 复用 Day4 服务函数",
+  "D5-S3 后端 test_cockpit_pro_day5 14P（含单节失败后同 session SELECT 1 存活、SQL 数量实测 29≤40）；前端 AiGovernancePulseSection 8 项行为测试；vitest 400/400；typecheck 双过；build 三预算 PASS（CSS 107.5/110）",
+  "D5-S4 浏览器巡检 14 截图双视口；审批员 B 负例（脉搏区入口全隐藏/KPI 不受影响）；库回读 12 项与 UI 逐一一致（baseline/db_readback_pulse.json）；溢出 0；本包进程已停",
+  "D5-S6 工程收官：13 保护文件 13/13 一致；doc_index 0E/0W；迁移链 68 环全绿零新迁移；OpenAPI 审阅后 update-baseline（431/206）复检零漂移；导航 build+pack 冒烟过；修改域 ruff 净；修改文件 SHA256（11 改+30 增）"
+ ],
+ "waiting": [],
+ "current_wait": [
+  "治理直达筛选竞态修复（下包）；生产验证需另行具体批准",
+  "35 项 r189 外部产物缺失类失败由三甲工作区/189 计划收口；relation updated_at 环境敏感断言留账"
+ ],
+ "exceptions": [
+  "治理直达筛选参数竞态：直达 URL 消费/校验/清理/tab 落地已实证，首请求已带 status=pending_approval（XHR 桩），但存在第二个无参数请求覆盖的竞态，修复留待下包（功能：用户手动筛选不受影响）",
+  "全量 pytest --ignore 1 个既有收集损坏文件（r189 外部产物迁移遗留，HEAD 基线即缺失）",
+  "console 逐条采集未做（IAB 限制）；零崩溃零 pageerror 已观测",
+  "Copilot 生成链路浏览器级成功验证仍待院内 LLM（Day2 遗留例外）"
+ ],
+ "stages": [
+  {
+   "stage": "S0",
+   "status": "PASS",
+   "finished_at": "2026-11-16T15:55:00Z"
+  },
+  {
+   "stage": "S1",
+   "status": "PASS",
+   "finished_at": "2026-11-16T21:30:00Z"
+  },
+  {
+   "stage": "S2",
+   "status": "PASS",
+   "finished_at": "2026-11-17T01:00:00Z"
+  },
+  {
+   "stage": "S3",
+   "status": "PASS",
+   "finished_at": "2026-11-17T02:30:00Z"
+  },
+  {
+   "stage": "S4",
+   "status": "PASS",
+   "finished_at": "2026-11-17T08:40:00Z"
+  },
+  {
+   "stage": "S5",
+   "status": "PASS_WITH_EXCEPTIONS",
+   "finished_at": "2026-11-17T10:10:00Z",
+   "note": "全量 2636P/18F/3S/22E(56:12)；35 项=ENVIRONMENT_BLOCKED(r189 外部产物同源,PRE_EXISTING)；1F=relation updated_at 时钟回拨环境敏感(PRE_EXISTING)；run_guard 2F+3F 复跑过(瞬态)；本包引入失败 0；seed 恢复三连 seed_ok 单列"
+  },
+  {
+   "stage": "S6",
+   "status": "PASS",
+   "finished_at": "2026-11-17T10:35:00Z"
+  }
+ ],
+ "package_status": "LOCAL_VERIFIED_WITH_EXCEPTIONS"
+}

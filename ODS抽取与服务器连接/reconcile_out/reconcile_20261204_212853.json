@@ -1,0 +1,163 @@
+{
+ "time": "2026-12-04T21:27:15",
+ "checks": [
+  {
+   "check": "R0 索引新鲜度",
+   "ods": {
+    "n": "1571999",
+    "max_modify": "2026-12-04 20:55:48"
+   },
+   "src": {
+    "n": "1571915",
+    "max_modify": "2026-12-04 21:21:17"
+   },
+   "flag": "OK(实时差)"
+  },
+  {
+   "check": "R1 按修改日行数（近7天）",
+   "ods": {
+    "11-27": "105",
+    "11-28": "1802",
+    "11-29": "2048",
+    "11-30": "4765",
+    "12-01": "3346",
+    "12-02": "3591",
+    "12-03": "3310",
+    "12-04": "2585"
+   },
+   "src": {
+    "11-27": "93",
+    "11-28": "1646",
+    "11-29": "1843",
+    "11-30": "4149",
+    "12-01": "3805",
+    "12-02": "4135",
+    "12-03": "4054",
+    "12-04": "3269"
+   },
+   "flag": "WARN(11-27,11-28,11-29,11-30,12-01,12-02,12-03,12-04)"
+  },
+  {
+   "check": "R2 索引重复组",
+   "ods": {
+    "dup_ids": "28",
+    "dup_rows": "56"
+   },
+   "src": {
+    "dup_ids": "0",
+    "dup_rows": "None"
+   },
+   "flag": "WARN(ODS仍有重复)"
+  },
+  {
+   "check": "R3 正文表行数/键数",
+   "ods": {
+    "n": "1569602",
+    "ids": "1569568"
+   },
+   "src": {
+    "note": "源库正文键唯一（PK），仅报 ODS"
+   },
+   "flag": "WARN(ODS有重复)"
+  },
+  {
+   "check": "R4 DG 按月行数（近3个月）",
+   "ods": {
+    "2026-09": "164938",
+    "2026-10": "204827",
+    "2026-11": "220517",
+    "2026-12": "29018"
+   },
+   "src": {
+    "2026-09": "160599",
+    "2026-10": "204938",
+    "2026-11": "211269",
+    "2026-12": "38614"
+   },
+   "flag": "WARN(2026-09,2026-11,2026-12)"
+  },
+  {
+   "check": "R5 按创建月行数/已删除（近3个月）",
+   "ods": {
+    "null": [
+     null,
+     null
+    ]
+   },
+   "src": {
+    "2026-09": [
+     "66386",
+     "665"
+    ],
+    "2026-10": [
+     "84851",
+     "823"
+    ],
+    "2026-11": [
+     "86155",
+     "1039"
+    ],
+    "2026-12": [
+     "12797",
+     "103"
+    ]
+   },
+   "flag": "OK"
+  },
+  {
+   "check": "R6 缺正文",
+   "ods": {
+    "total": "1572029",
+    "no_text": "3250",
+    "no_text_alive": "3241"
+   },
+   "src": {
+    "total": "1571916",
+    "no_text": "2794",
+    "no_text_alive": "2785"
+   },
+   "flag": "WARN(存活缺正文差>50)"
+  },
+  {
+   "check": "R7 DG 新鲜度",
+   "ods": {
+    "max_cdt": "2026-12-04 20:53:24"
+   },
+   "src": {
+    "max_cdt": "2026-12-04 21:27:57"
+   },
+   "flag": "OK"
+  },
+  {
+   "check": "R8 诊断表行数/键数",
+   "ods": {
+    "n": "1246516",
+    "keys": "936344"
+   },
+   "src": {
+    "n": "925918",
+    "keys": "925918"
+   },
+   "flag": "WARN(ODS冗余未清理)"
+  },
+  {
+   "check": "R9 费用出院3-4天窗口",
+   "ods": {
+    "error": ", line 337, in oracledb.thick_impl.ThickCursorImpl.execute\n  File \"src/oracledb/impl/thick/utils.pyx\", line 486, in oracledb.thick_impl._raise_from_odpi\n  File \"src/oracledb/impl/thick/utils.pyx\", line 476, in oracledb.thick_impl._raise_from_info\noracledb.exceptions.DatabaseError: ORA-00918: 未明确定义列\n"
+   },
+   "src": {
+    "error": "py\", line 117, in execute\n    raise ex.with_traceback(None)\npsycopg.errors.AmbiguousColumn: column reference \"total_costs\" is ambiguous\nLINE 1: SELECT COUNT(*) rows_n, ROUND(SUM(COALESCE(total_costs,0)),2...\n                                                   ^\nCONTEXT:  referenced column: sum_costs\n"
+   },
+   "flag": "OK"
+  }
+ ],
+ "warns": [
+  "R1 按修改日行数（近7天）",
+  "R2 索引重复组",
+  "R3 正文表行数/键数",
+  "R4 DG 按月行数（近3个月）",
+  "R6 缺正文",
+  "R8 诊断表行数/键数"
+ ],
+ "summary": "WARN：10 项，WARN 6 项，耗时 98s"
+}

@@ -1,0 +1,19 @@
+# 207 前端门禁证据 2026-09-28
+
+== pnpm run typecheck ==
+$ tsc --noEmit && vue-tsc --noEmit --skipLibCheck
+EXIT=0
+
+== pnpm exec vitest run --silent（全量）==
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m51 passed[39m[22m[90m (52)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m331 passed[39m[22m[90m (332)[39m
+
+== pnpm run build（三预算）==
+  PASS  main entry js    gz=   660.2 KB  budget<=   700.0 KB
+  PASS  graph async js   gz=   404.5 KB  budget<=   430.0 KB
+  PASS  total css        gz=   108.0 KB  budget<=   110.0 KB
+  entry = index-NAoKmQ-D.js
+  graph(AdvancedRelationGraph) = AdvancedRelationGraph-C0jylV1T.js
+
+✓ 主入口 / 图谱异步包 / CSS 均在 gzip 预算内。

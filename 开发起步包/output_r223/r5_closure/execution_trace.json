@@ -1,0 +1,42 @@
+{
+ "batch": "R5",
+ "status": "DONE",
+ "started_at": "2026-12-05T17:25:00+08:00",
+ "finished_at": "2026-12-05T18:05:00+08:00",
+ "operator": "zcode-r223-R4hot-R5-20261205 (ZCode/GLM-5.4, ai_handoff claimed scope=开发起步包/output_r223)",
+ "authorization": ["计划 §5 前置：用户声明已完成平台工作台签批", "用户收官提示词（含自查复核授权）", "R4 生产热更新：同链提示词点名发布"],
+ "backup": null,
+ "backup_note": "本批零数据库写入；资产包 3 个 .bak.20261028 历史件移至 r5_closure/bak_资产包_pre_r5/ 作为快照留存",
+ "commands": [
+  {"step": "S5.1-signoff-audit", "cmd": "只读 SQL 对账签批痕迹", "exit_code": 0, "summary": "痕迹 0：confirmed 62(+0)/approved 23/R3 109 全 draft/分类 confirmed=0；12:50 后审计仅 3824（AI 导入）；AI 不代签，显式留痕 found=false"},
+  {"step": "S5.2-fullchain", "cmd": "r5_s52_fullchain_check.py（修正 orphan 去重口径与 risk_scan 模块名后重跑定版）", "exit_code": 0, "elapsed_s": 60, "summary": "漂移 0/PII 0/orphan 67=基线/dup 2/multi 21/missing 5/12 系统/LAB_RESULT blocked=true/identity 仍熔断（依赖用户裁决）"},
+  {"step": "S5.3-export-csv", "cmd": "容器 export_platform_csv.py → 回传 → sync_asset_package_r217.py", "exit_code": 0, "elapsed_s": 120, "summary": "19,347/302,397/1,413 与平台 0 差异，本地多余 0"},
+  {"step": "S5.3-export-vd", "cmd": "容器内 tools/export_value_domains_json.py --output", "exit_code": 0, "summary": "注入 58 条不变；confirmed 62/pending 3,266/conflicted 4"},
+  {"step": "S5.3-manifest", "cmd": "build_asset_manifest.py + --verify（.bak×3 移出后重建）", "exit_code": 0, "summary": "ok:true checked:5 failures:[] pii_hits:[]"},
+  {"step": "S5.4-docs", "cmd": "55/187/README 更新 + 外部工单终版 + 双 checkpoint ALL_DONE", "exit_code": 0, "summary": "签批未检出痕迹以 found=false 显式留痕；10.20.1.153 停用登记延续"},
+  {"step": "S5.4-checks", "cmd": "ai_navigator --build；check_doc_index；check_instruction_drift；13 保护文件 diff", "exit_code": 0, "summary": "250 docs；error 0/24W（历史 exports 遗留，未扩范围）；{}；dev_env.sh 0 diff"},
+  {"step": "S5.4-pytest", "cmd": "pytest tools/tests -q 与 pytest backend/tests/test_ai_navigator.py -q（分开）", "exit_code": 0, "summary": "102 passed + 4 subtests；12 passed"}
+ ],
+ "db_delta": {"written": 0, "note": "R5 全程只读"},
+ "skipped_or_blocked": [
+  {"item": "工作台签批", "reason": "not_found_in_db", "detail": "用户声明已完成但库内零痕迹；AI 不可代签；待用户复查；ALL_DONE 为批次执行语义，签批项在 open_approvals 开放"}
+ ],
+ "verify_checks": {
+  "colcnt_drift_zero": true, "pii_zero": true, "graph_match_baseline": true,
+  "risk_scan_blocked": true, "asset_package_5_files_ok": true, "regenerate_148_not_run": true,
+  "check_doc_index_error_zero": true, "instruction_drift_empty": true,
+  "pytest_tools_102_green": true, "pytest_navigator_12_green": true,
+  "protected_files_zero_diff": true, "no_db_write": true
+ },
+ "incidents": [
+  "S5.2 首跑 orphan 86=UNION ALL 引用次数（未去重），端点口径为去重表名 67；修正 SQL 后与基线一致，数据零变化",
+  "S5.3 CSV 物理行数含换行字段折行（19,392/302,474 物理行），以 DictReader 逻辑行数为准（19,347/302,397）",
+  "manifest 首次 checked=8（sync 脚本重新生成 .bak.20261028×3），按 R1 同款处置移至 r5_closure 后 checked=5"
+ ],
+ "outputs": {
+  "record": "output_r223/r5_closure/执行记录_R5.md",
+  "fullchain": "output_r223/r5_closure/s52_fullchain_check.json",
+  "ticket": "output_r223/r5_closure/223_真实外部协作工单终版.md",
+  "bak_snapshot": "output_r223/r5_closure/bak_资产包_pre_r5/"
+ }
+}

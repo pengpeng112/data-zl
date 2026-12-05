@@ -1,0 +1,88 @@
+{
+ "source_code": "jhemr_vastbase_10_10_8_177",
+ "system_code": "JHEMR_VASTBASE",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "db4ai",
+   "src_tables": 1,
+   "src_columns": 13,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 13
+  },
+  {
+   "schema": "dbe_pldeveloper",
+   "src_tables": 2,
+   "src_columns": 14,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 2,
+   "delta_columns": 14
+  },
+  {
+   "schema": "dbms_alert",
+   "src_tables": 1,
+   "src_columns": 2,
+   "platform_tables": 0,
+   "platform_col_rows": 0,
+   "delta_tables": 1,
+   "delta_columns": 2
+  },
+  {
+   "schema": "fxcx",
+   "src_tables": 1,
+   "src_columns": 2,
+   "platform_tables": 1,
+   "platform_col_rows": 0,
+   "delta_tables": 0,
+   "delta_columns": 2
+  },
+  {
+   "schema": "jhcdr",
+   "src_tables": 13,
+   "src_columns": 341,
+   "platform_tables": 13,
+   "platform_col_rows": 281,
+   "delta_tables": 0,
+   "delta_columns": 60
+  },
+  {
+   "schema": "jhemr",
+   "src_tables": 900,
+   "src_columns": 15537,
+   "platform_tables": 993,
+   "platform_col_rows": 8836,
+   "delta_tables": -93,
+   "delta_columns": 6701
+  },
+  {
+   "schema": "jhfile",
+   "src_tables": 10,
+   "src_columns": 62,
+   "platform_tables": 10,
+   "platform_col_rows": 35,
+   "delta_tables": 0,
+   "delta_columns": 27
+  },
+  {
+   "schema": "jhnis",
+   "src_tables": 370,
+   "src_columns": 4913,
+   "platform_tables": 370,
+   "platform_col_rows": 1324,
+   "delta_tables": 0,
+   "delta_columns": 3589
+  },
+  {
+   "schema": "report",
+   "src_tables": 34,
+   "src_columns": 1878,
+   "platform_tables": 34,
+   "platform_col_rows": 1452,
+   "delta_tables": 0,
+   "delta_columns": 426
+  }
+ ]
+}

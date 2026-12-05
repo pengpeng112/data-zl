@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:05:08.016211+00:00",
+ "source": "DOCARE",
+ "mode": "dry-run",
+ "collected_results": 92,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 185,
+  "null_or_empty": 62
+ },
+ "by_column": []
+}

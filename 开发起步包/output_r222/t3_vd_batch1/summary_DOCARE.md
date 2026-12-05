@@ -1,0 +1,108 @@
+# T3 采集摘要：DOCARE（2026-11-22T14:05:03）
+
+- 成功列 **92**；跳过 8（高基数/PII 作废/预算）；错误 0
+- 预算：查询 141/150，源端耗时 11s/180s
+- 熔断：未触发；断点续跑：`--resume`（state: t3_DOCARE.json）
+
+| schema.table.column | tier | method | 值数 | 备注 |
+|---|---|---|---|---|
+| MEDSURGERY.MED_ANESTHESIA_COMM_DICT.DATA_TYPE | A | full_group_by | 3 | 字典表 |
+| MEDSURGERY.MED_ANESTHESIA_COMM_DICT.ITEM_CLASS | A | full_group_by | 27 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.AUTOIN_FLAG | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.DATALOG_STATUS | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.DATALOG_STATUS_PORT | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.DUPLEX_FLAG | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.INTERFACE_TYPE | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.ITEM_TYPE | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.USING_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MONITOR_DICT.WARD_TYPE | A | full_group_by | 2 | 字典表 |
+| MEDCOMM.MED_BLOOD_GAS_DICT.BLG_STATUS | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_IF_RUN_CONFIG_DICT.APP_CLASS | A | full_group_by | 2 | 字典表 |
+| MEDCOMM.MED_JOB_CLASS_DICT.JOB_CLASS_CODE | A | full_group_by | 15 | 字典表 |
+| MEDCOMM.MED_ANAESTHESIA_DICT.ANAESTHESIA_TYPE | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_BILL_ITEM_CLASS_DICT.CLASS_CODE | A | full_group_by | 13 | 字典表 |
+| MEDCOMM.MED_EMR_CLASS_DICT.HIDE_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_EMR_CLASS_DICT.MR_CLASS | A | full_group_by | 2 | 字典表 |
+| MEDCOMM.MED_EMR_CLASS_DICT.MR_SUB_CLASS | A | full_group_by | 12 | 字典表 |
+| MEDCOMM.MED_IDENTITY_DICT.CHARGE_TYPE | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_IDENTITY_DICT.MILITARY_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_IDENTITY_DICT.PRIORITY_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDICU.MED_ICU_DUCT_DICT.DUCT_TYPE | A | full_group_by | 1 | 字典表 |
+| MEDICU.MED_ICU_DUCT_DICT.QC_TYPE | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_MARITAL_STATUS_DICT.MARITAL_STATUS_CODE | A | full_group_by | 5 | 字典表 |
+| MEDICU.MED_ICU_VALUE_TYPE_DICT.VALUE_TYPE | A | full_group_by | 5 | 字典表 |
+| MEDCOMM.MED_SEX_DICT.SEX_CODE | A | full_group_by | 4 | 字典表 |
+| MEDCOMM.MED_PATIENT_STATUS_DICT.PATIENT_STATUS_CODE | A | full_group_by | 3 | 字典表 |
+| MEDCOMM.MED_WOUND_GRADE_DICT.WOUND_GRADE_CODE | A | full_group_by | 3 | 字典表 |
+| MEDICU.MED_ICU_SHOW_DICT.SHOW_STATE | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_BLOOD_GAS_DETAIL.ABNORMAL_INDICATOR | A | full_group_by | 1 |  |
+| MEDCOMM.MED_DIAGNOSIS_DICT.APPROVED_INDICATOR | A | full_group_by | 3 | 字典表 |
+| MEDCOMM.MED_DIAGNOSIS_DICT.DIAG_INDICATOR | A | full_group_by | 2 | 字典表 |
+| MEDCOMM.MED_DIAGNOSIS_DICT.HEALTH_LEVEL | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_DIAGNOSIS_DICT.INFECT_INDICATOR | A | full_group_by | 2 | 字典表 |
+| MEDCOMM.MED_DIAGNOSIS_DICT.STD_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_EMR_ARCHIVE_DETIAL.EMR_TYPE | A | full_group_by | 1 |  |
+| MEDCOMM.MED_OPERATION_DICT.APPROVED_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_OPERATION_DICT.STD_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.MED_PAT_MASTER_INDEX.SEX | A | full_group_by | 5 |  |
+| MEDCOMM.MED_PAT_MASTER_INDEX.VIP_INDICATOR | A | full_group_by | 2 |  |
+| MEDCOMM.MED_PAT_VISIT.AUTOPSY_INDICATOR | A | full_group_by | 2 |  |
+| MEDCOMM.MED_PAT_VISIT.BLOOD_TYPE | A | full_group_by | 1 |  |
+| MEDCOMM.MED_PAT_VISIT.BLOOD_TYPE_RH | A | full_group_by | 1 |  |
+| MEDCOMM.MED_PAT_VISIT.CHARGE_TYPE | A | full_group_by | 1 |  |
+| MEDCOMM.MED_PAT_VISIT.DISCHARGE_DISPOSITION | A | full_group_by | 1 |  |
+| MEDCOMM.MED_PAT_VISIT.FIRST_LEVEL_NURS_DAYS | A | full_group_by | 2 |  |
+| MEDCOMM.MED_PAT_VISIT.FOLLOW_INDICATOR | A | full_group_by | 2 |  |
+| MEDCOMM.MED_PAT_VISIT.INSURANCE_TYPE | A | full_group_by | 1 |  |
+| MEDCOMM.V_DIAGNOSIS_DICT.APPROVED_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.V_DIAGNOSIS_DICT.DIAG_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.V_DIAGNOSIS_DICT.HEALTH_LEVEL | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.V_DIAGNOSIS_DICT.INFECT_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDCOMM.V_DIAGNOSIS_DICT.STD_INDICATOR | A | full_group_by | 1 | 字典表 |
+| MEDSURGERY.MED_ANESTHESIA_EVENT_OPEN.DURATIVE_INDICATOR | A | full_group_by | 3 |  |
+| MEDSURGERY.MED_ANESTHESIA_EVENT_OPEN.ITEM_CLASS | A | full_group_by | 14 |  |
+| MEDSURGERY.MED_ANESTHESIA_EVENT_OPEN.OPER_CLASS | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_INPUT_DATA.CANCELED_TYPE | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.ALIMENTATION_STATUS | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.ANES_HISTORY_INDICATOR | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.BLOOD_TYPE | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.END_INDICATOR | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.HEART_GRADE | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.IN_ROOM_STATUS | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.KIDNEY_INDICATOR | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_SUMMARY.END_INDICATOR | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_OPERATING_ROOM.BED_TYPE | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATING_ROOM.STATUS | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_OPERATION_ANALGESIC.ANALGESIC_PUMPS_TYPE | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_OPERATION_CANCELED.ISOLATION_INDICATOR | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.ANESTHESIA_RESULT | A | full_group_by | 4 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.END_INDICATOR | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.HEPATITIS_INDICATOR | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.ISOLATION_INDICATOR | A | full_group_by | 6 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.NURSE_SHIFT_INDICATOR | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.OPERATION_CLASS | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_MASTER.OPERATION_EQUIP_INDICATOR | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_NAME.WOUND_GRADE | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_SCHEDULE.ACK_INDICATOR | A | full_group_by | 3 |  |
+| MEDSURGERY.MED_OPERATION_SCHEDULE.EMERGENCY_INDICATOR | A | full_group_by | 3 |  |
+| MEDSURGERY.MED_OPERATION_SCHEDULE.HEPATITIS_INDICATOR | A | full_group_by | 2 |  |
+| MEDSURGERY.MED_OPERATION_SCHEDULE.ISOLATION_INDICATOR | A | full_group_by | 6 |  |
+| MEDSURGERY.MED_OPERATION_SCHEDULE.STATE | A | full_group_by | 6 |  |
+| MEDSURGERY.MED_PAT_MONITOR_DATA_EXT.INSTRUMENT_TYPE | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_PAT_MONITOR_DATA_EXT.MODIFIED_TYPE | A | full_group_by | 1 |  |
+| MEDSURGERY.MED_PAT_MONITOR_DATA_EXT.NURSE_INDICATOR | A | full_group_by | 2 |  |
+| MEDCOMM.MED_LAB_TEST_MASTER.BILLING_INDICATOR | B | sample_100k | 1 |  |
+| MEDCOMM.MED_LAB_TEST_MASTER.CHARGE_TYPE | B | sample_100k | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_EVENT.BILL_INDICATOR | B | sample_100k | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_EVENT.DURATIVE_INDICATOR | B | sample_100k | 3 |  |
+| MEDSURGERY.MED_ANESTHESIA_EVENT.ITEM_CLASS | B | sample_100k | 13 |  |
+| MEDSURGERY.MED_PAT_MONITOR_DATA.DATA_TYPE | B | sample_100k | 1 |  |
+| MEDSURGERY.MED_PAT_MONITOR_DATA_HISTORY.DATA_TYPE | B | sample_100k | 1 |  |
+| MEDSURGERY.MED_ANESTHESIA_INPUT_DICT.ITEM_CLASS | — | — | — | high_cardinality_gt50 |
+| MEDCOMM.MED_EMR_ARCHIVE_DETIAL.ARCHIVE_MODE | — | — | — | pii_suspect_discarded |
+| MEDCOMM.MED_EMR_ARCHIVE_DETIAL.ARCHIVE_STATUS | — | — | — | pii_suspect_discarded |
+| MEDCOMM.MED_EMR_ARCHIVE_DETIAL.ARCHIVE_TYPE | — | — | — | pii_suspect_discarded |
+| MEDCOMM.MED_EMR_ARCHIVE_DETIAL.MR_CLASS | — | — | — | pii_suspect_discarded |
+| MEDCOMM.MED_PAT_MASTER_INDEX.CHARGE_TYPE | — | — | — | pii_suspect_discarded |
+| MEDSURGERY.MED_ANESTHESIA_PLAN.ASA_GRADE | — | — | — | high_cardinality_gt50 |
+| MEDSURGERY.MED_OPERATION_MASTER.QIEKOU_CLASS | — | — | — | pii_suspect_discarded |

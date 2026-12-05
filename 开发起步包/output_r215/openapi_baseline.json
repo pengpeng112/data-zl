@@ -278,6 +278,11 @@
    },
    "AiSqlGenerateRequest": {
     "properties": {
+     "allow_rule_fallback": {
+      "default": false,
+      "title": "Allow Rule Fallback",
+      "type": "boolean"
+     },
      "question": {
       "maxLength": 2000,
       "minLength": 2,
@@ -289,22 +294,51 @@
        "type": "string"
       },
       "maxItems": 20,
-      "minItems": 1,
       "title": "Selected Tables",
       "type": "array"
      },
+     "source_code": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Code"
+     },
      "system_code": {
       "default": "DATA_CENTER",
-      "pattern": "^DATA_CENTER$",
+      "pattern": "^[A-Z0-9_]{2,64}$",
       "title": "System Code",
       "type": "string"
      }
     },
     "required": [
-     "question",
-     "selected_tables"
+     "question"
     ],
     "title": "AiSqlGenerateRequest",
+    "type": "object"
+   },
+   "AiToolDispatchRequest": {
+    "properties": {
+     "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+     },
+     "tool_name": {
+      "maxLength": 64,
+      "title": "Tool Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tool_name"
+    ],
+    "title": "AiToolDispatchRequest",
     "type": "object"
    },
    "AnswerEventRequest": {
@@ -439,6 +473,40 @@
      "question_summary"
     ],
     "title": "AnswerEventRequest",
+    "type": "object"
+   },
+   "ApiResponse": {
+    "properties": {
+     "code": {
+      "default": 0,
+      "description": "0=成功，非0=错误码",
+      "title": "Code",
+      "type": "integer"
+     },
+     "data": {
+      "anyOf": [
+       {},
+       {
+        "type": "null"
+       }
+      ],
+      "description": "响应数据",
+      "title": "Data"
+     },
+     "message": {
+      "default": "success",
+      "description": "提示信息",
+      "title": "Message",
+      "type": "string"
+     },
+     "request_id": {
+      "default": "",
+      "description": "本次请求关联 ID（异常定位用）",
+      "title": "Request Id",
+      "type": "string"
+     }
+    },
+    "title": "ApiResponse",
     "type": "object"
    },
    "ApiResponse_GraphData_": {
@@ -1186,6 +1254,75 @@
     "title": "ApprovePlanRequest",
     "type": "object"
    },
+   "AskAssetRequest": {
+    "properties": {
+     "context_table": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Context Table"
+     },
+     "from_table": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "From Table"
+     },
+     "question": {
+      "maxLength": 2000,
+      "minLength": 2,
+      "title": "Question",
+      "type": "string"
+     },
+     "source_code": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Code"
+     },
+     "system_code": {
+      "pattern": "^[A-Z0-9_]{2,64}$",
+      "title": "System Code",
+      "type": "string"
+     },
+     "to_table": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "To Table"
+     }
+    },
+    "required": [
+     "question",
+     "system_code"
+    ],
+    "title": "AskAssetRequest",
+    "type": "object"
+   },
    "AssignRequest": {
     "properties": {
      "assignee_name_snapshot": {
@@ -1544,6 +1681,18 @@
       "minItems": 1,
       "title": "Review Ids",
       "type": "array"
+     },
+     "risk_ack": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Risk Ack"
      }
     },
     "required": [
@@ -8970,6 +9119,47 @@
     "title": "PilotScopeRegister",
     "type": "object"
    },
+   "PreviewContextRequest": {
+    "properties": {
+     "question": {
+      "maxLength": 2000,
+      "minLength": 2,
+      "title": "Question",
+      "type": "string"
+     },
+     "selected_tables": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Selected Tables",
+      "type": "array"
+     },
+     "source_code": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Code"
+     },
+     "system_code": {
+      "pattern": "^[A-Z0-9_]{2,64}$",
+      "title": "System Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question",
+     "system_code"
+    ],
+    "title": "PreviewContextRequest",
+    "type": "object"
+   },
    "ProductExecuteRequest": {
     "properties": {
      "execute_sql": {
@@ -10351,6 +10541,46 @@
     "title": "RecipeSqlGenerateRequest",
     "type": "object"
    },
+   "RecommendTablesRequest": {
+    "properties": {
+     "limit": {
+      "default": 8,
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "question": {
+      "maxLength": 2000,
+      "minLength": 2,
+      "title": "Question",
+      "type": "string"
+     },
+     "source_code": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Code"
+     },
+     "system_code": {
+      "pattern": "^[A-Z0-9_]{2,64}$",
+      "title": "System Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question",
+     "system_code"
+    ],
+    "title": "RecommendTablesRequest",
+    "type": "object"
+   },
    "RelationBatchReview": {
     "properties": {
      "action": {
@@ -10509,6 +10739,17 @@
        }
       ],
       "title": "From Table Name"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
      },
      "join_condition": {
       "anyOf": [
@@ -10931,6 +11172,19 @@
        }
       ],
       "title": "Note"
+     },
+     "risk_ack": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "{\"acknowledged\": true} 风险知悉声明",
+      "title": "Risk Ack"
      }
     },
     "title": "ReviewActionRequest",
@@ -11810,9 +12064,45 @@
    },
    "SqlScanRequest": {
     "properties": {
+     "dialect": {
+      "anyOf": [
+       {
+        "pattern": "^(oracle|postgres|mysql|mssql)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dialect"
+     },
+     "source_code": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Code"
+     },
      "sql_text": {
       "title": "Sql Text",
       "type": "string"
+     },
+     "system_code": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Z0-9_]{2,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "System Code"
      }
     },
     "required": [
@@ -12548,6 +12838,17 @@
    },
    "TableBrief": {
     "properties": {
+     "business_desc_cn": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Desc Cn"
+     },
      "column_count": {
       "anyOf": [
        {
@@ -12592,6 +12893,17 @@
       ],
       "title": "Id"
      },
+     "include_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Include Status"
+     },
      "name_cn_source": {
       "anyOf": [
        {
@@ -12624,6 +12936,17 @@
        }
       ],
       "title": "Namespace Name"
+     },
+     "review_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Review Status"
      },
      "schema_name": {
       "anyOf": [
@@ -14581,6 +14904,155 @@
     ]
    }
   },
+  "/api/v1/ai/ai-sql/preview-context": {
+   "post": {
+    "operationId": "preview_context_endpoint_api_v1_ai_ai_sql_preview_context_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewContextRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "上下文预览（不调用模型：选表解析/自动选表/预算/骨架）",
+    "tags": [
+     "ai"
+    ]
+   }
+  },
+  "/api/v1/ai/ai-sql/recommend-tables": {
+   "post": {
+    "operationId": "recommend_tables_endpoint_api_v1_ai_ai_sql_recommend_tables_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecommendTablesRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "按问题推荐表（中文业务词/英文标识符匹配，score 可追溯）",
+    "tags": [
+     "ai"
+    ]
+   }
+  },
+  "/api/v1/ai/ai-sql/related-recipes": {
+   "get": {
+    "operationId": "ai_sql_related_recipes_api_v1_ai_ai_sql_related_recipes_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "system_code",
+      "required": true,
+      "schema": {
+       "pattern": "^[A-Z0-9_]{2,64}$",
+       "title": "System Code",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "question",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 2000,
+       "title": "Question",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tables",
+      "required": false,
+      "schema": {
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 20,
+       "title": "Tables",
+       "type": "array"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "PKG-POLISH-2：按系统/问题/选表匹配可复用标准资产（关系配方+认证查询摘要）",
+    "tags": [
+     "ai"
+    ]
+   }
+  },
   "/api/v1/ai/answers": {
    "post": {
     "operationId": "register_answer_api_v1_ai_answers_post",
@@ -14619,6 +15091,47 @@
     "summary": "144 S7：登记 AI 回答 provenance（不保存敏感全文）",
     "tags": [
      "ai-accuracy"
+    ]
+   }
+  },
+  "/api/v1/ai/ask-asset": {
+   "post": {
+    "operationId": "ask_asset_endpoint_api_v1_ai_ask_asset_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskAssetRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "资产问答（查表/寻径/问口径；本地引擎确定性回答，模型仅可选润色，不执行 SQL）",
+    "tags": [
+     "ai"
     ]
    }
   },
@@ -15427,7 +15940,7 @@
       "description": "Validation Error"
      }
     },
-    "summary": "SQL 风险扫描（P10 增强，独立接口）",
+    "summary": "SQL 风险扫描（P10 增强，独立接口；DAY2 增可选方言/身份）",
     "tags": [
      "ai"
     ]
@@ -15517,6 +16030,68 @@
      }
     },
     "summary": "按系统导出 AI 上下文（P10 增强；149 附带全量 confirmed 值域+陷阱）",
+    "tags": [
+     "ai"
+    ]
+   }
+  },
+  "/api/v1/ai/system-dialect": {
+   "get": {
+    "operationId": "system_dialect_endpoint_api_v1_ai_system_dialect_get",
+    "parameters": [
+     {
+      "description": "系统编码",
+      "in": "query",
+      "name": "system_code",
+      "required": true,
+      "schema": {
+       "description": "系统编码",
+       "title": "System Code",
+       "type": "string"
+      }
+     },
+     {
+      "description": "可选数据源编码（多源方言不一致时用于归一）",
+      "in": "query",
+      "name": "source_code",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "可选数据源编码（多源方言不一致时用于归一）",
+       "title": "Source Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "PKG-FIX-2：按系统（可选数据源）解析 SQL 方言（只读元数据，供 AI SQL 页顶栏即时显示）",
     "tags": [
      "ai"
     ]
@@ -15693,6 +16268,47 @@
      }
     },
     "summary": "获取 AI 可调用工具列表（供 Dify/MCP/外部 AI 注册）",
+    "tags": [
+     "ai"
+    ]
+   }
+  },
+  "/api/v1/ai/tools/dispatch": {
+   "post": {
+    "operationId": "tools_dispatch_endpoint_api_v1_ai_tools_dispatch_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AiToolDispatchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "AI 只读工具统一分发（白名单 11 工具；执行/写入类结构化拒绝；data_access=metadata_only）",
     "tags": [
      "ai"
     ]
@@ -16628,15 +17244,69 @@
     "operationId": "search_columns_api_v1_columns_search_get",
     "parameters": [
      {
-      "description": "字段名/注释关键词",
+      "description": "字段名/中文名/注释/业务说明/取值说明关键词",
       "in": "query",
       "name": "keyword",
       "required": true,
       "schema": {
-       "description": "字段名/注释关键词",
+       "description": "字段名/中文名/注释/业务说明/取值说明关键词",
        "minLength": 1,
        "title": "Keyword",
        "type": "string"
+      }
+     },
+     {
+      "description": "按系统编码过滤",
+      "in": "query",
+      "name": "system_code",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "按系统编码过滤",
+       "title": "System Code"
+      }
+     },
+     {
+      "description": "按 schema 过滤",
+      "in": "query",
+      "name": "schema_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "按 schema 过滤",
+       "title": "Schema Name"
+      }
+     },
+     {
+      "description": "按表名过滤",
+      "in": "query",
+      "name": "table_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "按表名过滤",
+       "title": "Table Name"
       }
      },
      {
@@ -16951,9 +17621,31 @@
     ]
    }
   },
+  "/api/v1/dashboard/ai-pulse": {
+   "get": {
+    "description": "AI 治理脉搏四卡 + governance_progress（复用 Day4 口径，见 §10 契约）。",
+    "operationId": "dashboard_ai_pulse_api_v1_dashboard_ai_pulse_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "AI 治理脉搏（独立端点；逐节降级）",
+    "tags": [
+     "tables"
+    ]
+   }
+  },
   "/api/v1/dashboard/summary": {
    "get": {
-    "description": "Aggregate live counts for /welcome KPI cards and lightweight charts.",
+    "description": "Aggregate live counts for /welcome KPI cards and lightweight charts.\n\n215 Day5：聚合实现移至 cockpit_stats_service.dashboard_assets（口径/字段不变）；\n新增 ai_governance_pulse 段（AI 治理脉搏，逐节故障隔离，失败不遮已有 KPI）。",
     "operationId": "dashboard_summary_api_v1_dashboard_summary_get",
     "responses": {
      "200": {
@@ -17477,6 +18169,7 @@
   },
   "/api/v1/datasets/classifications": {
    "get": {
+    "description": "PKG-DAY4-PRO：全部筛选在数据库 WHERE 执行，稳定 order_by(id desc) 后\noffset/limit；total 复用相同 WHERE 不含 limit。\n\n兼容模式（默认 paged=false）：data 为 list（默认 limit 200，上限 500），\n含 210 时期 object_type/include_pending 原语义。\n分页模式（paged=true）：data 为 {items,total,limit,offset} 信封。",
     "operationId": "list_classifications_api_v1_datasets_classifications_get",
     "parameters": [
      {
@@ -17504,6 +18197,119 @@
        "title": "Include Pending",
        "type": "boolean"
       }
+     },
+     {
+      "in": "query",
+      "name": "paged",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Paged",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "label_source",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Label Source"
+      }
+     },
+     {
+      "in": "query",
+      "name": "protection_level",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Protection Level"
+      }
+     },
+     {
+      "in": "query",
+      "name": "match_mode",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Match Mode"
+      }
+     },
+     {
+      "in": "query",
+      "name": "keyword",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Keyword"
+      }
      }
     ],
     "responses": {
@@ -17511,7 +18317,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/ApiResponse_list_dict__"
+         "$ref": "#/components/schemas/ApiResponse"
         }
        }
       },
@@ -17528,7 +18334,7 @@
       "description": "Validation Error"
      }
     },
-    "summary": "分类清单（active/pending/候选区分）",
+    "summary": "分类清单（active/pending/候选区分；SQL 过滤+稳定分页）",
     "tags": [
      "datasets"
     ]
@@ -17573,6 +18379,92 @@
     ]
    }
   },
+  "/api/v1/datasets/classifications/batch-propose": {
+   "post": {
+    "operationId": "classifications_batch_propose_api_v1_datasets_classifications_batch_propose_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "候选批量转正提案（1—100；一律独立审批，不原地转正）",
+    "tags": [
+     "datasets"
+    ]
+   }
+  },
+  "/api/v1/datasets/classifications/batch-review": {
+   "post": {
+    "operationId": "classifications_batch_review_api_v1_datasets_classifications_batch_review_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "分类批量审批（全批预检+单事务；混自审403/冲突整批409）",
+    "tags": [
+     "datasets"
+    ]
+   }
+  },
   "/api/v1/datasets/classifications/candidates:import": {
    "post": {
     "description": "S6 验收通道：候选按规范键幂等导入；生产入库属 S10 另批。",
@@ -17612,6 +18504,27 @@
      }
     },
     "summary": "离线候选批量导入（隔离库验证用；不覆盖 confirmed）",
+    "tags": [
+     "datasets"
+    ]
+   }
+  },
+  "/api/v1/datasets/classifications/summary": {
+   "get": {
+    "operationId": "classifications_summary_api_v1_datasets_classifications_summary_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "分类汇总（当前有效对象/confirmed/pending/规则命中三桶）",
     "tags": [
      "datasets"
     ]
@@ -36690,6 +37603,24 @@
       }
      },
      {
+      "description": "safe|caution|risk（PKG-DAY4-PRO，分页前过滤）",
+      "in": "query",
+      "name": "bucket",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "safe|caution|risk（PKG-DAY4-PRO，分页前过滤）",
+       "title": "Bucket"
+      }
+     },
+     {
       "in": "query",
       "name": "page",
       "required": false,
@@ -36798,6 +37729,28 @@
      }
     },
     "summary": "复核状态计数",
+    "tags": [
+     "relation-reviews"
+    ]
+   }
+  },
+  "/api/v1/relation-reviews/risk-buckets": {
+   "get": {
+    "description": "三桶统计与 list bucket= 过滤共用同一 SQL 谓词；risk>caution>safe。",
+    "operationId": "risk_buckets_api_v1_relation_reviews_risk_buckets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "关系风险分桶统计（PKG-DAY4-PRO；先于 /{review_id} 注册）",
     "tags": [
      "relation-reviews"
     ]
@@ -38699,7 +39652,7 @@
     "operationId": "list_tables_api_v1_tables_get",
     "parameters": [
      {
-      "description": "按 schema/table/comment 模糊匹配",
+      "description": "按 schema/table/中文名/comment/业务说明模糊匹配",
       "in": "query",
       "name": "keyword",
       "required": false,
@@ -38712,7 +39665,7 @@
          "type": "null"
         }
        ],
-       "description": "按 schema/table/comment 模糊匹配",
+       "description": "按 schema/table/中文名/comment/业务说明模糊匹配",
        "title": "Keyword"
       }
      },
@@ -39391,6 +40344,213 @@
     ]
    }
   },
+  "/api/v1/value-domains/batch-confirm": {
+   "post": {
+    "description": "PKG-DAY4-PRO D4-S2：复用确认前冲突检查/版本快照/审计；\n已 confirmed 幂等 no_change；deprecated 整批拒绝；锁行防并发冲突。",
+    "operationId": "batch_confirm_value_domains_api_v1_value_domains_batch_confirm_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "值域批量确认（1—200 去重；任一 conflicted 整批 409；全批单事务）",
+    "tags": [
+     "value_domains"
+    ]
+   }
+  },
+  "/api/v1/value-domains/column-groups": {
+   "get": {
+    "description": "PKG-DAY4-PRO D4-S2：主表先聚合分页，再对本页键批量聚合证据，\n避免证据 join 使 pending/confirmed 计数翻倍；sample 为每来源累计口径。\nPKG-FIX-1：conflicted_only=true 在聚合层 HAVING 过滤，仅保留 conflicted>0 的字段。",
+    "operationId": "get_column_groups_api_v1_value_domains_column_groups_get",
+    "parameters": [
+     {
+      "description": "conflicted_first|pending_first",
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "conflicted_first",
+       "description": "conflicted_first|pending_first",
+       "title": "Sort",
+       "type": "string"
+      }
+     },
+     {
+      "description": "系统/源/表/列关键字",
+      "in": "query",
+      "name": "keyword",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "系统/源/表/列关键字",
+       "title": "Keyword"
+      }
+     },
+     {
+      "in": "query",
+      "name": "system_code",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "System Code"
+      }
+     },
+     {
+      "in": "query",
+      "name": "source_code",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Source Code"
+      }
+     },
+     {
+      "in": "query",
+      "name": "table_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Table Name"
+      }
+     },
+     {
+      "in": "query",
+      "name": "column_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Column Name"
+      }
+     },
+     {
+      "description": "仅返回含未裁决冲突的字段（PKG-FIX-1）",
+      "in": "query",
+      "name": "conflicted_only",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "仅返回含未裁决冲突的字段（PKG-FIX-1）",
+       "title": "Conflicted Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponse_dict_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "字段值域聚类（完整键分组+冲突/待审排序；先于 /{domain_id} 注册——PKG-DAY4-PRO）",
+    "tags": [
+     "value_domains"
+    ]
+   }
+  },
   "/api/v1/value-domains/export": {
    "get": {
     "description": "导出六硬约束（B1/B12）：显式权限码+审计行+时间/筛选标签文件名+公式注入转义+列白名单。",
@@ -39864,7 +41024,7 @@
   },
   "/health": {
    "get": {
-    "description": "数据库可用才返回 200；数据库不可用时返回 HTTP 503，供部署脚本和负载均衡判断就绪状态。\n\n注意：\n- 容器内探活仍可用 `GET /health`（不经 Nginx）。\n- 浏览器经 Nginx 只能访问 `/api/*`，因此提供 `/api/v1/health` 别名。\n- 部署脚本须 `curl --fail` 才能识别 503 为未就绪。",
+    "description": "数据库可用才返回 200；数据库不可用时返回 HTTP 503，供部署脚本和负载均衡判断就绪状态。\n\n注意：\n- 容器内探活仍可用 `GET /health`（不经 Nginx）。\n- 浏览器经 Nginx 只能访问 `/api/*`，因此提供 `/api/v1/health` 别名。\n- 部署脚本须 `curl --fail` 才能识别 503 为未就绪。\n- 215 E9 扩展：data 内新增 alembic（版本对拍）与 workers（心跳汇总）；\n  两段失败只降级标注，不改变 503 语义（503 仍仅由数据库不可用触发）。",
     "operationId": "health_health_get",
     "responses": {
      "200": {

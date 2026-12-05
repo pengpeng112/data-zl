@@ -1,0 +1,38 @@
+{
+  "s01_workbench_header": {
+    "title_治理快审工作台": true,
+    "subtitle_visible": true
+  },
+  "s02_relation_review": {
+    "title_关系复核中心": true,
+    "btn_按风险三桶快审": true,
+    "btn_验证统计": true,
+    "pageheader_dom": true
+  },
+  "s03_table_detail": {
+    "title_带中文表名": true,
+    "subtitle_业务描述": true,
+    "desc_中文表名行": true,
+    "desc_所属系统行": true,
+    "desc_业务描述行": true,
+    "relation_count_gt0": true,
+    "graph_canvas_nonempty": true,
+    "col_中文名称列": true,
+    "col_患者编号": true,
+    "col_离院方式": true,
+    "badge_敏感": true
+  },
+  "s03_relation_count_text": 18,
+  "s05_drawer": {
+    "btn_visible": true,
+    "drawer_title": true,
+    "focus_tag_R1.VISITS": true,
+    "autobrief_question": true,
+    "from_table_prefilled": true,
+    "answer_rendered": true
+  },
+  "s06_ops_tools": {
+    "title_运维工具模板": true,
+    "btn_新建工具": true
+  }
+}

@@ -1,0 +1,1037 @@
+﻿system_code,source_code,schema_name,view_name,reason
+HIS,his_source_10_10_10_15,FXHIS,CLI_DRUG_TRACE_CODE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_ORDERS_EXECUTE_DETAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_ORDERS_JMPZ_FAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_PAT_ORDERS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_PAT_VISIT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_PRESC_DRUG_VIEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_REQUEST_DRUG_VIEW_FY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,CLI_REQUEST_DRUG_VIEW_copy1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,FEEDETAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,FFFFFF,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,INP_REQUEST_DRUG_VIEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,INP_REQUEST_DRUG_VIEW_FY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,INSUR_SETTLE_DW_BAK,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,JMPZ_DEPARTMENT_V,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,JMPZ_DISPENSE_REC_HIS_V,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,JMPZ_DISPENSE_REC_H_V,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,JMPZ_DISPENSE_REC_TYSQ_V,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,JMPZ_ORDERS_V,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,JMPZ_STATUS_V,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,LIS_DEPARTMENT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,LIS_EMPLOYEE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MATERIAL_EXPINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MIMR_LAB_DETAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MIMR_LAB_DRUG_TEST,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MIMR_LAB_GERMS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MIMR_LAB_MASTER,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MIMR_LAB_SPCM,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MIMR_PATIENT_SETTLEMENT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,MZ_COST,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,PATN_BAS_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_CASEINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_CLINIC_ITEM_DICT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_CONSULTATIONDOC,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_CONSULTATIONINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_DISEINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_DRUG_DISP_CHS1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_DRUG_DISP_CHS2,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_DRUG_LOCATION_FANCY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMPLOYEE_QM,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_ACTIVITY_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_ACTIVITY_INFO_copy1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_ADMISSION_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_ADMISSION_INFO_copy1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_DISCHARGE_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_PATIENT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EMR_VITAL_SIGNS_RECORD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EXAM_APPOINTS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EXAM_CLASS_DICT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EXAM_ITEMS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EXAM_REPORT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_EXAM_SUBCLASS_DICT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_FANCY_STOCK_0704,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_FANCY_STOCK_07041930,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_FEEDETAILS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_GZHC_JK_2024,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_GZHC_JK_2024_OLD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_HIS_STAFFGROUP_OLD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_INPATIENT_ORDERS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_INP_SETTLE_YB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_INP_TRANCE_CODE_YB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_KJYW_OUTP_PRESC,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_LAB_ITEM_CLASS_DICT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_LAB_RESULT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_LAB_TEST_ITEM,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_LAB_TEST_ITEMS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_LAB_TEST_MASTER,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_LAB_TEST_RESULT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_MZ_BRJSB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_MZ_EXAMINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_OPS_CLINIC_INFO_PROVINCE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_OPS_IPC_PATIENT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDERS_COSTS_DIANPING,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDERS_DIANPING,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDERS_DIANPING_BAK,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDERS_DIANPING_DIAG,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDERS_PRESC_DIANPING,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDER_FEE_DIAG_OPER,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ORDER_PMI_PV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_OUTP_PRESC,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_OUTP_PRESC_copy1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PATHOLOGY_SUBMISSION,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PATHOLOGY_SUBMISSION_ITEMS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PATIENT_CONDITION,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PATIENT_SETTLE_RECORD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PAT_LIMITDRUG,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PAT_LIMITDRUG_V2,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PAT_MASTER_INDEX_FX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PAYMENT_MONEY_ACCT_ALL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PERPAYMENT_RCPT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PREPAYMENT_RCPT_ADD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PRESC_DIANPING,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_PRESC_DIANPING_DIAG,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_RGSTINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_RXINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DATA_ALL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW_DETAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW_MASTER,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW_ZY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW_ZY_copy1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_DW_ZY_copy1_copy1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_PAYMENT_MONEY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_PAYMENT_MONEY_ACCT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SETTLE_PAYMENT_MONEY_ZY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_SYS_USER_DEPT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_TREAT_PROJECT_MASTER,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_WITHHOLD_PRE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_YBXXSC,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_YBY_CLINIC_PRICE_DICT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,V_ZY_EXAMINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,opt_prescription_info,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,opt_prescription_item,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,v-emr-activity,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,v-emr-activity-出院,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,病人医嘱单,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,费用明细(住院),无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,费用明细表(门诊),无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,门诊结算,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,收费套餐字典表,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,收费医保对照表（HIS对码表）,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,药品耗材试剂出库表,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,药品耗材试剂入库表,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,诊断信息,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXHIS,住院结算,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,A,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,BL_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_ADMISSION_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_ADMISSION_INFO_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_APPLY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_CONSULTATION_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_HOSPITAL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_HOSPITAL_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_HOSPITAL_ORDER,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_HOSPITAL_ORDER_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_MEDICAL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_MEDICAL_DIAG,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_MEDICAL_DIAG_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_MEDICAL_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_NEST_BL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_NEST_LIS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_NEST_LISTENING,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_NEST_LXTBLWS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_NEST_MEDICAL_RECORD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_NEST_MTLBLWS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_ORDER_EXE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUTPATIENT_DIAG,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUTPATIENT_DIAG_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUTPATIENT_VISIT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUTPATIENT_VISIT_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUT_PRESCRIPTION,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUT_PRESCRIPTION_DISPOSAL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_OUT_PRESCRIPTION_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_PATIENT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CDR_PATIENT_INFO_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CLINI_DATA_NEST,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,CLINI_INDEX_DEPT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,DMXHZXX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,DOCTOR_WORKLOAD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,EMPI_PATIENT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,EMPI_PATIENT_INFO_NEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,EMR_JHDZBL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,EMR_SHOUYE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_BS10003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01004,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01006,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01007,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01008,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01009,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01010,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01010_BAK,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01011,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01012,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01013,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01016,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01017,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01018,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01019,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01020,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01021,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01022,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS01023,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS05005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10004,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10007,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10008,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10009,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10017,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10019,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10020,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10021,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10022,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10023,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10024,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10025,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10027,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10028,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10030,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10048,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10049,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10051,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10052,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10053,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10054,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10061,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10062,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10064,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS10065,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15004,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15013,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15014,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15015,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15016,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15017,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15018,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS15019,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS20001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS20001_BAK,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS20002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS20008,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS20009,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25013,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25014,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25021,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25022,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25023,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS25024,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS30005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS30006,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS30007,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS30009,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35008,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35008_1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35009,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35010,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35010_1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35011,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35012,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35012_1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS35013,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS45005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS50001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS50002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS50003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_BS50004,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS01001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS01003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS01006,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS01007,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS01009,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10002,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10003,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10004,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10005,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10006,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10007,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS10008,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS35001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FXJCPT_ESB_PS95001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,FY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,HSTF_MID_CLINIC_INCOME,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,HSTF_MID_HOSP_INCOME,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,HZ_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,HZ_DETAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,INPAT_LIST,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,JC_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,JY_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,KFY_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,LIS_AS20001,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,MATERIAL_NUM_DEPT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,MATERIAL_NUM_EXAM,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,MATERIAL_NUM_WARD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,NOTICE_BULLETIN,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PATIENT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PAT_VIEW,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_BASY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_BASY_SSJL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_BASY_ZDJL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_BRFB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_BRZSY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_CLINIC_VS_CHARGE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_CPCRY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_CYJL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_FYLBZD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_GHLX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_JSJL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_JZZB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_KSZD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_LYFSZD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_MZSFCGZL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_RCYCGZL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_RYJLB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_SFXMMX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_XMZD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_YBLX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_YFGZL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_YGZD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_YKSGZL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_YLZZD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_YZ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_ZCRS_HLDY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_ZCRS_YLZ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,PL_ZKJLB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,T_HL7_CYXX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,T_HL7_PATH_APPLY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,VW_BI_GZLTJ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,VW_BI_GZLTJKS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,VW_BI_GZLTJYS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,VW_BI_ZYGZLTJKS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,VW_BI_ZYGZLTJYS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_CWSYL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_CYFY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_CYRS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_KSSY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZGH,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZGHZJE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZJCFY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZJCYF,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZKDYPJE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZKDZJE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZKSSR,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZKSSRFL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZKSSRFLBY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZYZB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_MZZLF,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_PJZYR,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_RYRS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_RYRS_1,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_RYRS_2,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYHCJE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYJCFY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYJCSQ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYJCYF,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYJYSQ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYKSSR,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYKSSRFL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYKSSRFLBY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYSS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYYPJE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYYZ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYYZB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYYZJE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BI_ZYZLF,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_BWBZ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_CLINIC_TRIAGE,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_CARD_NO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_CYXX,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_DEPT_DICT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_EMERGENCY_REGISTRATION,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_EXAM_APPLY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_HIS_USERS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_INSUR_PREPAYMENT_RCPT,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_LAB_APPLY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_MASTER_YB,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_MEDICAL_REGISTRATION,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_MZGH,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_OPER_APPLY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_ORDERS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_PATH_APPLY,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_PATIENT_INFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_PATINFO,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_POISONOUS_NARCOTIC_DRUGS,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_PREPAYMENT_RCPT_ADD,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_ZYJZ,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_HL7_ZYZK,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_ZF_S150,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,V_ZY_DIAG,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,WJZ_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,WJZ_DETAIL,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,YSBH_KFY_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,YS_TEST1_ADV,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,ZY_COST,无列元数据（fancyhis views 仅名字），本批不导入
+HIS,his_source_10_10_10_15,FXJCPT,ZY_PATIENT,无列元数据（fancyhis views 仅名字），本批不导入
+DOCARE,docare_oracle_10_10_10_68,MEDCOMM,V_BIS_BLOOD_INFUSION,r205 VIEW 无 columns.csv 行，本批不导入
+DOCARE,docare_oracle_10_10_10_68,MEDCOMM,V_YXQ_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+DRG,drg_postgresql_10_10_10_107,dw,pl_drgfzjgb,r205 VIEW 无 columns.csv 行，本批不导入
+DRG,drg_postgresql_10_10_10_107,dw,pl_drgfzkszb,r205 VIEW 无 columns.csv 行，本批不导入
+DRG,drg_postgresql_10_10_10_107,dw,pl_drgzdb,r205 VIEW 无 columns.csv 行，本批不导入
+DRG,drg_postgresql_10_10_10_107,dw,view_jx_drg_detail,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,CURRENT_PRICE_LIST,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,DEPT_DICT_EXAM_REPORT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,DEPT_DICT_NEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,DEPT_DICT_SLX,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,DIET_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,EMP_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,EXAM_ITEM_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_ALLPRICE_LIST,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_ALLPRICE_LIST_DRUG,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_LISTS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_LISTS00,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_LISTSALL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_LISTS_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_LISTS_DM,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_LISTS_FOR_PRE_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_DRUG_OPER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_NODRUG_LIST,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_NODRUG_LIST_01,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_NODRUG_LIST_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_NODRUG_LIST_OUTP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_NODRUG_LIST_TEST,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_NODRUG_OPER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,INPUT_PRICE_LIST,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,ITEM_CLASS_VS_OTHER_CLASS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,JMPZ_DRUG_DIC_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,JMPZ_HIS_USER_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,JMPZ_ROUTENAME_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,JMPZ_YZYFZL_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,LAB_ITEM_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,LAB_ITEM_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,MDC_DRUG_MATCH_INFO_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,MDC_ROUTE_MATCH_INFO_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,NURSING_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,SPECIAL_DRUG_LIST,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,TREAT_ITEM_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,TREAT_ITEM_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,USERS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_ADEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_ADMINISTRATION_INP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_ANESTHESIA_DOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_ANES_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CDEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLAB_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_ITEM_NAME,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NAME_DICT_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NAME_DICT_OUTP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NO_FORM,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NO_FORM_OUTP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NO_FORM_OUTP_NURSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_NO_FORM_TIAN,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CLINIC_OPER_ITEM_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CONSULTATION_FINISH_ON_TIME,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_CONS_DOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_C_DOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DEPT_INP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DEPT_VS_WARD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DIAGNOSIS_DICT_7,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DIAGNOSIS_DICT_8,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DIAGNOSIS_DICT_OTHER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DIAGNOSIS_DICT_OTHER_0,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DIAG_X,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DIAG_Z,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DICTIONARYSET,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DOCTOR_EXPLAIN_OUTP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DRUG_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_DRUG_DICT_FANCY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_EXAM_INPUT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_EXP_DICT_1,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_EXP_DICT_2,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_EXP_DICT_ALL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_EXP_NAME,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_FANCY_STORAGE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_IDEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_INFECT_PART,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_INP_30_DAYS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_INP_ZXKS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_MORE_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_ODEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_OPERATION_DICT_1,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_OPERATION_DICT_USE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_OPER_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_PAY_WAY_REAL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_PRICE_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_STAFF_DICT_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_STAFF_DOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_STAFF_DOCTOR_NURSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_STAFF_GROUP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_STAFF_ON_JOB_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_TREAT_NAME_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,V_WARD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,WARD_CC,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,COMM,WARD_DEPT_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CKYP_XXJL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_DRUG_TRACE_CODE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_INP_TRACE_DRUG_RETURN_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_INP_TRACE_DRUG_SEND_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_ORDERS_EXECUTE_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_ORDERS_JMPZ_FAIL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_PRESC_DRUG_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_REQUEST_DRUG_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_REQUEST_DRUG_VIEW_FY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_TRACE_BILLNO,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_TRACE_DRUG_RETURN_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_TRACE_DRUG_SEND_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,CLI_TRACE_DRUG_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,EXTRACT_INP_ORDER_EXECDATA,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,EXTRACT_INP_PATIENT_LOG,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,EXTRACT_INP_PATIENT_LOG_NEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,EXTRACT_IPCPAT_PRESC_DATA,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,EXTRACT_OPSPAT_PRESC_DATA,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,EXTRACT_OPS_PRESC_DATA,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,INP_REQUEST_DRUG_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,INP_REQUEST_DRUG_VIEW_FY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,INP_TRACE_DRUG_SEND_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,JMPZ_CKSPKC_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,JMPZ_DRUG_DIC_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,PHA_INP_TRACE_DRUG_RETURN_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,PHA_INP_TRACE_DRUG_SEND_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,VIEW_SHOWDATA_YZ,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_ANTI_DRUG_CONSUME,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_ANTI_FEE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_ANTI_USE_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_DRUG_EXPORT_SDSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_DRUG_IMPORT_SDSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_DRUG_REAL_SDSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_DRUG_STOCK_CHS_SDSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_DRUG_STOCK_JXC_SDSE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTISTRONG_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_EXECNUM,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_FEE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_ITEMS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_PAVIS_PROPORTION,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_PAVIS_PROPORTION_D,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_PRESCRIPTIONS_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_SPECIAL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_UNITE_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_UNITE_DOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_USEDRUG_QK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_USE_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_USE_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ANTI_USE_DOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_DRUG_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_INTERVENE_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_OPERATOR_QK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_PATIENT_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_SETTLE_YB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_INP_TRANCE_CODE_YB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_KJYW_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_KJYW_OPERATIONSUM,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_MED_DICT_LOC,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_MED_DICT_PRICE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_OPS_ANTI_FEE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_OPS_ANTI_PRESC,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_OPS_ANTI_PRESC_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_OPS_ANTI_PRESC_DRUG,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_OPS_PATIENT_PRESC,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_OPS_PRESC,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_PATIENT_INP,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_PRESC_DIANPING_DIAG,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,V_STAFF_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,pha_inp_new,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,pl_jpzxypsy_mx,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,DRUG_USER,test,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,INPADM,JMPZ_PATIENT_IN_DIAGNOSIS_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,INPADM,JMPZ_PATIENT_IN_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,INPBILL,V_BUSINESS_PAYMENT_MONEY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,INPBILL,V_PAY_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,INPBILL,V_SETTLE_DETAIL_FOR_REPORT_01,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,INPBILL,V_SETTLE_DETAIL_FOR_REPORT_02,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,HIS_IN_LAB_RESULT_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,LAB_TEST_JZLSH,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,VIEW_LAB_RESULT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,V_LAB_NEW_RESULT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,V_LAB_TEST_BATCH_MASTER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,V_PATIENTLISRESULT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,LAB,V_YJJJSB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDADM,DEPT_ADT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDADM,DEPT_EFFCIENCY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDADM,V_BEDPATS_IN_HOSPITAL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDADM,V_DEPT_INP_DAY_CNT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,CLINIC_DIAGNOSIS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,FINAL_CHIEF_DIAGNOSIS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,KESHI,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,MR_DIAGNOSIS_FINAL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,RENYUAN,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_BASE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_BASE_NEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_BASE_OLD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_BASE_SB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_BASE_copy1,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_NULLSEQ,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_QXZY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BA_TRANSFER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNJBZD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNJBZD_NEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNJBZD_OLD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNJBZD_SB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNSSCZ,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNSSCZ_NEW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNSSCZ_OLD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNSSCZ_OLD_XL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNSSCZ_OLD_XW,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNSSCZ_SB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNZKJL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNZYFY,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNZYFY1,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNZYFY_OLD,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_BNZYFY_SB,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_PERSON,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,T_STAFF_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_DIAGNOSIS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_DIAGNOSIS_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_DIAG_COMPARING,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_MR_PAT_VISIT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_OPERATION_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_PATS_IN_HOSPITAL,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_PAT_VISIT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_STREET_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,V_WARD_TRANSFER,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,科室,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,MEDREC,人员,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,ORDADM,V_ORDERS_EXECUTE_DETAILS,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,OUTPBILL,V_SHOUKUANY_ECON,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_EXPORT_TRACE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_VIEW_BALANCE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_VIEW_CHECK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_VIEW_EXPORT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_VIEW_IMPORT,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_VIEW_MODI_PRICE,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,DRUG_VIEW_STOCK,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,JMPZ_CKSPKC_V,r205 VIEW 无 columns.csv 行，本批不导入
+HIS,his_source_10_10_10_15,PHARMACY,OUT_DRUG_EXPORT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,BL,EXAM_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,BL,PATHOLOGICAL_EXAM_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,A,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_ADMISSION_ASSESSMENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_CHILDBIRTH,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_CRITICALLY_ILL_NURS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_DISCHARGE_ASSESSMENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_GENERAL_NURSING,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_IN_OUT_AMOUNT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_NURSE_PLAN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_VITAL_SIGN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,EMR_ZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,PATIENT_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,SM_HZSJ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_ADMISSION_ASS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_AFT_ANE_VISIT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_ANE_IFM_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_ANE_PREO_VISIT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_ANE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_BLOOD_TRANSFU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_BLOOD_TRE_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CES_SEC_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CHECK_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CHECK_ROD_ES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CHECK_ROD_US,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CHECK_ROD_XD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CHINESE_MEDI_PRES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_CONSULTATION_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DAILY_COU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DEATH_CASE_DIS_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DEATH_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DEL_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DIFC_DISCUSS_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_JZCZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_JZFZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_MZCZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_MZFZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_MZJZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_ZYCZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DOOR_EMER_MED_ROD_ZYFZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DYING_NOTICE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_DYING_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_EMER_STAY_MED_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_FIRST_COU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_GEN_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_HIGH_VALUE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_INPUT_CASE_FIRP,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_INPUT_OUTPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_INPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_INSPECTION_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_MED_ROD_ABSTRACT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_MED_ROD_ABSTRACT_M,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_NUR_PLAN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OPER_IFM_BOOK,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OPER_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OPER_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OTHER_IFM_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OUTPUT_ASS_GUIDE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OUTPUT_DOCADVICE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OUTPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_OUTPUT_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_POS_FIRST_COU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_PREO_DIS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_PREO_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_RESCUE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_SCHECK_STREA_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_SHIFT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_STAGE_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_SUP_DOC_ROUNDS_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_TFHOUR_INDEATH_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_TFHOUR_INOP_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_TRANSFER_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_TRE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_VAGINAL_DEL_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_VS_MEASURE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_VS_MEASURE_ROD_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ESBHL_WESTERN_MEDI_PRES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_JBJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_PATIENT_NURSE_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_SS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_YLDJ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ZLJH,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,T_ZS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_ADMISSION_ASS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_AFT_ANE_VISIT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_ANE_IFM_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_ANE_PREO_VISIT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_ANE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_BLOOD_TRANSFU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_BLOOD_TRE_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_CES_SEC_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_CHECK_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_CHINESE_MEDI_PRES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_CONSULTATION_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DAILY_COU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DEATH_CASE_DIS_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DEATH_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DEL_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DIFC_DISCUSS_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DOOR_EMER_MED_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DYING_NOTICE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_DYING_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_EMER_STAY_MED_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_FIRST_COU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_GEN_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_HIGH_VALUE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_INPUT_CASE_FIRP,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_INPUT_OUTPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_INPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_INSPECTION_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_MED_ROD_ABSTRACT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_NUR_PLAN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OPER_IFM_BOOK,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OPER_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OPER_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OTHER_IFM_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OUTPUT_ASS_GUIDE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OUTPUT_DOCADVICE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OUTPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_OUTPUT_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_POS_FIRST_COU_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_PREO_DIS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_PREO_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_RESCUE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_SCHECK_STREA_CENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_SHIFT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_STAGE_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_SUP_DOC_ROUNDS_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_TFHOUR_INDEATH_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_TFHOUR_INOP_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_TRANSFER_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_TRE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_VAGINAL_DEL_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_VS_MEASURE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_ESBHL_WESTERN_MEDI_PRES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_F1,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_HL7_APPLY_BLOOD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_HRP_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,V_T3,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,出院西,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,出院中病,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,出院中证,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,入院西,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,入院中病,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,入院中证,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,术后诊断,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,术前诊断,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,修正西,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,修正中病,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CDA,修正中证,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_ADMISSION_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_ADMISSION_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_DAILY_COURSE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_DEATH_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_DISCHARGE_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_EX_CLINICAL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_EX_CLINICAL_ITEM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_EX_LAB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_EX_LAB_ITEM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_FIRST_COURSE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_ORDER_ITEM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_OUTPATIENT_OBS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_OUTPATIENT_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,CRBSB,EMR_VITAL_SIGNS_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,DBZ_BL_MJZBL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,DBZ_MJZJZJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,DBZ_SXJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,DRGSDICTDEPT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,DRGSDICTDOCTOR,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMRSHOUYETEST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_BA_SHOUYE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_BA_SHOUYE_OLD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_BA_SHOUYE_TEST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_DIAGNOSE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_DOC,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_SHOUYE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_SHOUYE_JH,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_YYJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EMR_YZJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,EXAM_REPORT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,DBZ,LAB_REPORT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,CLI_REQUEST_DRUG_VIEW_FY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,GJ1234,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,PATN_BAS_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BIS_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BIS_FEEITEM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BIS_PATS_IN_HOSPITAL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BIS_PATS_MZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BIS_WARD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_DRCYRS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_DRMZCJFY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_DRMZFY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_DRMZRS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_DRRYRS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_DRZYFY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_INP_FEE_BASE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_OPERATION_BASE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_PAT_VISIT_BASE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_WECOM_USER_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_ZYCJFY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_ZYPJZYR,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_BI_ZYRS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_CLINIC_ITEM_050202,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_CYBR,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_DEPTWARD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_LAB_RESULT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_LAB_TEST_ITEM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_PATIENT_SETTLE_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_STAFF_ON_JOB_DICT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_XTXT_DEPT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HIS,V_XTXT_ORDERS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,HR_RYDA,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,PL_CBHS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,PL_CBHS_HS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,PL_CBHS_MZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,PL_CBHS_MZHS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,PL_CWKSZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,HRP,PL_CWPZMX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,OPS_TREAT_NARCOTISM_V,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_CKRC,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_CYJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_JCMX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_JCSQ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_JYJG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_JYSQ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_MZJLB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_RYJLB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_SFXMMX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_SSFYMX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_SSFYMX20260917,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_SSZB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_TJKSZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_TJSFXMMX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_TJXMZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_TJZB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,JXXT,PL_ZKJLB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,BASYFY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,DIAG_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EMR_ADMISSION,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EMR_ADMISSION_1,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EMR_DISCHARGE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EMR_DISCHARGE_1,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EMR_PROGRESS_NOTES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EMR_PROGRESS_NOTES_1,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,EXAM_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,INPATIENT_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,INPATIENT_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,INPATIENT_SURGICAL_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,INPATIENT_SURGICAL_RECORD_1,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,MEDICAL_RECORD_FRONT_SHEET,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,MOL_PATHOLOGICAL_EXAM_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,OUTPATIENT_DIAG_AND_MEDRECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,OUTPATIENT_ORDER_AND_PRES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,PATHOLOGICAL_EXAM_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,PATIENT_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,RAD_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,KZL,V_MOL_PATHOLOGICAL_EXAM_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,BL_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_ADMISSION_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_APPLY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_CHECK_REPORT_ES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_CHECK_REPORT_PACS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_CHECK_REPORT_US,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_CHECK_REPORT_XD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_EMR_DOCUMENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_HOSPITAL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_HOSPITAL_ORDER,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_INSPECTION_REPORT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_INSPECTION_REPORT_DETALL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_MEDICAL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_MEDICAL_DIAG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OPERATION_AFTER,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OPERATION_APPLY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OPERATION_PHARMACY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OPERATION_RECOVERY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OPERATION_VISIT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OUTPATIENT_DIAG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OUTPATIENT_VISIT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_OUT_PRESCRIPTION,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_PATIENT_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,CDR_SURGICAL_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,EMR_DISCHARGE_RECORD_DIAGNOSIS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,EMR_HOS_CHANGE_MAJOR_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,EXAM_REPORT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,INPAT_LIST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,INP_INFO114,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,JC_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,JY_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,KFY_DETAIL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,LAB_REPORT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,PAT_VIEW,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,PL_SFXMMX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,PL_TJFBZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,PL_TJXMZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,SM_HZSJ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,TJZRBL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,T_ESBHL_VAGINAL_DEL_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_AI_ZKUSER,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_BI_MZGH,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_BI_ZYJCSQ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_BI_ZYJYSQ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_BI_ZYSS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_BI_ZYYZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_BI_ZYYZJE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_DEPTWARD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ADMISSION_DEAD_RECORD_TF,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ADMISSION_DIAGNOSIS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ADMISSION_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ADMISSION_RECORD_EXAM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ANESTHESIA_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ANES_AFTER_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ANES_RECORD_BLOOD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ANES_RECORD_MED,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_BOFORE_OPERA_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_CONSUMABLES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_DEATH_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_DISCHARGE_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_DOC_ORDER_CHECK,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_DOC_ORDER_DRUG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_CHANGE_MAJOR_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_CONSUL_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_DIFFIC_CASE_DISCUSS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_DND_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_POSTOPER_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_PREOP_DISCUSS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_SAVE_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_HOS_SUCCESSION_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ICH,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ICH_ALLERGIES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ICH_CHARGE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ICH_DIAGNOSIS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_ICH_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INFOR_ANESTHESIA,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INFOR_CRITICALLY_ILL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INFOR_OPERATION,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INFOR_OTHERS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INFOR_SPEC_EXAM_TREAT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INFOR_TRANS_BLOOD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INSPECTION_ALLERGY_TEST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INSPECTION_IMAGE_TEST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INSPECTION_ITEM_TEST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_INSPECTION_TEST,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_IN_FEE_INFO_CHILD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_IN_FEE_INFO_MAIN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_MEDICAL_RECORD_INFO,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_NURSING_ASSESSMENT,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OPERATION_NURSING,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OPERA_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_DIAG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_DIAG_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_RECIPE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_RECIPE_BAK,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_RECIPE_ITEM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUTPATIENT_REGISTER,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUT_FEE_INFO_CHILD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_OUT_FEE_INFO_MAIN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_EMR_REFERRAL_HOS_RECORD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_AFT_ANE_VISIT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_ANE_PREO_VISIT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_ANE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_CHECK_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_CHINESE_MEDI_PRES,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_DYING_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_GEN_NUR_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_HIGH_VALUE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_INPUT_CASE_FIRP,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_INPUT_OUTPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_INPUT_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_INSPECTION_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_NUR_PLAN,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_OPER_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_OUTPUT_ASS_GUIDE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_OUTPUT_DOCADVICE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_OUTPUT_SUMMARY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_TRE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_ESBHL_VS_MEASURE_ROD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_INP_VISIT_BASE,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_BASY,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_BASYSS,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_BASYZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_BASYZZ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_BLJCBG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_CYXJ,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_JCBG,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_JCBGBBXX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_JCBGXMXX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_JCBGYXXX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_QJJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_RYJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_RYJLZD,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_SMTZCLJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_SSJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_SWBLTLJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_SWJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_SXXX,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,V_YBDZBL_ZLJL,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,ODS,YS_TEST1_ADV,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,PORTAL,FANCY_STAFF_SCHEDUL_1,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,TJ,JCSFXMTOSFXM,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,TJ,TJ_GNJCZB,r205 VIEW 无 columns.csv 行，本批不导入
+DATA_CENTER,ods_8_216,TJ,V_KSJL,r205 VIEW 无 columns.csv 行，本批不导入

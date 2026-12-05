@@ -1,0 +1,16 @@
+{
+ "source_code": "dialysis_postgresql_10_10_10_88",
+ "system_code": "HEMODIALYSIS",
+ "platform_pull": "2026-09-27 06:26 (+cccheck r0)",
+ "by_schema": [
+  {
+   "schema": "public",
+   "src_tables": 177,
+   "src_columns": 2047,
+   "platform_tables": 183,
+   "platform_col_rows": 2047,
+   "delta_tables": -6,
+   "delta_columns": 0
+  }
+ ]
+}

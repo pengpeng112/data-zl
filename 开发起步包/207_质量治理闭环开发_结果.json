@@ -1,0 +1,237 @@
+{
+  "plan": "207_质量治理台账与质控清单核查及两批闭环开发执行计划",
+  "executed_at": "2026-09-28",
+  "overall_status": "LOCAL_DONE",
+  "release_ready": "材料齐备未申请（output_r207/release_pack/发布就绪包_B6.md）",
+  "production_verified": false,
+  "test_matrix": {
+    "plan207_pure_logic": "56 passed（含 T08 值域 16 用例；2026-09-29 208A 实测）",
+    "pg_integration_207": "20 passed（含 quality_run 观测落库回归；2026-09-29 208A 实测）",
+    "regression_174": "62 passed",
+    "regression_permissions_quality_probe": "32 passed",
+    "security_audit_startup_check": "13 passed",
+    "frontend_typecheck": "tsc+vue-tsc 双过 (exit 0)",
+    "frontend_build": "三预算 PASS（entry=index-NAoKmQ-D.js）",
+    "frontend_vitest": "332/332（plan186Menus 断言按 208 A2 更新：r197 datasets 合法增量 40→41）",
+    "migration_roundtrip": "隔离库 upgrade→downgrade→upgrade 全过（c4d5e6f7b8a9）",
+    "backfill_compat_174": "3 passed（208A A5 合成存量；二跑零新增/精度审计守恒）",
+    "frontend_build_208a": "三预算 PASS（entry=index-B31Js5Lf.js）",
+    "migration_208a": "a9b8c7d6e5f4 隔离库往返过（检测器类型+观测 source CHECK 扩展）"
+  },
+  "fixes": {
+    "F01": {
+      "status": "LOCAL_DONE",
+      "evidence": "PG T01（202+持久run/manual_required/blocked留证）；plan207 T01 三态",
+      "files": [
+        "app/api/v1/quality_controls.py",
+        "app/services/quality_execution_service.py"
+      ]
+    },
+    "F02": {
+      "status": "LOCAL_DONE",
+      "evidence": "plan207 T15/T16 同事务复测任务+remediation_submitted_at；响应 recheck.mode",
+      "files": [
+        "app/api/v1/quality_issues.py",
+        "app/services/quality_governance_service.py"
+      ]
+    },
+    "F03": {
+      "status": "LOCAL_DONE",
+      "evidence": "plan207 T13/T14/T17/T18/T32；PG T13/T14/T18/T19（管理员不豁免）",
+      "files": [
+        "quality_execution_service.evaluate_trusted_recheck",
+        "quality_issues.verify"
+      ]
+    },
+    "F04": {
+      "status": "LOCAL_DONE",
+      "evidence": "main.py 夜跑后 sync_quality_findings；plan207 T12 六态逐次入账",
+      "files": [
+        "app/main.py",
+        "quality_execution_service"
+      ]
+    },
+    "F05": {
+      "status": "LOCAL_DONE",
+      "evidence": "PG T22 普通用户读清单观测 200（原 ..models 相对导入错误）",
+      "files": [
+        "app/api/v1/quality_controls.py"
+      ]
+    },
+    "F06": {
+      "status": "LOCAL_DONE",
+      "evidence": "quality_observations.ingest 拒绝可信来源+强制 external_upload；plan207 T13 伪造外部PASS不能关单",
+      "files": [
+        "app/api/v1/quality_observations.py",
+        "迁移 historical_precision CHECK 扩展"
+      ]
+    },
+    "F07": {
+      "status": "LOCAL_DONE",
+      "evidence": "compute_scope_key 物理身份摘要+revision 快照冻结（Decimal 序列化缺陷测试驱动修复）；旧适配器保留历史精度",
+      "files": [
+        "quality_execution_service",
+        "quality_governance_adapters（保留）"
+      ]
+    },
+    "F08": {
+      "status": "LOCAL_DONE",
+      "evidence": "plan207 T15（FAIL退回/PASS待确认）、T21（monitoring: 独立归并键）；174 契约测试同步更新",
+      "files": [
+        "quality_governance_service._merge_fail/find_active_issue",
+        "quality_execution_service._apply_recheck_outcome"
+      ]
+    },
+    "F09": {
+      "status": "LOCAL_DONE",
+      "evidence": "PATCH 全策略字段+检测器替换语义+变化即版本递增与快照；174 version 预期更新（注明207依据）",
+      "files": [
+        "app/api/v1/quality_controls.py"
+      ]
+    },
+    "F10": {
+      "status": "LOCAL_DONE",
+      "evidence": "plan207 T20 未到期 risk_suppressed/到期复发链不计整改",
+      "files": [
+        "quality_governance_service._risk_acceptance_active"
+      ]
+    },
+    "F11": {
+      "status": "LOCAL_DONE",
+      "evidence": "run_probe 空键集 NO_DATA+稳定抽样+截断标志+字面量escape；跨源 T11 语义测试",
+      "files": [
+        "scripts/run_probe.py",
+        "quality_cross_source.py"
+      ]
+    },
+    "F12": {
+      "status": "LOCAL_DONE",
+      "evidence": "PG T24（批量混合结果逐条反馈+零变更）+无效身份422；persons 分页/多科室/has_login；explicit_fields 清空旧经办",
+      "files": [
+        "quality_issues.py",
+        "quality_governance_service.assign_issue"
+      ]
+    }
+  },
+  "ui": {
+    "U01": {
+      "status": "LOCAL_DONE",
+      "evidence": "controls 页新建/编辑/详情/版本/检测器/预检/执行/运行面板（取消重试）",
+      "files": [
+        "views/quality/controls/index.vue",
+        "api/quality.ts"
+      ]
+    },
+    "U02": {
+      "status": "LOCAL_DONE",
+      "evidence": "等厂商中文标签+厂商四字段+承诺/跟进/工单+升级督办 tag",
+      "files": [
+        "views/quality/issue-detail/index.vue"
+      ]
+    },
+    "U03": {
+      "status": "LOCAL_DONE",
+      "evidence": "6 类事件中文时间线+厂商跟进 dialog（延期必填理由保原截止）+催办幂等提示",
+      "files": [
+        "views/quality/issue-detail/index.vue"
+      ]
+    },
+    "U04": {
+      "status": "LOCAL_DONE",
+      "note": "208A 以浏览器证据收口：台账页统一入口三要素（覆盖看板/最近运行[新增drawer]/我的待办），旧路由保留；单页重构未做（用户未要求）",
+      "evidence": "issues 页三 drawer + 截图 U04_01..03"
+    },
+    "U05": {
+      "status": "LOCAL_DONE",
+      "evidence": "复测卡片（状态徽标/streak/复测运行 drawer 六态+分子分母）；提交整改带证据引用+recheck 分层提示；验证 dialog 运行证据+人工证据说明",
+      "files": [
+        "views/quality/issue-detail/index.vue"
+      ]
+    },
+    "U04_evidence": "screenshots/U04_01_覆盖看板.png, U04_02_最近运行.png, U04_03_我的待办.png"
+  },
+  "acceptance": {
+    "T01": "PASS（PG：202+持久run / manual_required / blocked 留证不虚报）",
+    "T02": "PASS（plan207：幂等键 duplicate + 观测 run_key 幂等）",
+    "T03": "PASS（PG：双会话并抢单一执行权 + 迟到回写 RunStateError 拒绝）",
+    "T04": "PASS（plan207：queued取消/协作取消/退避2次后failed；取消零观测——error 观测按六态留证）",
+    "T05": "PASS（plan207：白天 waiting_window 不领取+next_window_at+到窗提升）",
+    "T06": "PASS（plan207：调度同窗不重复入队+next_run_at 推进不补历史洪峰）",
+    "T07": "PASS（plan207 T12 fail 分子分母/合成执行器真值；通用 SQL 规则路径经 quality_sql_runner 契约+T11 分母0=NO_DATA）",
+    "T08": "PASS（208A 补全：value_domain 通用执行器；confirmed 才权威判错，pending/deprecated/conflicted/未登记→blocked 待确认；指纹冻结+版本切换旧PASS失效；空集 NO_DATA；合成真值 16 用例）",
+    "T09": "PASS（cross_source：同数量不同键 counts_equal=True+双向缺失100；同分布个体错配检出）",
+    "T10": "PASS（复合键/前导零/一对多不默默去重/双向缺失独立/码值映射+未知映射单列）",
+    "T11": "PASS（两侧空=NO_DATA；单侧空=fail带detail；连接错误=ERROR不 PASS；NO_DATA 不可关闭）",
+    "T12": "PASS（六态逐次观测+FAIL归并+历史快照不计可信复测）",
+    "T13": "PASS（伪造外部PASS/置空运行引用→拒绝）",
+    "T14": "PASS（他问题运行/不同范围→拒绝；错误具体）",
+    "T15": "PASS（FAIL退回通知经办；PASS待确认；复测任务与提交同事务）",
+    "T16": "PASS（重复归并不重复计数；FAIL重置streak；required=2 连续两轮才可关）",
+    "T17": "PASS（NO_DATA复测→blocked不可关；缺整改时间拒绝；旧证据拒绝）",
+    "T18": "PASS（复测后更新FAIL→拒绝；stale lock 409）",
+    "T19": "PASS（独立验证人保留；管理员不豁免证据（PG T19 422））；人工路径须独立证据说明",
+    "T20": "PASS（关闭后复发链 recurrence_of/no+1；risk 未到期抑制/到期重新发现；误报抑制沿用174）",
+    "T21": "PASS（数据缺陷在时监测阻塞→独立监测缺口单 monitoring: 前缀；不以监测恢复关数据单）",
+    "T22": "PASS（PG：普通用户读清单观测 200 范围隔离）",
+    "T23": "PASS（persons 分页/多科室/has_login；离职与无登录422；快照服务端解析）",
+    "T24": "PASS（混合 1成功/1冲突/1不存在 逐条反馈；未授权项零变更）",
+    "T25": "PASS（转派清空旧经办；延期理由必填+original_due_at 保留；等待厂商不自动免逾期）",
+    "T26": "PASS（同日同类单条幂等；接收人正确；仅站内无外发）",
+    "T27": "PASS（厂商启停；停用厂商跟进422；主责唯一 primary_vendor_code；统计 vendor stats 接口）",
+    "T28": "PASS（coverage 分母=active清单×active检测器；零问题不等于健康；未覆盖可下钻；统计时点）",
+    "T29": "PASS（mine/department/all 沿用174范围矩阵（62回归）；覆盖/待办按接收人隔离）",
+    "T30": "PASS（导出新列+公式注入转义 'HYPERLINK；脱敏沿用 mask_sensitive；5000上限沿用）",
+    "T31": "PASS_TOOL_LEVEL（B4 工具：只读盘点+当前版本快照幂等回填+旧scope待映射不强合并；生产存量数据回填盘点待发布前重跑——隔离库现无存量）",
+    "T32": "PASS（阈值/检测器变化→版本递增+旧运行读冻结快照；旧版本PASS关闭被拒）",
+    "T33": "PASS（观测写失败→子单failed 零半建单零通知）",
+    "T34": "LOCAL_DONE（208A 真实浏览器四身份链路完成：隔离库+合成源+真实连接器；四身份+负向+复发链证据见 screenshots；生产 T35 未开始）",
+    "T35": "NOT_STARTED（发布后；未授权）"
+  },
+  "new_assets": {
+    "backend_files": [
+      "app/services/quality_execution_service.py",
+      "app/services/quality_cross_source.py",
+      "app/api/v1/quality_runs.py",
+      "app/api/v1/quality_vendors.py",
+      "app/api/v1/quality_notifications.py",
+      "alembic/versions/c4d5e6f7b8a9_quality_execution_closed_loop_207.py",
+      "scripts/quality_worker_207.py",
+      "scripts/quality_backfill_207.py",
+      "tests/plan207/{conftest,test_execution_chain,test_recheck_evidence,test_cross_source}.py",
+      "tests/test_quality_execution_207.py"
+    ],
+    "frontend_files": [
+      "src/api/quality.ts（扩展）",
+      "src/views/quality/controls/index.vue",
+      "src/views/quality/issue-detail/index.vue",
+      "src/views/quality/issues/index.vue",
+      "src/views/quality/observations/index.vue"
+    ]
+  },
+  "pending": [
+    {
+      "item": "T34 浏览器四角色链路",
+      "type": "已完成（208A）",
+      "unblock": "生产链路待 H01/H02 批准后 T35"
+    },
+    {
+      "item": "生产发布/迁移/权限/调度/worker/试点源执行/Git push",
+      "type": "待批准",
+      "unblock": "output_r207/release_pack/发布就绪包_B6.md §9 清单逐项申请"
+    },
+    {
+      "item": "pending 值域通用执行器（T08 通用类型部分）",
+      "type": "已完成（208A）",
+      "unblock": "value_domain 检测器已接入（API/预检/执行/复测指纹/前端绑定编辑器）"
+    },
+    {
+      "item": "plan186Menus vitest 1 失败",
+      "type": "已修复（208 A2）",
+      "unblock": "断言更新 40→41（r197 058aa25 datasets 合法增量，依据已记录于测试注释）；全量 332/332"
+    }
+  ],
+  "authorization_note": "本轮仅执行本地代码/文档/纯逻辑测试与已核实隔离库（data_asset_test）验收；未连业务源库，未生产发布/迁移/apply/权限/cron/env调整/业务源写入/Git push/tag，未外发消息。",
+  "evidence_dir": "开发起步包/output_r207/",
+  "executed_at_208a": "2026-09-29",
+  "revision_208a": "T08/U04/T34 已按 208 A包收口（LOCAL_DONE）；新增迁移 a9b8c7d6e5f4；详见 output_r207/case_results/T08_值域通用执行器_208A.md 与 screenshots/T34_浏览器四角色链路_208A执行记录.md"
+}

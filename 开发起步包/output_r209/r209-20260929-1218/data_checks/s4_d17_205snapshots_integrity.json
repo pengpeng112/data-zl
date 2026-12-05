@@ -1,0 +1,609 @@
+{
+ "per_source": {
+  "adverse_event_10_10_10_50": {
+   "objects": 623,
+   "columns": 6174,
+   "object_keys": 623,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "bloodnew_sqlserver_10_10_8_7": {
+   "objects": 4,
+   "columns": 134,
+   "object_keys": 4,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "cardionet_sqlserver_10_10_10_80": {
+   "objects": 6,
+   "columns": 188,
+   "object_keys": 4,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "core2db_mysql_10_10_8_135": {
+   "objects": 570,
+   "columns": 7602,
+   "object_keys": 570,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "dialysis_postgresql_10_10_10_88": {
+   "objects": 183,
+   "columns": 2047,
+   "object_keys": 183,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "docare_oracle_10_10_10_68": {
+   "objects": 671,
+   "columns": 8447,
+   "object_keys": 671,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "drg_postgresql_10_10_10_107": {
+   "objects": 195,
+   "columns": 4983,
+   "object_keys": 195,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "ecg_sqlserver_10_10_10_80": {
+   "objects": 118,
+   "columns": 931,
+   "object_keys": 61,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "emergency_clinic_10_10_10_120": {
+   "objects": 219,
+   "columns": 1893,
+   "object_keys": 219,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "hearing_test_postgresql_10_10_9_187": {
+   "objects": 155,
+   "columns": 2024,
+   "object_keys": 155,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "his_source_10_10_10_15": {
+   "objects": 4775,
+   "columns": 51373,
+   "object_keys": 4775,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "hisbase_oracle_10_10_10_14": {
+   "objects": 425,
+   "columns": 4296,
+   "object_keys": 425,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "hrp_10_10_10_23": {
+   "objects": 0,
+   "columns": 0,
+   "object_keys": 0,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [],
+   "columns_header": []
+  },
+  "interconnect_10_10_10_5": {
+   "objects": 2012,
+   "columns": 25338,
+   "object_keys": 2012,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "jhemr_vastbase_10_10_8_177": {
+   "objects": 1694,
+   "columns": 22762,
+   "object_keys": 1694,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "lis_sqlserver_10_10_10_73": {
+   "objects": 2464,
+   "columns": 17168,
+   "object_keys": 1269,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "mandala_emr_oracle_10_10_10_177": {
+   "objects": 1396,
+   "columns": 29514,
+   "object_keys": 1396,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "mobile_nursing_oracle_10_10_10_125": {
+   "objects": 578,
+   "columns": 7697,
+   "object_keys": 578,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "mr_mgmt_10_10_10_55": {
+   "objects": 1384,
+   "columns": 23620,
+   "object_keys": 1384,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "oa_sqlserver_10_10_10_69": {
+   "objects": 3385,
+   "columns": 30306,
+   "object_keys": 1695,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "occupational_disease_sqlserver_10_10_8_96": {
+   "objects": 560,
+   "columns": 3206,
+   "object_keys": 291,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "ods_8_216": {
+   "objects": 1351,
+   "columns": 28820,
+   "object_keys": 1351,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "outpatient_mysql_10_10_8_161": {
+   "objects": 0,
+   "columns": 0,
+   "object_keys": 0,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [],
+   "columns_header": []
+  },
+  "pacs_mysql_10_10_10_191": {
+   "objects": 536,
+   "columns": 3769,
+   "object_keys": 536,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "paperless_cdms_oracle_10_10_10_93": {
+   "objects": 432,
+   "columns": 5147,
+   "object_keys": 432,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "pathology_sqlserver_10_10_9_41": {
+   "objects": 402,
+   "columns": 4343,
+   "object_keys": 221,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "physical_exam_sqlserver_10_10_10_96": {
+   "objects": 1082,
+   "columns": 7605,
+   "object_keys": 581,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "queue_mysql_10_10_8_163": {
+   "objects": 62,
+   "columns": 750,
+   "object_keys": 62,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "research_mysql_10_10_8_200": {
+   "objects": 276,
+   "columns": 5687,
+   "object_keys": 276,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "sddw_oracle_10_10_10_152": {
+   "objects": 344,
+   "columns": 5144,
+   "object_keys": 344,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  },
+  "ultrasound_endoscopy_sqlserver_10_10_10_161": {
+   "objects": 100,
+   "columns": 472,
+   "object_keys": 51,
+   "orphan_column_keys": 0,
+   "orphan_column_rows": 0,
+   "objects_header": [
+    "schema",
+    "object_name",
+    "object_type"
+   ],
+   "columns_header": [
+    "schema",
+    "table_name",
+    "column_name",
+    "position",
+    "data_type",
+    "nullable"
+   ]
+  }
+ },
+ "summary": {
+  "source_dir_count": 31,
+  "objects_total": 26002,
+  "columns_total": 311440,
+  "orphan_column_rows_total": 0,
+  "sources_with_orphan": []
+ }
+}

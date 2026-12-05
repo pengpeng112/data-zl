@@ -1,9 +1,9 @@
 ---
 name: hisuser-readonly-sql
-description: 为山东省第二人民医院 HIS 源端业务库（平台系统编码 HIS_SOURCE，历史称 hisuser 库，Oracle 11g 多 Owner）检索表结构、分析与 ODS 的对接关系、编写只读 SQL，并在用户明确要求时通过仓库受控连接器执行限量 SELECT。用户提到 hisuser、HIS 源库、MEDREC、ORDADM、LAB、EXAM、INPBILL、OUTPBILL、OUTPADM、INPADM、DRUG_USER、PHARMACY、COMM、MEDADM、HIS 取数、HIS 表结构或 HIS 与 ODS 对接时应使用本技能。禁止执行 DML/DDL、创建视图、锁表、全表扫描或输出未脱敏患者信息；凭据只能来自环境变量或服务器凭据文件，不能写入提示词、代码、日志或 Git。
+description: 为山东省第二人民医院 HIS 源端业务库（平台系统编码 HIS（原 HIS_SOURCE，2026-11-22 T2-2B 方案甲并入），历史称 hisuser 库，Oracle 11g 多 Owner）检索表结构、分析与 ODS 的对接关系、编写只读 SQL，并在用户明确要求时通过仓库受控连接器执行限量 SELECT。用户提到 hisuser、HIS 源库、MEDREC、ORDADM、LAB、EXAM、INPBILL、OUTPBILL、OUTPADM、INPADM、DRUG_USER、PHARMACY、COMM、MEDADM、HIS 取数、HIS 表结构或 HIS 与 ODS 对接时应使用本技能。禁止执行 DML/DDL、创建视图、锁表、全表扫描或输出未脱敏患者信息；凭据只能来自环境变量或服务器凭据文件，不能写入提示词、代码、日志或 Git。
 ---
 
-# HISUSER/HIS_SOURCE 只读查询
+# HISUSER/HIS 只读查询（平台编码 HIS，原 HIS_SOURCE）
 
 运行环境需要当前仓库 backend Python、python-oracledb thick、Oracle Client，以及直连网络或既有 SSH 跳板配置。凭据必须通过受控环境注入。
 
@@ -33,7 +33,7 @@ description: 为山东省第二人民医院 HIS 源端业务库（平台系统�
 ## 字段值域硬规则（149 值域知识库，强制）
 
 - 涉及编码/状态/类型/阈值/字典类字段（如 `MEDREC.PAT_VISIT.DISCHARGE_DISPOSITION`、`MEDREC.OPERATION.OPERATION_EMER_INDICATOR`、`MEDREC.DIAGNOSIS.DIAGNOSIS_TYPE`、`OUTPADM.CLINIC_MASTER.VISIT_TYPE/REGISTTYPE`、`INPBILL.INP_BILL_DETAIL.ITEM_NAME` 字面量）写 SQL/给口径前**必须先取值域，禁止凭字典表名、字段注释或惯例猜测**。
-- 取值顺序、缺失处理（含“实测候选值域”补证）、离线 JSON 超龄处理和陷阱，统一按仓库 `AGENTS.md` 硬约束 6 执行（平台 `system_code=HIS_SOURCE`）；新值域证据仅在用户要求摄取/登记或任务已授权候选提交时提交平台 pending，确认/裁决须人工，不因未提交阻塞原任务。
+- 取值顺序、缺失处理（含“实测候选值域”补证）、离线 JSON 超龄处理和陷阱，统一按仓库 `AGENTS.md` 硬约束 6 执行（平台 `system_code=HIS`；原 HIS_SOURCE 已并入）；新值域证据仅在用户要求摄取/登记或任务已授权候选提交时提交平台 pending，确认/裁决须人工，不因未提交阻塞原任务。
 
 ## 标准流程
 
@@ -51,7 +51,7 @@ description: 为山东省第二人民医院 HIS 源端业务库（平台系统�
 - `his_source_catalog.json`：程序可读汇总；
 - `16_hisuser业务库元数据快照.json`：更宽的活库元数据快照。
 
-如果平台接口可访问，使用 `system_code=HIS_SOURCE` 获取上下文；不要用 `DATA_CENTER` 代替 HIS 源端。ODS 中的同名表是同步/抽取覆盖，不代表所有 HIS 源表都进入数据中心。
+如果平台接口可访问，使用 `system_code=HIS` 获取上下文；不要用 `DATA_CENTER` 代替 HIS 源端。ODS 中的同名表是同步/抽取覆盖，不代表所有 HIS 源表都进入数据中心。
 
 ### 3. 选择关系
 
@@ -183,7 +183,7 @@ ssh -F "F:\python\数据资产\.ssh\config_ai" data-asset-83
 
 - 业务目的：
 - 结果粒度：每行代表……
-- 系统：HIS（HIS_SOURCE）
+- 系统：HIS（原 HIS_SOURCE 别名已于 2026-11-22 并入，canonical=HIS）
 - 数据库：Oracle 11g，多 Owner
 - 使用对象：
 - 时间与业务过滤：

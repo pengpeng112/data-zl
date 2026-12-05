@@ -1,0 +1,762 @@
+{
+ "summary": {
+  "base_tables": 120,
+  "views": 1,
+  "groups": {
+   "backup/copy": 13,
+   "business": 48,
+   "other": 33,
+   "platform/sys": 26
+  },
+  "tables_with_pk": 93,
+  "declared_fk_constraints": 5,
+  "inferred_candidates": 37
+ },
+ "group_tables": {
+  "business": [
+   "adverse_adr",
+   "adverse_approvalno",
+   "adverse_blood",
+   "adverse_comment",
+   "adverse_cosmetics",
+   "adverse_drug_cjl",
+   "adverse_drug_jx",
+   "adverse_drug_use",
+   "adverse_education",
+   "adverse_element",
+   "adverse_evaluate",
+   "adverse_event",
+   "adverse_event_drug",
+   "adverse_event_fishbone",
+   "adverse_eventform",
+   "adverse_factory",
+   "adverse_fishbone",
+   "adverse_fivewhy",
+   "adverse_flow",
+   "adverse_flowele",
+   "adverse_flownode",
+   "adverse_handletemplate",
+   "adverse_history",
+   "adverse_icd",
+   "adverse_initinfo",
+   "adverse_instrument",
+   "adverse_meeting",
+   "adverse_patientinfo",
+   "adverse_policy",
+   "adverse_preparation",
+   "adverse_rca",
+   "adverse_rca_members",
+   "adverse_report",
+   "adverse_reportinfo",
+   "adverse_stepnode",
+   "adverse_survey",
+   "adverse_sxxx",
+   "adverse_tempdata",
+   "adverse_threshold",
+   "adverse_threshold_config",
+   "adverse_track",
+   "adverse_tracklog",
+   "adverse_transcribing",
+   "adverse_transcribing_log",
+   "adverse_uploadlogs",
+   "adverse_useredu",
+   "adverse_whoart",
+   "adverse_ycxx"
+  ],
+  "backup/copy": [
+   "adverse_approvalno_20260629back",
+   "adverse_element_copy1",
+   "adverse_flownode_copy1",
+   "adverse_stepnode_back",
+   "sys_dept_bak",
+   "sys_user_20260528",
+   "sys_user_20260618",
+   "sys_user_bak",
+   "sys_user_dept_20260618",
+   "sys_user_dept_bak",
+   "sys_user_dept_copy1",
+   "sys_user_role_20260618",
+   "sys_user_role_bak"
+  ],
+  "other": [
+   "common_files",
+   "hospital_user",
+   "old_event",
+   "old_hl",
+   "old_hq",
+   "old_hzp",
+   "old_kyylqx",
+   "old_qt",
+   "old_sxblfy",
+   "old_sxxgcw",
+   "old_xxaq",
+   "old_yjl",
+   "old_yll",
+   "old_yngr",
+   "old_ynylsb",
+   "old_ypblfy",
+   "old_yptjcc",
+   "old_ypyycwl",
+   "old_ypzlbl",
+   "old_zal",
+   "old_zybl",
+   "qrtz_blob_triggers",
+   "qrtz_calendars",
+   "qrtz_cron_triggers",
+   "qrtz_fired_triggers",
+   "qrtz_job_details",
+   "qrtz_locks",
+   "qrtz_paused_trigger_grps",
+   "qrtz_scheduler_state",
+   "qrtz_simple_triggers",
+   "qrtz_simprop_triggers",
+   "qrtz_triggers",
+   "template_manager"
+  ],
+  "platform/sys": [
+   "gen_table",
+   "gen_table_column",
+   "sys_config",
+   "sys_dept",
+   "sys_dict_data",
+   "sys_dict_type",
+   "sys_job",
+   "sys_job_log",
+   "sys_logininfor",
+   "sys_menu",
+   "sys_msg",
+   "sys_notice",
+   "sys_noticedept",
+   "sys_noticeevent",
+   "sys_noticeuser",
+   "sys_oper_log",
+   "sys_post",
+   "sys_role",
+   "sys_role_dept",
+   "sys_role_menu",
+   "sys_user",
+   "sys_user_dept",
+   "sys_user_group",
+   "sys_user_post",
+   "sys_user_role",
+   "sys_version"
+  ]
+ },
+ "pk_map": {
+  "adverse_adr": [
+   "id"
+  ],
+  "adverse_approvalno": [
+   "id"
+  ],
+  "adverse_approvalno_20260629back": [
+   "id"
+  ],
+  "adverse_blood": [
+   "id"
+  ],
+  "adverse_comment": [
+   "id"
+  ],
+  "adverse_cosmetics": [
+   "id"
+  ],
+  "adverse_education": [
+   "id"
+  ],
+  "adverse_element": [
+   "id"
+  ],
+  "adverse_element_copy1": [
+   "id"
+  ],
+  "adverse_evaluate": [
+   "id"
+  ],
+  "adverse_event": [
+   "id"
+  ],
+  "adverse_event_drug": [
+   "id"
+  ],
+  "adverse_event_fishbone": [
+   "id"
+  ],
+  "adverse_eventform": [
+   "id"
+  ],
+  "adverse_factory": [
+   "id"
+  ],
+  "adverse_fishbone": [
+   "id"
+  ],
+  "adverse_fivewhy": [
+   "id"
+  ],
+  "adverse_flow": [
+   "id"
+  ],
+  "adverse_flowele": [
+   "id"
+  ],
+  "adverse_flownode": [
+   "id"
+  ],
+  "adverse_flownode_copy1": [
+   "id"
+  ],
+  "adverse_handletemplate": [
+   "id"
+  ],
+  "adverse_history": [
+   "id"
+  ],
+  "adverse_icd": [
+   "id"
+  ],
+  "adverse_initinfo": [
+   "id"
+  ],
+  "adverse_instrument": [
+   "id"
+  ],
+  "adverse_meeting": [
+   "id"
+  ],
+  "adverse_patientinfo": [
+   "id"
+  ],
+  "adverse_policy": [
+   "id"
+  ],
+  "adverse_preparation": [
+   "id"
+  ],
+  "adverse_rca": [
+   "id"
+  ],
+  "adverse_rca_members": [
+   "id"
+  ],
+  "adverse_report": [
+   "id"
+  ],
+  "adverse_reportinfo": [
+   "id"
+  ],
+  "adverse_stepnode": [
+   "id"
+  ],
+  "adverse_stepnode_back": [
+   "id"
+  ],
+  "adverse_survey": [
+   "id"
+  ],
+  "adverse_sxxx": [
+   "id"
+  ],
+  "adverse_tempdata": [
+   "id"
+  ],
+  "adverse_threshold": [
+   "id"
+  ],
+  "adverse_threshold_config": [
+   "id"
+  ],
+  "adverse_track": [
+   "id"
+  ],
+  "adverse_tracklog": [
+   "id"
+  ],
+  "adverse_transcribing": [
+   "id"
+  ],
+  "adverse_transcribing_log": [
+   "id"
+  ],
+  "adverse_uploadlogs": [
+   "id"
+  ],
+  "adverse_useredu": [
+   "id"
+  ],
+  "adverse_whoart": [
+   "id"
+  ],
+  "adverse_ycxx": [
+   "id"
+  ],
+  "common_files": [
+   "id"
+  ],
+  "gen_table": [
+   "table_id"
+  ],
+  "gen_table_column": [
+   "column_id"
+  ],
+  "qrtz_blob_triggers": [
+   "sched_name",
+   "trigger_name",
+   "trigger_group"
+  ],
+  "qrtz_calendars": [
+   "sched_name",
+   "calendar_name"
+  ],
+  "qrtz_cron_triggers": [
+   "sched_name",
+   "trigger_name",
+   "trigger_group"
+  ],
+  "qrtz_fired_triggers": [
+   "sched_name",
+   "entry_id"
+  ],
+  "qrtz_job_details": [
+   "sched_name",
+   "job_name",
+   "job_group"
+  ],
+  "qrtz_locks": [
+   "sched_name",
+   "lock_name"
+  ],
+  "qrtz_paused_trigger_grps": [
+   "sched_name",
+   "trigger_group"
+  ],
+  "qrtz_scheduler_state": [
+   "sched_name",
+   "instance_name"
+  ],
+  "qrtz_simple_triggers": [
+   "sched_name",
+   "trigger_name",
+   "trigger_group"
+  ],
+  "qrtz_simprop_triggers": [
+   "sched_name",
+   "trigger_name",
+   "trigger_group"
+  ],
+  "qrtz_triggers": [
+   "sched_name",
+   "trigger_name",
+   "trigger_group"
+  ],
+  "sys_config": [
+   "config_id"
+  ],
+  "sys_dept": [
+   "dept_id"
+  ],
+  "sys_dept_bak": [
+   "dept_id"
+  ],
+  "sys_dict_data": [
+   "dict_code"
+  ],
+  "sys_dict_type": [
+   "dict_id"
+  ],
+  "sys_job": [
+   "job_id",
+   "job_name",
+   "job_group"
+  ],
+  "sys_job_log": [
+   "job_log_id"
+  ],
+  "sys_logininfor": [
+   "info_id"
+  ],
+  "sys_menu": [
+   "menu_id"
+  ],
+  "sys_msg": [
+   "id"
+  ],
+  "sys_notice": [
+   "notice_id"
+  ],
+  "sys_noticedept": [
+   "id"
+  ],
+  "sys_noticeevent": [
+   "id"
+  ],
+  "sys_noticeuser": [
+   "id"
+  ],
+  "sys_oper_log": [
+   "oper_id"
+  ],
+  "sys_post": [
+   "post_id"
+  ],
+  "sys_role": [
+   "role_id"
+  ],
+  "sys_role_dept": [
+   "role_id",
+   "dept_id"
+  ],
+  "sys_role_menu": [
+   "role_id",
+   "menu_id"
+  ],
+  "sys_user": [
+   "user_id"
+  ],
+  "sys_user_20260528": [
+   "user_id"
+  ],
+  "sys_user_20260618": [
+   "user_id"
+  ],
+  "sys_user_bak": [
+   "user_id"
+  ],
+  "sys_user_dept": [
+   "id"
+  ],
+  "sys_user_dept_20260618": [
+   "id"
+  ],
+  "sys_user_dept_bak": [
+   "id"
+  ],
+  "sys_user_dept_copy1": [
+   "id"
+  ],
+  "sys_user_post": [
+   "user_id",
+   "post_id"
+  ],
+  "sys_version": [
+   "id"
+  ],
+  "template_manager": [
+   "id"
+  ]
+ },
+ "declared_fks": {
+  "qrtz_blob_triggers": [
+   {
+    "col": "sched_name",
+    "ref": "qrtz_triggers.sched_name",
+    "cons": "qrtz_blob_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_name",
+    "ref": "qrtz_triggers.trigger_name",
+    "cons": "qrtz_blob_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_group",
+    "ref": "qrtz_triggers.trigger_group",
+    "cons": "qrtz_blob_triggers_ibfk_1"
+   }
+  ],
+  "qrtz_cron_triggers": [
+   {
+    "col": "sched_name",
+    "ref": "qrtz_triggers.sched_name",
+    "cons": "qrtz_cron_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_name",
+    "ref": "qrtz_triggers.trigger_name",
+    "cons": "qrtz_cron_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_group",
+    "ref": "qrtz_triggers.trigger_group",
+    "cons": "qrtz_cron_triggers_ibfk_1"
+   }
+  ],
+  "qrtz_simple_triggers": [
+   {
+    "col": "sched_name",
+    "ref": "qrtz_triggers.sched_name",
+    "cons": "qrtz_simple_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_name",
+    "ref": "qrtz_triggers.trigger_name",
+    "cons": "qrtz_simple_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_group",
+    "ref": "qrtz_triggers.trigger_group",
+    "cons": "qrtz_simple_triggers_ibfk_1"
+   }
+  ],
+  "qrtz_simprop_triggers": [
+   {
+    "col": "sched_name",
+    "ref": "qrtz_triggers.sched_name",
+    "cons": "qrtz_simprop_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_name",
+    "ref": "qrtz_triggers.trigger_name",
+    "cons": "qrtz_simprop_triggers_ibfk_1"
+   },
+   {
+    "col": "trigger_group",
+    "ref": "qrtz_triggers.trigger_group",
+    "cons": "qrtz_simprop_triggers_ibfk_1"
+   }
+  ],
+  "qrtz_triggers": [
+   {
+    "col": "sched_name",
+    "ref": "qrtz_job_details.sched_name",
+    "cons": "qrtz_triggers_ibfk_1"
+   },
+   {
+    "col": "job_name",
+    "ref": "qrtz_job_details.job_name",
+    "cons": "qrtz_triggers_ibfk_1"
+   },
+   {
+    "col": "job_group",
+    "ref": "qrtz_job_details.job_group",
+    "cons": "qrtz_triggers_ibfk_1"
+   }
+  ]
+ },
+ "inferred_candidates": [
+  {
+   "from": "gen_table_column.table_id",
+   "to": "gen_table.table_id",
+   "how": "exact_colname_pk",
+   "col_comment": "归属表编号"
+  },
+  {
+   "from": "sys_user.dept_id",
+   "to": "sys_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user.dept_id",
+   "to": "sys_dept_bak.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user.dept_id",
+   "to": "sys_role_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_20260528.dept_id",
+   "to": "sys_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_20260528.dept_id",
+   "to": "sys_dept_bak.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_20260528.dept_id",
+   "to": "sys_role_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_20260618.dept_id",
+   "to": "sys_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_20260618.dept_id",
+   "to": "sys_dept_bak.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_20260618.dept_id",
+   "to": "sys_role_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_bak.dept_id",
+   "to": "sys_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_bak.dept_id",
+   "to": "sys_dept_bak.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_bak.dept_id",
+   "to": "sys_role_dept.dept_id",
+   "how": "exact_colname_pk",
+   "col_comment": "部门ID"
+  },
+  {
+   "from": "sys_user_role.user_id",
+   "to": "sys_user.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role.user_id",
+   "to": "sys_user_20260528.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role.user_id",
+   "to": "sys_user_20260618.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role.user_id",
+   "to": "sys_user_bak.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role.user_id",
+   "to": "sys_user_post.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role.role_id",
+   "to": "sys_role.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role.role_id",
+   "to": "sys_role_dept.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role.role_id",
+   "to": "sys_role_menu.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role_20260618.user_id",
+   "to": "sys_user.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_20260618.user_id",
+   "to": "sys_user_20260528.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_20260618.user_id",
+   "to": "sys_user_20260618.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_20260618.user_id",
+   "to": "sys_user_bak.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_20260618.user_id",
+   "to": "sys_user_post.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_20260618.role_id",
+   "to": "sys_role.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role_20260618.role_id",
+   "to": "sys_role_dept.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role_20260618.role_id",
+   "to": "sys_role_menu.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role_bak.user_id",
+   "to": "sys_user.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_bak.user_id",
+   "to": "sys_user_20260528.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_bak.user_id",
+   "to": "sys_user_20260618.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_bak.user_id",
+   "to": "sys_user_bak.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_bak.user_id",
+   "to": "sys_user_post.user_id",
+   "how": "exact_colname_pk",
+   "col_comment": "用户ID"
+  },
+  {
+   "from": "sys_user_role_bak.role_id",
+   "to": "sys_role.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role_bak.role_id",
+   "to": "sys_role_dept.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  },
+  {
+   "from": "sys_user_role_bak.role_id",
+   "to": "sys_role_menu.role_id",
+   "how": "exact_colname_pk",
+   "col_comment": "角色ID"
+  }
+ ],
+ "view_names": [
+  "v_emr_adverse_event"
+ ]
+}

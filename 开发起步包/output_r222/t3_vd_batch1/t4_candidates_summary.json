@@ -1,0 +1,69 @@
+{
+ "DATA_CENTER": {
+  "total": 80,
+  "tier": {
+   "A": 0,
+   "B": 80
+  },
+  "limit": 80,
+  "ods_covered_skipped": 10
+ },
+ "EMERGENCY_CLINIC": {
+  "total": 53,
+  "tier": {
+   "A": 43,
+   "B": 10
+  },
+  "limit": 100,
+  "ods_covered_skipped": null
+ },
+ "DRG": {
+  "total": 21,
+  "tier": {
+   "A": 0,
+   "B": 21
+  },
+  "limit": 100,
+  "ods_covered_skipped": null
+ },
+ "CORE2DB": {
+  "total": 45,
+  "tier": {
+   "A": 23,
+   "B": 22
+  },
+  "limit": 100,
+  "ods_covered_skipped": null
+ },
+ "PACS_SOURCE": {
+  "total": 77,
+  "tier": {
+   "A": 61,
+   "B": 16
+  },
+  "limit": 100,
+  "ods_covered_skipped": null
+ },
+ "MEDICAL_RECORD_MGMT": {
+  "total": 100,
+  "tier": {
+   "A": 62,
+   "B": 38
+  },
+  "limit": 100,
+  "ods_covered_skipped": null
+ },
+ "LIS_SOURCE": {
+  "total": 100,
+  "tier": {
+   "A": 39,
+   "B": 61
+  },
+  "limit": 100,
+  "ods_covered_skipped": null
+ },
+ "_meta": {
+  "generated_at": "2026-11-22T17:45:53+08:00",
+  "note": "T4-S4.1 静态筛选；活采（含 DATA_CENTER ods_8_216 白天份额）均需用户点名批准；CDA_DICTIONARY 字典目录一条 SQL（SELECT 字典名称, COUNT(*) ... GROUP BY）列入获批后第一步"
+ }
+}

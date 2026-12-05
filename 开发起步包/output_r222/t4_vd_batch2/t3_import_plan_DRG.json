@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-11-22T14:09:16.443743+00:00",
+ "source": "DRG",
+ "mode": "dry-run",
+ "collected_results": 20,
+ "planned_rows": 0,
+ "planned_columns": 0,
+ "skip": {
+  "dup_existing": 89,
+  "null_or_empty": 9
+ },
+ "by_column": []
+}

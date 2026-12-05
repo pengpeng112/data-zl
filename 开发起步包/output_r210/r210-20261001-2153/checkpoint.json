@@ -1,0 +1,26 @@
+{
+  "task": "210",
+  "run_id": "r210-20261001-2153",
+  "updated_at": "2026-10-02T00:15:00+08:00",
+  "status": "LOCAL_VERIFIED",
+  "verdict": "S0—S9完成；F01—F14全修；T01—T36全过；必需DB/迁移/浏览器门禁通过；P0/P1无开放代码项。软件完成≠生产落地≠正式定级。",
+  "done": [
+    "S0 范围冻结（baseline/scope_and_drift/F01-F14重验、容器漂移与保护域记录）",
+    "S1 模型+迁移c0d1e2f3a4b5（隔离库往返PASS）",
+    "S3 dataset_security重写（严格校验/保守序/宽放审批/确定性授权/行列投影/P4门/复现五项反转）",
+    "S2 API权限矩阵+职责分离四链+CAS+拒绝审计独立提交",
+    "S4 版本成员绑定+全出口过滤+发布持久化门禁",
+    "S5 导出真实闭环（审批hash/受控工件/下载重验/真实CSV）",
+    "S7 撤销账本+幂等重放+未重放出口关闭+retention dry-run",
+    "S6 候选191,313对象（幂等/self-check PASS/T31导入验证）",
+    "S8 前端四页签（Luna+主AI复核+路由ds.read）+AI上下文安全策略段",
+    "S9 验收：46P纯逻辑+39P集成+50P回归+浏览器22/22+迁移往返+typecheck/build+域基线13/13+目录0E/0W",
+    "交付：执行报告/验收矩阵/SHA256SUMS/release_prep/文档同步(210v1.1/55/README)"
+  ],
+  "waiting": [
+    {"step": "S10", "status": "WAITING_APPROVAL", "condition": "用户点名批准迁移c0d1e2f3a4b5/权限seed/候选分批/发布；准备包已备（含生产迁移链b3c4d5e6f7a8≠本地链核对项）"},
+    {"step": "候选重对账", "status": "WAITING_S10", "condition": "离线包12,767/178,546 vs 平台18,684/252,104，按规范键重对账后增量导入"},
+    {"step": "AI出口桥接", "status": "DEFERRED", "condition": "查询/指标/产品出口接入ds policy resolver，待真实数据启用（B18/S10）；当前ds 0行无暴露"},
+    {"step": "193 B18", "status": "WAITING_INPUT", "condition": "目标资源/三责任人/范围仍待用户"}
+  ]
+}

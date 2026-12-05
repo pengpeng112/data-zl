@@ -1,0 +1,16 @@
+{
+  "status": "CURRENT_BEHAVIOR_REPRODUCED",
+  "database_connections": 0,
+  "observed_at": "2026-10-01T09:13:49.620242+00:00",
+  "observations": {
+    "invalid_label_gateway_allowed": true,
+    "export_forbidden_label_gateway_allowed": true,
+    "blocked_column_gateway_allowed": true,
+    "blocked_columns": [
+      "forbidden_column"
+    ],
+    "future_grant_active": true,
+    "usage_widening_requires_approval": false
+  },
+  "note": "True allow flags and false approval flag reproduce gaps, not passing security acceptance."
+}

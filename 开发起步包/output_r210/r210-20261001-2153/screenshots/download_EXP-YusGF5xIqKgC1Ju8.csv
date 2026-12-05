@@ -1,0 +1,3 @@
+fact_key,fact_kind,internal_patient_id,standard_value
+RUN-R210-BRW:visit:PA,visit,DS-P5dacd35c72,
+RUN-R210-BRW:diag:PA,diagnosis,DS-P5dacd35c72,I50.x00

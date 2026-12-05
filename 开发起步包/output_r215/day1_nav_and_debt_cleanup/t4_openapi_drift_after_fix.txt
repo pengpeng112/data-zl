@@ -1,0 +1,4 @@
+OpenAPI 快照漂移检查（基线 开发起步包\output_r215\openapi_baseline.json）
+  结果：与基线一致（无路径/操作/schema 漂移）
+  [frontend] 扫描 16 个 api 模块；前端引用而后端不存在的路径 0 个（仅报告）
+  [frontend] 后端存在而 api 模块未引用的路径 257 个（信息项）

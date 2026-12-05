@@ -1,0 +1,26 @@
+{
+  "archive_hashes_match": true,
+  "historical_headings_preserved": true,
+  "historical_heading_count": 123,
+  "missing_local_links": [],
+  "directory_findings": {
+    "error": 0,
+    "warn": 0,
+    "info": 23
+  },
+  "classified_files": 1343,
+  "category_counts": {
+    "编号文档或目录": 151,
+    "配套资产": 85,
+    "历史归档": 94,
+    "执行证据": 833,
+    "机器资产": 171,
+    "原始参考": 9
+  },
+  "scope": "Local documentation only; no source queries, production actions or Git mutation",
+  "remaining_work": [
+    "204 D1-D8",
+    "205 R0-R10",
+    "physical migrations require dependency and ownership checks"
+  ]
+}

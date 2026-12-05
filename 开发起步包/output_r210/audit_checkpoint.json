@@ -1,0 +1,36 @@
+{
+  "task": "210",
+  "status": "AUDIT_AND_PLAN_COMPLETE",
+  "implementation_status": "TODO",
+  "done": [
+    "history_requirement_verification",
+    "local_code_review",
+    "read_only_platform_aggregates",
+    "read_only_deployment_fingerprints",
+    "in_memory_gap_reproduction",
+    "pure_logic_baseline_16_pass",
+    "execution_plan_and_catalog_registration"
+  ],
+  "waiting": [
+    {
+      "step": "S0-S9",
+      "status": "TODO",
+      "condition": "Next AI executes the local implementation prompt in plan section 9"
+    },
+    {
+      "step": "S10",
+      "status": "WAITING_APPROVAL",
+      "condition": "Specific production migration/seed/apply/release and governance decisions; not authorized by this planning task"
+    },
+    {
+      "step": "193 B18",
+      "status": "WAITING_INPUT",
+      "condition": "Existing target resource/responsibility/precise scope conditions and security gates retained"
+    }
+  ],
+  "evidence": [
+    "../210_数据资产安全分类分级功能核查与完善改进执行计划_结果.json",
+    "policy_gap_reproduction.json",
+    "document_verification.json"
+  ]
+}

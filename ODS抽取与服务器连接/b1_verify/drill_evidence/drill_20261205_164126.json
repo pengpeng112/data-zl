@@ -1,0 +1,184 @@
+{
+ "drill_time": "2026-12-05T16:41:26",
+ "pipeline": "doc_pipeline.py (合成源+SQLite 隔离; 冻结清单/VERIFIED 门/三表漂移与旧批保护)",
+ "summary": "22/22",
+ "results": [
+  {
+   "scenario": "T1 新建发布",
+   "purpose": "新建文书进窗口，三表一次发布，水位推进",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T2 同批重跑",
+   "purpose": "对已发布批次拒绝重复发布；同窗口新尝试重抽发布两次，正式表逐键相同",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T3 DG 单独更新",
+   "purpose": "索引/正文无变化，仅 DG 内容时间刷新 → 经 DG 信号进批，DG 更新其余不变",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T4 DG 子键减少",
+   "purpose": "受影响文书 3 条 DG → 源端 2 条；发布后目标同文书完整子键集合合并为 2 条",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T5 逻辑删除",
+   "purpose": "delete_flag=1 刷新修改时间 → 索引标记同步；正文/DG 按默认策略保留（业务规则待确认）",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T6 跨日修改",
+   "purpose": "创建时间在窗口外的老文书被修改 → 按修改信号命中并发布，键唯一",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T7 失败路径",
+   "purpose": "暂存脏数据/源查询失败/发布事务中断三种失败：正式表与水位均不推进，重试恢复",
+   "ok": true,
+   "failures": [],
+   "steps": [
+    {
+     "action": "stage failed as designed",
+     "detail": "IntegrityError: UNIQUE constraint failed: stg_doc_dg.batch_id, stg_doc_dg.fid, stg_doc_dg.dg_code"
+    },
+    {
+     "action": "stage failed as designed",
+     "detail": "simulated source timeout on jhmr_file_content_text"
+    },
+    {
+     "action": "publish crashed inside txn",
+     "detail": "simulated crash inside publish transaction"
+    }
+   ]
+  },
+  {
+   "scenario": "T8 回调中断",
+   "purpose": "事务已提交但回调失败：数据在、批次 COMMIT_UNKNOWN、水位未记；按 run_id 回读恢复",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T9 旧批晚到",
+   "purpose": "旧版本批（已校验）在新批发布后到 → 三表版本保护拒绝，新值不被覆盖",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T10 孤儿与空键",
+   "purpose": "DG 命中但无索引行的孤儿键隔离在清单外；空键脏行使批次失败",
+   "ok": true,
+   "failures": [],
+   "steps": [
+    {
+     "action": "null-key rejected at stage",
+     "detail": "dirty dg row with null key: {'fid': '', 'dg_code': 'S.01', 'content_dt': datetim"
+    }
+   ]
+  },
+  {
+   "scenario": "T11 源漂移检测",
+   "purpose": "暂存后源端又被修改 → 核对检出漂移判失败、不发布；下一批重抽后一致发布（§4.1.3）",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T12 未校验拒绝",
+   "purpose": "只暂存未核对（或校验后重新暂存导致尝试号变化）→ 发布一律拒绝",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T13 清单冻结",
+   "purpose": "open 时刻冻结清单：生成后源端变化不入本批；重叠窗口由下一批补齐",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T14 旧DG批晚到",
+   "purpose": "文书索引未变、仅 DG 更新：旧 DG 版本批晚到 → DG 版本保护拒绝，不覆盖新值",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T15 正文/DG 独立变化",
+   "purpose": "同批内 R1 仅正文变（索引刷新）、R2 仅 DG 变：互不影响，一次发布各自正确",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T16 DG 减到零",
+   "purpose": "文书仅 1 条 DG 且被删光（索引同步刷新）→ 发布后该文书 DG 子键集合为空，索引/正文正常",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T17 水位保持",
+   "purpose": "回调失败→恢复→已提交水位保持；随后的失败批次不回退水位，成功批才推进",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T18 月更/增量互斥",
+   "purpose": "发布锁被月更占用时增量发布被拒；释放后增量正常（互斥不丢批）",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T19 键数超限",
+   "purpose": "清单超过 max_docs → OVER_LIMIT 不暂存不发布；放宽上限可重试成功",
+   "ok": true,
+   "failures": [],
+   "steps": [
+    {
+     "action": "stage refused",
+     "detail": "batch over key limit (OVER_LIMIT); narrow window/split batch"
+    }
+   ]
+  },
+  {
+   "scenario": "T20 拒绝留痕",
+   "purpose": "漂移/超宽键写入 stg_rejects 可重试记录；成功批不抹除历史记录",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T21 LOB 对账",
+   "purpose": "发布后正文/DG 内容逐键与源一致；人为篡改正式表可被对账检出",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  },
+  {
+   "scenario": "T22 共享清单端到端",
+   "purpose": "keys_table 模式：控制入口写一次清单，三表按同一份清单抽取且键集合完全一致",
+   "ok": true,
+   "failures": [],
+   "steps": []
+  }
+ ]
+}
