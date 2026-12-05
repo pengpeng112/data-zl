@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """check_openapi_drift.py — OpenAPI 快照漂移检查器（215 号 E8，tools 族）。
 
 背景（round-12 R8）：前端 16 个 API 封装模块的类型全部手写，与后端
@@ -40,8 +39,25 @@ FRONTEND_API_DIR = ROOT / "frontend" / "src" / "api"
 
 # 前端模板字面量归一：`/api/v1/x/${id}/y` -> /api/v1/x/{param}/y
 TEMPLATE_ARG_RE = re.compile(r"\$\{[^}]+\}")
+# 后端 OpenAPI 路径参数归一：`/api/v1/x/{key_id}` -> /api/v1/x/{param}
+BACKEND_PARAM_RE = re.compile(r"\{[^}$/]+\}")
 # 提取引号串与模板串里的 /api/v1/... 路径
 PATH_LITERAL_RE = re.compile(r"""["'`](/api/v1/[A-Za-z0-9_\-/${}.]+)["'`]""")
+
+
+def normalize_path(path: str) -> str:
+    """前端模板串与后端 OpenAPI 路径统一归一后比对（PKG-DAY1 T4 修正）。
+
+    - `${x}`（前端）与 `{name}`（后端）都归一为 `{param}`——此前仅前端归一、
+      后端原样精确比对，106 个"漂移"里 104 个是参数名形态差异的误报；
+    - 末尾连续参数段折叠为一个 `{param}`（前端 `${id}/${action}` 对后端
+      `{request_id}/{action}` 等）——折叠替换须为 `{param}` 而非 `/{param}`，
+      否则 `/x/{p1}/{p2}` 会产出双斜杠 `/x//{param}` 永不匹配。
+    """
+    n = TEMPLATE_ARG_RE.sub("{param}", path)
+    n = BACKEND_PARAM_RE.sub("{param}", n)
+    n = re.sub(r"\{param\}(/\{param\})+$", "{param}", n)
+    return n
 
 
 def export_openapi() -> dict:
@@ -123,22 +139,32 @@ def diff_against_baseline(current: dict, baseline: dict) -> dict:
 
 
 def frontend_api_drift(openapi_paths: set[str]) -> dict:
-    """报告（不改码）：前端 src/api/*.ts 引用而后端已无的路径；以及反向未引用清单。"""
+    """报告（不改码）：前端 src/api/*.ts 引用而后端已无的路径；以及反向未引用清单。
+
+    PKG-DAY1 T4 修正的第三类误报：模板 BASE 常量（如 ``/api/v1/quality/ai`` 自身
+    不是端点、以 ``${BASE}/status`` 形式拼接）按"存在 BASE + '/' 子路径"判定命中，
+    不再计入漂移。
+    """
+    normalized_backend: set[str] = set()
+    for p in openapi_paths:
+        normalized_backend.add(normalize_path(p))
+
     referenced: dict[str, list[str]] = {}
     for ts in sorted(FRONTEND_API_DIR.glob("*.ts")):
         text = ts.read_text(encoding="utf-8", errors="replace")
         for m in PATH_LITERAL_RE.finditer(text):
-            raw = m.group(1)
-            normalized = TEMPLATE_ARG_RE.sub("{param}", raw)
-            normalized = re.sub(r"\{param\}(/\{param\})+$", "/{param}", normalized)
+            normalized = normalize_path(m.group(1))
             referenced.setdefault(normalized, []).append(ts.name)
 
-    frontend_only = sorted(
-        p for p in referenced
-        if p not in openapi_paths and not any(
-            p.startswith(prefix) for prefix in ("/api/v1/health",)  # health 可能不经 openapi 注册
-        )
-    )
+    def _matched(p: str) -> bool:
+        if p in normalized_backend:
+            return True
+        if any(p.startswith(prefix) for prefix in ("/api/v1/health",)):  # health 可能不经 openapi 注册
+            return True
+        # 模板 BASE 常量：后端存在 `p + "/..."` 子路径即视为在用
+        return any(p and bp.startswith(p + "/") for bp in openapi_paths)
+
+    frontend_only = sorted(p for p in referenced if not _matched(p))
     unreferenced_backend = sorted(openapi_paths - set(referenced))
     return {
         "frontend_only_paths": [

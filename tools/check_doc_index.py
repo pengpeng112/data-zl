@@ -35,6 +35,68 @@ GHOST_WHITELIST = {
     150: "已删仍登记：用户确认课题结束（2026-09-05），README 行保留作历史说明",
 }
 
+# 外迁白名单：编号 -> 外迁登记块。编号资产已随三甲复审工作区外迁（2026-11-04 起，
+# 根 AGENTS.md「三甲独立工作区」节与 README 目录更新记录同日登记）。
+# 仅登记有仓内迁移指引且外部位置经实际核对（或明确标注待验证）的编号；
+# 无任何迁移证据的新增幽灵仍报 error。external_verified 在本机核对为 True，
+# 其他机器上检查时自动降级为 external_unverified（info，不伪装目标已读）。
+MIGRATED_EXTERNAL_ROOT = (
+    "E:/三甲复审/6、数管中心三甲数据上报/三甲复审数据接口规范+值域2.3"
+)
+MIGRATED_EXTERNAL_DIR = "governance/编号资产_数据资产迁入"
+MIGRATED_EXTERNAL_WHITELIST: dict[int, dict] = {
+    88: {
+        "original": "88_三甲复审视图跨系统关系复核报告.md",
+        "migrated_date": "2026-11-04",
+        "external_files": ["88_三甲复审视图跨系统关系复核报告.md"],
+        "note": "三甲复审视图跨系统关系复核报告，随三甲工作区外迁",
+    },
+    189: {
+        "original": "189_三甲复审上报视图2025年扩窗与JHEMR衔接整改计划.md",
+        "migrated_date": "2026-11-04",
+        "external_files": [
+            "189_三甲复审上报视图2025年扩窗与JHEMR衔接整改计划.md",
+            "189_三甲复审上报视图2025年扩窗与JHEMR衔接整改计划_结果.json",
+        ],
+        "note": "整树另含 output_r189 系列执行证据目录（外部 output_r189/）",
+    },
+    191: {
+        "original": "191_三甲复审2025扩窗与JHEMR视图交接.md",
+        "migrated_date": "2026-11-04",
+        "external_files": [
+            "191_三甲复审2025扩窗与JHEMR视图交接.md",
+            "191_三甲复审2025扩窗与JHEMR视图交接_结果.json",
+        ],
+        "note": "三甲复审2025扩窗与JHEMR视图交接，随三甲工作区外迁",
+    },
+    218: {
+        "original": "218_三甲上报视图结构资产包_20261028.md",
+        "migrated_date": "2026-11-04",
+        "external_files": [
+            "218_三甲上报视图结构_20261028.json",
+            "218_三甲上报视图结构资产包_20261028.md",
+            "218_三甲视图DDL_ODS_20261028.json",
+            "218_三甲视图覆盖矩阵_20261028.csv",
+        ],
+        "note": "台账视图结构资产包四件，随三甲工作区外迁",
+    },
+}
+
+
+def _migrated_external_verified() -> dict[int, str]:
+    """核对外迁目标（本机 E 盘可用时逐文件核对；不可用时返回待验证状态，不伪装已读）。"""
+    root = Path(MIGRATED_EXTERNAL_ROOT)
+    result: dict[int, str] = {}
+    for num, block in MIGRATED_EXTERNAL_WHITELIST.items():
+        target = root / MIGRATED_EXTERNAL_DIR
+        if not target.is_dir():
+            result[num] = "external_position_unverified"
+            continue
+        missing = [f for f in block["external_files"] if not (target / f).is_file()]
+        result[num] = "verified_local" if not missing else (
+            "external_partial_missing:" + ",".join(missing))
+    return result
+
 BACKTICK_FILE = re.compile(r"`(\d{1,3})_[^`]+`")
 BACKTICK_RANGE = re.compile(r"`(\d{1,3})`\s*[–—-]\s*`(\d{1,3})`")
 BACKTICK_BARE = re.compile(r"`(\d{1,3})`")
@@ -157,32 +219,81 @@ def scan_archive_outdirs(pkg: Path) -> list[str]:
 
 EXPORTS_TASK = re.compile(r"^(\d+)、")
 EXPORTS_WHITELIST = {"_templates"}
+EXPORTS_NEW_RULE_MIN = 45
 
 
-def check_exports_numbering(repo: Path) -> tuple[list[dict], str]:
-    """round-10 扩展（仅本机有效）：取数/exports 任务目录编号合规。
-
-    规则（AGENTS 2026-09-08）：任务目录须 `序号、中文名`；`_templates` 为白名单；
-    编号缺位合法（历史空号）仅提示。取数/ 属 gitignored 区，克隆后本项无效。
-    """
-    exp = repo / "取数" / "exports"
-    if not exp.is_dir():
-        return [], "取数/exports 不存在（非本仓布局，跳过）"
-    findings: list[dict] = []
-    nums: set[int] = set()
+def _collect_export_dirs(exp: Path) -> tuple[dict[int, list[Path]], list[Path]]:
+    """收集 exports 下有编号目录与无编号目录。"""
+    num_dirs: dict[int, list[Path]] = {}
+    unnumbered: list[Path] = []
     for d in sorted(exp.iterdir()):
         if not d.is_dir():
             continue
         m = EXPORTS_TASK.match(d.name)
         if m:
-            nums.add(int(m.group(1)))
+            num_dirs.setdefault(int(m.group(1)), []).append(d)
         elif d.name not in EXPORTS_WHITELIST:
-            findings.append({"severity": "error", "code": "exports_unnumbered", "num": 0,
-                             "detail": f"exports 任务目录无编号：{d.name}/（规则：序号、中文名；白名单 {sorted(EXPORTS_WHITELIST)}）"})
-    for n in sorted(nums):
-        if n > 1 and (n - 1) not in nums and n not in (1,):
+            unnumbered.append(d)
+    return num_dirs, unnumbered
+
+
+def next_export_number(repo: Path) -> dict:
+    """返回 取数/exports 下当前最大编号、下一个可用编号及重号列表。"""
+    exp = repo / "取数" / "exports"
+    if not exp.is_dir():
+        return {"exists": False, "max_num": 0, "next_num": 1, "duplicates": {}}
+    num_dirs, _ = _collect_export_dirs(exp)
+    max_num = max(num_dirs, default=0)
+    dups = {n: [p.name for p in dirs] for n, dirs in sorted(num_dirs.items()) if len(dirs) > 1}
+    return {"exists": True, "max_num": max_num, "next_num": max_num + 1, "duplicates": dups}
+
+
+def check_exports_numbering(repo: Path) -> tuple[list[dict], str]:
+    """round-10 扩展（仅本机有效）：取数/exports 任务目录编号与 45+ 新目录规范检查。
+
+    规则：任务目录须 `序号、中文名`；`_templates` 为白名单；编号缺位合法仅提示；
+    编号重号：<=44 历史重号给 info，45+ 新目录撞号报 error；45+ 目录另检锁文件/说明/.md/混放分层。
+    """
+    exp = repo / "取数" / "exports"
+    if not exp.is_dir():
+        return [], "取数/exports 不存在（非本仓布局，跳过）"
+    findings: list[dict] = []
+    num_dirs, unnumbered = _collect_export_dirs(exp)
+    for d in unnumbered:
+        findings.append({"severity": "error", "code": "exports_unnumbered", "num": 0,
+                         "detail": f"exports 任务目录无编号：{d.name}/（规则：序号、中文名；白名单 {sorted(EXPORTS_WHITELIST)}）"})
+    for n, dirs in sorted(num_dirs.items()):
+        if len(dirs) > 1:
+            names = ", ".join(f"{x.name}/" for x in dirs)
+            if n >= EXPORTS_NEW_RULE_MIN:
+                findings.append({"severity": "error", "code": "exports_duplicate_num", "num": n,
+                                 "detail": f"exports 编号 {n} 撞号：{names}"})
+            else:
+                findings.append({"severity": "info", "code": "exports_duplicate_num_legacy", "num": n,
+                                 "detail": f"exports 历史编号 {n} 重号（<{EXPORTS_NEW_RULE_MIN} 仅提示）：{names}"})
+        if n > 1 and (n - 1) not in num_dirs and n not in (1,):
             findings.append({"severity": "info", "code": "exports_gap", "num": n,
                              "detail": f"exports 编号 {n} 前存在空号 {n-1}（历史空号合法，仅提示）"})
+        if n >= EXPORTS_NEW_RULE_MIN:
+            for d in dirs:
+                all_files = [p for p in d.rglob("*") if p.is_file()]
+                locks = [p.name for p in all_files if p.name.startswith("~$")]
+                if locks:
+                    findings.append({"severity": "warn", "code": "exports_office_lock", "num": n,
+                                     "detail": f"exports {d.name}/ 含 Office 临时锁文件：{', '.join(locks[:3])}"})
+                if all_files and not any(p.suffix.lower() == ".md" for p in all_files):
+                    findings.append({"severity": "warn", "code": "exports_missing_doc", "num": n,
+                                     "detail": f"exports {d.name}/ 缺少 .md 说明文档（模板见 取数/exports/_templates/）"})
+                if len(all_files) > 5:
+                    top_files = [p for p in d.iterdir() if p.is_file()]
+                    has_tbl = any(p.suffix.lower() in (".xlsx", ".xls", ".csv") for p in top_files)
+                    has_proc = any(
+                        p.suffix.lower() == ".py" or p.name.endswith("_raw.json") or p.name.startswith("probe_")
+                        for p in top_files
+                    )
+                    if has_tbl and has_proc:
+                        findings.append({"severity": "warn", "code": "exports_root_mixed_temp", "num": n,
+                                         "detail": f"exports {d.name}/ 文件数>5 且根目录混放交付表与脚本/过程数据，请按 01_对外交付/、02_SQL与口径/、03_原始与过程/ 分层"})
     note = "exports 联检仅本机工作区有效（取数/ 为 gitignored）"
     return findings, note
 
@@ -339,8 +450,18 @@ def run_checks(pkg: Path, repo: Path | None = None) -> dict:
 
     # 1) 幽灵：README 反引号登记主张，但主目录/归档均无该编号任何文件
     exists_anywhere = set(body) | set(companion) | set(outdirs) | set(archived)
+    migrated_status = _migrated_external_verified()
     for num in sorted(set(covered) - exists_anywhere):
-        if num in GHOST_WHITELIST:
+        if num in MIGRATED_EXTERNAL_WHITELIST:
+            findings.append(
+                {"severity": "info", "code": "ghost_migrated_external", "num": num,
+                 "detail": (
+                     f"{num} 已登记外迁（{MIGRATED_EXTERNAL_WHITELIST[num]['migrated_date']}，"
+                     f"目标 {MIGRATED_EXTERNAL_ROOT}/{MIGRATED_EXTERNAL_DIR}/，"
+                     f"验证状态 {migrated_status[num]}）"
+                 )}
+            )
+        elif num in GHOST_WHITELIST:
             findings.append(
                 {"severity": "info", "code": "ghost_whitelisted", "num": num,
                  "detail": f"{num} 登记无文件（白名单：{GHOST_WHITELIST[num]}）"}
@@ -452,6 +573,21 @@ def run_checks(pkg: Path, repo: Path | None = None) -> dict:
         },
         "findings": findings,
     }
+    # round-215：外迁登记块（机器可读；保留 stats/findings 旧输出不变）
+    report["migrated_external"] = {
+        "external_root": MIGRATED_EXTERNAL_ROOT,
+        "external_dir": MIGRATED_EXTERNAL_DIR,
+        "numbers": {
+            num: {
+                "original": block["original"],
+                "migrated_date": block["migrated_date"],
+                "external_files": block["external_files"],
+                "note": block["note"],
+                "verify_status": migrated_status[num],
+            }
+            for num, block in MIGRATED_EXTERNAL_WHITELIST.items()
+        },
+    }
     if ext_note:
         report["extensions_note"] = ext_note
     return report
@@ -528,7 +664,8 @@ def apply_fix(pkg: Path, files: list[str], dry_run: bool) -> int:
         return lines + ["", *rows]
 
     lines = insert_after_section(lines, "## 目录更新记录", rows_changelog)
-    lines = insert_after_section(lines, "## 当前入口", rows_entry)
+    entry_sec = "## 当前活跃入口" if any(ln.strip() == "## 当前活跃入口" for ln in lines) else "## 当前入口"
+    lines = insert_after_section(lines, entry_sec, rows_entry)
     readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"  [fix] README 已写入 {len(rows_changelog)} 条登记模板行（含 <占位>，须人工核对替换）")
     return rc
@@ -540,9 +677,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pkg", default=str(root / "开发起步包"), help="包目录（默认仓库内 开发起步包/）")
     ap.add_argument("--check", action="store_true", help="执行检查并打印报告（默认行为，保留以兼容 register_doc）")
     ap.add_argument("--json", action="store_true", help="输出 JSON（机器可读基线）")
+    ap.add_argument("--next-export", action="store_true", help="输出 取数/exports 下一个可用序号并退出")
     ap.add_argument("--fix", action="store_true", help="补登记（默认 dry-run；写 README 须同时给 --files）")
     ap.add_argument("--files", default="", help="显式文件列表（逗号分隔，仅相对包目录的编号文件名）")
     args = ap.parse_args(argv)
+
+    if args.next_export:
+        info = next_export_number(root)
+        if args.json:
+            print(json.dumps(info, ensure_ascii=False, indent=2))
+        else:
+            print(f"取数/exports 当前最大编号：{info['max_num']}；下一个可用编号：{info['next_num']}")
+            if info["duplicates"]:
+                print(f"提示：历史重号 {info['duplicates']}（新建请严格使用 {info['next_num']}、中文任务名）")
+        return 0
 
     pkg = Path(args.pkg)
     if not pkg.is_dir():

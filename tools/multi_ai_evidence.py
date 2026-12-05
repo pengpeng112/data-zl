@@ -32,7 +32,13 @@ MANIFEST = "manifest.json"
 
 
 def cli_check(clis: list[str]) -> dict:
-    """只测 CLI 是否可执行（--version），不调用任何模型。"""
+    """只测 CLI 是否可执行（--version），不调用任何模型。
+
+    spawn 必须用 shutil.which 解析出的完整路径而非裸名：Windows 上 npm 全局
+    CLI（如 codex）只有 .cmd/.ps1/sh 垫片没有 .exe，CreateProcess 对裸名只
+    找 .exe 会误报 FileNotFoundError（2026-10-14 round-296 假缺席根因）；
+    which 按 PATHEXT 能解析到 codex.CMD，用完整路径 spawn 即可命中。
+    """
     result = {}
     for cli in clis:
         path = shutil.which(cli)
@@ -40,13 +46,13 @@ def cli_check(clis: list[str]) -> dict:
         if path:
             try:
                 proc = subprocess.run(
-                    [cli, "--version"], capture_output=True, text=True,
+                    [path, "--version"], capture_output=True, text=True,
                     timeout=20, encoding="utf-8", errors="replace",
                 )
                 version = (proc.stdout or proc.stderr).strip()[:120]
             except Exception as exc:
-                version = f"探测失败：{type(exc).__name__}"
-        result[cli] = {"installed": bool(path), "version": version}
+                version = f"探测失败：{type(exc).__name__}: {exc}"
+        result[cli] = {"installed": bool(path), "path": path or "", "version": version}
     return result
 
 
