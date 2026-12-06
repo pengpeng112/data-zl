@@ -689,19 +689,30 @@ def column_groups(db: Session, *, sort: str = "conflicted_first",
 # 224 B1：占位含义词表（与前端 ValueDomainColumnCluster.isPlaceholderMeaning 同口径）。
 # 空含义/纯空白或命中占位前缀的行禁止批量确认放行——防采集半成品/AI 占位文本
 # 被人工误签为 confirmed（治理终态零 AI 代签红线的人工侧防呆）。
+# 224 B4a：补 `实测取值` 前缀与 4 个占位子串——8.83 库内 2,169 条
+# `实测取值（含义待人工/字典确认）` 类占位行此前仅按前缀拦截漏网（BLOCKED=0）。
 _PLACEHOLDER_MEANING_PREFIXES = (
     "待人工核实", "待确认", "待补充", "未填写", "待业务确认",
+    "实测取值", "PLACEHOLDER",
+)
+_PLACEHOLDER_MEANING_SUBSTRINGS = (
+    "含义待人工", "含义待字典", "业务语义待确认", "语义待人工确认",
 )
 
 
 def is_placeholder_meaning(meaning: str | None) -> bool:
-    """占位含义判定：空/纯空白，或命中既有占位前缀（PLACEHOLDER 大小写不敏感）。"""
+    """占位含义判定：空/纯空白，或命中占位前缀（大小写不敏感），或含占位子串。
+
+    防误伤红线：`待激活`/`待修改密码`/`待病案室审核`/`待科主任审核` 等
+    真实业务含义不以占位前缀开头且不含占位子串，必须返回 False。
+    """
     txt = str(meaning or "").strip()
     if not txt:
         return True
-    if txt.startswith(_PLACEHOLDER_MEANING_PREFIXES):
+    upper = txt.upper()
+    if upper.startswith(tuple(p.upper() for p in _PLACEHOLDER_MEANING_PREFIXES)):
         return True
-    return txt.upper().startswith("PLACEHOLDER")
+    return any(s in txt for s in _PLACEHOLDER_MEANING_SUBSTRINGS)
 
 
 def batch_confirm_value_domains(db: Session, principal: str, ids: list[int],

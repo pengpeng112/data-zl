@@ -194,3 +194,54 @@ class TestBatchConfirmValueDomainsGuard:
         assert result["confirmed"] == [ok_row.id]
         db_session.rollback()
         assert db_session.get(AssetColumnValueDomain, ok_row.id).status == "confirmed"
+
+
+# =====================================================================
+# 组 3：占位判定 B4a 扩词表正负例（224-B4a P1 漏网修复）
+# =====================================================================
+
+
+class TestPlaceholderMeaningB4aWordList:
+
+    def test_real_business_meanings_not_blocked(self):
+        """防误伤红线：真实业务含义（含"待"字开头非占位词）一律返回 False。"""
+        for meaning in ("待激活", "待修改密码", "待病案室审核", "待科主任审核",
+                        "正常入库"):
+            assert gws.is_placeholder_meaning(meaning) is False, meaning
+
+    def test_b4a_placeholder_samples_blocked(self):
+        """8.83 实测漏网样本：前缀 `实测取值` 与 4 类占位子串必须返回 True。"""
+        for meaning in ("实测取值（含义待人工/字典确认）",
+                        "观测码 0（业务语义待确认）",
+                        "费用类别 A（活库观察，语义待人工确认）",
+                        "收费项目分类（Q15 观察，含义待字典核）"):
+            assert gws.is_placeholder_meaning(meaning) is True, meaning
+
+    def test_blank_and_case_insensitive_prefix_blocked(self):
+        """空/纯空白 → True；PLACEHOLDER 前缀大小写不敏感。"""
+        assert gws.is_placeholder_meaning(None) is True
+        assert gws.is_placeholder_meaning("") is True
+        assert gws.is_placeholder_meaning("   ") is True
+        assert gws.is_placeholder_meaning("placeholder 占位行") is True
+        assert gws.is_placeholder_meaning("Placeholder-待补") is True
+
+    def test_leading_whitespace_placeholder_blocked(self):
+        """前导空白后命中前缀/子串同样拦截（strip 后判定）。"""
+        assert gws.is_placeholder_meaning("  实测取值（含义待人工）") is True
+        assert gws.is_placeholder_meaning("正常入库") is False
+
+    def test_b4a_placeholder_row_batch_confirm_409(self, db_session):
+        """集成：含 `实测取值（含义待人工/字典确认）` 行的批次 → 409 placeholder_ids。"""
+        ok_row = _vd(db_session, code="7", meaning="正常入库")
+        ph_row = _vd(db_session, code="8",
+                     meaning="实测取值（含义待人工/字典确认）")
+        db_session.commit()
+        with pytest.raises(HTTPException) as ei:
+            gws.batch_confirm_value_domains(
+                db_session, "r224-b4a-tester",
+                [ok_row.id, ph_row.id], "r224-b4a 漏网回归")
+        assert ei.value.status_code == 409
+        assert ei.value.detail["placeholder_ids"] == [ph_row.id]
+        db_session.rollback()
+        assert db_session.get(AssetColumnValueDomain, ok_row.id).status == "pending"
+        assert _version_count(db_session, ok_row.id) == 0

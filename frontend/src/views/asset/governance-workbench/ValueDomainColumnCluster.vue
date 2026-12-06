@@ -344,16 +344,20 @@ const codeSelectable = (row: ValueDomainItem) =>
 
 /**
  * 224 B1：占位含义判定（与后端 governance_workbench_service.is_placeholder_meaning
- * 同口径）——空/纯空白或命中占位前缀的条目整批确认前过滤，绝不放行为 confirmed。
+ * 同口径）——空/纯空白、命中占位前缀或含占位子串的条目整批确认前过滤，
+ * 绝不放行为 confirmed。
+ * 224 B4a：补 `实测取值` 前缀与 4 个占位子串——库内 2,169 条
+ * `实测取值（含义待人工/字典确认）` 类占位行此前仅按前缀拦截漏网。
+ * 防误伤：`待激活`/`待修改密码`/`待病案室审核` 等真实业务含义必须返回 false。
  */
-const PLACEHOLDER_PREFIXES = ["待人工核实", "待确认", "待补充", "未填写", "待业务确认"];
+const PLACEHOLDER_PREFIXES = ["待人工核实", "待确认", "待补充", "未填写", "待业务确认", "实测取值", "PLACEHOLDER"];
+const PLACEHOLDER_SUBSTRINGS = ["含义待人工", "含义待字典", "业务语义待确认", "语义待人工确认"];
 function isPlaceholderMeaning(meaning?: string | null): boolean {
   const txt = String(meaning ?? "").trim();
   if (!txt) return true;
-  return (
-    PLACEHOLDER_PREFIXES.some(p => txt.startsWith(p)) ||
-    txt.toUpperCase().startsWith("PLACEHOLDER")
-  );
+  const upper = txt.toUpperCase();
+  if (PLACEHOLDER_PREFIXES.some(p => upper.startsWith(p.toUpperCase()))) return true;
+  return PLACEHOLDER_SUBSTRINGS.some(s => txt.includes(s));
 }
 
 /**
