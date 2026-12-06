@@ -1,0 +1,34 @@
+{
+  "batch": "B4a",
+  "generated_at": "2026-12-06T09:20:00+08:00",
+  "scope": "P1 占位值域拦截漏网补丁 + 8.83 备份清理 + r224b 发布 + 证据对齐",
+  "authorizations": {
+    "code_fix": "approved",
+    "local_commit_only": "approved_no_push_no_tag",
+    "release_r224b": "approved_hotpatch",
+    "delete_2_old_backups": "approved_pre_r223_r4hot_and_pre_r224_b1"
+  },
+  "steps": [
+    {"step": "claim", "detail": "zcode-b4a-20261206 scope=backend service+frontend vue+r224 tests+output_r224+55 计划", "ok": true},
+    {"step": "fix_backend", "file": "backend/app/services/governance_workbench_service.py", "detail": "前缀词表+实测取值/PLACEHOLDER, 子串 4 类, 大小写不敏感", "ok": true},
+    {"step": "fix_frontend", "file": "frontend/src/views/asset/governance-workbench/ValueDomainColumnCluster.vue", "detail": "PLACEHOLDER_PREFIXES/PLACEHOLDER_SUBSTRINGS 同口径", "ok": true},
+    {"step": "tests_backend", "detail": "55 passed (r224 11 = 6 B1 + 5 B4a, fix1/day4 44), data_asset_test 隔离库单进程", "ok": true},
+    {"step": "tests_frontend", "detail": "typecheck 双过 / build 0 错 / vitest 69 files 467 tests 全绿 (--maxWorkers=2)", "ok": true},
+    {"step": "static_gates", "detail": "migrations 68 环 b8c9d0e1f2a3 / openapi drift 0 / 13 保护文件 0 diff", "ok": true},
+    {"step": "backup_audit", "detail": "4 份 sha256: r1=b6305b6e2092e19d b2=665d473b8fb30335 完好; 删前 r4hot=7b5a08f509fa2e58 b1=27640711c5cf2d2a 留痕", "ok": true},
+    {"step": "delete_backups", "detail": "rm -f pre_r223_r4hot_20261205_1657.dump pre_r224_b1_20261206_0717.dump (显式文件名, 无通配符); 磁盘 81%→76%, 16G free ≥15G", "ok": true},
+    {"step": "pack_upload", "detail": "r224b_dist.tar.gz 1.7M sha16=20ef3764cd2c588f 本地/远端一致; 排除 reporting_pipeline/t1_daily_run/__pycache__ 包内 0 命中", "ok": true},
+    {"step": "build_image", "detail": "data-asset:r224b-20261206 (bf75ad574057) 基于 r212d-lob-20261105; 9 文件 sha256 全 SAME; grep B4a 词表命中 2/1/3", "ok": true},
+    {"step": "switch_and_overlay", "detail": "run_data_asset_api.sh → apply_overlay APPLIED=12 → restart → verify OVERLAY_OK count=12", "ok": true},
+    {"step": "frontend_release", "detail": "current→r224b-20261206 / previous→r224-20261206", "ok": true},
+    {"step": "online_scan", "detail": "pending_total=3266 BLOCKED_BY_B4a=2195≥2169; 前缀实测取值2169+子串26; 待激活/待修改密码/待病案室审核/待科主任审核 零误拦; READ ONLY", "ok": true},
+    {"step": "fullchain_verify", "detail": "r224b 容器内重跑 10/10 asserts=true; JSON scp 覆盖回 b3_closure/", "ok": true},
+    {"step": "cleanup", "detail": "宿主机删 pack.tar/旧dist/中转件 (~26M); 保留 in|out|state 540K 待 S2.3; df 76%/16G", "ok": true},
+    {"step": "docs", "detail": "55 L15 PLAN_READY→PARTIAL_WAITING_USER; B3 执行记录补注 candidates_deactivate=24>20", "ok": true},
+    {"step": "s23_deferred", "detail": "白天 (~17:10) 非夜间窗口, S2.3 保持待今晚 22:00-06:00", "ok": true}
+  ],
+  "roll_forward_point": "data_asset_pre_r224_b2_20261206_0752.dump sha16=665d473b8fb30335",
+  "image": "data-asset:r224b-20261206",
+  "overlay": "OVERLAY_OK count=12",
+  "all_ok": true
+}
