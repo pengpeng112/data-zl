@@ -1,4 +1,6 @@
 > 类别：待办（223-R5 真实外部工单 · CORE2DB 只读授权；可直接转发 DBA）
+> **2026-12-06 更新（224 B3-S3.4）**：① 删除原"整库授权等价"表述——只接受下方 **31 张表逐表最小 SELECT**；② 增补 **SDDW_PROD 凭据核实结论**（见"224 增补"节）；③ 平台侧前置条件已解除（`collect_vd_safe.py` 锚定缺陷已于 224 B2 修复，离线回归 16/16 PASS）。
+
 # CORE2DB 值域采集只读授权工单（2026-12-05）
 
 ## 需要谁做
@@ -51,7 +53,19 @@ GRANT SELECT ON core2db.medical_api_outpatientreportstatistics_copy1 TO 'asset_c
 GRANT SELECT ON core2db.medical_tem_filesystem TO 'asset_core2_ro'@'10.10.8.83';
 ```
 
-如 DBA 更倾向整库只读，可等价为 `GRANT SELECT ON core2db.* TO 'asset_core2_ro'@'10.10.8.83';`（权限面更大，由 DBA 定）。
+**2026-12-06 修订（224 B3-S3.4）**：仅接受上方 31 张表的逐表 `GRANT SELECT`；**不再提供"整库 `core2db.*`"等价选项**（最小权限原则，权限面以本清单为上限）。如个别表在 DBA 侧不存在或更名，请回填实际表名清单，平台侧据实收敛授权列表。
+
+## 224 增补：SDDW_PROD 凭据核实结论（2026-12-06 平台实测）
+
+| 数据源条目 | 目标 | `credential_ref` 实查 | 结论 |
+|---|---|---|---|
+| SDDW_PROD（10.10.10.151:1521/orcl） | Oracle | **NULL（未指向任何凭据文件）** | 平台配置缺指向，采集器凭据解析为空 |
+| SDDW_PROD（10.10.10.152:1521/orcl） | Oracle | `file:///etc/data-asset/credentials/sddw_oracle_10_10_10_152.readonly`（文件在库） | 已具备受控凭据 |
+
+- 判定：**不是源端缺账号**——152 节点只读账号凭据文件已存在且受控挂载；**是 151 条目的平台配置未指向凭据**（151/152 疑似 SDDW 双节点，应同账号同口令，未经源端确认前不得代推）。
+- 责任人：平台管理员（配置层）确认 151 是否复用 152 凭据——若复用，将 151 条目 `credential_ref` 指向同一 `sddw_oracle_10_10_10_152.readonly`（或复制为 151 专属文件）；若 151 为独立实例，则按同流程向 DBA 申请 151 侧只读账号并落 `/etc/data-asset/credentials/`。
+- 影响范围：仅 `SDDW_PROD` 系统的值域采集/表结构同步；不触碰其余系统。
+- 完成判据：`asset_data_sources` 中 151 条目 `credential_ref` 非空且对应凭据文件存在；平台受控连接器对 151 只读连通性测试 `connected`；全程不打印凭据内容。
 
 ## 为什么要读这些表
 
@@ -96,4 +110,4 @@ A 档（<20 万行）全表分组、B 档只取前 10 万行采样；每列一�
 ## 授权后平台侧动作（无需 DBA 参与）
 
 1. 夜间窗口用 `collect_vd_safe.py --source CORE2DB` 采集 → dry-run 预览 → `import_vd_safe.py` 入库 pending。
-2. **前置条件**：`collect_vd_safe.py` 的「字典对照回填」存在错配缺陷（见 `执行记录_R2b.md` §4.1），须先改为列名锚定再使用，否则会把错误含义带进库。
+2. **前置条件已解除（2026-12-06）**：原「字典对照回填」错配缺陷已在 224 B2 根治——`collect_vd_safe.py` 改为 `--dict-map` 显式锚定（无锚定一律不写含义）、失败查询计入预算、先落盘再标 done；`import_vd_safe.py` 新增无锚定拒绝硬防线与 `--backfill-placeholder` 占位补义；离线回归 16/16 PASS（`output_r224/scripts/b2_offline_regression.py`）。

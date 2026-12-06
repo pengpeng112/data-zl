@@ -1,0 +1,1426 @@
+{
+ "mode": "dry-run",
+ "started_at": "2026-12-05T23:57:42.235682+00:00",
+ "d4_12_register": {
+  "jhemr_l0_by_status": {},
+  "jhemr_l0_pending_count": 0,
+  "jhemr_l0_note": "147 条 L0 中仍为 pending 的行数见上；confirmed 部分为用户工作台签批结果（本人治理终态，D4-① 只约束 AI 零删改）",
+  "pacs_rows_found": [
+   {
+    "id": 3016,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"boolean\"]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3017,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"radio\"]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3018,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"input\",\"number\",1]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3019,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"input\",\"string\",1]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3020,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"input\",\"number\",2]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3021,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3022,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"checkbox\"]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   }
+  ],
+  "pacs_count": 7
+ },
+ "d4_3_withdraw": {
+  "found": 87,
+  "ids": [
+   1059,
+   1060,
+   1061,
+   1062,
+   1063,
+   1064,
+   1065,
+   1066,
+   1067,
+   1068,
+   1069,
+   1071,
+   1072,
+   1073,
+   1074,
+   1076,
+   1077,
+   1078,
+   1079,
+   1080,
+   1081,
+   1082,
+   1083,
+   1084,
+   1085,
+   1086,
+   1087,
+   1088,
+   1089,
+   1090,
+   1091,
+   1092,
+   1093,
+   1094,
+   1095,
+   1096,
+   1097,
+   1098,
+   1099,
+   1100,
+   1101,
+   1102,
+   1103,
+   1104,
+   1105,
+   1106,
+   1107,
+   1108,
+   1109,
+   1110,
+   1111,
+   1112,
+   1113,
+   1114,
+   1115,
+   1116,
+   1117,
+   1118,
+   1119,
+   1120,
+   1121,
+   1122,
+   1123,
+   1124,
+   1125,
+   1126,
+   1127,
+   1128,
+   1129,
+   1130,
+   1131,
+   1132,
+   1133,
+   1134,
+   1135,
+   1136,
+   1137,
+   1138,
+   1139,
+   1140,
+   1141,
+   1142,
+   1143,
+   1144,
+   1145,
+   1146,
+   1147
+  ]
+ },
+ "d4_4a_upgrade": {
+  "csv_rows": 350,
+  "matched_to_upgrade": 304,
+  "already_A_declared_fk": 18,
+  "mismatch": [
+   {
+    "csv_from": "MEDCOMM.MED_IMEDICAL_PERMISSIONS",
+    "csv_to": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "csv_to": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MEDCOMM.MED_IMEDICAL_ROLES_PERMISSIONS",
+    "csv_to": "MEDCOMM.MED_IMEDICAL_ROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MEDCOMM.MED_IMEDICAL_USERS_ROLES",
+    "csv_to": "MEDCOMM.MED_IMEDICAL_ROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MEDICU.MED_FLOWCONTROLLER_CONFIG_DATA",
+    "csv_to": "MEDICU.MED_FLOWCONTROLLER_CONFIG",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "YCYL.PLAT_RES",
+    "csv_to": "YCYL.PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.AC_JOBCONFIGDETAIL",
+    "csv_to": "CDMS.AC_JOBCONFIG",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPAUDITLOGACTIONS",
+    "csv_to": "CDMS.ABPAUDITLOGS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPENTITYCHANGES",
+    "csv_to": "CDMS.ABPAUDITLOGS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPENTITYPROPERTYCHANGES",
+    "csv_to": "CDMS.ABPENTITYCHANGES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPORGANIZATIONUNITROLES",
+    "csv_to": "CDMS.ABPROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPORGANIZATIONUNITROLES",
+    "csv_to": "CDMS.ABPORGANIZATIONUNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPORGANIZATIONUNITS",
+    "csv_to": "CDMS.ABPORGANIZATIONUNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPROLECLAIMS",
+    "csv_to": "CDMS.ABPROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPTENANTCONNECTIONSTRINGS",
+    "csv_to": "CDMS.ABPTENANTS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERCLAIMS",
+    "csv_to": "CDMS.ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERLOGINS",
+    "csv_to": "CDMS.ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERORGANIZATIONUNITS",
+    "csv_to": "CDMS.ABPORGANIZATIONUNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERORGANIZATIONUNITS",
+    "csv_to": "CDMS.ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERROLES",
+    "csv_to": "CDMS.ABPROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERROLES",
+    "csv_to": "CDMS.ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.ABPUSERTOKENS",
+    "csv_to": "CDMS.ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.HF_JOB_PARAMETER",
+    "csv_to": "CDMS.HF_JOB",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.HF_JOB_QUEUE",
+    "csv_to": "CDMS.HF_JOB",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.HF_JOB_STATE",
+    "csv_to": "CDMS.HF_JOB",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.OPENIDDICTAUTHORIZATIONS",
+    "csv_to": "CDMS.OPENIDDICTAPPLICATIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.OPENIDDICTTOKENS",
+    "csv_to": "CDMS.OPENIDDICTAPPLICATIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CDMS.OPENIDDICTTOKENS",
+    "csv_to": "CDMS.OPENIDDICTAUTHORIZATIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   }
+  ],
+  "to_upgrade_ids": [
+   111,
+   112,
+   114,
+   113,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   385,
+   386,
+   387,
+   388,
+   389,
+   390,
+   392,
+   391,
+   302,
+   301,
+   303,
+   304,
+   393,
+   394,
+   395,
+   397,
+   398,
+   396,
+   400,
+   401,
+   399,
+   402,
+   403,
+   404,
+   405,
+   407,
+   408,
+   409,
+   410,
+   412,
+   411,
+   414,
+   415,
+   416,
+   413,
+   417,
+   418,
+   419,
+   420,
+   429,
+   421,
+   422,
+   430,
+   431,
+   436,
+   435,
+   437,
+   442,
+   443,
+   444,
+   445,
+   446,
+   423,
+   447,
+   448,
+   450,
+   449,
+   424,
+   451,
+   452,
+   432,
+   454,
+   433,
+   453,
+   455,
+   456,
+   457,
+   458,
+   459,
+   460,
+   464,
+   465,
+   469,
+   461,
+   438,
+   425,
+   478,
+   426,
+   470,
+   479,
+   481,
+   471,
+   482,
+   490,
+   491,
+   427,
+   485,
+   439,
+   462,
+   492,
+   466,
+   440,
+   483,
+   472,
+   493,
+   463,
+   473,
+   496,
+   497,
+   480,
+   441,
+   494,
+   495,
+   467,
+   500,
+   486,
+   474,
+   501,
+   487,
+   488,
+   468,
+   502,
+   475,
+   476,
+   484,
+   477,
+   428,
+   498,
+   434,
+   489,
+   503,
+   504,
+   499,
+   505,
+   506,
+   507,
+   509,
+   508,
+   510,
+   511,
+   520,
+   513,
+   521,
+   512,
+   522,
+   529,
+   523,
+   524,
+   530,
+   525,
+   406,
+   531,
+   533,
+   534,
+   536,
+   537,
+   515,
+   514,
+   517,
+   516,
+   538,
+   539,
+   540,
+   541,
+   542,
+   543,
+   544,
+   545,
+   532,
+   518,
+   546,
+   519,
+   547,
+   526,
+   527,
+   549,
+   550,
+   552,
+   553,
+   548,
+   551,
+   554,
+   555,
+   557,
+   556,
+   558,
+   528,
+   559,
+   560
+  ]
+ },
+ "d4_4b_self_fk": {
+  "audit_c_self_join": 13,
+  "planned_insert": 1,
+  "plan": [
+   {
+    "from_table": "YCYL.PLAT_RES",
+    "from_columns": "PARENT_ID",
+    "to_table": "YCYL.PLAT_RES",
+    "to_columns": "ID",
+    "system_code": "MEDICAL_RECORD_MGMT",
+    "source_evidence": "约束 FK9E6EBF70A81FA0C2",
+    "join_condition": "PARENT_ID = ID"
+   }
+  ],
+  "blocked": [
+   {
+    "origin": "T5_declared_fk",
+    "origin_id": "oa_sqlserver_10_10_10_69.EZ_FLOW_RU_EXECUTION.PARENT_ID_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "to": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "from_columns": "PARENT_ID_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "源端声明 FK（definition/parent_cols 原生）",
+    "reason": "端点 EZOFFICE.EZ_FLOW_RU_EXECUTION 不在 asset_tables"
+   },
+   {
+    "origin": "T5_declared_fk",
+    "origin_id": "oa_sqlserver_10_10_10_69.EZ_FLOW_RU_EXECUTION.SUPER_EXEC_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "to": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "from_columns": "SUPER_EXEC_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "源端声明 FK（definition/parent_cols 原生）",
+    "reason": "端点 EZOFFICE.EZ_FLOW_RU_EXECUTION 不在 asset_tables"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "docare_oracle_10_10_10_68.MED_IMEDICAL_RESOURCES.PARENT_ID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "to": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "from_columns": "PARENT_ID",
+    "to_columns": "RESOURCE_ID",
+    "confidence": "A",
+    "note": "约束 FK_PARENT_ID",
+    "reason": "已存在于正式 asset_relations"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "interconnect_10_10_10_5.PR_RESOURCE.PRR_PARENTCONTAINER",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "IS_INFA.PR_RESOURCE",
+    "to": "IS_INFA.PR_RESOURCE",
+    "from_columns": "PRR_PARENTCONTAINER",
+    "to_columns": "PRR_ID",
+    "confidence": "A",
+    "note": "约束 FK_PR_RESOURCE_PR_",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.DICTIONARY.PARENT_ID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.DICTIONARY",
+    "to": "YCYL.DICTIONARY",
+    "from_columns": "PARENT_ID",
+    "to_columns": "ID",
+    "confidence": "A",
+    "note": "约束 FK1AA5709643294753",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.DICTIONARY_.PARENT_ID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.DICTIONARY_",
+    "to": "YCYL.DICTIONARY_",
+    "from_columns": "PARENT_ID",
+    "to_columns": "ID",
+    "confidence": "A",
+    "note": "约束 FK9D724A693999B12D",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_ACTION.REFERENCEDACTION_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_ACTION",
+    "to": "YCYL.JBPM_ACTION",
+    "from_columns": "REFERENCEDACTION_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_ACTION_REFACT",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_ACTION.TIMERACTION_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_ACTION",
+    "to": "YCYL.JBPM_ACTION",
+    "from_columns": "TIMERACTION_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_CRTETIMERACT_TA",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_LOG.PARENT_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_LOG",
+    "to": "YCYL.JBPM_LOG",
+    "from_columns": "PARENT_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_LOG_PARENT",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_NODE.SUPERSTATE_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_NODE",
+    "to": "YCYL.JBPM_NODE",
+    "from_columns": "SUPERSTATE_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_NODE_SUPERSTATE",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_TOKEN.PARENT_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_TOKEN",
+    "to": "YCYL.JBPM_TOKEN",
+    "from_columns": "PARENT_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_TOKEN_PARENT",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "paperless_cdms_oracle_10_10_10_93.ABPORGANIZATIONUNITS.PARENTID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "CDMS.ABPORGANIZATIONUNITS",
+    "to": "CDMS.ABPORGANIZATIONUNITS",
+    "from_columns": "PARENTID",
+    "to_columns": "ID",
+    "confidence": "A",
+    "note": "约束 FK_Units_ParentId",
+    "reason": "已存在于正式 asset_relations"
+   }
+  ]
+ },
+ "orphan_normalize": {
+  "orphan_total": 67,
+  "rewritable": 48,
+  "affected_relations": 48,
+  "plan": [
+   {
+    "id": 49,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 50,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 51,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 52,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 53,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 54,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 55,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.emr_medical_record_info",
+      "new": "JHEMR.EMR_MEDICAL_RECORD_INFO",
+      "old_schema": "jhemr",
+      "old_table_name": "EMR_MEDICAL_RECORD_INFO"
+     }
+    }
+   },
+   {
+    "id": 56,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.emr_medical_record_info",
+      "new": "JHEMR.EMR_MEDICAL_RECORD_INFO",
+      "old_schema": "jhemr",
+      "old_table_name": "EMR_MEDICAL_RECORD_INFO"
+     }
+    }
+   },
+   {
+    "id": 57,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.emr_medical_record_info",
+      "new": "JHEMR.EMR_MEDICAL_RECORD_INFO",
+      "old_schema": "jhemr",
+      "old_table_name": "EMR_MEDICAL_RECORD_INFO"
+     }
+    }
+   },
+   {
+    "id": 489,
+    "changes": {
+     "to_table": {
+      "old": "MCS_DOC_TEMPLATE",
+      "new": "LUNA_MCS_SDSEY.MCS_DOC_TEMPLATE",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_DOC_TEMPLATE"
+     }
+    }
+   },
+   {
+    "id": 490,
+    "changes": {
+     "to_table": {
+      "old": "MCS_HIS_PATIENT",
+      "new": "LUNA_MCS_SDSEY.MCS_HIS_PATIENT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_HIS_PATIENT"
+     }
+    }
+   },
+   {
+    "id": 492,
+    "changes": {
+     "from_table": {
+      "old": "MCS_DIABETES_ASSESS_S",
+      "new": "LUNA_MCS_SDSEY.MCS_DIABETES_ASSESS_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_DIABETES_ASSESS_S"
+     },
+     "to_table": {
+      "old": "MCS_DIABETES_ASSESS",
+      "new": "LUNA_MCS_SDSEY.MCS_DIABETES_ASSESS",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_DIABETES_ASSESS"
+     }
+    }
+   },
+   {
+    "id": 493,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_CATHETERIZATION_S",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_CATHETERIZATION_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_CATHETERIZATION_S"
+     },
+     "to_table": {
+      "old": "MCS_PICC_CATHETERIZATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_CATHETERIZATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_CATHETERIZATION"
+     }
+    }
+   },
+   {
+    "id": 494,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_COMPLICATION_S",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_COMPLICATION_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_COMPLICATION_S"
+     },
+     "to_table": {
+      "old": "MCS_PICC_COMPLICATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_COMPLICATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_COMPLICATION"
+     }
+    }
+   },
+   {
+    "id": 495,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_COMPLICATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_COMPLICATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_COMPLICATION"
+     },
+     "to_table": {
+      "old": "MCS_PICC_MAINTENANCE_RECORD",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_MAINTENANCE_RECORD",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_MAINTENANCE_RECORD"
+     }
+    }
+   },
+   {
+    "id": 496,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_MAINTENANCE_RECORD",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_MAINTENANCE_RECORD",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_MAINTENANCE_RECORD"
+     },
+     "to_table": {
+      "old": "MCS_PICC_CATHETERIZATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_CATHETERIZATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_CATHETERIZATION"
+     }
+    }
+   },
+   {
+    "id": 497,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_ASSESSMENT_S_PICC",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_ASSESSMENT_S_PICC",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_ASSESSMENT_S_PICC"
+     },
+     "to_table": {
+      "old": "MCS_PICC_ASSESSMENT",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_ASSESSMENT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_ASSESSMENT"
+     }
+    }
+   },
+   {
+    "id": 498,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_DROP_TUBE_S",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_DROP_TUBE_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_DROP_TUBE_S"
+     },
+     "to_table": {
+      "old": "MCS_PICC_DROP_TUBE",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_DROP_TUBE",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_DROP_TUBE"
+     }
+    }
+   },
+   {
+    "id": 499,
+    "changes": {
+     "from_table": {
+      "old": "MCS_STOMA_ASSESS_S",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_ASSESS_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_ASSESS_S"
+     },
+     "to_table": {
+      "old": "MCS_STOMA_ASSESS",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_ASSESS",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_ASSESS"
+     }
+    }
+   },
+   {
+    "id": 500,
+    "changes": {
+     "from_table": {
+      "old": "MCS_STOMA_REGISTER_S",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_REGISTER_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_REGISTER_S"
+     },
+     "to_table": {
+      "old": "MCS_STOMA_REGISTER",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_REGISTER",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_REGISTER"
+     }
+    }
+   },
+   {
+    "id": 501,
+    "changes": {
+     "from_table": {
+      "old": "MCS_WOUND_ASSESS_S",
+      "new": "LUNA_MCS_SDSEY.MCS_WOUND_ASSESS_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WOUND_ASSESS_S"
+     },
+     "to_table": {
+      "old": "MCS_WOUND_ASSESS",
+      "new": "LUNA_MCS_SDSEY.MCS_WOUND_ASSESS",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WOUND_ASSESS"
+     }
+    }
+   },
+   {
+    "id": 502,
+    "changes": {
+     "from_table": {
+      "old": "MCS_WARDREPORT_REPORT_DETAIL",
+      "new": "LUNA_MCS_SDSEY.MCS_WARDREPORT_REPORT_DETAIL",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WARDREPORT_REPORT_DETAIL"
+     },
+     "to_table": {
+      "old": "MCS_WARDREPORT_REPORT",
+      "new": "LUNA_MCS_SDSEY.MCS_WARDREPORT_REPORT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WARDREPORT_REPORT"
+     }
+    }
+   },
+   {
+    "id": 506,
+    "changes": {
+     "from_table": {
+      "old": "MCS_HIS_PATIENT",
+      "new": "LUNA_MCS_SDSEY.MCS_HIS_PATIENT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_HIS_PATIENT"
+     }
+    }
+   },
+   {
+    "id": 512,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_COMM_DICT",
+      "new": "MEDSURGERY.MED_ANESTHESIA_COMM_DICT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_COMM_DICT"
+     }
+    }
+   },
+   {
+    "id": 513,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_EVENT",
+      "new": "MEDSURGERY.MED_ANESTHESIA_EVENT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_EVENT"
+     }
+    }
+   },
+   {
+    "id": 514,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_EVENT_OPEN",
+      "new": "MEDSURGERY.MED_ANESTHESIA_EVENT_OPEN",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_EVENT_OPEN"
+     }
+    }
+   },
+   {
+    "id": 515,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_INPUT_DICT",
+      "new": "MEDSURGERY.MED_ANESTHESIA_INPUT_DICT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_INPUT_DICT"
+     }
+    }
+   },
+   {
+    "id": 516,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_INQUIRY",
+      "new": "MEDSURGERY.MED_ANESTHESIA_INQUIRY",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_INQUIRY"
+     }
+    }
+   },
+   {
+    "id": 517,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_PLAN",
+      "new": "MEDSURGERY.MED_ANESTHESIA_PLAN",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_PLAN"
+     }
+    }
+   },
+   {
+    "id": 518,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_SUMMARY",
+      "new": "MEDSURGERY.MED_ANESTHESIA_SUMMARY",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_SUMMARY"
+     }
+    }
+   },
+   {
+    "id": 519,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANES_DRUG_UNITS_DESC",
+      "new": "MEDSURGERY.MED_ANES_DRUG_UNITS_DESC",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANES_DRUG_UNITS_DESC"
+     }
+    }
+   },
+   {
+    "id": 520,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_BLOOD_GAS_DETAIL",
+      "new": "MEDCOMM.MED_BLOOD_GAS_DETAIL",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_BLOOD_GAS_DETAIL"
+     }
+    }
+   },
+   {
+    "id": 521,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_BLOOD_GAS_MASTER",
+      "new": "MEDCOMM.MED_BLOOD_GAS_MASTER",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_BLOOD_GAS_MASTER"
+     }
+    }
+   },
+   {
+    "id": 522,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_CUSTOM_DATA",
+      "new": "MEDSURGERY.MED_CUSTOM_DATA",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_CUSTOM_DATA"
+     }
+    }
+   },
+   {
+    "id": 523,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_DEPT_DICT",
+      "new": "MEDCOMM.MED_DEPT_DICT",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_DEPT_DICT"
+     }
+    }
+   },
+   {
+    "id": 524,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_DIAGNOSIS_DICT",
+      "new": "MEDCOMM.MED_DIAGNOSIS_DICT",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_DIAGNOSIS_DICT"
+     }
+    }
+   },
+   {
+    "id": 525,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_EMR_ARCHIVE_DETIAL",
+      "new": "MEDCOMM.MED_EMR_ARCHIVE_DETIAL",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_EMR_ARCHIVE_DETIAL"
+     }
+    }
+   },
+   {
+    "id": 526,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATING_ROOM",
+      "new": "MEDSURGERY.MED_OPERATING_ROOM",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATING_ROOM"
+     }
+    }
+   },
+   {
+    "id": 527,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_CANCELED",
+      "new": "MEDSURGERY.MED_OPERATION_CANCELED",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_CANCELED"
+     }
+    }
+   },
+   {
+    "id": 528,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_DICT",
+      "new": "MEDCOMM.MED_OPERATION_DICT",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_OPERATION_DICT"
+     }
+    }
+   },
+   {
+    "id": 529,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_MASTER",
+      "new": "MEDSURGERY.MED_OPERATION_MASTER",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_MASTER"
+     }
+    }
+   },
+   {
+    "id": 530,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_NAME",
+      "new": "MEDSURGERY.MED_OPERATION_NAME",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_NAME"
+     }
+    }
+   },
+   {
+    "id": 531,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_NAME_CANCELED",
+      "new": "MEDSURGERY.MED_OPERATION_NAME_CANCELED",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_NAME_CANCELED"
+     }
+    }
+   },
+   {
+    "id": 532,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_SCHEDULE",
+      "new": "MEDSURGERY.MED_OPERATION_SCHEDULE",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_SCHEDULE"
+     }
+    }
+   },
+   {
+    "id": 533,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_PAT_MASTER_INDEX",
+      "new": "MEDCOMM.MED_PAT_MASTER_INDEX",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_PAT_MASTER_INDEX"
+     }
+    }
+   },
+   {
+    "id": 534,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_PAT_MONITOR_DATA",
+      "new": "MEDSURGERY.MED_PAT_MONITOR_DATA",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_PAT_MONITOR_DATA"
+     }
+    }
+   },
+   {
+    "id": 535,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_PAT_MONITOR_DATA_EXT",
+      "new": "MEDSURGERY.MED_PAT_MONITOR_DATA_EXT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_PAT_MONITOR_DATA_EXT"
+     }
+    }
+   },
+   {
+    "id": 536,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_SCHEDULED_OPERATION_NAME",
+      "new": "MEDSURGERY.MED_SCHEDULED_OPERATION_NAME",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_SCHEDULED_OPERATION_NAME"
+     }
+    }
+   }
+  ],
+  "unresolved_orphans": [
+   "INPATIENTS",
+   "MCS_DOC_FORM",
+   "MCS_DOC_FORM_RECORDS",
+   "MCS_EVENT_INFO",
+   "HIS.DOC_REGISTER_EMP_MATCH",
+   "HISUSER.D07_EXAM_ITEM_MAP",
+   "HRP.EMR_HOS_PRACTITIONER",
+   "MCS_DAILY_SETTLE_DATA",
+   "MCS_DAILY_SETTLE_DETAIL",
+   "MCS_VITAL_INFO",
+   "ODS.V_EMR_INSPECTION_ALLERGY_TEST",
+   "ODS.V_EMR_INSPECTION_IMAGE_TEST",
+   "ODS.V_EMR_INSPECTION_ITEM_TEST",
+   "ODS.V_EMR_INSPECTION_TEST",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_ALLERGY",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_IMAGE",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_ITEM",
+   "V1.3.EMR_HOS_PRACTITIONER_INFORMATION"
+  ]
+ },
+ "blockers": [
+  "JHEMR L0 全状态计数 0 < 147（{}）：查询口径异常，中止"
+ ],
+ "finished_at": "2026-12-05T23:57:45.166692+00:00"
+}

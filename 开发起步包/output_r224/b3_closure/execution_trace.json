@@ -1,0 +1,30 @@
+{
+  "batch": "B3",
+  "session": "zcode-r224-B2B3-20261206",
+  "tool": "ZCode/GLM-5.3",
+  "started_at": "2026-12-06T08:30:00+08:00",
+  "finished_at": "2026-12-06T09:30:00+08:00",
+  "steps": [
+    {"id": "S3.1", "name": "身份夜跑核查(方案A)", "result": "STILL_CIRCUIT_BROKEN_NIGHT27", "evidence": "RUN-2a3383b5c959 2026-12-06 02:00 failed/max_deactivate/candidates=21; 阈值未动; 复核包309行脱敏导出 b3_closure/identity_停用人工裁决复核包.md"},
+    {"id": "S3.2", "name": "签批精准回读", "result": "NO_SIGNOFF_EVIDENCE", "evidence": "confirmed增量0/approved+rejected增量0/分类两阶段0/审计id>3824仅3条(1系统+2本批D4); audit_max_id=3827"},
+    {"id": "S3.3", "name": "真全链路只读终验", "result": "PASS 10/10", "evidence": "r224_fullchain_verify.json: 漂移0/0; HTTP 401+5×200(sanjia X-Monitor-Token); 12系统system-context无占位; LAB_RESULT blocked+big_table_unbounded; PII 0/白名单外JSON 0; 三CSV逐键双向差集0+manifest ok:true,checked:5,pii_hits:[]; 未跑--regenerate-148"},
+    {"id": "S3.4-ticket", "name": "SDDW_PROD工单更新", "result": "DONE", "evidence": "151条目credential_ref=NULL/152有readonly凭据→配置缺指向非缺账号; 整库授权表述已删,31表最小SELECT保留"},
+    {"id": "S3.4-d6", "name": "exports 47..62 整理", "result": "DONE 0E0W", "evidence": "13目录分层181项零删除; 说明.md 14份(SQL头原样提取); check_doc_index error 0/warn 0(原24W); _INDEX 62行同步"},
+    {"id": "S3.5", "name": "收官四项验证", "result": "PASS", "evidence": "ai_navigator --build 250docs; check_instruction_drift={}; 13保护文件0diff(双查); pytest分开: tools 102 passed + backend/test_ai_navigator 12 passed"}
+  ],
+  "gates": {
+    "threshold_untouched": true,
+    "no_false_recovery_report": true,
+    "fullchain_all_green": true,
+    "exports_0E0W": true,
+    "protected_files_zero_diff": true,
+    "regenerate_148_not_run": true
+  },
+  "final_status": "PARTIAL_WAITING_USER",
+  "remaining": [
+    "用户三类签批(指引已交付)→复验S3.2回读",
+    "S2.3 135列重采回填(待夜间窗口或豁免)",
+    "身份309积压用户裁决→次日02:00夜跑复验",
+    "磁盘13G<15G门禁待裁决(B1/B2备份去留)"
+  ]
+}

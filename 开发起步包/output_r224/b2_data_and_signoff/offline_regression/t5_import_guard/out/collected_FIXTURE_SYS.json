@@ -1,0 +1,1 @@
+{"system_code": "FIXTURE_SYS", "finished_at": "2026-12-06T09:00:00+00:00", "results": [{"schema": "S", "table": "T1", "column": "STATUS", "method": "full_group_by", "tier": "A", "is_dict_table": false, "values": [{"v": "1", "c": 7, "dict_meaning": "男"}, {"v": "2", "c": 3, "dict_meaning": "二号库义", "dict_source": "S.DICT_B.CODE"}, {"v": "3", "c": 1}]}]}

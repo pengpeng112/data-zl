@@ -1,0 +1,8 @@
+{
+ "CLINIC.MED_MONITOR_FUNCTION_CODE.VALUE_TYPE": {
+  "dict_schema": "CLINIC",
+  "dict_table": "MED_VALUE_TYPE_DICT",
+  "dict_code_col": "VALUE_TYPE",
+  "dict_name_col": "VALUE_NAME"
+ }
+}

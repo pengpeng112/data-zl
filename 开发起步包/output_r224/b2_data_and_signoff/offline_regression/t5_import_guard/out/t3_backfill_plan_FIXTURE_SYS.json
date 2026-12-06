@@ -1,0 +1,23 @@
+{
+ "generated_at": "2026-12-05T23:49:32.113923+00:00",
+ "source": "FIXTURE_SYS",
+ "mode": "apply",
+ "backfill_placeholder": true,
+ "placeholder_rows_scanned": 4,
+ "anchor_meanings_in_collected": 1,
+ "unanchored_meaning_rejected_in_collected": 1,
+ "planned_rows": 1,
+ "plan": [
+  {
+   "id": 901,
+   "source_code": "SRC",
+   "schema_name": "S",
+   "table_name": "T1",
+   "column_name": "STATUS",
+   "code": "2",
+   "before": "实测取值（含义待人工/字典确认）",
+   "after": "二号库义",
+   "dict_source": "S.DICT_B.CODE"
+  }
+ ]
+}

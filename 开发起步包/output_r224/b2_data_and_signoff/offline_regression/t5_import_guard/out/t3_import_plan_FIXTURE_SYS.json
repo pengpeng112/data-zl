@@ -1,0 +1,19 @@
+{
+ "generated_at": "2026-12-05T23:49:32.109217+00:00",
+ "source": "FIXTURE_SYS",
+ "mode": "dry-run",
+ "collected_results": 1,
+ "planned_rows": 3,
+ "planned_columns": 1,
+ "skip": {
+  "unanchored_meaning_rejected": 1
+ },
+ "by_column": [
+  {
+   "schema": "S",
+   "table": "T1",
+   "column": "STATUS",
+   "codes": 3
+  }
+ ]
+}

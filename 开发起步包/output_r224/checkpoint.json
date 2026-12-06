@@ -3,7 +3,7 @@
  "plan_version": "v1-20261205",
  "run_id": "r224-20261205",
  "created_at": "2026-12-05T20:15:00+08:00",
- "updated_at": "2026-12-06T07:40:00+08:00",
+ "updated_at": "2026-12-06T17:10:00+08:00",
  "user_approvals_20261205": {
   "D1_disk_cleanup_8_83": "approved_keep_r1_r4hot_and_r223_r212d_ubuntu_images",
   "D2_identity_nightly": "plan_A_user_workbench_adjudication_no_threshold_change",
@@ -37,8 +37,8 @@
   "identity_cb_consecutive_nights": 26,
   "uncommitted_files": 920
  },
- "current_batch": "B2",
- "batches": {
+  "current_batch": "PARTIAL_WAITING_USER",
+  "batches": {
   "B0": {
    "status": "DONE",
    "finished_at": "2026-12-05T21:40:00+08:00",
@@ -81,19 +81,68 @@
    "record": "output_r224/b1_workbench_fix_and_release/执行记录_B1.md"
   },
   "B2": {
-   "status": "PENDING",
-   "evidence_dir": "开发起步包/output_r224/b2_data_and_signoff/"
+   "status": "PARTIAL_DONE_WAIT_S23_WINDOW",
+   "finished_at": "2026-12-06T09:00:00+08:00",
+   "evidence_dir": "开发起步包/output_r224/b2_data_and_signoff/",
+   "gates": {
+    "script_fix": "collect_vd_safe/import_vd_safe 根治完成；离线回归 16/16 PASS（盲配删除/锚定生效/失败计预算/先落盘再标done/无锚定拒绝/占位补义仅pending）",
+    "dict_map_screening": "190组合：contaminated 89 + manual_review 96 + 同名候选5→终审放行1（VALUE_TYPE→VALUE_NAME 经元数据核实）",
+    "backup": "data_asset_pre_r224_b2_20261206_0752.dump 1.8G sha16=665d473b8fb30335（600权限）；磁盘 81%/13G free 低于15G门禁已如实登记",
+    "d4_apply": "87撤回(精确==87)+304升A(draft不变)+1自引用入draft+48孤儿改写(orphan 67→21)；复跑归零全0；审计 operator=r224-b2-d4（3824→3827）",
+    "d4_deviations": "④a 304≠296（差8条同源候选全字段合规）；④b 净插1≠13（10防重+2端点缺失）",
+    "signoff_guide": "B2_工作台签批操作指引.md 已交付",
+    "s23_pending": "135列重采+backfill 未执行——白天未经窗口豁免批准（已询问未获答复），待 22:00–06:00 或豁免"
+   },
+   "trace": "output_r224/b2_data_and_signoff/execution_trace.json",
+   "record": "output_r224/b2_data_and_signoff/执行记录_B2.md"
   },
   "B3": {
-   "status": "PENDING",
-   "evidence_dir": "开发起步包/output_r224/b3_closure/"
+   "status": "PARTIAL_WAITING_USER",
+   "finished_at": "2026-12-06T09:30:00+08:00",
+   "evidence_dir": "开发起步包/output_r224/b3_closure/",
+   "gates": {
+    "identity_nightly": "仍熔断第27晚（RUN-2a3383b5c959 failed/max_deactivate/candidates=21）；阈值未动；309积压脱敏复核包已导出待用户裁决",
+    "signoff_readback": "B1发版后 confirmed/approved/rejected/分类 增量全0，审计仅3条（1系统+2本批D4）——签批未发生，待用户按指引完成",
+    "fullchain_verify": "10/10 PASS：漂移0/0、HTTP 401+5×200、12系统无占位、LAB_RESULT blocked+big_table_unbounded、PII 0/白名单外JSON 0、逐键双向差集0+manifest ok:true,checked:5,pii_hits:[]、未跑--regenerate-148",
+    "ticket": "SDDW_PROD 151条目credential_ref=NULL（152有凭据）→配置缺指向；CORE2DB工单删整库表述保31表最小SELECT",
+    "exports_0E0W": "47..62 分层181项零删除+说明.md 14份 → check_doc_index error 0/warn 0",
+    "s35": "ai_navigator 250docs / drift={} / 13保护文件0diff / pytest分开 tools 102+ai_navigator 12 全绿"
+   },
+   "trace": "output_r224/b3_closure/execution_trace.json",
+   "record": "output_r224/b3_closure/执行记录_B3.md"
+  },
+  "B4b": {
+   "status": "REVERIFY_DONE_STILL_PARTIAL_WAITING_USER",
+   "finished_at": "2026-12-06T17:10:00+08:00",
+   "evidence_dir": "开发起步包/output_r224/b4b_closure/",
+   "trigger": "用户声明三类签批+身份裁决完成，要求复验与ALL_DONE收官",
+   "gates": {
+    "item2_identity_nightly": false,
+    "item3_signoff_readback": false,
+    "item4_fullchain_pack": true,
+    "item5_final_checks": true
+   },
+   "gates_detail": {
+    "item2": "最新run仍12-06 02:00 failed+熔断第27晚；12-07 02:00夜跑未到（用户裁决为白天完成，时点不可达）；decision 309全execution_allowed=true但分布未变；今日identity裁决审计零记录",
+    "item3": "签批零痕迹：confirmed增量0(updated_today=0)/approved+rejected增量0/分类label_source无confirmed；今日审计仅3条(夜跑1+D4 2)，audit_max_id=3827未增长",
+    "item4": "终验10/10全绿(JSON已拷回)；资产包sha256本地/容器4/4一致；manifest ok:true,checked:5,pii_hits:[]",
+    "item5": "build 250docs/drift={}/0E0W/13保护文件0diff/pytest分开102+12全绿"
+   },
+   "user_side_todo": [
+    "核查签批环境是否为生产入口（本地dev直连10.20.1.153超时，签批疑写入非生产库）",
+    "真实完成签批后复验：audit_max_id>3827、confirmed>62、approved+rejected>45、分类label_source=confirmed>0",
+    "12-07 02:00夜跑后复验scheduler_runs+JHEMR子同步",
+    "今晚22:00-06:00窗口跑S2.3并清理容器/tmp/r224/"
+   ],
+   "trace": "output_r224/b4b_closure/execution_trace.json",
+   "record": "output_r224/b4b_closure/执行记录_B4b.md"
   }
  },
- "last_safe_step": "2026-12-06：B1 全门禁绿并上线 r224-20261206（7 项冒烟全过、OVERLAY_OK count=12、前端 current 已切）；下一批 B2（污染脚本根治+253 行回填+D4 裁决落库+签批指引），活采默认限 22:00–06:00 夜间窗口",
+ "last_safe_step": "2026-12-06 17:10 B4b：按用户声明复验——第4/5项全绿（终验10/10+资产包4/4哈希+0E0W+pytest 102/12），但第2/3项不通过（夜跑12-07 02:00未到仍第27晚熔断；签批回读零痕迹：audit_max_id=3827未增长、confirmed仍62、今日值域updated=0）——保持PARTIAL_WAITING_USER；用户侧需核查签批环境（疑写入本地dev库而非8.83生产）",
  "open_gates": [
-  "B0：8.83 磁盘清理至 <75% + 刷新 187 + 修正 223 §4.3",
-  "B1：修复工作台 4 处 Bug + S121 main.py 安全挂载 + 本地测试/分域提交 + 上线 r224",
-  "B2：修 collect_vd_safe/import_vd_safe + 夜间重采回填 253 行 + 落定 D4 四项裁决 + 引导用户完成工作台签批",
-  "B3：方案 A 解除 identity_nightly 26 晚熔断 + 签批精准对账 + 真全链路终验 + exports 24 告警清零(0E0W)"
+  "签批复验（用户侧）：在生产入口真实完成三类签批后，复验 audit_max_id>3827 且 confirmed>62 且 approved+rejected>45 且分类 label_source=confirmed>0",
+  "夜跑复验（12-07 02:00 后）：scheduler_runs 最新 status=success + circuit_breaker_triggered=false + JHEMR 子同步批次出现（阈值未动；decision 309 已全 execution_allowed=true）",
+  "S2.3：今晚 22:00–06:00 窗口跑 4 系统 135 列重采+backfill+复跑归零，并清理容器 /tmp/r224/（candidates/dict_map/修复版脚本就绪）",
+  "磁盘：13G free < 15G 门禁，待用户裁决 B1/B2 备份去留；AI 不擅删"
  ]
 }

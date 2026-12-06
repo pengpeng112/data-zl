@@ -1,0 +1,30 @@
+{
+  "batch": "B4b",
+  "session": "zcode-r224-B4b-20261206",
+  "tool": "ZCode/GLM-5.3-Flash",
+  "started_at": "2026-12-06T16:49:00+08:00",
+  "finished_at": "2026-12-06T17:10:00+08:00",
+  "trigger": "用户声明三类签批+身份裁决完成，要求B4b复验与ALL_DONE收官",
+  "steps": [
+    {"id": "S2.3", "name": "夜间窗口检查", "result": "NOT_IN_WINDOW_NOT_EXECUTED", "evidence": "16:49白天且本条消息无豁免；容器产物就绪"},
+    {"id": "S3.1", "name": "身份夜跑复验", "result": "FAIL_NOT_DUE", "evidence": "最新run=12-06 02:00 failed+熔断第27晚；12-07 02:00未到；decision 309全execution_allowed=true就绪但分布未变；今日identity裁决审计零记录"},
+    {"id": "S3.2", "name": "签批精准回读", "result": "FAIL_NO_EVIDENCE", "evidence": "confirmed增量0(updated_today=0)；approved/rejected增量0；分类label_source无confirmed；今日审计仅3条(夜跑1+D4 2)；audit_max_id=3827未增长"},
+    {"id": "S3.3", "name": "全链路终验复跑", "result": "PASS 10/10", "evidence": "r224_fullchain_verify.json 已更新拷回；orphan=21保持D4后基线"},
+    {"id": "S3.3-pack", "name": "资产包同步", "result": "PASS", "evidence": "四文件sha256本地/容器4/4一致(与B3时相同)；manifest ok:true,checked:5,pii_hits:[]；未跑--regenerate-148"},
+    {"id": "S3.5", "name": "收官验证", "result": "PASS", "evidence": "build 250docs / drift={} / 0E0W / 13保护文件0diff / pytest分开102+12全绿"}
+  ],
+  "gate_decision": {
+    "rule": "仅当第2-5项全部实证通过才置ALL_DONE",
+    "item2_identity_nightly": false,
+    "item3_signoff_readback": false,
+    "item4_fullchain_pack": true,
+    "item5_final_checks": true,
+    "final_status": "PARTIAL_WAITING_USER"
+  },
+  "user_side_todo": [
+    "核查签批环境是否为生产入口(8.83前端→data-asset-api)而非本地dev",
+    "真实完成签批后 audit_max_id>3827 且 confirmed>62 且 approved+rejected>45 且分类label_source=confirmed>0",
+    "12-07 02:00夜跑后复验 scheduler_runs success+circuit_breaker_triggered=false+JHEMR子同步",
+    "今晚22:00-06:00窗口跑S2.3并清理容器/tmp/r224/"
+  ]
+}

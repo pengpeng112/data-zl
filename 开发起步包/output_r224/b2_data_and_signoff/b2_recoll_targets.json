@@ -1,0 +1,685 @@
+{
+ "DOCARE": [
+  {
+   "schema_name": "MEDCOMM",
+   "table_name": "MED_LAB_TEST_MASTER",
+   "column_name": "BILLING_INDICATOR"
+  },
+  {
+   "schema_name": "MEDCOMM",
+   "table_name": "MED_PAT_MASTER_INDEX",
+   "column_name": "VIP_INDICATOR"
+  },
+  {
+   "schema_name": "MEDCOMM",
+   "table_name": "MED_PAT_VISIT",
+   "column_name": "AUTOPSY_INDICATOR"
+  },
+  {
+   "schema_name": "MEDCOMM",
+   "table_name": "MED_PAT_VISIT",
+   "column_name": "FIRST_LEVEL_NURS_DAYS"
+  },
+  {
+   "schema_name": "MEDCOMM",
+   "table_name": "MED_PAT_VISIT",
+   "column_name": "FOLLOW_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_ANESTHESIA_EVENT",
+   "column_name": "DURATIVE_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_ANESTHESIA_EVENT",
+   "column_name": "ITEM_CLASS"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_ANESTHESIA_EVENT_OPEN",
+   "column_name": "DURATIVE_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_ANESTHESIA_EVENT_OPEN",
+   "column_name": "ITEM_CLASS"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATING_ROOM",
+   "column_name": "BED_TYPE"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATING_ROOM",
+   "column_name": "STATUS"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "END_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "HEPATITIS_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "ISOLATION_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "NURSE_SHIFT_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "OPERATION_CLASS"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_MASTER",
+   "column_name": "OPERATION_EQUIP_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_SCHEDULE",
+   "column_name": "ACK_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_SCHEDULE",
+   "column_name": "EMERGENCY_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_SCHEDULE",
+   "column_name": "HEPATITIS_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_SCHEDULE",
+   "column_name": "ISOLATION_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_OPERATION_SCHEDULE",
+   "column_name": "STATE"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_PAT_MONITOR_DATA",
+   "column_name": "DATA_TYPE"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_PAT_MONITOR_DATA_EXT",
+   "column_name": "NURSE_INDICATOR"
+  },
+  {
+   "schema_name": "MEDSURGERY",
+   "table_name": "MED_PAT_MONITOR_DATA_HISTORY",
+   "column_name": "DATA_TYPE"
+  }
+ ],
+ "EMERGENCY_CLINIC": [
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_CHECK_MASTER",
+   "column_name": "CLINIC_STATUS"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_CHECK_MASTER",
+   "column_name": "EMR_STATUS"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_CHECK_MASTER",
+   "column_name": "ORDERS_EXEC_STATUS"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_CURE_TEMPLET",
+   "column_name": "CURE_LEVEL"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_KNOWLEDGE_CATEGORY",
+   "column_name": "MEDICINE_TYPE"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_TRIAGE_FAST",
+   "column_name": "MEDICINE_TYPE"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_TRIAGE_FAST",
+   "column_name": "TRIAGE_LEVEL"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_TRIAGE_WRONG",
+   "column_name": "ERR_TYPE"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_VULNUS_DEGREE",
+   "column_name": "DEGREE_RESULT"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_CLINIC_VULNUS_DEGREE",
+   "column_name": "VULNUS_TYPE"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_EMR_EDITOR_SYMBOLS",
+   "column_name": "STATUS"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_MONITOR_FUNCTION_CODE",
+   "column_name": "PARM_CLASS"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_MONITOR_FUNCTION_CODE",
+   "column_name": "USE_FLAG"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_MONITOR_FUNCTION_CODE",
+   "column_name": "VALUE_TYPE"
+  },
+  {
+   "schema_name": "CLINIC",
+   "table_name": "MED_MONITOR_FUNCTION_CODE",
+   "column_name": "WARD_TYPE"
+  }
+ ],
+ "LIS_SOURCE": [
+  {
+   "schema_name": "dbo",
+   "table_name": "CDR_INSPECTION_REPORT",
+   "column_name": "SEX_CODE"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_eval",
+   "column_name": "redo_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_medresult",
+   "column_name": "redo_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "alter_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "charge_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "encrypt_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "germ_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "pat_sex"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample",
+   "column_name": "stat_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "alter_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "charge_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "encrypt_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "germ_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "pat_sex"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_all",
+   "column_name": "stat_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "alter_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "charge_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "encrypt_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "germ_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "pat_sex"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_sample_history",
+   "column_name": "stat_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "bact_smearresult",
+   "column_name": "modify_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "alter_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "encrypt_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "germ_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "pat_sex"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "redo_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_report",
+   "column_name": "stat_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "alter_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "encrypt_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "germ_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "pat_sex"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "redo_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "lab_reportshow",
+   "column_name": "stat_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_detail",
+   "column_name": "charge_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_detail",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_detail",
+   "column_name": "status"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master",
+   "column_name": "alter_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master",
+   "column_name": "charge_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master",
+   "column_name": "flag_cy"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master",
+   "column_name": "flag_fh"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master",
+   "column_name": "flag_sc"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master_pat",
+   "column_name": "emer_flag"
+  },
+  {
+   "schema_name": "dbo",
+   "table_name": "req_master_pat",
+   "column_name": "pat_sex"
+  }
+ ],
+ "MOBILE_NURSING": [
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "CT_CONNECTION_DETAILS",
+   "column_name": "MODE_ID"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "CT_INFO_SYN_BASE_CONF",
+   "column_name": "CONNECTION_MODE_ID"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "CT_INFO_SYN_BASE_CONF",
+   "column_name": "DATA_ACQUIRE_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DEPTS",
+   "column_name": "CLINIC_DEPT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DEPTS",
+   "column_name": "INVALID_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DEPTS",
+   "column_name": "MS_DEPT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DEPTS",
+   "column_name": "OI_DEPT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DIAGNOSIS_BASY",
+   "column_name": "DIAGNOSIS_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DIAGNOSIS_BASY",
+   "column_name": "MR_STATUS"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "DIAGNOSIS_BASY",
+   "column_name": "TREAT_RESULT"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "INPATIENTS",
+   "column_name": "ARREAR_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "INPATIENTS",
+   "column_name": "NURSING_CLASS"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "INPATIENTS",
+   "column_name": "NURSING_CLASS_SORT"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "INPATIENTS",
+   "column_name": "PHYSI_SEX_CODE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "INPATIENTS",
+   "column_name": "SEX_SORT"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_CA_AUTHENTICATE_USER",
+   "column_name": "SIGN_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_CDSS_PLAN_POSITIVE",
+   "column_name": "COMPARE_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_CDSS_PLAN_POSITIVE",
+   "column_name": "TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DAILY_SETTLE_ACCOUNT",
+   "column_name": "MANUAL_BASE_UPDATE_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DAILY_SETTLE_ACCOUNT",
+   "column_name": "MANUAL_EXIST_UPDATE_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DAILY_SETTLE_ITEMS",
+   "column_name": "SEQ_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DAILY_SETTLE_ITEM_TEMPLATE",
+   "column_name": "BASE_NUM_DISPLAY_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DAILY_SETTLE_ITEM_TEMPLATE",
+   "column_name": "EXIST_NUM_DISPLAY_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DICT_INOUT",
+   "column_name": "TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DICT_NURS_RECORD_T_TREE",
+   "column_name": "NODE_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DOC_NODES",
+   "column_name": "SIGNATURE_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DOC_NODES855",
+   "column_name": "SIGNATURE_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_DOC_TEMPLATE",
+   "column_name": "SYNC_ASSESS_T_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_MENU",
+   "column_name": "CLIENT_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_MSYS_CA_WARD",
+   "column_name": "CA_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_MSYS_INIT",
+   "column_name": "CONF_TYPE_SEQ"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE24520",
+   "column_name": "FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE24520",
+   "column_name": "PRINT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE2577",
+   "column_name": "PRINT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE_HL",
+   "column_name": "PRINT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE_ORAL_DEL",
+   "column_name": "PRINT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE_YF",
+   "column_name": "FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE_YF",
+   "column_name": "PRINT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_ORDER_SCHEDULE_YP",
+   "column_name": "PRINT_FLAG"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_PATIENT_REMINDER",
+   "column_name": "TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_PMS_BASEROLE_POINT",
+   "column_name": "CLIENT_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_PMS_ORGAN_POINT",
+   "column_name": "CLIENT_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_PMS_ROLE_POINT",
+   "column_name": "CLIENT_TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_SCAN_TURNINOUT",
+   "column_name": "TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "MCS_WARD_REPORT_SPECIAL",
+   "column_name": "TYPE"
+  },
+  {
+   "schema_name": "LUNA_MCS_SDSEY",
+   "table_name": "WARDS",
+   "column_name": "INVALID_FLAG"
+  }
+ ]
+}

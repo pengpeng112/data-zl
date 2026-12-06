@@ -1,0 +1,35 @@
+{
+  "batch": "B2",
+  "session": "zcode-r224-B2B3-20261206",
+  "tool": "ZCode/GLM-5.3",
+  "started_at": "2026-12-06T07:38:00+08:00",
+  "finished_at": "2026-12-06T09:00:00+08:00",
+  "steps": [
+    {"id": "S2-pre", "name": "双检+claim", "result": "PASS", "evidence": "ai_handoff status=[]; git status 与快照一致; claim zcode-r224-B2B3-20261206"},
+    {"id": "S2.1", "name": "collect_vd_safe.py 根治", "result": "PASS", "evidence": "盲配循环/顺带采集/pick_name_col 删除; --dict-map 锚定; q() try/finally 计预算; persist(key5) 先落盘再标 done; py_compile OK"},
+    {"id": "S2.2", "name": "import_vd_safe.py 根治", "result": "PASS", "evidence": "unanchored_meaning_rejected 硬防线; --backfill-placeholder(dry-run/apply, 行级二次校验, Version+Evidence+审计)"},
+    {"id": "S2.1/2.2-regression", "name": "离线回归", "result": "PASS 16/16", "evidence": "output_r224/scripts/b2_offline_regression.py"},
+    {"id": "S2.3-prep", "name": "190组合白名单筛选+candidates", "result": "DONE", "evidence": "contaminated 89/manual 96/候选5/终审放行1(VALUE_TYPE→VALUE_NAME); 135列 candidates 容器就绪(25/15/49/46)"},
+    {"id": "S2.3-exec", "name": "夜间活采+回填", "result": "NOT_EXECUTED_WINDOW", "evidence": "白天07:38起未经豁免批准; AskUserQuestion 未获答复; 按红线不执行, 待22:00-06:00或豁免"},
+    {"id": "S2.4-backup", "name": "写前全量备份", "result": "PASS", "evidence": "data_asset_pre_r224_b2_20261206_0752.dump 1.8G sha16=665d473b8fb30335; 磁盘81%/13G free 低于15G门禁已如实登记"},
+    {"id": "S2.4-dryrun", "name": "D4 dry-run", "result": "PASS blockers=[]", "evidence": "87/304+18/1+12block/48orphan/19unresolved; L0 147=JHEMR_VASTBASE 全在; PACS 7 在"},
+    {"id": "S2.4-apply", "name": "D4 单事务 apply", "result": "PASS", "evidence": "撤回87 升级304 自引用+1 孤儿改写48; 首跑键名bug回滚一次零残留后成功"},
+    {"id": "S2.4-verify", "name": "复跑归零+diagnostics", "result": "PASS", "evidence": "found=0/to_upgrade=0/planned=0/orphan_affected=0; orphan_references 67→21; relation_count 1413 不变"},
+    {"id": "S2.5", "name": "签批操作指引", "result": "DONE", "evidence": "b2_data_and_signoff/B2_工作台签批操作指引.md"}
+  ],
+  "gates": {
+    "no_ai_signoff": true,
+    "hrp_untouched": true,
+    "87_exact": true,
+    "rerun_zero": true,
+    "s23_window_rule_respected": true,
+    "backup_sha16": "665d473b8fb30335"
+  },
+  "deviations": [
+    "S2.3 活采未执行(窗口红线, 待批准)",
+    "D4-④a 304≠296 基数(差8条同源候选, 全字段门禁未放宽)",
+    "D4-④b 净插入1≠13(10防重+2端点缺失)",
+    "B2 备份后磁盘 13G<15G 门禁(待用户裁决 B1 备份去留)",
+    "apply 首跑回滚一次(键名拼接bug, 事务安全零残留)"
+  ]
+}

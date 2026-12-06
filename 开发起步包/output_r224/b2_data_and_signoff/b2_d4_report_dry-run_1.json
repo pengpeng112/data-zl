@@ -1,0 +1,2729 @@
+{
+ "mode": "dry-run",
+ "started_at": "2026-12-05T23:56:14.162197+00:00",
+ "d4_12_register": {
+  "jhemr_l0_pending_count": 0,
+  "pacs_rows_found": [
+   {
+    "id": 3016,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"boolean\"]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3017,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"radio\"]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3018,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"input\",\"number\",1]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3019,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"input\",\"string\",1]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3020,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"input\",\"number\",2]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3021,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   },
+   {
+    "id": 3022,
+    "system_code": "PACS_SOURCE",
+    "schema_name": "gecris",
+    "table_name": "structure_report_template_node",
+    "column_name": "input_type",
+    "code": "[\"checkbox\"]",
+    "status": "pending",
+    "meaning": "实测取值（含义待人工/字典确认）"
+   }
+  ],
+  "pacs_count": 7
+ },
+ "d4_3_withdraw": {
+  "found": 87,
+  "ids": [
+   1059,
+   1060,
+   1061,
+   1062,
+   1063,
+   1064,
+   1065,
+   1066,
+   1067,
+   1068,
+   1069,
+   1071,
+   1072,
+   1073,
+   1074,
+   1076,
+   1077,
+   1078,
+   1079,
+   1080,
+   1081,
+   1082,
+   1083,
+   1084,
+   1085,
+   1086,
+   1087,
+   1088,
+   1089,
+   1090,
+   1091,
+   1092,
+   1093,
+   1094,
+   1095,
+   1096,
+   1097,
+   1098,
+   1099,
+   1100,
+   1101,
+   1102,
+   1103,
+   1104,
+   1105,
+   1106,
+   1107,
+   1108,
+   1109,
+   1110,
+   1111,
+   1112,
+   1113,
+   1114,
+   1115,
+   1116,
+   1117,
+   1118,
+   1119,
+   1120,
+   1121,
+   1122,
+   1123,
+   1124,
+   1125,
+   1126,
+   1127,
+   1128,
+   1129,
+   1130,
+   1131,
+   1132,
+   1133,
+   1134,
+   1135,
+   1136,
+   1137,
+   1138,
+   1139,
+   1140,
+   1141,
+   1142,
+   1143,
+   1144,
+   1145,
+   1146,
+   1147
+  ]
+ },
+ "d4_4a_upgrade": {
+  "csv_rows": 350,
+  "matched_to_upgrade": 0,
+  "already_A_declared_fk": 0,
+  "mismatch": [
+   {
+    "csv_from": "MED_IMEDICAL_PERMISSIONS",
+    "csv_to": "MED_IMEDICAL_RESOURCES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MED_IMEDICAL_RESOURCES",
+    "csv_to": "MED_IMEDICAL_RESOURCES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MED_IMEDICAL_ROLES_PERMISSIONS",
+    "csv_to": "MED_IMEDICAL_ROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MED_IMEDICAL_USERS_ROLES",
+    "csv_to": "MED_IMEDICAL_ROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MED_FLOWCONTROLLER_CONFIG_DATA",
+    "csv_to": "MED_FLOWCONTROLLER_CONFIG",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "DICT_EXCEL_TEMPLATE",
+    "csv_to": "DICT_CXCONTENT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PC_DBOBJECT",
+    "csv_to": "PC_ORMSTATE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PC_ICLASS_SIG",
+    "csv_to": "PC_PACKAGE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PC_NAMESPACE",
+    "csv_to": "PC_REPOSITORY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PC_NAMESPACE_SEQUENCE",
+    "csv_to": "PC_NAMESPACE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PC_PACKAGE",
+    "csv_to": "PC_REPOSITORY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_ALERT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_ANNOTATION",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CALUSAGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CODEPAGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CODEPAGESYSTEM",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_0",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_1",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_2",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_3",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_4",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_5",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_6",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_7",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_8",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COLLECTIONENTRY_9",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_COMMAND",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CONNECTINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CONNECTINFOCLASSIFIERC",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CONNECTIONPOOLATTRIBUT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_CONTEXT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_DATAMAPTYPE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_DBCONNECTIVITY",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_DOMAINOBJ",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_DOMAINOBJECTLOCATE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_DOMAINSERVICECONFIG",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_DOMAINUSAGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_FEATURE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_FILEINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_FOLDER",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_FTPCONNECTIONATTRIBUTE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_GLOSSARY",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_HOSTUSAGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_HTTPSINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_IDOBJ",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_IMFPACKAGEUPGRADEINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_ISPBOOLEAN",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_ISPINTEGER",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_ISPLONG",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_ISPSTRING",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LDAPNAMESPACE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LDAPOPTIONS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LICENSEDSERVICE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LICENSEFEATURES",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LICENSEHOSTSERVICES",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LICENSEOPTION",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LICENSEUSAGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LINKEDDOMAINSTORAGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LOGCALLCONTEXT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LOGEVENT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LOGSERVICECONFIGURATIO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LOGSERVICEOPTIONS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_LOGSERVICEPROCESS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MACCESSCONTROLENTRY",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MACCESSCONTROLENTRYANN",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MACCESSCONTROLLIST",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MONITORINGSERVICECONFI",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MPPROCESSEDDATAUPGRADE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MPPROJECT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MPPROJECTGROUP",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_MPSERVICEINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_NODEADDRESS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_NODECONFIG",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_NODEREF",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_NODERESOURCE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_NODESERVICES",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_OBJECTGRAPHDECORATION",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_OBJECTREFERENCE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_OPTION",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_OPTIONGROUP",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_OSPROFILE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PARAMETER",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PARAMETERCONTAINER",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PARAMETERREFERENCE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PARAMETERTYPE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PARAMETERVALUE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PCAPABILITYINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PIMFPACKAGEINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PLUGIN",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PREFERENCE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PREFERENCEGROUP",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PREGISTEREDCAPABILITIE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PRIVILEGE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PROCESS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_PROCESSRUNTIME",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_REGISTEREDLOGFILE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_REGISTEREDRUN",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_REGISTEREDRUNLOG",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_REPORTSELECTIONGROUP",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_REPOSITORYOPERATIONALI",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_REPOSITORYUPGRADEINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SDKCONNECTBASEATTRIBUT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SDKCONNECTINFOATTR",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SDKCONNECTINFOMODELEXT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SDKCONNECTIONATTRDEF",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SDKCONNECTIONTYPE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SECURITYDOMAIN",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SERVICEPRIVILEGEDEF",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SERVICEPROCESSSTARTUPS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SERVICEREF",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SERVICERUNTIME",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SERVICESTARTUPSTATE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SMTPOPTIONS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SORT",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SORTSYSTEM",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_STAGINGINFOATTRIBUTES",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_STOREDSTARTUPSTATE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_STRINGVALUE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_SUBSTITUTEHOLDER",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_TAG",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_TAGLINKS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_TIMEOFDAY",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_TYPEACONNECTIONATTRIBU",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_TYPEBCONNECTIONATTRIBU",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_TYPERCONNECTIONATTRIBU",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_UMSERVICECONFIG",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_USERACCOUNTSECURITYCON",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PO_USERINFO",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PR_ATTRIBUTE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PR_GANNOTATIONS",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PR_RESOURCE",
+    "csv_to": "PR_RESOURCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CONN_CHARACTERS",
+    "csv_to": "CONN_TYPES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CONN_CONFIG",
+    "csv_to": "CONN_CHARACTERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CONN_CONFIG",
+    "csv_to": "CONN_VERSIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CONN_VERSIONS",
+    "csv_to": "CONN_TYPES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYSTEM_MENU_ROLE",
+    "csv_to": "SYSTEM_MENU",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYSTEM_MENU_ROLE",
+    "csv_to": "SYSTEM_ROLE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYSTEM_USER_ROLE",
+    "csv_to": "SYSTEM_USER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYSTEM_USER_ROLE",
+    "csv_to": "SYSTEM_ROLE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYS_API_USER_MENUS",
+    "csv_to": "SYS_API_USER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYS_API_USER_MENUS",
+    "csv_to": "SYS_API_MENU",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYS_DICT_DETAIL",
+    "csv_to": "SYS_DICT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYS_ROLES_DEPTS",
+    "csv_to": "SYS_ROLE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_EE_RESUME",
+    "csv_to": "BIZ_R_CANDIDATE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_EE_RES_APP",
+    "csv_to": "BIZ_EE_RESUME",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_ER_REQUIRE",
+    "csv_to": "BIZ_R_EMPLOYER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_CANDIDATE",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_CANDIDATE_MEETING",
+    "csv_to": "BIZ_R_MEETING",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_CANDIDATE_MEETING",
+    "csv_to": "BIZ_R_CANDIDATE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_EMPLOYER",
+    "csv_to": "PLAT_ORG_UNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_EMPLOYER_MEETING",
+    "csv_to": "BIZ_R_MEETING",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_EMPLOYER_MEETING",
+    "csv_to": "BIZ_R_EMPLOYER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_GOVERNOR",
+    "csv_to": "PLAT_ORG_UNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "BIZ_R_TRAINER",
+    "csv_to": "PLAT_ORG_UNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CMS_AD",
+    "csv_to": "CMS_ADLOCATION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CMS_ADLOCATION",
+    "csv_to": "CMS_ADTYPE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CONSULTAPPENDIX_",
+    "csv_to": "MEETINGAPPLY_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "CONSULTCHARGE_",
+    "csv_to": "EXPERTINFO_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "DICALIAS_",
+    "csv_to": "DICTIONARY_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "DICTIONARY",
+    "csv_to": "DICTIONARY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "DICTIONARY_",
+    "csv_to": "DICTIONARY_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "DOCTORS_",
+    "csv_to": "HOSPITALS_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ENTITY_TOPIC_RELATION",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "EXPERTINFO_",
+    "csv_to": "DOCTORS_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HOSPITALAPPENDIX_",
+    "csv_to": "HOSPITALS_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HOSPITALCLINIC_",
+    "csv_to": "HOSPITALS_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HOSPITALSPICTURE_",
+    "csv_to": "HOSPITALS_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HOSPITALSPICTURE_",
+    "csv_to": "EXPERTINFO_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HOSPITALSVIDEO_",
+    "csv_to": "HOSPITALS_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_ACTION",
+    "csv_to": "JBPM_DELEGATION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_ACTION",
+    "csv_to": "JBPM_EVENT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_ACTION",
+    "csv_to": "JBPM_EXCEPTIONHANDLER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_ACTION",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_ACTION",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_ACTION",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_BYTEARRAY",
+    "csv_to": "JBPM_MODULEDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_BYTEBLOCK",
+    "csv_to": "JBPM_BYTEARRAY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_COMMENT",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_COMMENT",
+    "csv_to": "JBPM_TASKINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_DECISIONCONDITIONS",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_DELEGATION",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_EVENT",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_EVENT",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_EVENT",
+    "csv_to": "JBPM_TASK",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_EVENT",
+    "csv_to": "JBPM_TRANSITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_JOB",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_JOB",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_JOB",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_JOB",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_JOB",
+    "csv_to": "JBPM_TASKINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_BYTEARRAY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_BYTEARRAY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_LOG",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_SWIMLANEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_TASKINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_TRANSITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_LOG",
+    "csv_to": "JBPM_VARIABLEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_MODULEDEFINITION",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_MODULEDEFINITION",
+    "csv_to": "JBPM_TASK",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_MODULEINSTANCE",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_MODULEINSTANCE",
+    "csv_to": "JBPM_MODULEDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_NODE",
+    "csv_to": "JBPM_DELEGATION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_NODE",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_NODE",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_NODE",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_NODE",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_NODE",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_POOLEDACTOR",
+    "csv_to": "JBPM_SWIMLANEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_PROCESSDEFINITION",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_PROCESSINSTANCE",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_PROCESSINSTANCE",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_PROCESSINSTANCE",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_RUNTIMEACTION",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_RUNTIMEACTION",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_SWIMLANE",
+    "csv_to": "JBPM_DELEGATION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_SWIMLANE",
+    "csv_to": "JBPM_MODULEDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_SWIMLANEINSTANCE",
+    "csv_to": "JBPM_SWIMLANE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_SWIMLANEINSTANCE",
+    "csv_to": "JBPM_MODULEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_DELEGATION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_SWIMLANE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_MODULEDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASK",
+    "csv_to": "JBPM_TASKCONTROLLER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKACTORPOOL",
+    "csv_to": "JBPM_TASKINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKACTORPOOL",
+    "csv_to": "JBPM_POOLEDACTOR",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKCONTROLLER",
+    "csv_to": "JBPM_DELEGATION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKINSTANCE",
+    "csv_to": "JBPM_SWIMLANEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKINSTANCE",
+    "csv_to": "JBPM_TASK",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKINSTANCE",
+    "csv_to": "JBPM_MODULEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKINSTANCE",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TASKINSTANCE",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TOKEN",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TOKEN",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TOKEN",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TOKEN",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TOKENVARIABLEMAP",
+    "csv_to": "JBPM_MODULEINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TOKENVARIABLEMAP",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TRANSITION",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TRANSITION",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_TRANSITION",
+    "csv_to": "JBPM_PROCESSDEFINITION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEACCESS",
+    "csv_to": "JBPM_NODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEACCESS",
+    "csv_to": "JBPM_ACTION",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEACCESS",
+    "csv_to": "JBPM_TASKCONTROLLER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEINSTANCE",
+    "csv_to": "JBPM_BYTEARRAY",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEINSTANCE",
+    "csv_to": "JBPM_PROCESSINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEINSTANCE",
+    "csv_to": "JBPM_TOKEN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEINSTANCE",
+    "csv_to": "JBPM_TOKENVARIABLEMAP",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "JBPM_VARIABLEINSTANCE",
+    "csv_to": "JBPM_TASKINSTANCE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MEETINGAPPLYIF_",
+    "csv_to": "MEETINGAPPLY_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "MSG_A",
+    "csv_to": "MSG_Q",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "OFFICEDOCSENDTO",
+    "csv_to": "OFFICEDOCUMENT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PACSPATIENTINFO_",
+    "csv_to": "PATIENTINFO1_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PALT_ENTITYPER_PLAT_GROUPS",
+    "csv_to": "PLAT_GROUPS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PALT_ENTITYPER_PLAT_GROUPS",
+    "csv_to": "PALT_ENTITYPER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PALT_FORMELEMENT",
+    "csv_to": "PALT_FORMDEFINE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PALT_TABLECOLUMN",
+    "csv_to": "PLAT_TABLEDEFINE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_AUDITPOINT",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_AUTHS",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_AUTHS",
+    "csv_to": "PLAT_AUDITPOINT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_GROUPS",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_LINK",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_LINK",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_ORGS",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_ORG_UNITS",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_RES",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_TOPICS",
+    "csv_to": "PLAT_WEB_SITES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_TOPICS",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_TOPICS_PLAT_WEB_SITES",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_TOPICS_PLAT_WEB_SITES",
+    "csv_to": "PLAT_WEB_SITES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERGROUPS",
+    "csv_to": "PLAT_GROUPS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERGROUPS",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERS",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERS_WF_CONSIGN",
+    "csv_to": "WF_CONSIGN",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERS_WF_CONSIGN",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERS_WF_COPYTO",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_USERS_WF_COPYTO",
+    "csv_to": "WF_COPYTO",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_WEB_SITES",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "PLAT_WEB_SSO_INFO",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "REFERRALRECORDS_",
+    "csv_to": "MEETINGAPPLY_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "RESULTAPPENDIX_",
+    "csv_to": "CONSULTRESULT_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "STU_BASEINFO_UNIT_REQUIREMENT",
+    "csv_to": "STU_BASEINFO_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "STU_BASEINFO_UNIT_REQUIREMENT",
+    "csv_to": "UNIT_REQUIREMENT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "SYS_DBCNDETAIL",
+    "csv_to": "SYS_DBCNLIST",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "TEST_PERSON_EVENT",
+    "csv_to": "TEST_EVENT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "TEST_PERSON_EVENT",
+    "csv_to": "TEST_PERSON",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "TOPIC_BY_TOPIC",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "TOPIC_BY_TOPIC",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "TOPIC_RE_TOPIC",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "TOPIC_RE_TOPIC",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "T_AD_ASSESS_SUB",
+    "csv_to": "T_AD_ASSESS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "T_AD_MENU_ROLE",
+    "csv_to": "T_AD_MENU",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "T_AD_MENU_ROLE",
+    "csv_to": "T_AD_ROLE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "T_AD_USER_ROLE",
+    "csv_to": "T_AD_ROLE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "T_AD_USER_ROLE",
+    "csv_to": "T_AD_USER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "T_BA_MOBILE_SELF_FILE",
+    "csv_to": "T_BA_MOBILE_SELF_DESCRIBE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "UNIT_REQUIREMENT",
+    "csv_to": "UNIT_BASEINFO",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "UNIT_REQUIREMENT_STU_BASEINFO",
+    "csv_to": "UNIT_REQUIREMENT",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "UNIT_REQUIREMENT_STU_BASEINFO",
+    "csv_to": "STU_BASEINFO_",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WEB_FIELDS",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WEB_TEMPLATES",
+    "csv_to": "WEB_TEMPL_CATS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WEB_TOPIC_TEMPLS",
+    "csv_to": "PLAT_TOPICS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WEB_TOPIC_TEMPLS",
+    "csv_to": "WEB_TEMPLATES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_COMMENT",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_COMMNETCONTENT",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_DOCUMENT",
+    "csv_to": "WF_TEMPLATE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_FORMELEMENTS",
+    "csv_to": "WF_FORMDEFINE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_MASTER_WF_USERGROUP",
+    "csv_to": "WF_MASTER",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_MASTER_WF_USERGROUP",
+    "csv_to": "WF_USERGROUP",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_RECEIPT",
+    "csv_to": "WF_COPYTO",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_ROWP",
+    "csv_to": "WF_FORMELEMENTS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_ROWP_WF_USERGROUP",
+    "csv_to": "WF_ROWP",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_ROWP_WF_USERGROUP",
+    "csv_to": "WF_USERGROUP",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_TABLECOLUMNS",
+    "csv_to": "WF_TABLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_TEMPLATE",
+    "csv_to": "WF_WORKFLOWDEFINE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_TEMPLATEELEMENT",
+    "csv_to": "WF_TEMPLATE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_USERGROUPMEMBERS",
+    "csv_to": "WF_USERGROUP",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_USERGROUPMEMBERS",
+    "csv_to": "PLAT_USERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_WORKFLOWDEFINE",
+    "csv_to": "WF_WORKFLOWNODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_WORKFLOWDEFINE",
+    "csv_to": "WF_WORKFLOWNODE",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "WF_WORKFLOWNODE",
+    "csv_to": "PLAT_RES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "AC_JOBCONFIGDETAIL",
+    "csv_to": "AC_JOBCONFIG",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPAUDITLOGACTIONS",
+    "csv_to": "ABPAUDITLOGS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPENTITYCHANGES",
+    "csv_to": "ABPAUDITLOGS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPENTITYPROPERTYCHANGES",
+    "csv_to": "ABPENTITYCHANGES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPORGANIZATIONUNITROLES",
+    "csv_to": "ABPROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPORGANIZATIONUNITROLES",
+    "csv_to": "ABPORGANIZATIONUNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPORGANIZATIONUNITS",
+    "csv_to": "ABPORGANIZATIONUNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPROLECLAIMS",
+    "csv_to": "ABPROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPTENANTCONNECTIONSTRINGS",
+    "csv_to": "ABPTENANTS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERCLAIMS",
+    "csv_to": "ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERLOGINS",
+    "csv_to": "ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERORGANIZATIONUNITS",
+    "csv_to": "ABPORGANIZATIONUNITS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERORGANIZATIONUNITS",
+    "csv_to": "ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERROLES",
+    "csv_to": "ABPROLES",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERROLES",
+    "csv_to": "ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "ABPUSERTOKENS",
+    "csv_to": "ABPUSERS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HF_JOB_PARAMETER",
+    "csv_to": "HF_JOB",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HF_JOB_QUEUE",
+    "csv_to": "HF_JOB",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "HF_JOB_STATE",
+    "csv_to": "HF_JOB",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "OPENIDDICTAUTHORIZATIONS",
+    "csv_to": "OPENIDDICTAPPLICATIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "OPENIDDICTTOKENS",
+    "csv_to": "OPENIDDICTAPPLICATIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   },
+   {
+    "csv_from": "OPENIDDICTTOKENS",
+    "csv_to": "OPENIDDICTAUTHORIZATIONS",
+    "reason": "库内无全字段吻合的 draft 行"
+   }
+  ],
+  "to_upgrade_ids": []
+ },
+ "d4_4b_self_fk": {
+  "audit_c_self_join": 13,
+  "planned_insert": 1,
+  "plan": [
+   {
+    "from_table": "YCYL.PLAT_RES",
+    "from_columns": "PARENT_ID",
+    "to_table": "YCYL.PLAT_RES",
+    "to_columns": "ID",
+    "system_code": "MEDICAL_RECORD_MGMT",
+    "source_evidence": "约束 FK9E6EBF70A81FA0C2",
+    "join_condition": "PARENT_ID = ID"
+   }
+  ],
+  "blocked": [
+   {
+    "origin": "T5_declared_fk",
+    "origin_id": "oa_sqlserver_10_10_10_69.EZ_FLOW_RU_EXECUTION.PARENT_ID_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "to": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "from_columns": "PARENT_ID_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "源端声明 FK（definition/parent_cols 原生）",
+    "reason": "端点 OA.EZOFFICE.EZ_FLOW_RU_EXECUTION 无法按 schema.table 唯一解析"
+   },
+   {
+    "origin": "T5_declared_fk",
+    "origin_id": "oa_sqlserver_10_10_10_69.EZ_FLOW_RU_EXECUTION.SUPER_EXEC_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "to": "OA.EZOFFICE.EZ_FLOW_RU_EXECUTION",
+    "from_columns": "SUPER_EXEC_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "源端声明 FK（definition/parent_cols 原生）",
+    "reason": "端点 OA.EZOFFICE.EZ_FLOW_RU_EXECUTION 无法按 schema.table 唯一解析"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "docare_oracle_10_10_10_68.MED_IMEDICAL_RESOURCES.PARENT_ID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "to": "MEDCOMM.MED_IMEDICAL_RESOURCES",
+    "from_columns": "PARENT_ID",
+    "to_columns": "RESOURCE_ID",
+    "confidence": "A",
+    "note": "约束 FK_PARENT_ID",
+    "reason": "已存在于正式 asset_relations"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "interconnect_10_10_10_5.PR_RESOURCE.PRR_PARENTCONTAINER",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "IS_INFA.PR_RESOURCE",
+    "to": "IS_INFA.PR_RESOURCE",
+    "from_columns": "PRR_PARENTCONTAINER",
+    "to_columns": "PRR_ID",
+    "confidence": "A",
+    "note": "约束 FK_PR_RESOURCE_PR_",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.DICTIONARY.PARENT_ID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.DICTIONARY",
+    "to": "YCYL.DICTIONARY",
+    "from_columns": "PARENT_ID",
+    "to_columns": "ID",
+    "confidence": "A",
+    "note": "约束 FK1AA5709643294753",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.DICTIONARY_.PARENT_ID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.DICTIONARY_",
+    "to": "YCYL.DICTIONARY_",
+    "from_columns": "PARENT_ID",
+    "to_columns": "ID",
+    "confidence": "A",
+    "note": "约束 FK9D724A693999B12D",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_ACTION.REFERENCEDACTION_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_ACTION",
+    "to": "YCYL.JBPM_ACTION",
+    "from_columns": "REFERENCEDACTION_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_ACTION_REFACT",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_ACTION.TIMERACTION_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_ACTION",
+    "to": "YCYL.JBPM_ACTION",
+    "from_columns": "TIMERACTION_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_CRTETIMERACT_TA",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_LOG.PARENT_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_LOG",
+    "to": "YCYL.JBPM_LOG",
+    "from_columns": "PARENT_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_LOG_PARENT",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_NODE.SUPERSTATE_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_NODE",
+    "to": "YCYL.JBPM_NODE",
+    "from_columns": "SUPERSTATE_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_NODE_SUPERSTATE",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "mr_mgmt_10_10_10_55.JBPM_TOKEN.PARENT_",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "YCYL.JBPM_TOKEN",
+    "to": "YCYL.JBPM_TOKEN",
+    "from_columns": "PARENT_",
+    "to_columns": "ID_",
+    "confidence": "A",
+    "note": "约束 FK_TOKEN_PARENT",
+    "reason": "已存在于 review 草稿"
+   },
+   {
+    "origin": "T5_declared_fk_s51b",
+    "origin_id": "paperless_cdms_oracle_10_10_10_93.ABPORGANIZATIONUNITS.PARENTID",
+    "review_status": "not_written",
+    "bucket": "C_SELF_JOIN",
+    "from": "CDMS.ABPORGANIZATIONUNITS",
+    "to": "CDMS.ABPORGANIZATIONUNITS",
+    "from_columns": "PARENTID",
+    "to_columns": "ID",
+    "confidence": "A",
+    "note": "约束 FK_Units_ParentId",
+    "reason": "已存在于正式 asset_relations"
+   }
+  ]
+ },
+ "orphan_normalize": {
+  "orphan_total": 67,
+  "rewritable": 48,
+  "affected_relations": 48,
+  "plan": [
+   {
+    "id": 49,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 50,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 51,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 52,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 53,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 54,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.ba_manbing",
+      "new": "JHEMR.BA_MANBING",
+      "old_schema": "jhemr",
+      "old_table_name": "BA_MANBING"
+     }
+    }
+   },
+   {
+    "id": 55,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.emr_medical_record_info",
+      "new": "JHEMR.EMR_MEDICAL_RECORD_INFO",
+      "old_schema": "jhemr",
+      "old_table_name": "EMR_MEDICAL_RECORD_INFO"
+     }
+    }
+   },
+   {
+    "id": 56,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.emr_medical_record_info",
+      "new": "JHEMR.EMR_MEDICAL_RECORD_INFO",
+      "old_schema": "jhemr",
+      "old_table_name": "EMR_MEDICAL_RECORD_INFO"
+     }
+    }
+   },
+   {
+    "id": 57,
+    "changes": {
+     "to_table": {
+      "old": "jhemr.emr_medical_record_info",
+      "new": "JHEMR.EMR_MEDICAL_RECORD_INFO",
+      "old_schema": "jhemr",
+      "old_table_name": "EMR_MEDICAL_RECORD_INFO"
+     }
+    }
+   },
+   {
+    "id": 489,
+    "changes": {
+     "to_table": {
+      "old": "MCS_DOC_TEMPLATE",
+      "new": "LUNA_MCS_SDSEY.MCS_DOC_TEMPLATE",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_DOC_TEMPLATE"
+     }
+    }
+   },
+   {
+    "id": 490,
+    "changes": {
+     "to_table": {
+      "old": "MCS_HIS_PATIENT",
+      "new": "LUNA_MCS_SDSEY.MCS_HIS_PATIENT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_HIS_PATIENT"
+     }
+    }
+   },
+   {
+    "id": 492,
+    "changes": {
+     "from_table": {
+      "old": "MCS_DIABETES_ASSESS_S",
+      "new": "LUNA_MCS_SDSEY.MCS_DIABETES_ASSESS_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_DIABETES_ASSESS_S"
+     },
+     "to_table": {
+      "old": "MCS_DIABETES_ASSESS",
+      "new": "LUNA_MCS_SDSEY.MCS_DIABETES_ASSESS",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_DIABETES_ASSESS"
+     }
+    }
+   },
+   {
+    "id": 493,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_CATHETERIZATION_S",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_CATHETERIZATION_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_CATHETERIZATION_S"
+     },
+     "to_table": {
+      "old": "MCS_PICC_CATHETERIZATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_CATHETERIZATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_CATHETERIZATION"
+     }
+    }
+   },
+   {
+    "id": 494,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_COMPLICATION_S",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_COMPLICATION_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_COMPLICATION_S"
+     },
+     "to_table": {
+      "old": "MCS_PICC_COMPLICATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_COMPLICATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_COMPLICATION"
+     }
+    }
+   },
+   {
+    "id": 495,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_COMPLICATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_COMPLICATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_COMPLICATION"
+     },
+     "to_table": {
+      "old": "MCS_PICC_MAINTENANCE_RECORD",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_MAINTENANCE_RECORD",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_MAINTENANCE_RECORD"
+     }
+    }
+   },
+   {
+    "id": 496,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_MAINTENANCE_RECORD",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_MAINTENANCE_RECORD",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_MAINTENANCE_RECORD"
+     },
+     "to_table": {
+      "old": "MCS_PICC_CATHETERIZATION",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_CATHETERIZATION",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_CATHETERIZATION"
+     }
+    }
+   },
+   {
+    "id": 497,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_ASSESSMENT_S_PICC",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_ASSESSMENT_S_PICC",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_ASSESSMENT_S_PICC"
+     },
+     "to_table": {
+      "old": "MCS_PICC_ASSESSMENT",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_ASSESSMENT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_ASSESSMENT"
+     }
+    }
+   },
+   {
+    "id": 498,
+    "changes": {
+     "from_table": {
+      "old": "MCS_PICC_DROP_TUBE_S",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_DROP_TUBE_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_DROP_TUBE_S"
+     },
+     "to_table": {
+      "old": "MCS_PICC_DROP_TUBE",
+      "new": "LUNA_MCS_SDSEY.MCS_PICC_DROP_TUBE",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_PICC_DROP_TUBE"
+     }
+    }
+   },
+   {
+    "id": 499,
+    "changes": {
+     "from_table": {
+      "old": "MCS_STOMA_ASSESS_S",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_ASSESS_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_ASSESS_S"
+     },
+     "to_table": {
+      "old": "MCS_STOMA_ASSESS",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_ASSESS",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_ASSESS"
+     }
+    }
+   },
+   {
+    "id": 500,
+    "changes": {
+     "from_table": {
+      "old": "MCS_STOMA_REGISTER_S",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_REGISTER_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_REGISTER_S"
+     },
+     "to_table": {
+      "old": "MCS_STOMA_REGISTER",
+      "new": "LUNA_MCS_SDSEY.MCS_STOMA_REGISTER",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_STOMA_REGISTER"
+     }
+    }
+   },
+   {
+    "id": 501,
+    "changes": {
+     "from_table": {
+      "old": "MCS_WOUND_ASSESS_S",
+      "new": "LUNA_MCS_SDSEY.MCS_WOUND_ASSESS_S",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WOUND_ASSESS_S"
+     },
+     "to_table": {
+      "old": "MCS_WOUND_ASSESS",
+      "new": "LUNA_MCS_SDSEY.MCS_WOUND_ASSESS",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WOUND_ASSESS"
+     }
+    }
+   },
+   {
+    "id": 502,
+    "changes": {
+     "from_table": {
+      "old": "MCS_WARDREPORT_REPORT_DETAIL",
+      "new": "LUNA_MCS_SDSEY.MCS_WARDREPORT_REPORT_DETAIL",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WARDREPORT_REPORT_DETAIL"
+     },
+     "to_table": {
+      "old": "MCS_WARDREPORT_REPORT",
+      "new": "LUNA_MCS_SDSEY.MCS_WARDREPORT_REPORT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_WARDREPORT_REPORT"
+     }
+    }
+   },
+   {
+    "id": 506,
+    "changes": {
+     "from_table": {
+      "old": "MCS_HIS_PATIENT",
+      "new": "LUNA_MCS_SDSEY.MCS_HIS_PATIENT",
+      "old_schema": "LUNA_MCS_SDSEY",
+      "old_table_name": "MCS_HIS_PATIENT"
+     }
+    }
+   },
+   {
+    "id": 512,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_COMM_DICT",
+      "new": "MEDSURGERY.MED_ANESTHESIA_COMM_DICT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_COMM_DICT"
+     }
+    }
+   },
+   {
+    "id": 513,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_EVENT",
+      "new": "MEDSURGERY.MED_ANESTHESIA_EVENT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_EVENT"
+     }
+    }
+   },
+   {
+    "id": 514,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_EVENT_OPEN",
+      "new": "MEDSURGERY.MED_ANESTHESIA_EVENT_OPEN",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_EVENT_OPEN"
+     }
+    }
+   },
+   {
+    "id": 515,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_INPUT_DICT",
+      "new": "MEDSURGERY.MED_ANESTHESIA_INPUT_DICT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_INPUT_DICT"
+     }
+    }
+   },
+   {
+    "id": 516,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_INQUIRY",
+      "new": "MEDSURGERY.MED_ANESTHESIA_INQUIRY",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_INQUIRY"
+     }
+    }
+   },
+   {
+    "id": 517,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_PLAN",
+      "new": "MEDSURGERY.MED_ANESTHESIA_PLAN",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_PLAN"
+     }
+    }
+   },
+   {
+    "id": 518,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANESTHESIA_SUMMARY",
+      "new": "MEDSURGERY.MED_ANESTHESIA_SUMMARY",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANESTHESIA_SUMMARY"
+     }
+    }
+   },
+   {
+    "id": 519,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_ANES_DRUG_UNITS_DESC",
+      "new": "MEDSURGERY.MED_ANES_DRUG_UNITS_DESC",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_ANES_DRUG_UNITS_DESC"
+     }
+    }
+   },
+   {
+    "id": 520,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_BLOOD_GAS_DETAIL",
+      "new": "MEDCOMM.MED_BLOOD_GAS_DETAIL",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_BLOOD_GAS_DETAIL"
+     }
+    }
+   },
+   {
+    "id": 521,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_BLOOD_GAS_MASTER",
+      "new": "MEDCOMM.MED_BLOOD_GAS_MASTER",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_BLOOD_GAS_MASTER"
+     }
+    }
+   },
+   {
+    "id": 522,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_CUSTOM_DATA",
+      "new": "MEDSURGERY.MED_CUSTOM_DATA",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_CUSTOM_DATA"
+     }
+    }
+   },
+   {
+    "id": 523,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_DEPT_DICT",
+      "new": "MEDCOMM.MED_DEPT_DICT",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_DEPT_DICT"
+     }
+    }
+   },
+   {
+    "id": 524,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_DIAGNOSIS_DICT",
+      "new": "MEDCOMM.MED_DIAGNOSIS_DICT",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_DIAGNOSIS_DICT"
+     }
+    }
+   },
+   {
+    "id": 525,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_EMR_ARCHIVE_DETIAL",
+      "new": "MEDCOMM.MED_EMR_ARCHIVE_DETIAL",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_EMR_ARCHIVE_DETIAL"
+     }
+    }
+   },
+   {
+    "id": 526,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATING_ROOM",
+      "new": "MEDSURGERY.MED_OPERATING_ROOM",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATING_ROOM"
+     }
+    }
+   },
+   {
+    "id": 527,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_CANCELED",
+      "new": "MEDSURGERY.MED_OPERATION_CANCELED",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_CANCELED"
+     }
+    }
+   },
+   {
+    "id": 528,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_DICT",
+      "new": "MEDCOMM.MED_OPERATION_DICT",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_OPERATION_DICT"
+     }
+    }
+   },
+   {
+    "id": 529,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_MASTER",
+      "new": "MEDSURGERY.MED_OPERATION_MASTER",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_MASTER"
+     }
+    }
+   },
+   {
+    "id": 530,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_NAME",
+      "new": "MEDSURGERY.MED_OPERATION_NAME",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_NAME"
+     }
+    }
+   },
+   {
+    "id": 531,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_NAME_CANCELED",
+      "new": "MEDSURGERY.MED_OPERATION_NAME_CANCELED",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_NAME_CANCELED"
+     }
+    }
+   },
+   {
+    "id": 532,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_OPERATION_SCHEDULE",
+      "new": "MEDSURGERY.MED_OPERATION_SCHEDULE",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_OPERATION_SCHEDULE"
+     }
+    }
+   },
+   {
+    "id": 533,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_PAT_MASTER_INDEX",
+      "new": "MEDCOMM.MED_PAT_MASTER_INDEX",
+      "old_schema": "MEDCOMM",
+      "old_table_name": "MED_PAT_MASTER_INDEX"
+     }
+    }
+   },
+   {
+    "id": 534,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_PAT_MONITOR_DATA",
+      "new": "MEDSURGERY.MED_PAT_MONITOR_DATA",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_PAT_MONITOR_DATA"
+     }
+    }
+   },
+   {
+    "id": 535,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_PAT_MONITOR_DATA_EXT",
+      "new": "MEDSURGERY.MED_PAT_MONITOR_DATA_EXT",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_PAT_MONITOR_DATA_EXT"
+     }
+    }
+   },
+   {
+    "id": 536,
+    "changes": {
+     "from_table": {
+      "old": "DOCARE.MED_SCHEDULED_OPERATION_NAME",
+      "new": "MEDSURGERY.MED_SCHEDULED_OPERATION_NAME",
+      "old_schema": "MEDSURGERY",
+      "old_table_name": "MED_SCHEDULED_OPERATION_NAME"
+     }
+    }
+   }
+  ],
+  "unresolved_orphans": [
+   "INPATIENTS",
+   "MCS_DOC_FORM",
+   "MCS_DOC_FORM_RECORDS",
+   "MCS_EVENT_INFO",
+   "HIS.DOC_REGISTER_EMP_MATCH",
+   "HISUSER.D07_EXAM_ITEM_MAP",
+   "HRP.EMR_HOS_PRACTITIONER",
+   "MCS_DAILY_SETTLE_DATA",
+   "MCS_DAILY_SETTLE_DETAIL",
+   "MCS_VITAL_INFO",
+   "ODS.V_EMR_INSPECTION_ALLERGY_TEST",
+   "ODS.V_EMR_INSPECTION_IMAGE_TEST",
+   "ODS.V_EMR_INSPECTION_ITEM_TEST",
+   "ODS.V_EMR_INSPECTION_TEST",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_ALLERGY",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_IMAGE",
+   "rmcloudlis7.dbo.V_EMR_INSPECTION_ITEM",
+   "V1.3.EMR_HOS_PRACTITIONER_INFORMATION"
+  ]
+ },
+ "blockers": [
+  "JHEMR L0 计数异常（0），中止并人工核对"
+ ],
+ "finished_at": "2026-12-05T23:56:16.845544+00:00"
+}

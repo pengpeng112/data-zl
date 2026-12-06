@@ -1,0 +1,62 @@
+{
+ "b1_release_ts": "2026-12-06 07:40:00+08",
+ "vd_confirmed_total": 62,
+ "vd_confirmed_after_b1": [],
+ "vd_confirmed_placeholder_after_b1": 0,
+ "rel_review_status_dist": {
+  "approved": 23,
+  "draft": 926,
+  "rejected": 22
+ },
+ "rel_reviewed_after_b1": [],
+ "asset_relations_touched_after_b1": 48,
+ "cls_status_dist": {
+  "active": 321877,
+  "retired": 1
+ },
+ "audit_after_3824": [
+  {
+   "module": "sync",
+   "action": "sync_run",
+   "operator": "identity-nightly",
+   "n": 1,
+   "first_at": "2026-12-06 02:00:03.798652+08:00",
+   "last_at": "2026-12-06 02:00:03.798652+08:00"
+  },
+  {
+   "module": "relation",
+   "action": "d4_data_rulings_apply",
+   "operator": "r224-b2-d4",
+   "n": 1,
+   "first_at": "2026-12-06 07:59:14.397943+08:00",
+   "last_at": "2026-12-06 07:59:14.397943+08:00"
+  },
+  {
+   "module": "value_domain",
+   "action": "d4_ruling_register",
+   "operator": "r224-b2-d4",
+   "n": 1,
+   "first_at": "2026-12-06 07:59:14.397943+08:00",
+   "last_at": "2026-12-06 07:59:14.397943+08:00"
+  }
+ ],
+ "audit_max_id": 3827,
+ "identity_runs_latest2": [
+  {
+   "run_id": "RUN-2a3383b5c959",
+   "status": "failed",
+   "circuit_breaker_triggered": true,
+   "circuit_breaker_dimension": "max_deactivate",
+   "candidates_total": 21,
+   "started_at": "2026-12-06 02:00:03.810749+08:00"
+  },
+  {
+   "run_id": "RUN-1f4af046f721",
+   "status": "failed",
+   "circuit_breaker_triggered": true,
+   "circuit_breaker_dimension": "max_deactivate",
+   "candidates_total": 21,
+   "started_at": "2026-12-05 02:00:03.785874+08:00"
+  }
+ ]
+}
