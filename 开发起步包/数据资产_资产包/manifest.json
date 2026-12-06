@@ -1,7 +1,7 @@
 {
   "schema_version": "asset-manifest/v1",
-  "asset_version": "20261205T091144Z",
-  "generated_at": "2026-12-05T09:11:44.919860+00:00",
+  "asset_version": "20261206T085233Z",
+  "generated_at": "2026-12-06T08:52:33.263028+00:00",
   "builder_version": "build_asset_manifest/1",
   "package": "数据资产_资产包",
   "file_count": 5,
@@ -17,25 +17,25 @@
     {
       "path": "columns.csv",
       "role": "full",
-      "bytes": 17335411,
+      "bytes": 17033010,
       "rows": 302397,
-      "sha256": "445c547a19247010b9c92813ed0194e475afdb6ddd7af6139e7d5bb7736212bc",
+      "sha256": "c1932225189082343afa2fae2b7a7151dc665c947b7e6a3831c365dd687858eb",
       "pii_scan": []
     },
     {
       "path": "relationships.csv",
       "role": "full",
-      "bytes": 537805,
+      "bytes": 536842,
       "rows": 1413,
-      "sha256": "612d550a77f739a6d47b8c36978accb73555f8076e734db6fbc8cf34fff30861",
+      "sha256": "3c132ec7ad4c89cd2cefaf01b48b33b022164a2bb311188e85de4ea85ab08ddb",
       "pii_scan": []
     },
     {
       "path": "tables.csv",
       "role": "full",
-      "bytes": 1677549,
+      "bytes": 2231878,
       "rows": 19347,
-      "sha256": "a22b1dd052f43290e9099bbb3394af0762519440cc3874287a830d993b6a5286",
+      "sha256": "27ee641e1184346e0a399b21766c13f19c189377541363177963266f0f6a610c",
       "pii_scan": []
     },
     {
@@ -43,7 +43,7 @@
       "role": "evidence",
       "bytes": 44524,
       "rows": 1,
-      "sha256": "fc71a9be63d151774c105832783572db8386097bbb03f6d26f4ecde84ecc897e",
+      "sha256": "5bc65a4efadaea46d6669e7442e5aca96e9e32042f98268af02c3d47fee7bbc2",
       "pii_scan": []
     }
   ],

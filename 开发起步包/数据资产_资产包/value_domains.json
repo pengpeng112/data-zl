@@ -1,6 +1,6 @@
 {
   "schema_version": "value-domains/v1",
-  "generated_at": "2026-12-05T09:11:32.898900+00:00",
+  "generated_at": "2026-12-06T00:14:17.346537+00:00",
   "max_age_days": 7,
   "counts": {
     "injected_confirmed": 58,
