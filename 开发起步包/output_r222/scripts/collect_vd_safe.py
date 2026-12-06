@@ -11,11 +11,16 @@
   - 先字典表（行数<5,000）拿码→名对照，再按 Tier 采业务列；
   - 值过滤：身份证(15/18)、手机号、2–4 汉字且该列非字典表列 → 整列作废 pii_suspect；
     去重值 >50 判高基数跳过；
-  - 每完成 10 张表落盘一次 + 状态文件，支持 --resume。
+  - 每列处理完**先落盘结果文件、再标 done 写状态**（防崩溃时已标 done 而结果丢在内存），支持 --resume；
+  - dict_meaning 只允许显式锚定：--dict-map <json> 传入 `(SCHEMA.TABLE.COLUMN) -> (dict_schema,
+    dict_table, dict_code_col, dict_name_col)` 已核实映射；仅锚定列且码值在该字典命中才写
+    dict_meaning + dict_source（三段），**绝不跨无关字典撞码值**（r222 L371–380 盲配缺陷已删）；
+    失败查询与耗时同样计入单源预算（queries/elapsed）。
 
-用法（获批后）：
-  docker exec data-asset-api python /tmp/r222/collect_vd_safe.py --source TRANSFUSION_NEW [--resume]
-输入：/tmp/r222/out/candidates_<SYS>.json（S3.1 产物）
+用法（获批后，活源须 22:00–06:00 夜间窗口）：
+  docker exec data-asset-api python /tmp/r222/collect_vd_safe.py --source TRANSFUSION_NEW [--resume] \
+      [--dict-map /tmp/r222/in/dict_map_<SYS>.json]
+输入：/tmp/r222/out/candidates_<SYS>.json（S3.1 产物）；--dict-map JSON（可选）
 输出：/tmp/r222/out/collected_<SYS>.json + /tmp/r222/out/summary_<SYS>.md
 """
 from __future__ import annotations
@@ -115,35 +120,21 @@ def pii_suspect(values: list[dict], is_dict_col: bool) -> bool:
     return False
 
 
-NAME_COL_WORDS = {"NAME", "NAMECN", "CNNAME", "MC", "MCMS", "DESCRIPTION", "DESC", "DESCR",
-                  "LABEL", "TITLE", "CAPTION", "TEXT", "MEANING", "DISPLAY"}
-SENSITIVE_WORDS = {"PATIENT", "IDCARD", "SFZH", "PHONE", "TEL", "MOBILE", "ADDR", "ADDRESS", "PWD", "PASSWORD"}
-
-
-def pick_name_col(db, sysc: str, schema: str, table: str, exclude_col: str) -> str | None:
-    """从平台 asset_columns 元数据为字典表挑名称列（整词 NAME/MC/DESCRIPTION 类，非敏感）。"""
-    from sqlalchemy import text as _t
-    with db.connection() as conn:
-        conn.execute(_t("SET TRANSACTION READ ONLY"))
-        rows = conn.execute(_t(
-            "SELECT column_name, data_type FROM asset.asset_columns "
-            "WHERE system_code=:s AND schema_name=:sc AND table_name=:tb"),
-            {"s": sysc, "sc": schema, "tb": table}).mappings().all()
-    best = None
-    for r in rows:
-        cn = (r["column_name"] or "").strip()
-        if not cn or cn.upper() == exclude_col.upper():
-            continue
-        words = set(re.findall(r"[A-Z0-9]+", cn.upper()))
-        dt = (r["data_type"] or "").upper()
-        if not ("CHAR" in dt or "TEXT" in dt):
-            continue
-        if words & SENSITIVE_WORDS:
-            continue
-        if words & NAME_COL_WORDS:
-            return cn
-        best = best or cn
-    return best
+def load_dict_map(path: str) -> dict[tuple, dict]:
+    """加载显式锚定映射：键 `SCHEMA.TABLE.COLUMN`（大小写不敏感）→
+    {dict_schema, dict_table, dict_code_col, dict_name_col}（保留平台存储大小写用于加引号）。"""
+    raw = json.load(open(path, encoding="utf-8"))
+    out: dict[tuple, dict] = {}
+    for k, v in raw.items():
+        parts = tuple(p.strip().upper() for p in k.split("."))
+        if len(parts) != 3 or not all(parts):
+            raise ValueError(f"--dict-map 键须为 SCHEMA.TABLE.COLUMN 三段: {k}")
+        for f in ("dict_schema", "dict_table", "dict_code_col", "dict_name_col"):
+            if not str(v.get(f) or "").strip():
+                raise ValueError(f"--dict-map[{k}] 缺 {f}")
+        out[parts] = {f: str(v[f]).strip() for f in
+                      ("dict_schema", "dict_table", "dict_code_col", "dict_name_col")}
+    return out
 
 
 def main() -> int:
@@ -155,6 +146,8 @@ def main() -> int:
     ap.add_argument("--state-dir", default=str(STATE), help="断点状态目录（默认 /tmp/r222/state）")
     ap.add_argument("--budget-queries", type=int, default=BUDGET_QUERIES, help="单源最大查询条数（默认 150）")
     ap.add_argument("--budget-seconds", type=float, default=BUDGET_SECONDS, help="单源最大累计耗时秒（默认 180）")
+    ap.add_argument("--dict-map", default="", dest="dict_map",
+                    help="显式表.列→字典锚定 JSON；未锚定列一律不写 dict_meaning（防跨字典盲配）")
     args = ap.parse_args()
     OUT = Path(args.out_dir)
     STATE = Path(args.state_dir)
@@ -163,6 +156,10 @@ def main() -> int:
     BUDGET_QUERIES = args.budget_queries
     BUDGET_SECONDS = args.budget_seconds
     sysc = args.source
+    dict_map: dict[tuple, dict] = {}
+    if args.dict_map:
+        dict_map = load_dict_map(args.dict_map)
+        print(f"[dict-map] 显式锚定 {len(dict_map)} 个业务列（未锚定列一律不回填含义）")
 
     cands_doc = json.load(open(OUT / f"candidates_{sysc}.json", encoding="utf-8"))
     cands = cands_doc["candidates"]
@@ -226,12 +223,10 @@ def main() -> int:
 
     def q(sql: str, max_rows: int):
         nonlocal conn, state
+        t0 = time.monotonic()
         try:
-            t0 = time.monotonic()
             rows = conn.execute_readonly(sql, params={}, max_rows=max_rows)
             rows = [{k.lower(): v for k, v in dict(r).items()} for r in rows]
-            state["elapsed"] += time.monotonic() - t0
-            state["queries"] += 1
             state["consecutive_fail"] = 0
             return rows
         except Exception:
@@ -242,12 +237,29 @@ def main() -> int:
                 pass
             conn = None
             raise
+        finally:
+            # 无论成功失败，耗时与次数都必须计入预算（防失败重试绕过单源 150 条/180s 上限）
+            state["elapsed"] += time.monotonic() - t0
+            state["queries"] += 1
 
     out_path = OUT / f"collected_{sysc}.json"
     result = {"system_code": sysc, "started_at": datetime.now(UTC).isoformat(),
               "results": [], "errors": [], "skipped": []}
     if out_path.exists() and args.resume:
         result.update(json.load(open(out_path, encoding="utf-8")))
+
+    def persist() -> None:
+        """先落盘结果文件，再写断点状态——保证标 done 的列其结果必已在磁盘上。"""
+        out_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        state["done"] = [list(k) for k in done]
+        state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+
+    def persist(key5: tuple) -> None:
+        """先落盘结果文件，再标 done 写断点状态——保证已标 done 的列其结果必已在磁盘上。"""
+        out_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        done.add(key5)
+        state["done"] = [list(k) for k in done]
+        state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
 
     # 分组：字典表先行（行数<5,000 的 is_dict_table 列），其余按 Tier A → B
     dict_cands = [c for c in cands if c["is_dict_table"] and (c["row_count"] or DICT_TABLE_ROWS) < DICT_TABLE_ROWS]
@@ -256,11 +268,44 @@ def main() -> int:
                             c["schema_name"], c["table_name"], c["column_name"]))
     ordered = dict_cands + biz
     dbtype = (src.db_type or "").lower()
-    dict_pairs: dict[tuple, dict[str, str]] = {}   # (SCH,TAB,CODE_COL) → {code: meaning}
     nap = 0
 
     conn = new_conn()
     try:
+        # 锚定字典预采集：只查 --dict-map 显式锚定涉及的字典表（先字典后业务；计入预算/间隔/熔断）
+        anchor_pairs: dict[tuple, dict[str, str]] = {}
+        anchors: dict[tuple, dict] = {}
+        for dm in dict_map.values():
+            dkey = (dm["dict_schema"].upper(), dm["dict_table"].upper(), dm["dict_code_col"].upper())
+            anchors.setdefault(dkey, dm)
+        for dkey, dm in sorted(anchors.items()):
+            if state["queries"] >= BUDGET_QUERIES or state["elapsed"] >= BUDGET_SECONDS:
+                result["skipped"].append({"schema": dm["dict_schema"], "table": dm["dict_table"],
+                                          "column": dm["dict_code_col"],
+                                          "reason": "dict_anchor_budget_exhausted"})
+                continue
+            if conn is None:
+                conn = new_conn()
+            time.sleep(GAP_DICT)
+            try:
+                obj = object_name(dbtype, dm["dict_schema"], dm["dict_table"])
+                cc, nc = qi(dbtype, dm["dict_code_col"]), qi(dbtype, dm["dict_name_col"])
+                pair_rows = q(f"SELECT {cc} AS code, {nc} AS meaning FROM {obj}", 2000)
+                anchor_pairs[dkey] = {str(r["code"]): str(r["meaning"])
+                                      for r in pair_rows if r.get("code") is not None
+                                      and r.get("meaning") is not None}
+            except Exception as exc:
+                err = f"{type(exc).__name__}: {str(exc)[:120]}"
+                result["errors"].append({"schema": dm["dict_schema"], "table": dm["dict_table"],
+                                         "column": f"[dict-anchor {dm['dict_code_col']}]",
+                                         "error": err})
+                if DENIED_PAT.search(str(exc)):
+                    state["consecutive_fail"] = max(0, state["consecutive_fail"] - 1)
+                if state["consecutive_fail"] >= CIRCUIT_LIMIT:
+                    print(f"[circuit-break] 锚定字典采集连续 {CIRCUIT_LIMIT} 次失败，熔断本源：{err}")
+                    break
+        print(f"[dict-anchor] 字典对照就绪 {len(anchor_pairs)}/{len(anchors)}")
+
         for c in ordered:
             key5 = (c["schema_name"], c["table_name"], c["column_name"])
             if key5 in done:
@@ -270,9 +315,7 @@ def main() -> int:
                 result["skipped"].append({"schema": c["schema_name"], "table": c["table_name"],
                                           "column": c["column_name"],
                                           "reason": "table_permission_denied"})
-                done.add(key5)
-                state["done"] = [list(k) for k in done]
-                state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+                persist(key5)
                 continue
             if state["queries"] >= BUDGET_QUERIES:
                 result["skipped"].append({"schema": c["schema_name"], "table": c["table_name"],
@@ -300,9 +343,7 @@ def main() -> int:
                     result["skipped"].append({"schema": c["schema_name"], "table": c["table_name"],
                                               "column": c["column_name"],
                                               "reason": "table_permission_denied", "error": err})
-                    done.add(key5)
-                    state["done"] = [list(k) for k in done]
-                    state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+                    persist(key5)
                     continue
                 result["errors"].append({"schema": c["schema_name"], "table": c["table_name"],
                                          "column": c["column_name"], "error": err})
@@ -329,34 +370,12 @@ def main() -> int:
                          "is_dict_table": c["is_dict_table"],
                          "method": "full_group_by" if c["tier"] == "A" else "sample_100k",
                          "values": values}
+                if (c["schema_name"].upper(), c["table_name"].upper(),
+                        c["column_name"].upper()) in dict_map:
+                    entry["dict_anchor_requested"] = True
                 result["results"].append(entry)
-                # 字典表追加一条"码→名"对照查询（计入预算；名称列由平台元数据整词定位）
-                if c["is_dict_table"] and values:
-                    name_col = pick_name_col(SessionLocal(), sysc, c["schema_name"],
-                                             c["table_name"], c["column_name"])
-                    if name_col and state["queries"] < BUDGET_QUERIES:
-                        time.sleep(GAP_DICT)
-                        try:
-                            obj = object_name(dbtype, c["schema_name"], c["table_name"])
-                            cc, nc = qi(dbtype, c["column_name"]), qi(dbtype, name_col)
-                            pair_rows = q(f"SELECT {cc} AS code, {nc} AS meaning FROM {obj}", 200)
-                            mapping = {str(r["code"]): str(r["meaning"])
-                                       for r in pair_rows if r.get("code") is not None
-                                       and r.get("meaning") is not None}
-                            dict_pairs[(c["schema_name"].upper(), c["table_name"].upper(),
-                                        c["column_name"].upper())] = mapping
-                            entry["dict_name_col"] = name_col
-                            entry["dict_pairs_count"] = len(mapping)
-                        except Exception as exc:
-                            result["errors"].append({"schema": c["schema_name"],
-                                                     "table": c["table_name"],
-                                                     "column": f"[dict-pairs {name_col}]",
-                                                     "error": f"{type(exc).__name__}: {str(exc)[:100]}"})
-            done.add(key5)
-            state["done"] = [list(k) for k in done]
-            state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
-            if len(result["results"]) % 40 == 0:   # ≈每 10 张表落盘一次
-                out_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+            persist(key5)
+            if len(result["results"]) % 40 == 0:   # ≈每 10 张表打印一次进度
                 print(f"[flush] results={len(result['results'])} queries={state['queries']} elapsed={state['elapsed']:.0f}s")
             if state["elapsed"] >= BUDGET_SECONDS or state["queries"] >= BUDGET_QUERIES:
                 print(f"[budget] 用尽（queries={state['queries']} elapsed={state['elapsed']:.0f}s），停在断点，下一晚 --resume 续跑")
@@ -367,17 +386,33 @@ def main() -> int:
         except Exception:
             pass
 
-    # 字典对照回填：业务列码值若能被字典表"码→名"对照解释，附 dict_meaning（含义只来自字典，不猜）
+    # 锚定回填：仅 --dict-map 显式锚定的业务列、且码值在该锚定字典中命中才写含义与三段
+    # dict_source 证据；无锚定一律留空交人工/后续补义——绝不跨无关字典撞码值（r222 缺陷根治）。
+    anchored_cols = 0
     for entry in result["results"]:
-        if entry["is_dict_table"]:
+        if entry.get("is_dict_table"):
             continue
+        dm = dict_map.get((entry["schema"].upper(), entry["table"].upper(), entry["column"].upper()))
+        if not dm:
+            continue
+        entry["dict_anchor"] = {"dict_schema": dm["dict_schema"], "dict_table": dm["dict_table"],
+                                "dict_code_col": dm["dict_code_col"], "dict_name_col": dm["dict_name_col"]}
+        dkey = (dm["dict_schema"].upper(), dm["dict_table"].upper(), dm["dict_code_col"].upper())
+        mapping = anchor_pairs.get(dkey)
+        if mapping is None:
+            entry["dict_coverage"] = None      # 锚定字典对照未取得（预算/失败），含义留空
+            continue
+        hit = 0
         for row in entry["values"]:
             v = str(row.get("v"))
-            for (sch, tab, col), mapping in dict_pairs.items():
-                if v in mapping:
-                    row["dict_meaning"] = mapping[v]
-                    row["dict_source"] = f"{sch}.{tab}.{col}"
-                    break
+            if v in mapping:
+                row["dict_meaning"] = mapping[v]
+                row["dict_source"] = f"{dm['dict_schema']}.{dm['dict_table']}.{dm['dict_code_col']}"
+                hit += 1
+        entry["dict_coverage"] = round(hit / max(len(entry["values"]), 1), 3)
+        if hit:
+            anchored_cols += 1
+    result["dict_anchored_columns"] = anchored_cols
 
     result["budget"] = {"queries": state["queries"], "elapsed_seconds": round(state["elapsed"], 1),
                         "limits": {"queries": BUDGET_QUERIES, "seconds": BUDGET_SECONDS}}
@@ -391,7 +426,8 @@ def main() -> int:
         f"# T3 采集摘要：{sysc}（{result['finished_at'][:19]}）",
         "",
         f"- 成功列 **{ok_n}**；跳过 {skip_n}（高基数/PII 作废/预算）；错误 {err_n}",
-        f"- 预算：查询 {state['queries']}/{BUDGET_QUERIES}，源端耗时 {state['elapsed']:.0f}s/{BUDGET_SECONDS:.0f}s",
+        f"- 预算：查询 {state['queries']}/{BUDGET_QUERIES}，源端耗时 {state['elapsed']:.0f}s/{BUDGET_SECONDS:.0f}s"
+        f"；锚定回填列 {result.get('dict_anchored_columns', 0)}（仅 --dict-map 显式锚定）",
         f"- 熔断：{'触发' if state['consecutive_fail'] >= CIRCUIT_LIMIT else '未触发'}；断点续跑：`--resume`（state: {state_path.name}）",
         "",
         "| schema.table.column | tier | method | 值数 | 备注 |",
