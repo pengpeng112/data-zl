@@ -294,8 +294,7 @@
 
 | 文件 | 状态 | 用途 |
 |---|---|---|
-| `../backend/README.md` | 当前 | 后端启动、验收、安全与 OpenAPI 入口 |
-| `../backend/docs/api.md` | 当前 | API 摘要；运行时 `/docs` 为实时契约 |
+| `../backend/README.md` | 当前 | 后端启动、验收、安全与 OpenAPI 入口（原 `backend/docs/api.md` 已废止清理） |
 | `../frontend/README.md` | 当前 | 前端启动、验收、Token 和目录约定 |
 | `../frontend/README.en-US.md` | 参考 | 上游 pure-admin 模板英文说明 |
 | `../deploy/offline/README.md` | 当前 | 唯一离线部署执行入口 |
@@ -335,6 +334,8 @@
 6. 用户新建文书自动规范：用户放入或新建的文书、需求或表格交由 AI 处理时，接手 AI 须在完成主任务时顺带按 `AGENTS.md` §5 归位、用 `tools/register_doc.py` 取号补全元信息头并登记本文件（原件保留不删，被替代旧版只迁 `_archive/`）。
 
 ## 目录更新记录
+
+> 2026-12-07：文档与指令审计（隔离分支 `chore/doc-audit-ablation`）——新增可执行架构/契约/链接守护测试（`backend/tests/test_repo_architecture_guards.py`、`backend/tests/test_check_agent_docs.py`、`frontend/tests/frontendArchitectureGuards.test.ts`、`tools/check_agent_docs.py`）；回收站清理首批 4 份过时/备份文档（`backend/docs/api.md`、`backend/docs/_archive/m1_acceptance.md`、`backend/docs/_archive/README.md`、`verify/round-1/AGENTS_md_备份_T5_20260827.md`）并同步修订 `backend/README.md` 与本目录表（`../backend/docs/api.md` 行移除，改由 `../backend/README.md` 与 `/docs` OpenAPI 承接）。
 
 > 2026-12-06b：**`224` B4b 最终复验（保持 `PARTIAL_WAITING_USER`）**——按用户"三类签批+身份裁决已完成"声明执行复验：第 4/5 项全绿（`r224_fullchain_verify.py` 10/10 复跑、资产包四文件本地/容器 sha256 4/4 一致、manifest `ok:true,checked:5,pii_hits:[]`、`check_doc_index` 0E0W、drift `{}`、13 保护文件 0 diff、分开 pytest tools 102+ai_navigator 12）；但第 2/3 项不通过——**签批回读零落库痕迹**（今日审计仅 3 条=夜跑 1+D4 2，`audit_max_id=3827` 未增长，confirmed 仍 62 且今日值域 updated=0，approved/rejected 增量 0，分类 label_source 无 confirmed，identity 裁决审计停在 09-05，疑签批操作发生在本地 dev 环境而非 8.83 生产入口），且**夜跑 12-07 02:00 未到**（最新仍 12-06 02:00 第 27 晚熔断，decision 309 全部 execution_allowed=true 引擎就绪）。ALL_DONE 依据门禁不成立，如实保留 PARTIAL。新增 `output_r224/b4b_closure/`（执行记录/trace）与 `scripts/b4b_identity_readback.py`、`scripts/b4b_signoff_deepcheck.py`；checkpoint/55/总账同步。本批连同 B2/B3 改动做仅本地分域 commit（禁 push/tag）。剩余：用户生产入口真实签批、S2.3 夜间窗口执行、12-07 夜跑复验、磁盘待裁决。
 

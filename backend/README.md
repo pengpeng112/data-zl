@@ -19,11 +19,10 @@ cd F:\python\数据资产\backend
 .\.venv\Scripts\python.exe -m alembic upgrade head
 ```
 
-测试必须使用独立测试数据库。当前测试隔离整改属于 P0，执行前阅读 55 号计划。
+测试必须使用独立测试数据库（`APP_TEST_DB_URL` 须指向独立测试库，如 `data_asset_test`；由 `tests/db_guard/` 强制拦截非测试库）。
 
 ## API 与安全
 
-- 运行时 OpenAPI：`http://127.0.0.1:8000/docs`
-- 静态接口说明：`docs/api.md`，与 OpenAPI 不一致时以运行时 OpenAPI 和代码为准。
+- 运行时 OpenAPI：`http://127.0.0.1:8000/docs`（代码与契约一致性可通过 `python tools/check_openapi_drift.py` 校验）
 - 业务源库只读；AI 不执行写操作；平台库写通道默认关闭。
 - 部署统一以 `deploy/offline/README.md` 为准。
