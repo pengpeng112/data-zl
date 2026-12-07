@@ -5,83 +5,23 @@ description: 为山东省第二人民医院移动护理独立源端（平台系�
 
 # 移动护理只读查询
 
-## 边界
+> 通用安全红线、审批窗口、值域查找顺序（`system_code=MOBILE_NURSING`）、脱敏及 Oracle 11g 规则统一服从根 `AGENTS.md`。
 
-目标是独立移动护理源端 `MOBILE_NURSING`，不是数据中心 `DATA_CENTER` 内的历史 `YDHL` Owner。只允许生成一条 `SELECT` 或只读 CTE。即使账号具有写权限，也禁止任何 DML、DDL、PL/SQL、存储过程、锁表或写通道。
+## 边界与必读依据
 
-## 必读依据
+- 目标是独立源端 `MOBILE_NURSING`（非 `DATA_CENTER` 内历史 `YDHL` Owner），对象统一写 `LUNA_MCS_SDSEY.TABLE_NAME`。
+- 参考资产：1) `references/mobile-nursing-guide.md`；2) 执行时读 `references/connection-guide.md`；3) 字段与关系优先 `MOBILE_NURSING` 平台元数据，缺失回退 `开发起步包/86_移动护理Oracle元数据快照.json`、`86_移动护理Oracle活库探查与表关系分析报告.md` 与 `86_移动护理Oracle关系验证结果.json`（标快照日期；旧 `系统表结构/移动护理数据库文档.md` 仅作中文参考）。
+- `partial`/静态依赖关系必须注明限制，大表先按患者键、表单键、病区与时间收窄。
 
-按任务需要读取：
-
-1. 按仓库 `AGENTS.md`「启动阅读与时效」读取入口文件；本会话已读的不重复读。
-2. 本技能 [移动护理查询指南](references/mobile-nursing-guide.md)。
-3. 需要连接或执行时再读 [连接指南](references/connection-guide.md)。
-4. 需要具体字段时检索 `开发起步包/86_移动护理Oracle元数据快照.json`。
-5. 需要关系证据时读取 `86_移动护理Oracle活库探查与表关系分析报告.md` 和 `86_移动护理Oracle关系验证结果.json`。
-
-旧文档 `系统表结构/移动护理数据库文档.md` 仅用于中文含义参考；对象和字段优先取 MOBILE_NURSING 平台当前元数据，缺失或不可用时回退 86 号快照并标注日期。
-
-## 请求与执行批准
-
-以仓库 `AGENTS.md`「安全红线」（白天定向查询、批量探查定义、五要素任务级判断、通道与审批）和「自主执行、澄清与批准边界」为唯一规则源，本技能不另设审批。用户明确要求连接、查询或验证即构成该范围内的操作请求，无需再问是否开始。
-
-## 字段值域硬规则（149 值域知识库，强制）
-
-- 涉及编码/状态/类型/阈值/字典类字段（如 护理评估等级、体征异常标志、交接/事件状态码等）写 SQL/给口径前**必须先取值域，禁止凭字典表名、字段注释或惯例猜测**。
-- 取值顺序、缺失处理（含“实测候选值域”补证）、离线 JSON 超龄处理和陷阱，统一按仓库 `AGENTS.md` 硬约束 6 执行（平台 `system_code=MOBILE_NURSING`）；新值域证据仅在用户要求摄取/登记或任务已授权候选提交时提交平台 pending，确认/裁决须人工，不因未提交阻塞原任务。
-
-## 工作流程
-
-1. 明确业务目的、每行粒度、字段、时间范围、病区/患者范围、汇总口径和是否导出。
-2. 在 MOBILE_NURSING 平台当前元数据中确认 Owner、表、字段、类型和对象状态，缺失或不可用时回退 86 号快照并标注日期；不得凭表名猜字段。
-3. 仅采用已验证关系。`partial`、静态视图依赖或无样本关系必须标注限制，不得伪装成强关系。
-4. 显式列出字段，使用 `LUNA_MCS_SDSEY.TABLE_NAME`，参数使用 Oracle 绑定变量。
-5. 大表必须先按患者键、表单键、病区和时间范围收窄；Oracle 11g 限量使用外层 `ROWNUM`，禁止 `FETCH FIRST`。
-6. 默认排除姓名、身份证、电话、地址、患者标识等敏感明细；需要患者级结果时先设计脱敏输出。
-7. 运行静态门禁：
+## 门禁与受控执行
 
 ```powershell
 python .agents/skills/mobile-nursing-readonly-sql/scripts/validate_mobile_nursing_sql.py D:\temp\mobile_nursing.sql
-```
 
-8. 用户仅需 SQL 时到此交付，不连接数据库；用户明确要求查询/验证且环境可用时，直接按 `AGENTS.md` 与连接指南执行受控只读查询。
-
-## 执行限制
-
-- 普通查询 `--max-rows` 最大 10000 行。
-- 文件导出 `--export-max-rows` 最大 50000 行，仅允许服务器内网 `direct` 模式，执行器输出路径必须在 Git 仓库外（不得降低执行器路径门禁）。允许交付的脱敏结果最终按根 AGENTS.md 取数导出目录规则归集至 `取数/exports/<序号、任务名>/`，交付前核验 Git 忽略状态；原始患者明细不因此获得带出权限。
-- 上限不是全表扫描授权；大事实表仍必须有业务键或时间边界。
-- 执行器开启只读事务、超时、回滚和敏感列遮蔽，不打印凭据或原始连接异常。
-
-```powershell
 cd F:\python\数据资产\backend
-python ..\.agents\skills\mobile-nursing-readonly-sql\scripts\run_mobile_nursing_readonly.py `
-  --sql-file D:\temp\mobile_nursing.sql `
-  --params-file D:\temp\params.json `
-  --max-rows 10000
+python ..\.agents\skills\mobile-nursing-readonly-sql\scripts\run_mobile_nursing_readonly.py --sql-file D:\temp\mobile_nursing.sql --params-file D:\temp\params.json --max-rows 10000
 ```
 
-## 阻塞范围与停止条件
+## 停止条件与交付格式
 
-以下情况只停止依赖该条件的连接、SQL 生成或执行步骤；继续完成已授权的本地资产核对、候选说明、静态检查和其他独立工作。不得猜测字段、改用写连接或降低校验来绕过。
-
-- 请求包含写入、建视图、改结构、调用过程或锁表。
-- 凭据不是从批准的环境变量/凭据文件提供。
-- 表或字段经平台当前元数据、86 号快照和允许的只读结构通道核对后仍未确认。
-- 大表查询缺少患者、业务键或时间边界。
-- 查询会把未脱敏患者信息发给 AI、日志或报告。
-- 跨移动护理、HIS、ODS 物理实例，却没有已核实 DBLINK、同步对象或分步对账方案。
-
-## 交付格式
-
-依次给出：查询口径、表结构与关系证据、SQL、绑定参数、风险/待确认、自检。自检必须说明：
-
-- 单条 SELECT/只读 CTE；
-- DDL/DML/锁为 0；
-- Owner、表、字段已核对；
-- JOIN 证据等级；
-- 大表已收窄；
-- 敏感信息已排除或脱敏；
-- 业务源库写入为 0。
-
-任一项不满足时标记“候选草稿，不可执行”。
+跨移动护理/HIS/ODS 无已验证 DBLINK/对账方案、字段无据或大表无界时只列缺口。交付依次给出：**查询口径 → 表结构与关系证据 → SQL → 绑定参数 → 风险/待确认 → 自检**（含“业务源库写入为 0”；任一项不满足标“候选草稿，不可执行”）。

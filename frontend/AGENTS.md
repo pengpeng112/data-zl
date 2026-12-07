@@ -1,19 +1,17 @@
 # frontend/AGENTS.md
 
-> 权威规则在根 `AGENTS.md`（先读根 `INDEX.md` 路由）。编辑前必先运行 `python tools/ai_handoff.py status` 与 `git status --short`，不得覆盖他人未提交改动（尤其 `tools/dev_env.sh` 守护的 8 个 `frontend/` 他人域文件）。
+> 前端模块规则（`pure-admin-thin` + Vue3 + TypeScript）；先遵守根 `AGENTS.md`。
 
-## 命令
+## 包管理与验证命令（必须使用 `pnpm`）
 
-- 包管理**必须 pnpm**（`preinstall: only-allow pnpm`）：`pnpm install`
-- 类型检查（`tsc --noEmit` + `vue-tsc` 双过）：`pnpm run typecheck`
-- 测试：`pnpm exec vitest run`
-- 构建（含 gzip 预算门禁）：`pnpm run build`
-- 启动：根 `start_frontend.bat`
+```powershell
+pnpm run typecheck          # 须同时通过 tsc --noEmit 与 vue-tsc --noEmit
+pnpm exec vitest run        # 工作树/软链环境下如 forks 超时可加 --pool=threads
+pnpm run build              # 含 bundle gzip 预算校验（postbuild）
+```
 
-## 本地约定
+## 关键设计约定
 
-- 基于 `pure-admin-thin`：Vue3 + Element Plus + Pinia + Tailwind + Vite + TS；`typecheck` 双工具都过才算通过。
-- API 层按模块拆分在 `src/api/*.ts`（`asset`/`dict`/`identity`/`metadata`/`ops`/`routes`/`user`），新增接口优先扩展现有文件。
-- 路由模块在 `src/router/modules/`（`import.meta.glob` 自动导入，工具函数勿放入）；视图在 `src/views/<模块>/`。
-- 既有路径（`/relations/{id}/review`、`/dict-medical/*` 等）不改；菜单计数断言在 `tests/plan186Menus.test.ts`（增删菜单须同步）。
-- 调试与构建产物不入本目录根，归拢到根 `artifacts/`（见 `INDEX.md`）；新开发文档归入 `开发起步包/` 并按根 `AGENTS.md` §5 取号登记。
+- **菜单与路由**：`src/router/modules/*.ts` 须导出 `default`（由 `tests/frontendArchitectureGuards.test.ts` 与 `tests/plan186Menus.test.ts` 守护）；改动菜单、权限码或旧路径兼容时必须重跑 `plan186Menus.test.ts`。
+- **接口兼容**：严禁修改既有的 `/api/v1/relations/${id}/review` 与 `/api/v1/dict-medical/*` 客户端调用契约（由单测与 `check_openapi_drift.py` 守护）。
+- **目录与环境约束**：禁止 `npm`/`yarn` 混用、禁止安装 Playwright/新测试运行器、禁止在 `frontend/` 根目录遗留 `*.log` 临时文件（由 `frontendArchitectureGuards.test.ts` 守护）。

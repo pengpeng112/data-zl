@@ -40,3 +40,9 @@ def test_check_doc_links_detects_missing_target_and_ignores_code_blocks(tmp_path
     assert len(broken) == 1
     assert broken[0]["target"] == "missing_target.md"
     assert broken[0]["line"] == 6
+
+
+def test_root_agents_within_byte_budget() -> None:
+    """Root AGENTS.md must stay within the 9000-byte budget to prevent prompt bloat regressions."""
+    size = (REPO / "AGENTS.md").stat().st_size
+    assert size <= 9000
