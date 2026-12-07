@@ -335,6 +335,8 @@
 
 ## 目录更新记录
 
+> 2026-12-07c：根级归档跳转桩清理——已将两份已归档根级跳转桩（三仓库检查处理提示词-数据资产.md、三仓库问题清单与评审提示词.md，原文仍保留于 开发起步包/_archive/cross_repo_prompts_20261002/）送入回收站，同步修正 154 号报告上位引用路径；review/ 与 verify/ 因仍有 26 处编号计划/报告活跃引用予以保留。
+
 > 2026-12-07b：文档精简方案 B 经盲评消融验证后落地（隔离分支 `chore/doc-audit-ablation`）——按 3 条件×3 复现盲评结果（A 中位 95.0 / B 中位 95.5 / C 中位 85.0，B 较 C +10.5 分、与 A -0.5 分且体积省 59.4%），将 `AGENTS.md`（15,686→8,229 B）、`INDEX.md`（6,623→2,172 B）、`CLAUDE.md`（503→145 B）、`backend/AGENTS.md`、`frontend/AGENTS.md` 及 4 份源端只读 SQL `SKILL.md`（合计 62,601→25,402 B）精简落盘，并在 `backend/tests/test_check_agent_docs.py` 新增 `test_root_agents_within_byte_budget`（≤9,000 B）与 `tools/check_agent_docs.py --max-agents-bytes` 防回弹。
 
 > 2026-12-07：文档与指令审计（隔离分支 `chore/doc-audit-ablation`）——新增可执行架构/契约/链接守护测试（`backend/tests/test_repo_architecture_guards.py`、`backend/tests/test_check_agent_docs.py`、`frontend/tests/frontendArchitectureGuards.test.ts`、`tools/check_agent_docs.py`）；回收站清理首批 4 份过时/备份文档（`backend/docs/api.md`、`backend/docs/_archive/m1_acceptance.md`、`backend/docs/_archive/README.md`、`verify/round-1/AGENTS_md_备份_T5_20260827.md`）并同步修订 `backend/README.md` 与本目录表（`../backend/docs/api.md` 行移除，改由 `../backend/README.md` 与 `/docs` OpenAPI 承接）。
