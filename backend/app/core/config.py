@@ -77,6 +77,8 @@ class Settings(BaseSettings):
 
     # HIS identity sync to CDMS/JHEMR (plan 103/107): default OFF.
     identity_sync_enabled: bool = False
+    # 无纸化（CDMS）系统自带科室同步功能，平台默认关闭 CDMS 每日科室补齐子任务。
+    identity_cdms_dept_sync_enabled: bool = False
     # identity_sync_confirmation_token removed per plan 107: no confirmation token for nightly batches
     identity_sync_jhemr_hospital_no: str = "49557032X"
     identity_sync_cdms_credential_ref: str = "file:///etc/data-asset/credentials/cdms_identity_sync.write"

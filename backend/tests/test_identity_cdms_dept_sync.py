@@ -195,6 +195,7 @@ def write_config(monkeypatch):
     reset_key_cache()
     monkeypatch.setattr(settings, "identity_run_mode", "full")
     monkeypatch.setattr(settings, "identity_sync_enabled", True)
+    monkeypatch.setattr(settings, "identity_cdms_dept_sync_enabled", True)
     monkeypatch.setattr(settings, "identity_cdms_fid_semantics_confirmed", True)
 
 
@@ -239,6 +240,19 @@ def test_identity_sync_disabled_blocks_before_connect(write_config, monkeypatch)
     result = service.sync_cdms_user_depts_daily(run_id="R-DIS", db=MagicMock())
     assert result["status"] == "skipped"
     assert result["reason"] == "identity_sync_disabled"
+    assert called == []
+
+
+def test_cdms_dept_sync_disabled_by_default_blocks_before_connect(write_config, monkeypatch):
+    from app.core.config import Settings
+
+    assert Settings.model_fields["identity_cdms_dept_sync_enabled"].default is False
+    monkeypatch.setattr(settings, "identity_cdms_dept_sync_enabled", False)
+    called = []
+    monkeypatch.setattr(service, "_adapter", lambda: called.append(1))
+    result = service.sync_cdms_user_depts_daily(run_id="R-CDMS-DIS", db=MagicMock())
+    assert result["status"] == "skipped"
+    assert result["reason"] == "cdms_dept_sync_disabled"
     assert called == []
 
 

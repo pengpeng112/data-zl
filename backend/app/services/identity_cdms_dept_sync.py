@@ -213,6 +213,10 @@ def sync_cdms_user_depts_daily(
         result["status"] = "skipped"
         result["reason"] = "identity_sync_disabled"
         return result
+    if not settings.identity_cdms_dept_sync_enabled:
+        result["status"] = "skipped"
+        result["reason"] = "cdms_dept_sync_disabled"
+        return result
     if not settings.identity_cdms_fid_semantics_confirmed:
         result["status"] = "skipped"
         result["reason"] = "cdms_fid_semantics_not_confirmed"
