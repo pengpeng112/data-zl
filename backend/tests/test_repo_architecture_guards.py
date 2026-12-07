@@ -98,8 +98,23 @@ def test_ai_modules_do_not_reference_action_executors() -> None:
     assert not offenders, f"AI modules reference action executors: {offenders}"
 
 
+def _non_docstring_strings(tree: ast.Module) -> list[str]:
+    """Return all string literals excluding module/class/function docstrings and comments."""
+    doc_nodes: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                doc_nodes.add(id(first.value))
+    return [
+        node.value
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_nodes
+    ]
+
+
 def test_no_expired_org_code_or_oracle11g_fetch_first_in_runtime_code() -> None:
-    """Expired org code YLV21051 must never reappear; Oracle 11g FETCH FIRST stays restricted to explicit guards."""
+    """Expired org code YLV21051 must never reappear; Oracle 11g FETCH FIRST SQL literals stay restricted."""
     yl_hits: list[str] = []
     fetch_first_hits: list[str] = []
     for py_path in sorted(BACKEND_APP.rglob("*.py")):
@@ -107,7 +122,10 @@ def test_no_expired_org_code_or_oracle11g_fetch_first_in_runtime_code() -> None:
         text = py_path.read_text(encoding="utf-8-sig")
         if "YLV21051" in text:
             yl_hits.append(rel)
-        if "fetch first" in text.lower() and rel not in ALLOW_FETCH_FIRST_MODULES:
+        if rel in ALLOW_FETCH_FIRST_MODULES:
+            continue
+        tree = ast.parse(text, filename=str(py_path))
+        if any("fetch first" in s.lower() for s in _non_docstring_strings(tree)):
             fetch_first_hits.append(rel)
     assert not yl_hits, f"Expired org code YLV21051 found in backend/app: {yl_hits}"
     assert not fetch_first_hits, f"Unexpected FETCH FIRST in backend/app: {fetch_first_hits}"
