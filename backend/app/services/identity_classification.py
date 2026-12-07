@@ -27,8 +27,9 @@ Hard rules:
 Group-class whitelist for additional departments (plan 107 §5.4 mapped to
 live COMM.STAFF_GROUP_DICT.GROUP_CLASS values; the literal strings
 "住院医师"/"病房护士" in plan 107 do NOT exist in the live database — the
-corresponding live values are 病区医生/病区护士):
-- doctor:     病区医生 only
+corresponding live values are 病区医生/病区护士; 2026-12-07 门诊医生 added
+for doctors so outpatient clinic groups contribute additional depts):
+- doctor:     病区医生, 门诊医生
 - nurse:      病区护士 only
 - pharmacist: no additional departments (primary dept only)
 """
@@ -82,9 +83,10 @@ _MANAGEMENT_JOBS = frozenset({"行政管理", "行政后勤", "院领导"})
 
 _OUTSOURCE_KEYWORDS = ("润华", "外包", "厂商", "派遣", "临时", "颐邦", "售后")
 
-# Additional-department group-class whitelist per classification (live values).
+# Additional-department group-class whitelist per classification (live values;
+# doctor accepts both ward and outpatient doctor groups since 2026-12-07).
 GROUP_CLASS_WHITELIST: dict[str, frozenset[str]] = {
-    DOCTOR: frozenset({"病区医生"}),
+    DOCTOR: frozenset({"病区医生", "门诊医生"}),
     NURSE: frozenset({"病区护士"}),
     PHARMACIST: frozenset(),
 }
@@ -133,10 +135,11 @@ def _job_category(job: str) -> set[str]:
 def is_valid_group_class(group_class: str | None, classification: str | None = None) -> bool:
     """Whether a HIS staff-group class may yield additional departments.
 
-    Per plan 107 §5.4 (mapped to live GROUP_CLASS values): doctors only accept
-    病区医生 groups, nurses only 病区护士 groups, pharmacists get no additional
-    departments (primary dept only). Without a classification context, only
-    the clinical ward classes are accepted.
+    Per plan 107 §5.4 (mapped to live GROUP_CLASS values; 2026-12-07
+    adjustment): doctors accept 病区医生 and 门诊医生 groups, nurses only
+    病区护士 groups, pharmacists get no additional departments (primary dept
+    only). Without a classification context, only the clinical ward/outpatient
+    doctor and ward nurse classes are accepted.
     """
     value = _norm(group_class)
     if not value:

@@ -20,6 +20,7 @@ SUBTASK_CODES = (
     "jhemr_signature_sync",
     "jhemr_education_title_sync",
     "jhemr_user_dept_sync",
+    "cdms_user_dept_sync",
     "jhemr_login_sign_sync",
 )
 EXIT_CODES = {
@@ -59,6 +60,8 @@ def aggregate_overall_status(
     title_required: bool = True,
     dept_status: Any = "success",
     dept_required: bool = True,
+    cdms_dept_status: Any = "success",
+    cdms_dept_required: bool = False,
     login_sign_status: Any = "success",
     login_sign_required: bool = True,
 ) -> str:
@@ -67,6 +70,7 @@ def aggregate_overall_status(
     signature = normalize_status(signature_status)
     title = normalize_status(title_status)
     dept = normalize_status(dept_status)
+    cdms_dept = normalize_status(cdms_dept_status)
     login_sign = normalize_status(login_sign_status)
     # 189 修复：主任务 partial（软状态）与 success 同为"已完成主干"；
     # 子任务照常参与汇总，整体最多记 partial_success，不再落 failed。
@@ -75,7 +79,14 @@ def aggregate_overall_status(
         return "skipped"
     if main in {"failed", "misconfigured", "overdue"}:
         return main
-    if main == "running" or signature == "running" or title == "running" or dept == "running" or login_sign == "running":
+    if (
+        main == "running"
+        or signature == "running"
+        or title == "running"
+        or dept == "running"
+        or (cdms_dept_required and cdms_dept == "running")
+        or login_sign == "running"
+    ):
         return "running"
     if signature_required and signature in {"failed", "misconfigured", "overdue"}:
         return "partial_success" if main_soft else signature
@@ -83,11 +94,20 @@ def aggregate_overall_status(
         return "partial_success" if main_soft else title
     if dept_required and dept in {"failed", "misconfigured", "overdue"}:
         return "partial_success" if main_soft else dept
+    if cdms_dept_required and cdms_dept in {"failed", "misconfigured", "overdue"}:
+        return "partial_success" if main_soft else cdms_dept
     if login_sign_required and login_sign in {"failed", "misconfigured", "overdue"}:
         return "partial_success" if main_soft else login_sign
-    if main == "success" and (not signature_required or signature in {"success", "skipped"}) and (not title_required or title in {"success", "skipped"}) and (not dept_required or dept in {"success", "skipped"}) and (not login_sign_required or login_sign in {"success", "skipped"}):
+    all_done_ok = (
+        (not signature_required or signature in {"success", "skipped"})
+        and (not title_required or title in {"success", "skipped"})
+        and (not dept_required or dept in {"success", "skipped"})
+        and (not cdms_dept_required or cdms_dept in {"success", "skipped"})
+        and (not login_sign_required or login_sign in {"success", "skipped"})
+    )
+    if main == "success" and all_done_ok:
         return "success"
-    if main == "partial_success" and (not signature_required or signature in {"success", "skipped"}) and (not title_required or title in {"success", "skipped"}) and (not dept_required or dept in {"success", "skipped"}) and (not login_sign_required or login_sign in {"success", "skipped"}):
+    if main == "partial_success" and all_done_ok:
         return "partial_success"
     if main == "skipped" and signature in {"skipped", "success"}:
         return "skipped"

@@ -168,6 +168,6 @@
   "签批复验（用户侧）：在生产入口真实完成三类签批后，复验 audit_max_id>3827 且 confirmed>62 且 approved+rejected>45 且分类 label_source=confirmed>0",
   "夜跑复验（12-07 02:00 后）：scheduler_runs 最新 status=success + circuit_breaker_triggered=false + JHEMR 子同步批次出现（阈值未动；decision 309 已全 execution_allowed=true）",
   "S2.3：今晚 22:00–06:00 窗口跑 4 系统 135 列重采+backfill+复跑归零，并清理容器 /tmp/r224/（candidates/dict_map/修复版脚本就绪）",
-  "磁盘：13G free < 15G 门禁，待用户裁决 B1/B2 备份去留；AI 不擅删"
+  "磁盘：16G free（>=15G，B4a 实测 76%，已通过）"
  ]
 }

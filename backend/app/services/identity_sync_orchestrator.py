@@ -202,6 +202,7 @@ def run_nightly_pipeline(db: Session, *, triggered_by: str = "nightly_cron", ref
         status="running",
         lock_holder=holder,
         started_at=_now(),
+        circuit_breaker_triggered=False,
         provider_code=declared_provider if declared_provider != "disabled" else ("apscheduler" if settings.identity_nightly_enabled else "unknown"),
         provider_heartbeat_at=_now(),
     )
@@ -267,15 +268,18 @@ def run_nightly_pipeline(db: Session, *, triggered_by: str = "nightly_cron", ref
         if settings.identity_dual_source_enforce and account_state_actions["enforce"]:
             # 双来源路径接管员工停用场景（双目标），旧 employee-only JHEMR
             # 单目标路径跳过同一批人，避免对同一人重复写目标。
-            # P0-20：去重覆盖本窗执行集 + 批准范围内全部 disabled 判定人员。
-            approved_disabled = set(approved_disable_persons(db))
+            # P0-20（2026-12-07 修正）：去重覆盖本窗执行集 + 全部 disabled
+            # 判定人员。未进入本窗批准范围（积压待批）的人员同样必须从旧
+            # 停用路径剔除——否则既绕过双来源审批走旧路径停用，又会推高
+            # len(deactivate_candidates)+len(disables) 永久触发 max_deactivate
+            # 熔断（同一批人在两条路径重复计数）。
             all_decided_disabled = {
                 code for code, decision in _latest_decisions_by_person(db).items()
                 if decision.desired_state == "disabled"
             }
             decided_disabled = (
                 {entry["person_code"] for entry in account_state_actions["disables"]}
-                | (approved_disabled & all_decided_disabled)
+                | all_decided_disabled
             )
             deactivate_candidates = [
                 c for c in deactivate_candidates if c["emp_no"] not in decided_disabled

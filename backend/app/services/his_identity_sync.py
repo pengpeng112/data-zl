@@ -388,11 +388,27 @@ FROM {SYS_USER_SOURCE_TABLE} u
                 notes.append(f"{SYS_USER_SOURCE_TABLE}: error {type(ex).__name__} (incomplete)")
         rows["sys_users"] = sys_user_rows
 
+        # P0-6 配套：STAFF_VS_GROUP 附加科室来源截断检测（ROWNUM 限量命中
+        # 上限即视为截断，source_complete 置 false，防止附加科室静默缺页）。
+        sg_count = len(rows["staff_groups"])
+        sg_truncated = max_rows > 0 and sg_count >= max_rows
+        sources[STAFF_GROUP_TABLE] = {
+            "scanned": sg_count,
+            "truncated": sg_truncated,
+            "status": "truncated" if sg_truncated else "ok",
+        }
+        if sg_truncated:
+            notes.append(f"{STAFF_GROUP_TABLE}: truncated at {max_rows}")
+
         def _source_ok(label: str) -> bool:
             meta = sources.get(label) or {}
             return meta.get("status") == "ok" and not meta.get("truncated")
 
-        source_complete = _source_ok(EMPLOYEE_TABLE) and _source_ok(SYS_USER_SOURCE_TABLE)
+        source_complete = (
+            _source_ok(EMPLOYEE_TABLE)
+            and _source_ok(SYS_USER_SOURCE_TABLE)
+            and _source_ok(STAFF_GROUP_TABLE)
+        )
         meta = {
             "notes": notes,
             "sources": sources,

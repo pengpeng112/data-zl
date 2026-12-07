@@ -960,8 +960,8 @@ class TestDeptSelection:
         from app.services.identity_sync_orchestrator import _get_person_depts
         primary, additionals = _get_person_depts(db_session, "D001", "doctor")
         assert primary == "DEPT01"
-        # Whitelisted 病区医生 group contributes DEPT02; 门诊医生 DEPT03 filtered out
-        assert additionals == ["DEPT02"]
+        # 2026-12-07：病区医生 DEPT02 与门诊医生 DEPT03 均放行（按编码排序）
+        assert additionals == ["DEPT02", "DEPT03"]
 
     def test_nurse_additional_whitelist(self, db_session, seed_candidates):
         from app.services.identity_sync_orchestrator import _get_person_depts
@@ -1003,9 +1003,95 @@ class TestDeptSelection:
         candidates = {c["emp_no"]: c for c in select_nightly_candidates(db_session)}
         d001 = candidates["D001"]
         assert d001["primary_dept"] == "DEPT01"
-        assert d001["dept_codes"] == ["DEPT01", "DEPT02"]
+        # 2026-12-07：门诊医生 DEPT03 随白名单放行一并入选
+        assert d001["dept_codes"] == ["DEPT01", "DEPT02", "DEPT03"]
         n001 = candidates["N001"]
         assert n001["dept_codes"] == ["DEPT01", "DEPT04"]
+
+
+# ---------------------------------------------------------------------------
+# Enforce-mode disable dedup (2026-12-07 max_deactivate deadlock regression)
+# ---------------------------------------------------------------------------
+
+class TestEnforceDisableDedup:
+    """回归（2026-12-28 熔断死锁修复）：identity_dual_source_enforce 下，
+    未进入本窗批准范围的 disabled 判定人员（积压待批）同样必须从旧
+    employee-only 停用路径剔除。否则同一人被两条路径重复计数，
+    len(deactivate_candidates)+len(disables) 恒 > identity_cb_max_deactivate(20)，
+    夜跑永久熔断，且该人绕过双来源审批被旧路径直接停用。"""
+
+    def test_unapproved_disabled_person_removed_from_deactivate_path(
+        self, db_session, monkeypatch,
+    ):
+        from app.core.config import settings
+        from app.services import identity_sync_orchestrator as orch
+
+        monkeypatch.setattr(settings, "identity_dual_source_enforce", True)
+
+        # 24 人双来源判定 desired=disabled（真实决策行，走真实
+        # _latest_decisions_by_person）；窗口预算默认 20 → 本窗执行 20 人，
+        # LEAK01–04 未获批准/未占窗口名额，仅存在于决策与旧停用候选。
+        # 另预置 100 名在册活跃人员使 change_ratio=20/100=0.2 <= 0.3，
+        # 并固定增量新增候选为空集以单独隔离 max_deactivate 边界。
+        now = datetime.now(timezone.utc)
+        for i in range(100):
+            db_session.add(IdentityPerson(
+                person_code=f"ACT{i:03d}",
+                employment_status="active",
+                classification="doctor",
+                source_create_date=now,
+            ))
+        codes = [f"B{i:02d}" for i in range(20)] + [f"LEAK{i:02d}" for i in range(1, 5)]
+        for code in codes:
+            db_session.add(IdentityAccountStateDecision(
+                person_code=code, rule_version="dual_source_v1",
+                employee_state="disabled", user_state="disabled",
+                desired_state="disabled", decision_reason="test",
+                execution_allowed=True, evidence_fingerprint=f"fp-{code}",
+                transition_seq=1, source_complete=True, captured_at=now,
+            ))
+        db_session.commit()
+
+        monkeypatch.setattr(orch, "select_nightly_candidates", lambda db, **k: [])
+        deactivate_candidates = [
+            {"emp_no": code, "emp_no_masked": code, "classification": "doctor",
+             "modified_time": now.isoformat()}
+            for code in ("LEAK01", "LEAK02", "LEAK03", "LEAK04")
+        ]
+        monkeypatch.setattr(
+            orch, "select_deactivate_candidates", lambda db: list(deactivate_candidates),
+        )
+        disables = [{"person_code": code} for code in codes[:20]]
+        monkeypatch.setattr(orch, "select_account_state_actions", lambda db, **k: {
+            "disables": disables, "enables": [], "population": 24, "scanned": 24,
+            "truncated": False, "remaining": 0, "blocked_unknown": 0,
+            "blocked_no_decision": 0, "blocked_incomplete": 0, "blocked_no_person": 0,
+            "blocked_conflict": 0, "blocked_protected": 0, "backlog_pending": 0,
+            "backlog_unapproved": 4, "deferred_budget": 0, "unchanged": 0,
+            "run_mode": "full", "enforce": True, "window": {}, "protection": {},
+        })
+        monkeypatch.setattr(orch, "_fetch_jhemr_existing_emp_nos", lambda candidates: set())
+        monkeypatch.setattr(
+            orch, "_process_account_state_person",
+            lambda db, entry, run_id: {
+                "status": "already_desired",
+                "targets": {"JHEMR": "already_desired", "CDMS": "already_desired"},
+            },
+        )
+
+        result = orch.run_nightly_pipeline(db_session, triggered_by="cb_regression")
+        # 修复前：LEAK01–04 滞留旧停用路径 → stats["deactivate"] = 4+20 = 24 > 20
+        # → threshold_exceeded/max_deactivate 熔断；修复后全员剔除 → 0+20=20。
+        assert result.get("dimension") is None
+        assert result["status"] == "success"
+        assert result["deactivate"] == 0
+        run_row = db_session.scalar(
+            select(IdentitySchedulerRun).where(IdentitySchedulerRun.run_id == result["run_id"])
+        )
+        assert run_row.circuit_breaker_triggered is not True
+        assert run_row.candidates_deactivate == 20
+        assert run_row.report_summary["deactivate"] == 0
+        assert run_row.report_summary["account_state"]["disable_persons"] == 20
 
 
 # ---------------------------------------------------------------------------

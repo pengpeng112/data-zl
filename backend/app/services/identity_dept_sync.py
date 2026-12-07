@@ -140,16 +140,52 @@ def _read_target(adapter: JhemrIdentityAdapter) -> tuple[dict[str, str | None], 
     return target_users, target_depts, {"target_users": user_count, "target_dept_rows": len(dept_rows)}
 
 
+def _read_target_dept_dict(adapter: JhemrIdentityAdapter) -> set[str] | None:
+    """JHEMR dept_dict existence set (orphan prevention for user_dept writes).
+
+    2026-12-07：期望科室编码必须存在于 ``jhemr.dept_dict`` 才允许写入
+    ``user_dept``，防止 HIS 侧脏科室编码在目标端产生孤儿科室行。读取失败、
+    表不可达、返回不是非空 dict 行列表（含 MagicMock 兼容）一律返回
+    ``None``＝不做存在性过滤（fail-open 只降级到旧行为，绝不误判全缺）。
+    """
+    try:
+        rows = adapter._fetch_all(
+            "SELECT dept_code FROM jhemr.dept_dict LIMIT %s", (TARGET_MAX_ROWS,)
+        )
+    except Exception:
+        return None
+    if not isinstance(rows, list) or not rows:
+        return None
+    codes: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            return None
+        text = _text(row.get("dept_code", row.get("DEPT_CODE")))
+        if text is None:
+            return None
+        codes.add(text)
+    return codes or None
+
+
 def build_dept_plan(
     expected: dict[str, dict[str, Any]],
     target_users: dict[str, str | None],
     target_depts: dict[str, set[str]],
+    *,
+    target_dept_dict: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Pure comparison: additive dept rows + change-only primary alignment."""
+    """Pure comparison: additive dept rows + change-only primary alignment.
+
+    ``target_dept_dict`` 提供 JHEMR ``dept_dict`` 存在性集合（2026-12-07）：
+    不在字典中的期望科室跳过写入并计入 ``missing_target_dict_depts``（去重
+    排序），主科室不在字典中时同样跳过 primary 更新；``None``＝完全保持
+    旧行为（不做存在性过滤）。
+    """
     dept_adds: list[tuple[str, str]] = []
     primary_changes: list[tuple[str, str | None, str]] = []
     skipped_equal = 0
     skipped_no_user = 0
+    missing_target_dict: set[str] = set()
     for emp in sorted(expected):
         info = expected[emp]
         if emp not in target_users:
@@ -157,18 +193,27 @@ def build_dept_plan(
             continue
         current_primary = target_users[emp]
         actual = target_depts.get(emp, set())
-        for dept in info["depts"]:
+        depts = info["depts"]
+        primary_in_dict = True
+        if target_dept_dict is not None:
+            missing_target_dict.update(d for d in depts if d not in target_dept_dict)
+            depts = [d for d in depts if d in target_dept_dict]
+            primary_in_dict = info["primary"] in target_dept_dict
+        for dept in depts:
             if dept not in actual:
                 dept_adds.append((emp, dept))
-        if current_primary != info["primary"]:
+        if primary_in_dict and current_primary != info["primary"]:
             primary_changes.append((emp, current_primary, info["primary"]))
-        if current_primary == info["primary"] and all(d in actual for d in info["depts"]):
+        if current_primary == info["primary"] and all(d in actual for d in depts):
             skipped_equal += 1
+    missing_sorted = sorted(missing_target_dict)
     return {
         "dept_adds": dept_adds,
         "primary_changes": primary_changes,
         "skipped_equal": skipped_equal,
         "skipped_no_user": skipped_no_user,
+        "missing_target_dict_depts": missing_sorted,
+        "missing_target_dict_dept_count": len(missing_sorted),
     }
 
 
@@ -240,6 +285,7 @@ def sync_jhemr_user_depts_daily(
         "dept_rows_added": 0, "primary_updated": 0,
         "skipped_equal": 0, "skipped_no_user": 0,
         "failed": 0, "target_committed_pending_audit": 0,
+        "missing_target_dict_depts": [], "missing_target_dict_dept_count": 0,
         "error_classes": {}, "failed_fingerprints": [],
     }
     if db is None or not run_id:
@@ -276,9 +322,14 @@ def sync_jhemr_user_depts_daily(
         result["reconciled_pending_audit"] = reconciliation["reconciled"]
         if reconciliation["unresolved"]:
             raise DeptSyncError("pending_audit_unresolved")
-        plan = build_dept_plan(expected, target_users, target_depts)
+        plan = build_dept_plan(
+            expected, target_users, target_depts,
+            target_dept_dict=_read_target_dept_dict(adapter),
+        )
         dept_adds = plan["dept_adds"]
         primary_changes = plan["primary_changes"]
+        result["missing_target_dict_depts"] = plan["missing_target_dict_depts"]
+        result["missing_target_dict_dept_count"] = plan["missing_target_dict_dept_count"]
         result["planned_count"] = len(dept_adds) + len(primary_changes)
         result["skipped_equal"] = plan["skipped_equal"]
         result["skipped_no_user"] = plan["skipped_no_user"]

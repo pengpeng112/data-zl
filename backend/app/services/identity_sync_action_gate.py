@@ -70,14 +70,14 @@ VALID_RUN_MODES = {"observe", "disable_only", "full"}
 LEGACY_WRITE_KINDS = {
     "cdms_apply", "jhemr_apply", "jhemr_lock", "jhemr_password_reset",
     "login_sign_sync", "education_title_sync",
-    "jhemr_signature_sync", "jhemr_dept_sync",
+    "jhemr_signature_sync", "jhemr_dept_sync", "cdms_dept_sync",
 }
 
 # 189：属性对账类旧入口——只给**已存在**的目标账号补登录/签名方式、职称、
 # 签名图片、科室，不建号、不启用、不改锁；建号/锁定/改密类永不在此放行。
 RECONCILE_WRITE_KINDS = {
     "login_sign_sync", "education_title_sync",
-    "jhemr_signature_sync", "jhemr_dept_sync",
+    "jhemr_signature_sync", "jhemr_dept_sync", "cdms_dept_sync",
 }
 
 

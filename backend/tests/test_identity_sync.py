@@ -201,8 +201,11 @@ class TestGroupClassWhitelist:
     def test_nurse_ward_group_accepted(self):
         assert is_valid_group_class("病区护士", "nurse") is True
 
-    def test_outpatient_group_rejected_for_doctor(self):
-        assert is_valid_group_class("门诊医生", "doctor") is False
+    def test_outpatient_group_accepted_for_doctor(self):
+        # 2026-12-07：门诊医生纳入医生附加科室白名单；护士/药师仍不收。
+        assert is_valid_group_class("门诊医生", "doctor") is True
+        assert is_valid_group_class("门诊医生", "nurse") is False
+        assert is_valid_group_class("门诊医生", "pharmacist") is False
 
     def test_nurse_group_rejected_for_doctor(self):
         assert is_valid_group_class("病区护士", "doctor") is False

@@ -165,11 +165,14 @@ def finalize_run(
     signature_result: dict[str, Any],
     title_result: dict[str, Any] | None = None,
     dept_result: dict[str, Any] | None = None,
+    cdms_dept_result: dict[str, Any] | None = None,
     login_sign_result: dict[str, Any] | None = None,
 ) -> str:
     """Write the combined fact and return the only supported overall status."""
     title_result = title_result or {"status": "success"}
     dept_result = dept_result or {"status": "success"}
+    cdms_dept_required = cdms_dept_result is not None
+    cdms_dept_eff = cdms_dept_result or {"status": "success"}
     login_sign_result = login_sign_result or {"status": "success"}
     overall = aggregate_overall_status(
         main_result.get("status"),
@@ -180,6 +183,8 @@ def finalize_run(
         title_required=True,
         dept_status=dept_result.get("status"),
         dept_required=True,
+        cdms_dept_status=cdms_dept_eff.get("status"),
+        cdms_dept_required=cdms_dept_required,
         login_sign_status=login_sign_result.get("status"),
         login_sign_required=True,
     )
@@ -194,19 +199,37 @@ def finalize_run(
         run.status = overall
         run.failed_count = int(run.failed_count or 0) + int(signature_result.get("failed") or 0)
         run.failed_count = int(run.failed_count or 0) + int(title_result.get("failed") or 0)
+        run.failed_count = int(run.failed_count or 0) + int(dept_result.get("failed") or 0)
+        if cdms_dept_required:
+            run.failed_count = int(run.failed_count or 0) + int(cdms_dept_eff.get("failed") or 0)
         run.failed_count = int(run.failed_count or 0) + int(login_sign_result.get("failed") or 0)
         run.skipped_count = int(run.skipped_count or 0) + int(signature_result.get("skipped_existing") or 0) + int(signature_result.get("skipped_no_user") or 0)
         run.skipped_count = int(run.skipped_count or 0) + int(title_result.get("skipped_equal") or 0) + int(title_result.get("skipped_no_user") or 0)
+        run.skipped_count = int(run.skipped_count or 0) + int(dept_result.get("skipped_equal") or 0) + int(dept_result.get("skipped_no_user") or 0)
+        if cdms_dept_required:
+            run.skipped_count = int(run.skipped_count or 0) + int(cdms_dept_eff.get("skipped_equal") or 0) + int(cdms_dept_eff.get("skipped_no_user") or 0)
         run.skipped_count = int(run.skipped_count or 0) + int(login_sign_result.get("skipped_equal") or 0) + int(login_sign_result.get("skipped_no_user") or 0)
-        run.report_summary = redacted_summary({
+        summary_payload = {
             "main_account_sync": main_result,
             "jhemr_signature_sync": signature_result,
             "jhemr_education_title_sync": title_result,
             "jhemr_user_dept_sync": dept_result,
             "jhemr_login_sign_sync": login_sign_result,
             "overall_status": overall,
-        })
-        run.last_error_class = next(iter((title_result.get("error_classes") or signature_result.get("error_classes") or {}).keys()), None)
+        }
+        if cdms_dept_required:
+            summary_payload["cdms_user_dept_sync"] = cdms_dept_eff
+        run.report_summary = redacted_summary(summary_payload)
+        run.last_error_class = next(
+            iter((
+                title_result.get("error_classes")
+                or signature_result.get("error_classes")
+                or dept_result.get("error_classes")
+                or (cdms_dept_eff.get("error_classes") if cdms_dept_required else None)
+                or {}
+            ).keys()),
+            None,
+        )
         db.commit()
         if overall in {"partial_success", "failed", "misconfigured", "overdue"}:
             try:

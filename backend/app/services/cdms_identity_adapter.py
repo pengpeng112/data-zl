@@ -133,6 +133,44 @@ _SQL_TOFFIM_FTYPE = (
     "SELECT FTYPE FROM CDMS.TOFFIM WHERE FOFFN = :dept AND ROWNUM <= 1"
 )
 
+# Multi-dept sync (r224): exact (LOGINNAME, FOFFIN) idempotency check.
+_SQL_COUNT_HOSPITALFOFFN_DEPT = (
+    "SELECT COUNT(*) AS CNT FROM CDMS.T_MSS_HOSPITALFOFFN "
+    "WHERE LOGINNAME = :emp_no AND FOFFIN = :dept"
+)
+
+_SQL_COUNT_AUTH_DEPT = (
+    "SELECT COUNT(*) AS CNT FROM CDMS.T_MSS_AUTHMAPPING "
+    "WHERE FID = :emp_no AND FTYPE = '2' AND FAUTHORITYID = :dept_code"
+)
+
+# FTYPE is hard-wired to '2' (department); FTYPE='8'/'32' are interface/log
+# retention types and must never be written by identity sync.
+_SQL_INSERT_AUTH_DEPT = (
+    "INSERT INTO CDMS.T_MSS_AUTHMAPPING "
+    "(FAUTHMAPPINGID, FID, FAUTHORITYID, FTYPE, FDATE, FUSER, FST, "
+    "FUPDATEUSER, FUPDATE, FPRIVIEGETYPE) VALUES "
+    "(:fid_pk, :emp_no, :dept_code, '2', SYSDATE, :operator, '0', "
+    "NULL, SYSDATE, '2')"
+)
+
+# Oracle 11g: no FETCH FIRST; always wrap the row cap with ROWNUM <= :max_rows.
+_SQL_SNAPSHOT_USERS = (
+    "SELECT FLOGINNAME FROM CDMS.T_MSS_EMP_DICT "
+    "WHERE FUSERSTATE = '0' AND ROWNUM <= :max_rows"
+)
+_SQL_SNAPSHOT_AUTH_DEPTS = (
+    "SELECT FID, FAUTHORITYID FROM CDMS.T_MSS_AUTHMAPPING "
+    "WHERE FTYPE = '2' AND ROWNUM <= :max_rows"
+)
+_SQL_SNAPSHOT_FOFFN_DEPTS = (
+    "SELECT LOGINNAME, FOFFIN FROM CDMS.T_MSS_HOSPITALFOFFN "
+    "WHERE ROWNUM <= :max_rows"
+)
+_SQL_SNAPSHOT_TOFFIM = (
+    "SELECT FOFFN, FTYPE FROM CDMS.TOFFIM WHERE ROWNUM <= :max_rows"
+)
+
 
 def _normalize_dept_type(raw: Any) -> str:
     """Map TOFFIM.FTYPE to RoleManage 所属科室类别: I/O/T/H."""
@@ -192,6 +230,66 @@ def _ensure_hospitalfoffn(
             free1 = _normalize_dept_type(type_row[0])
     except Exception:
         cursor.execute("ROLLBACK TO SAVEPOINT sp_toffim_ftype")
+
+    hosp = str(hospital_area or CDMS_BASE_TEMPLATE["HOSPITALAREACODE"]).strip() or "A00001"
+    cursor.execute("SAVEPOINT sp_hospitalfoffn")
+    try:
+        cursor.execute(
+            _SQL_INSERT_HOSPITALFOFFN,
+            {
+                "fid": uuid.uuid4().hex.upper(),
+                "emp_no": emp_no,
+                "hosp": hosp,
+                "dept": dept,
+                "free1": free1,
+            },
+        )
+        return {"action": "insert", "table": "T_MSS_HOSPITALFOFFN", "foffin": dept, "free1": free1}
+    except Exception as exc:
+        cursor.execute("ROLLBACK TO SAVEPOINT sp_hospitalfoffn")
+        return {"action": "skip", "reason": sanitize_text(str(exc), limit=160)}
+
+
+def _ensure_hospitalfoffn_for_dept(
+    cursor: Any,
+    *,
+    emp_no: str,
+    dept_code: str,
+    hospital_area: str,
+    dept_type: str | None = None,
+) -> dict[str, str]:
+    """Idempotent per-department HOSPITALFOFFN row (exact LOGINNAME+FOFFIN).
+
+    Unlike :func:`_ensure_hospitalfoffn` (legacy, first-row-wins by LOGINNAME
+    only), this variant checks the exact ``(LOGINNAME, FOFFIN)`` pair so one
+    person can hold rows for several departments without masking each other.
+    ``dept_type`` may be supplied by the caller (from the TOFFIM snapshot);
+    otherwise TOFFIM is queried under a SAVEPOINT and defaults to ``I``.
+    Live CDMS production (``CDMS.T_MSS_HOSPITALFOFFN``, 2730 rows verified
+    2026-12-07) stores ``ISDEFAULTFOFFIN=1`` for every active department row
+    on multi-dept accounts, so ``_SQL_INSERT_HOSPITALFOFFN`` preserves ``1``.
+    """
+    dept = str(dept_code or "").strip()
+    if not dept or dept == "0":
+        return {"action": "skip", "reason": "no_dept"}
+
+    cursor.execute(_SQL_COUNT_HOSPITALFOFFN_DEPT, {"emp_no": emp_no, "dept": dept})
+    count_row = cursor.fetchone()
+    if count_row and int(count_row[0]) > 0:
+        return {"action": "skip", "reason": "exists"}
+
+    if dept_type is None:
+        free1 = "I"
+        cursor.execute("SAVEPOINT sp_toffim_ftype")
+        try:
+            cursor.execute(_SQL_TOFFIM_FTYPE, {"dept": dept})
+            type_row = cursor.fetchone()
+            if type_row:
+                free1 = _normalize_dept_type(type_row[0])
+        except Exception:
+            cursor.execute("ROLLBACK TO SAVEPOINT sp_toffim_ftype")
+    else:
+        free1 = _normalize_dept_type(dept_type)
 
     hosp = str(hospital_area or CDMS_BASE_TEMPLATE["HOSPITALAREACODE"]).strip() or "A00001"
     cursor.execute("SAVEPOINT sp_hospitalfoffn")
@@ -424,6 +522,75 @@ class CdmsIdentityAdapter:
         finally:
             cursor.close()
 
+    def fetch_dept_sync_snapshot(self, max_rows: int = 20_000) -> dict[str, Any]:
+        """Read-only CDMS target snapshot for multi-department reconciliation.
+
+        All four queries are capped with ``ROWNUM <= :max_rows`` (Oracle 11g
+        compatible).  Any query that returns ``>= max_rows`` rows is treated
+        as truncated → fail-closed ``RuntimeError("target_row_limit_exceeded")``;
+        a row cap is never silently accepted as full coverage.
+        """
+        conn = self._require_conn()
+        cursor = conn.cursor()
+        limit = max(1, int(max_rows))
+        try:
+            cursor.execute(_SQL_SNAPSHOT_USERS, {"max_rows": limit})
+            user_rows = cursor.fetchall()
+            if len(user_rows) >= limit:
+                raise RuntimeError("target_row_limit_exceeded")
+            target_users = {
+                str(row[0]).strip()
+                for row in user_rows
+                if row and row[0] is not None and str(row[0]).strip()
+            }
+
+            cursor.execute(_SQL_SNAPSHOT_AUTH_DEPTS, {"max_rows": limit})
+            auth_rows = cursor.fetchall()
+            if len(auth_rows) >= limit:
+                raise RuntimeError("target_row_limit_exceeded")
+            target_auth_depts: dict[str, set[str]] = {}
+            for row in auth_rows:
+                emp = str(row[0]).strip() if row and row[0] is not None else ""
+                dept = str(row[1]).strip() if row and row[1] is not None else ""
+                if emp and dept:
+                    target_auth_depts.setdefault(emp, set()).add(dept)
+
+            cursor.execute(_SQL_SNAPSHOT_FOFFN_DEPTS, {"max_rows": limit})
+            foffn_rows = cursor.fetchall()
+            if len(foffn_rows) >= limit:
+                raise RuntimeError("target_row_limit_exceeded")
+            target_foffn_depts: dict[str, set[str]] = {}
+            for row in foffn_rows:
+                emp = str(row[0]).strip() if row and row[0] is not None else ""
+                dept = str(row[1]).strip() if row and row[1] is not None else ""
+                if emp and dept:
+                    target_foffn_depts.setdefault(emp, set()).add(dept)
+
+            cursor.execute(_SQL_SNAPSHOT_TOFFIM, {"max_rows": limit})
+            toffim_rows = cursor.fetchall()
+            if len(toffim_rows) >= limit:
+                raise RuntimeError("target_row_limit_exceeded")
+            target_toffim: dict[str, str] = {}
+            for row in toffim_rows:
+                dept = str(row[0]).strip() if row and row[0] is not None else ""
+                if dept:
+                    target_toffim[dept] = _normalize_dept_type(row[1] if len(row) > 1 else None)
+
+            return {
+                "target_users": target_users,
+                "target_auth_depts": target_auth_depts,
+                "target_foffn_depts": target_foffn_depts,
+                "target_toffim": target_toffim,
+                "counts": {
+                    "target_users": len(user_rows),
+                    "target_auth_depts": len(auth_rows),
+                    "target_foffn_depts": len(foffn_rows),
+                    "target_toffim": len(toffim_rows),
+                },
+            }
+        finally:
+            cursor.close()
+
     # ------------------------------------------------------------------
     # Dry run
     # ------------------------------------------------------------------
@@ -614,6 +781,21 @@ class CdmsIdentityAdapter:
             if hf.get("action") == "insert":
                 rows_affected["T_MSS_HOSPITALFOFFN"] = 1
 
+            # (f3) Multi-dept：主科室之外的科室也补齐 HOSPITALFOFFN 行（按
+            # (LOGINNAME, FOFFIN) 精确幂等），保证一人多科室可独立成行。
+            for extra_dept in [d for d in dept_codes if d and d != dept_code]:
+                hf_extra = _ensure_hospitalfoffn_for_dept(
+                    cursor,
+                    emp_no=emp_no,
+                    dept_code=extra_dept,
+                    hospital_area=CDMS_BASE_TEMPLATE["HOSPITALAREACODE"],
+                )
+                actions_log.append(hf_extra)
+                if hf_extra.get("action") == "insert":
+                    rows_affected["T_MSS_HOSPITALFOFFN"] = (
+                        rows_affected.get("T_MSS_HOSPITALFOFFN", 0) + 1
+                    )
+
             # (g) Read-back verify before commit
             cursor.execute(_SQL_SELECT_EMP, {"emp_no": emp_no})
             verify_emp = cursor.fetchone()
@@ -722,11 +904,123 @@ class CdmsIdentityAdapter:
                 hospital_area=CDMS_BASE_TEMPLATE["HOSPITALAREACODE"],
             )
             actions.append(hf)
+            # Multi-dept：主科室之外逐科室按 (LOGINNAME, FOFFIN) 精确补齐
+            # HOSPITALFOFFN（原有 LOGINNAME 全局查重会让第二科室永远建不成），
+            # 并在提交前逐科回读验证，防止 SAVEPOINT 吞异常造成假成功。
+            extra_depts = [
+                str(d).strip()
+                for d in dept_codes
+                if str(d or "").strip() and str(d).strip() not in {dept_code, "0"}
+            ]
+            for extra_dept in extra_depts:
+                actions.append(_ensure_hospitalfoffn_for_dept(
+                    cursor,
+                    emp_no=emp_no,
+                    dept_code=extra_dept,
+                    hospital_area=CDMS_BASE_TEMPLATE["HOSPITALAREACODE"],
+                ))
+            for extra_dept in extra_depts:
+                cursor.execute(_SQL_COUNT_HOSPITALFOFFN_DEPT, {"emp_no": emp_no, "dept": extra_dept})
+                cnt_row = cursor.fetchone()
+                if not cnt_row or int(cnt_row[0]) < 1:
+                    raise RuntimeError("CDMS hospitalfoffn read-back mismatch")
             conn.commit()
             return {"status": "success", "actions": actions, "aligned": True}
         except Exception as exc:
             conn.rollback()
             return {"status": "failed", "reason": sanitize_text(f"{type(exc).__name__}: {str(exc)[:200]}", limit=250), "rolled_back": True}
+        finally:
+            cursor.close()
+
+    def apply_user_dept_changes(
+        self,
+        *,
+        auth_dept_adds: list[tuple[str, str]],
+        foffn_adds: list[tuple[str, str, str]],
+    ) -> dict[str, Any]:
+        """Additive multi-department sync in ONE transaction (no DELETE).
+
+        - ``AUTHMAPPING``: only ``FTYPE='2'`` department rows are inserted
+          (``'8'``/``'32'`` interface/log types are never written);
+        - ``HOSPITALFOFFN``: one exact ``(LOGINNAME, FOFFIN)`` row per dept;
+        - pre-commit read-back verifies every pending row exists (>=1);
+          any mismatch raises ``cdms_dept_readback_mismatch`` and the whole
+          transaction is rolled back;
+        - all SQL uses bind variables.
+        """
+        conn = self._require_conn()
+        cursor = conn.cursor()
+        auth_rows_added = 0
+        foffn_rows_added = 0
+        hosp = CDMS_BASE_TEMPLATE["HOSPITALAREACODE"]
+        try:
+            for emp_no, dept_code in auth_dept_adds:
+                emp = str(emp_no or "").strip()
+                dept = str(dept_code or "").strip()
+                if not emp or not dept or dept == "0":
+                    continue
+                cursor.execute(_SQL_COUNT_AUTH_DEPT, {"emp_no": emp, "dept_code": dept})
+                row = cursor.fetchone()
+                if row and int(row[0]) > 0:
+                    continue
+                cursor.execute(_SQL_INSERT_AUTH_DEPT, {
+                    "fid_pk": uuid.uuid4().hex,
+                    "emp_no": emp,
+                    "dept_code": dept,
+                    "operator": CDMS_OPERATOR,
+                })
+                if cursor.rowcount > 0:
+                    auth_rows_added += 1
+
+            for emp_no, dept_code, dept_type in foffn_adds:
+                emp = str(emp_no or "").strip()
+                dept = str(dept_code or "").strip()
+                if not emp or not dept or dept == "0":
+                    continue
+                result = _ensure_hospitalfoffn_for_dept(
+                    cursor,
+                    emp_no=emp,
+                    dept_code=dept,
+                    hospital_area=hosp,
+                    dept_type=dept_type,
+                )
+                if result.get("action") == "insert":
+                    foffn_rows_added += 1
+
+            # Pre-commit read-back: every pending record must be provable.
+            for emp_no, dept_code in auth_dept_adds:
+                emp = str(emp_no or "").strip()
+                dept = str(dept_code or "").strip()
+                if not emp or not dept or dept == "0":
+                    continue
+                cursor.execute(_SQL_COUNT_AUTH_DEPT, {"emp_no": emp, "dept_code": dept})
+                row = cursor.fetchone()
+                if not row or int(row[0]) < 1:
+                    raise RuntimeError("cdms_dept_readback_mismatch")
+            for emp_no, dept_code, _dept_type in foffn_adds:
+                emp = str(emp_no or "").strip()
+                dept = str(dept_code or "").strip()
+                if not emp or not dept or dept == "0":
+                    continue
+                cursor.execute(_SQL_COUNT_HOSPITALFOFFN_DEPT, {"emp_no": emp, "dept": dept})
+                row = cursor.fetchone()
+                if not row or int(row[0]) < 1:
+                    raise RuntimeError("cdms_dept_readback_mismatch")
+
+            conn.commit()
+            return {
+                "status": "success",
+                "auth_dept_rows_added": auth_rows_added,
+                "foffn_rows_added": foffn_rows_added,
+            }
+        except Exception as exc:
+            try:
+                conn.rollback()
+            except Exception:
+                logger.debug("rollback error", exc_info=True)
+            if isinstance(exc, RuntimeError) and str(exc) == "cdms_dept_readback_mismatch":
+                raise
+            raise RuntimeError(sanitize_text(str(exc), limit=300)) from exc
         finally:
             cursor.close()
 

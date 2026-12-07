@@ -8,6 +8,7 @@ from app.services.identity_sync_orchestrator import run_nightly_pipeline
 from app.services.identity_signature_sync import sync_missing_jhemr_signatures
 from app.services.identity_title_sync import sync_jhemr_education_titles_daily
 from app.services.identity_dept_sync import sync_jhemr_user_depts_daily
+from app.services.identity_cdms_dept_sync import sync_cdms_user_depts_daily
 from app.services.identity_login_sign_sync import sync_jhemr_login_sign_daily
 from app.services.identity_sync_audit import AuditWriteError, finalize_run, upsert_subtask
 from app.services.identity_sync_status import normalize_status, redacted_summary, runner_exit_code, stdout_summary
@@ -16,6 +17,7 @@ from app.services.identity_sync_status import normalize_status, redacted_summary
 def main() -> int:
     db = SessionLocal()
     run_id = None
+    cdms_dept_result = {"status": "skipped", "reason": "not_started", "failed": 0, "error_classes": {}}
     try:
         main_result = run_nightly_pipeline(
             db,
@@ -69,6 +71,15 @@ def main() -> int:
         else:
             dept_result = sync_jhemr_user_depts_daily(run_id=run_id, db=db)
 
+        # CDMS multi-dept reconciliation mirrors JHEMR user-dept sync under its own
+        # independent target gate/audit without ever touching FTYPE=8/32.
+        if main_status == "skipped":
+            cdms_dept_result = {"status": "skipped", "reason": main_result.get("reason", "lock_held"), "failed": 0, "error_classes": {}}
+        elif main_status in {"failed", "misconfigured", "overdue"}:
+            cdms_dept_result = {"status": "skipped", "reason": "main_account_sync_not_successful", "failed": 0, "error_classes": {}}
+        else:
+            cdms_dept_result = sync_cdms_user_depts_daily(run_id=run_id, db=db)
+
         # Login/sign-way fill is independent of SYS_EMPLOYEE.MODIFIEDTIME.
         # Half-accounts created by HIS daytime sync have empty subsign rows
         # and cannot log into EMR until 0/2/4 are inserted.
@@ -109,6 +120,22 @@ def main() -> int:
             upsert_subtask(
                 db,
                 run_id=run_id,
+                subtask_code="cdms_user_dept_sync",
+                target_system="CDMS",
+                status=normalize_status(cdms_dept_result.get("status")),
+                planned_count=int(cdms_dept_result.get("planned_count") or 0),
+                succeeded_count=(
+                    int(cdms_dept_result.get("auth_dept_rows_added") or 0)
+                    + int(cdms_dept_result.get("foffn_rows_added") or 0)
+                ),
+                skipped_count=int(cdms_dept_result.get("skipped_equal") or 0) + int(cdms_dept_result.get("skipped_no_user") or 0),
+                failed_count=int(cdms_dept_result.get("failed") or 0),
+                error_classes=cdms_dept_result.get("error_classes") or {},
+                report_summary=redacted_summary(cdms_dept_result),
+            )
+            upsert_subtask(
+                db,
+                run_id=run_id,
                 subtask_code="jhemr_education_title_sync",
                 target_system="JHEMR",
                 status=normalize_status(title_result.get("status")),
@@ -144,6 +171,7 @@ def main() -> int:
             signature_result=signature_result,
             title_result=title_result,
             dept_result=dept_result,
+            cdms_dept_result=cdms_dept_result,
             login_sign_result=login_sign_result,
         )
         result = stdout_summary(overall_status=overall, run_id=run_id, main=main_result, signature=signature_result, title=title_result)

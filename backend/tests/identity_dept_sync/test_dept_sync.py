@@ -51,6 +51,56 @@ def test_build_dept_plan_primary_change_with_new_primary_already_present():
     assert plan["dept_adds"] == []
     assert plan["primary_changes"] == [("E1", "D1", "D2")]
     assert plan["skipped_equal"] == 0
+    # 未提供 target_dept_dict 时保持旧行为：零缺失、零过滤。
+    assert plan["missing_target_dict_depts"] == []
+    assert plan["missing_target_dict_dept_count"] == 0
+
+
+def test_build_dept_plan_filters_depts_missing_from_target_dict():
+    """2026-12-07 防孤儿：不在 jhemr.dept_dict 的期望科室跳过写入并单列上报，
+    主科室不在字典时同样跳过 primary 更新。"""
+    expected = _expected({
+        "E1": ["D1", "D2", "D_MISSING"],  # D_MISSING 不在目标字典
+        "E2": ["D2", "D3"],               # D3 不在字典；主科室 D2 在字典
+        "E3": ["D_MISSING"],              # 主科室不在字典 → primary 更新跳过
+    })
+    target_users = {"E1": "D1", "E2": "D9", "E3": "D1"}
+    target_depts = {"E1": {"D1", "D2"}, "E2": {"D2"}, "E3": {"D1"}}
+
+    plan = service.build_dept_plan(
+        expected, target_users, target_depts, target_dept_dict={"D1", "D2"},
+    )
+
+    # E1: D1/D2 已齐、D_MISSING 被过滤 → 无新增；E2: 主科室 D2 在字典 →
+    # primary 变更放行；E3: 主科室 D_MISSING 不在字典 → 变更被跳过。
+    assert plan["dept_adds"] == []
+    assert plan["primary_changes"] == [("E2", "D9", "D2")]
+    assert plan["missing_target_dict_depts"] == ["D3", "D_MISSING"]
+    assert plan["missing_target_dict_dept_count"] == 2
+    assert plan["skipped_equal"] == 1  # E1 过滤后视为 fully equal
+
+
+def test_read_target_dept_dict_requires_valid_nonempty_rows():
+    """MagicMock/空列表/异常一律返回 None（不做存在性过滤），绝不全量误判缺失。"""
+    from unittest.mock import MagicMock
+
+    assert service._read_target_dept_dict(MagicMock()) is None
+
+    class _Boom:
+        def _fetch_all(self, *a, **k):
+            raise RuntimeError("no dept_dict")
+
+    assert service._read_target_dept_dict(_Boom()) is None
+
+    class _Fake:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def _fetch_all(self, sql, params):
+            return self.rows
+
+    assert service._read_target_dept_dict(_Fake([])) is None
+    assert service._read_target_dept_dict(_Fake([{"dept_code": "D1"}, {"DEPT_CODE": "D2"}])) == {"D1", "D2"}
 
 
 def test_daily_subtask_applies_adds_and_primary_changes(monkeypatch):
