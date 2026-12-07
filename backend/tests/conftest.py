@@ -42,6 +42,8 @@ _PURE_LOGIC_SUBDIRS = (
 # 不要求 APP_TEST_DB_URL，autouse clean_test_database 对其 no-op。
 _PURE_LOGIC_FILES = (
     "test_ai_navigator.py",
+    "test_repo_architecture_guards.py",
+    "test_check_agent_docs.py",
 )
 
 
