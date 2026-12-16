@@ -88,6 +88,72 @@ def _modified_employee_times(db: Session) -> dict[str, datetime]:
             modified_by_code[source.person_code] = parsed
     return modified_by_code
 
+def _active_candidate_activity_times(db: Session) -> dict[str, datetime]:
+    """Active-person activity timestamps for nightly candidates.
+
+    Unlike ``_modified_employee_times`` (MODIFIEDTIME only, kept for the
+    deactivate stream), this considers the max of MODIFIEDTIME, CREATEDTIME
+    and IdentityPerson.source_create_date (STAFF_DICT.CREATE_DATE).  This
+    covers new active staff whose SYS_EMPLOYEE.MODIFIEDTIME is NULL or older
+    than the watermark.
+    """
+    from datetime import datetime as _dt
+    modified_since_raw = getattr(settings, "identity_sync_modified_since", None)
+    modified_since = _as_aware(_dt.fromisoformat(
+        modified_since_raw if isinstance(modified_since_raw, str) else "2026-08-04T00:00:00"
+    ))
+    main_watermark = get_watermark(db, source_code="HIS", watermark_key="main_account_sync")
+    if main_watermark.create_date is not None:
+        modified_since = window_start(main_watermark) or modified_since
+    source_rows = db.scalars(select(IdentityPersonSource).where(
+        IdentityPersonSource.source_table == "FXHIS.SYS_EMPLOYEE",
+    )).all()
+    if not source_rows:
+        return {}
+    raw_by_code: dict[str, dict[str, Any]] = {
+        source.person_code: (source.raw_data or {})
+        for source in source_rows
+        if source.person_code
+    }
+    create_date_by_code: dict[str, datetime] = {}
+    for person in db.scalars(select(IdentityPerson).where(
+        IdentityPerson.person_code.is_not(None),
+    )).all():
+        parsed_create = _as_aware(person.source_create_date)
+        if parsed_create is not None and person.person_code:
+            create_date_by_code[person.person_code] = parsed_create
+    activity_by_code: dict[str, datetime] = {}
+    for person_code in set(raw_by_code.keys()) | set(create_date_by_code.keys()):
+        raw = raw_by_code.get(person_code) or {}
+        timestamps: list[datetime] = []
+        for key in ("MODIFIEDTIME", "modifiedtime", "CREATEDTIME", "createdtime"):
+            value = raw.get(key)
+            if not value:
+                continue
+            try:
+                parsed = _as_aware(_dt.fromisoformat(str(value)))
+            except (TypeError, ValueError):
+                continue
+            if parsed is not None:
+                timestamps.append(parsed)
+        source_create = create_date_by_code.get(person_code)
+        if source_create is not None:
+            timestamps.append(source_create)
+        if not timestamps:
+            continue
+        effective_ts = max(timestamps)
+        if effective_ts < MANAGED_SINCE:
+            continue
+        source_tie_key = compute_account_fingerprint(person_code, "HIS", settings.identity_hmac_key_ref)
+        if _is_after_modified_watermark(
+            effective_ts,
+            modified_since,
+            source_tie_key,
+            main_watermark.employee_key,
+        ):
+            activity_by_code[person_code] = effective_ts
+    return activity_by_code
+
 def select_nightly_candidates(db: Session, *, filter_stats: dict[str, int] | None = None) -> list[dict[str, Any]]:
     """Select all eligible candidates for nightly sync.
 
@@ -103,7 +169,7 @@ def select_nightly_candidates(db: Session, *, filter_stats: dict[str, int] | Non
     186 v1.10 P0-5：enforce=true 时每个候选必须有当前规则、来源完整的最新
     决策；缺失/不完整按 blocked 计数（不静默继续旧规则放行）。
     """
-    modified_by_code = _modified_employee_times(db)
+    modified_by_code = _active_candidate_activity_times(db)
 
     persons = db.scalars(
         select(IdentityPerson).where(

@@ -99,6 +99,7 @@ from .identity_sync_parts.candidates import (  # noqa: F401,E402
     _account_state_actions_enabled,
     _latest_attempt,
     _latest_decisions_by_person,
+    _active_candidate_activity_times,
     _missing_retry_targets,
     _modified_employee_times,
     _person_is_protected,

@@ -702,6 +702,34 @@ class CdmsIdentityAdapter:
                     "actions": [{"action": "abort", "reason": "duplicate FLOGINNAME"}],
                 }
 
+            # (a2) Fail-closed orphan auth precheck: abort before any INSERT
+            # if T_MSS_AUTHMAPPING already holds rows for this FID that are
+            # not part of the permissions this creation is authorized to hold.
+            role_code = role_mapping.get("role_code", "")
+            expected_auth_pairs: set[tuple[str, str]] = set()
+            if role_code:
+                expected_auth_pairs.add(("0", str(role_code).strip()))
+            for single_dept in dept_codes:
+                expected_auth_pairs.add(("2", str(single_dept).strip()))
+            for base_auth in CDMS_BASE_AUTH:
+                base_ftype = str(base_auth["ftype"]).strip()
+                if base_ftype in _FORBIDDEN_FTYPES:
+                    continue
+                expected_auth_pairs.add((base_ftype, str(base_auth["fvalue"]).strip()))
+            cursor.execute(_SQL_SELECT_AUTH, {"emp_no": emp_no})
+            existing_auth_rows = cursor.fetchall() or []
+            existing_auth_pairs = {
+                (str(r[4]).strip(), str(r[5]).strip())
+                for r in existing_auth_rows
+                if len(r) > 5 and r[4] is not None and r[5] is not None
+            }
+            unexpected = sorted(existing_auth_pairs - expected_auth_pairs)
+            if unexpected:
+                raise ValueError(
+                    f"CDMS create_account aborted for {emp_no}: "
+                    f"unexpected existing T_MSS_AUTHMAPPING rows {unexpected}"
+                )
+
             # (b) INSERT T_MSS_EMP_DICT
             cursor.execute(_SQL_INSERT_EMP, {
                 "floginname": emp_no,
@@ -718,22 +746,39 @@ class CdmsIdentityAdapter:
             actions_log.append({"action": "insert", "table": "T_MSS_EMP_DICT", "emp_no": emp_no})
 
             # (c) INSERT T_MSS_AUTHMAPPING FTYPE=0 (role)
-            role_code = role_mapping.get("role_code", "")
             if role_code:
-                cursor.execute(_SQL_INSERT_AUTH, {
-                    "fid_pk": uuid.uuid4().hex,
-                    "emp_no": emp_no,
-                    "fvalue": role_code,
-                    "ftype": "0",
-                    "operator": CDMS_OPERATOR,
-                    "ftype2": "0",
-                })
-                rows_affected["AUTH_ROLE"] = cursor.rowcount
-                actions_log.append({"action": "insert", "table": "T_MSS_AUTHMAPPING", "ftype": "0", "fvalue": role_code})
+                role_pair = ("0", str(role_code).strip())
+                if role_pair in existing_auth_pairs:
+                    actions_log.append({
+                        "action": "skip_existing",
+                        "table": "T_MSS_AUTHMAPPING",
+                        "ftype": role_pair[0],
+                        "fvalue": role_pair[1],
+                    })
+                else:
+                    cursor.execute(_SQL_INSERT_AUTH, {
+                        "fid_pk": uuid.uuid4().hex,
+                        "emp_no": emp_no,
+                        "fvalue": role_code,
+                        "ftype": "0",
+                        "operator": CDMS_OPERATOR,
+                        "ftype2": "0",
+                    })
+                    rows_affected["AUTH_ROLE"] = cursor.rowcount
+                    actions_log.append({"action": "insert", "table": "T_MSS_AUTHMAPPING", "ftype": "0", "fvalue": role_code})
 
             # (d) INSERT T_MSS_AUTHMAPPING FTYPE=2 (departments)
             dept_insert_count = 0
             for single_dept in dept_codes:
+                dept_pair = ("2", str(single_dept).strip())
+                if dept_pair in existing_auth_pairs:
+                    actions_log.append({
+                        "action": "skip_existing",
+                        "table": "T_MSS_AUTHMAPPING",
+                        "ftype": dept_pair[0],
+                        "fvalue": dept_pair[1],
+                    })
+                    continue
                 cursor.execute(_SQL_INSERT_AUTH, {
                     "fid_pk": uuid.uuid4().hex,
                     "emp_no": emp_no,
@@ -749,7 +794,17 @@ class CdmsIdentityAdapter:
             # (e) INSERT base auth rows (FTYPE=3/100005, 5/A00001, 10/0)
             base_insert_count = 0
             for base_auth in CDMS_BASE_AUTH:
-                if base_auth["ftype"] in _FORBIDDEN_FTYPES:
+                base_ftype = str(base_auth["ftype"]).strip()
+                if base_ftype in _FORBIDDEN_FTYPES:
+                    continue
+                base_pair = (base_ftype, str(base_auth["fvalue"]).strip())
+                if base_pair in existing_auth_pairs:
+                    actions_log.append({
+                        "action": "skip_existing",
+                        "table": "T_MSS_AUTHMAPPING",
+                        "ftype": base_pair[0],
+                        "fvalue": base_pair[1],
+                    })
                     continue
                 cursor.execute(_SQL_INSERT_AUTH, {
                     "fid_pk": uuid.uuid4().hex,
@@ -820,6 +875,13 @@ class CdmsIdentityAdapter:
                 "actions": actions_log,
             }
 
+        except ValueError:
+            # fail-closed：孤儿权限预检失败必须向上抛出，不允许静默继续建户。
+            try:
+                conn.rollback()
+            except Exception:
+                logger.debug("rollback error", exc_info=True)
+            raise
         except Exception as exc:
             try:
                 conn.rollback()

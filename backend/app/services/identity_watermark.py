@@ -77,8 +77,23 @@ def advance_watermark(db: Session, *, source_code: str, watermark_key: str, cand
     if row is None:
         row = IdentitySyncWatermark(source_code=source_code, watermark_key=watermark_key)
         db.add(row)
-    row.last_create_date = candidate.create_date
-    row.last_emp_no = candidate.employee_key
+    # Monotonic guard: a lookback-window candidate older than the current
+    # watermark must not regress the committed cursor.
+    if row.last_create_date is not None:
+        existing_dt = row.last_create_date
+        if existing_dt.tzinfo is None:
+            existing_dt = existing_dt.replace(tzinfo=timezone.utc)
+        cand_dt = candidate.create_date
+        if cand_dt.tzinfo is None:
+            cand_dt = cand_dt.replace(tzinfo=timezone.utc)
+        existing_pair = (existing_dt, str(row.last_emp_no or ""))
+        new_pair = (cand_dt, str(candidate.employee_key or ""))
+        if new_pair > existing_pair:
+            row.last_create_date = candidate.create_date
+            row.last_emp_no = candidate.employee_key
+    else:
+        row.last_create_date = candidate.create_date
+        row.last_emp_no = candidate.employee_key
     row.last_run_at = datetime.now(timezone.utc)
     row.rows_collected = int(row.rows_collected or 0) + 1
     row.candidate_create_date = candidate.create_date
