@@ -1087,3 +1087,109 @@ class TestT42AdapterSemantics:
 
         with pytest.raises(JhemrIdentityError):
             raise JhemrIdentityError("account lock update affected 0 rows; expected 1")
+
+
+# ---------------------------------------------------------------------------
+# 227 阶段A P0 回归：already_locked 等已达标 reason 计 done 防饿死
+# ---------------------------------------------------------------------------
+
+
+class TestP0227AlreadyLockedDone:
+    def test_already_locked_counts_as_done_and_prevents_window_starvation(
+        self, db_session, monkeypatch
+    ):
+        from app.core.config import settings
+        from app.services.identity_hmac import compute_account_fingerprint
+        from app.services.identity_sync_orchestrator import select_account_state_actions
+
+        # 窗口预算仅 1 人：头部 P001 双目标 already_locked 幂等跳过必须计入
+        # done（unchanged），否则将吃掉唯一名额饿死 P002（生产夜跑 119 积压根因）。
+        monkeypatch.setattr(settings, "identity_window_max_persons", 1)
+        for code in ("P001", "P002"):
+            db_session.add(IdentityPerson(person_code=code, employment_status="active"))
+            _seed_decision(db_session, code, "disabled", employee="enabled", user="disabled")
+        # 与真实适配器返回完全一致：status="skipped" + reason_code="already_locked"
+        for target in ("JHEMR", "CDMS"):
+            db_session.add(IdentityAccountStateAttempt(
+                person_code="P001", target_system=target,
+                target_account_fingerprint=compute_account_fingerprint(
+                    "P001", target, settings.identity_hmac_key_ref),
+                action="disable", desired_state="disabled", transition_seq=1,
+                rule_version=RULE_VERSION, status="skipped",
+                reason_code="already_locked",
+            ))
+        register_executors(db_session)
+        register_scope(db_session, ["P001", "P002"])
+        db_session.commit()
+        actions = select_account_state_actions(db_session)
+        assert actions["unchanged"] == 1
+        assert len(actions["disables"]) == 1
+        assert actions["disables"][0]["person_code"] == "P002"
+        assert actions["backlog_pending"] == 0
+
+
+class TestP0227MissingPoolRotation:
+    def test_missing_pool_rotates_across_days_without_starving_tail(
+        self, db_session, fake_adapters, monkeypatch
+    ):
+        from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+
+        import app.services.identity_sync_parts.candidates as candidates_mod
+        from app.core.config import settings
+        from app.services.identity_sync_orchestrator import (
+            _process_account_state_person,
+            select_account_state_actions,
+        )
+
+        monkeypatch.setattr(settings, "identity_drift_readback_enabled", True)
+        monkeypatch.setattr(settings, "identity_missing_probe_limit", 2)
+        monkeypatch.setattr(settings, "identity_window_max_persons", 10)
+
+        # 4 人全部 target_missing（双目标均缺失），探测预算 2：
+        # 旧逻辑固定取前 2 人，池尾 M003/M004 永不探测。
+        fake_adapters.results = {
+            "lock_account": {"status": "missing_target"},
+            "lock_user": {"status": "missing_target"},
+        }
+        codes = ["M001", "M002", "M003", "M004"]
+        for code in codes:
+            db_session.add(IdentityPerson(person_code=code, employment_status="active"))
+            _seed_decision(db_session, code, "disabled", employee="enabled", user="disabled")
+        register_executors(db_session)
+        register_scope(db_session, codes)
+        db_session.commit()
+        planned = select_account_state_actions(db_session)
+        for entry in planned["disables"]:
+            _process_account_state_person(db_session, entry, f"RUN-ROT-{entry['person_code']}")
+            db_session.commit()
+
+        probed: list[str] = []
+
+        def _fake_read(target_system, person_code):
+            probed.append(person_code)
+            return None  # 目标仍缺失：不恢复
+
+        monkeypatch.setattr(
+            "app.services.identity_sync_action_gate.read_target_account_state", _fake_read
+        )
+
+        day1 = _dt(2026, 12, 16, tzinfo=_tz.utc)
+        day2 = day1 + _td(days=1)
+        monkeypatch.setattr(candidates_mod, "_now", lambda: day1)
+        day1_result = select_account_state_actions(db_session)
+        assert day1_result["disables"] == []
+        assert day1_result["missing_recovered"] == 0
+        assert day1_result["backlog_missing_retry"] == 4  # 守恒：4 人无一丢失
+        day1_persons = set(probed)
+        probed.clear()
+
+        monkeypatch.setattr(candidates_mod, "_now", lambda: day2)
+        day2_result = select_account_state_actions(db_session)
+        assert day2_result["backlog_missing_retry"] == 4
+        day2_persons = set(probed)
+
+        # 两天探测窗口按日轮转互补：并集覆盖全部 4 人（不再永远卡前 2 人）
+        assert len(day1_persons) == 2
+        assert len(day2_persons) == 2
+        assert not (day1_persons & day2_persons)
+        assert day1_persons | day2_persons == set(codes)

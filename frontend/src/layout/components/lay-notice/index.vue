@@ -5,7 +5,12 @@ import type { DropdownInstance } from "element-plus";
 import { buildNoticesTabs, noticesData } from "./data";
 import NoticeList from "./components/NoticeList.vue";
 import { listQualityNotifications } from "@/api/quality";
+import { hasUserPermission } from "@/utils/permission";
+import { storageLocal } from "@pureadmin/utils";
 import BellIcon from "~icons/ep/bell";
+
+// 与 @/utils/auth 的 userKey 同值；此处不直接导入以避免测试环境拉起完整路由表
+const USER_KEY = "user-info";
 
 // 215 E7：铃铛接线后端站内待办；未读数为徽标值，失败/无权限保持空态不阻塞顶栏
 const noticesNum = ref(0);
@@ -14,13 +19,28 @@ const activeKey = ref(noticesData[0]?.key);
 const dropdownRef = ref<DropdownInstance>();
 const route = useRoute();
 
+// DEF-225-T2-01（227 阶段A）：无 quality.notification.read 权限的账号不再
+// 发起通知请求，消除顶栏每页 1 条 403 控制台噪音（保持空态、不阻塞顶栏）。
+function canReadQualityNotifications(): boolean {
+  try {
+    const profile = storageLocal().getItem<{
+      permissions?: string[];
+      roles?: string[];
+    }>(USER_KEY) ?? null;
+    return hasUserPermission("quality.notification.read", profile);
+  } catch {
+    return false;
+  }
+}
+
 async function loadNotices() {
+  if (!canReadQualityNotifications()) return;
   try {
     const resp = await listQualityNotifications({ page_size: 50 });
     notices.value = buildNoticesTabs(resp.items ?? []);
     noticesNum.value = resp.unread ?? 0;
   } catch {
-    // 无 quality.notification.read 权限或后端不可达：保持空态默认页签
+    // 后端不可达：保持空态默认页签
   }
 }
 

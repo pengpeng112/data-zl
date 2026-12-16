@@ -40,7 +40,7 @@ from ...services.identity_sync_action_gate import (
     IdentityWindowBudget,
 )
 
-from .foundation import _mask_emp_no
+from .foundation import _mask_emp_no, _now
 from .classify import _get_person_depts
 
 logger = logging.getLogger(__name__)
@@ -53,6 +53,17 @@ TEMPLATE_VERSION = "jhemr-login-v1"
 SENSITIVE_FIELDS = {"FPWD", "FPWD_SM", "PASSWORD", "USER_PWD", "USER_PWD_SM", "NAME", "ID_NO", "PHONE"}
 ELIGIBLE_CLASSIFICATIONS = {"doctor", "nurse", "pharmacist"}
 STAFF_GROUP_SOURCE_TABLE = "COMM.STAFF_VS_GROUP"
+
+# P0（2026-12-12，227 阶段A）：适配器已锁/已启用幂等跳过可能返回
+# already_locked / already_unlocked / already_active，与 already_desired 同属
+# "已达标幂等完成"，必须计入 done_targets，防止头部已锁账号反复占满窗口
+# 预算饿死后续积压（两适配器返回值契约有单测锁定，仅在此扩展消费集合）。
+_ALREADY_DESIRED_REASONS = frozenset({
+    "already_desired",
+    "already_locked",
+    "already_unlocked",
+    "already_active",
+})
 
 
 def _modified_employee_times(db: Session) -> dict[str, datetime]:
@@ -486,8 +497,9 @@ def select_account_state_actions(
             if attempt.transition_seq == decision.transition_seq:
                 if attempt.status == "executed":
                     done_targets.add(target)
-                elif attempt.reason_code == "already_desired" and attempt.status == "skipped":
-                    # P0-8：已达标幂等跳过算 done；target_missing 不算（重试）。
+                elif attempt.status == "skipped" and attempt.reason_code in _ALREADY_DESIRED_REASONS:
+                    # P0-8/227：已达标幂等跳过（含 already_locked/already_unlocked/
+                    # already_active）算 done；target_missing 不算（重试）。
                     done_targets.add(target)
                 elif attempt.status in {"failed", "pending_reconcile", "planned", "skipped"}:
                     retry_targets.add(target)
@@ -559,7 +571,15 @@ def select_account_state_actions(
         from ...services.identity_sync_action_gate import read_target_account_state
 
         probe_budget = max(0, int(getattr(settings, "identity_missing_probe_limit", 10)))
-        for entry in missing_pool[:probe_budget]:
+        # 227 阶段A：固定取前 probe_budget 个会让池尾永不探测。改为按自然日序
+        # 确定性轮转窗口（零 DB 迁移），逐日推进起点，两天即可覆盖全池。
+        pool_len = len(missing_pool)
+        if probe_budget > 0 and pool_len > probe_budget:
+            start = (_now().toordinal() * probe_budget) % pool_len
+            probe_slice = [missing_pool[(start + i) % pool_len] for i in range(probe_budget)]
+        else:
+            probe_slice = missing_pool[:probe_budget]
+        for entry in probe_slice:
             person_code = entry["person_code"]
             for target in entry["retry_targets"]:
                 state = read_target_account_state(target, person_code)
@@ -568,14 +588,15 @@ def select_account_state_actions(
                     continue
                 if target not in entry["done_targets"]:
                     entry.setdefault("recovered_targets", []).append(target)
-        for entry in missing_pool[:probe_budget]:
+        for entry in probe_slice:
             if entry.get("recovered_targets"):
                 entry["scope"] = approved[entry["person_code"]]
                 pending_disables.append(entry)
                 result_base["missing_recovered"] += 1
             else:
                 result_base["backlog_missing_retry"] += 1
-        result_base["backlog_missing_retry"] += max(0, len(missing_pool) - probe_budget)
+        # 守恒：backlog_missing_retry + missing_recovered == len(missing_pool)
+        result_base["backlog_missing_retry"] += max(0, pool_len - len(probe_slice))
     else:
         result_base["backlog_missing_retry"] = len(missing_pool)
 

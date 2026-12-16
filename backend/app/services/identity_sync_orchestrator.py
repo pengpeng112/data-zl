@@ -813,11 +813,7 @@ def _apply_jhemr_target(db: Session, batch_id: str, emp_no: str, classification:
     return {"status": "success", "note": "applied_via_bridge"}
 
 def _readback_cdms_target(db: Session, batch_id: str, emp_no: str, fingerprint: str) -> dict[str, Any]:
-    """Verify CDMS managed relation was registered correctly.
-
-    In Phase B (no production writes), this verifies platform-side registration.
-    In Phase D, the executor bridge performs actual target readback.
-    """
+    """Verify CDMS managed relation registration (Phase B platform-side; Phase D via bridge)."""
     managed = db.scalar(
         select(IdentityManagedRelation).where(
             IdentityManagedRelation.batch_id == batch_id,
@@ -832,12 +828,7 @@ def _readback_cdms_target(db: Session, batch_id: str, emp_no: str, fingerprint: 
     return {"consistent": True}
 
 def _readback_jhemr_target(db: Session, batch_id: str, emp_no: str, fingerprint: str) -> dict[str, Any]:
-    """Verify JHEMR managed relation was registered correctly.
-
-    In Phase B (no production writes), this verifies platform-side registration.
-    In Phase D, the executor bridge performs actual target readback via
-    execute_jhemr_readback() which snapshots all 6 tables.
-    """
+    """Verify JHEMR managed relation registration (Phase B platform-side; Phase D snapshots 6 tables)."""
     managed = db.scalar(
         select(IdentityManagedRelation).where(
             IdentityManagedRelation.batch_id == batch_id,

@@ -120,6 +120,54 @@ def test_alert_channel_failure_preserves_authoritative_partial_status():
     assert run.status == "partial_success"
 
 
+def test_finalize_run_partial_success_zero_failed_records_warn_alert():
+    # P2（227 阶段A）：主干软态 partial 且全部子任务 0 失败、无错误分类
+    # → 告警降级 severity="warn"，detail 携带全部子任务状态摘要。
+    from app.services import identity_sync_audit as audit
+    run = MagicMock(status="running", failed_count=0, skipped_count=0, last_error_class=None)
+    db = MagicMock()
+    db.scalar.return_value = run
+    with patch.object(audit, "record_alert") as alert:
+        assert audit.finalize_run(
+            db,
+            run_id="R-WARN",
+            main_result={"status": "partial_success"},
+            signature_result={"status": "success", "failed": 0},
+            title_result={"status": "success", "failed": 0},
+            dept_result={"status": "success", "failed": 0},
+            login_sign_result={"status": "success", "failed": 0},
+        ) == "partial_success"
+    assert alert.call_count == 1
+    kwargs = alert.call_args.kwargs
+    assert kwargs["severity"] == "warn"
+    assert kwargs["alert_type"] == "partial_success"
+    assert kwargs["detail"]["status"] == "partial_success"
+    assert kwargs["detail"]["subtask_statuses"] == {
+        "main_account_sync": "partial_success",
+        "jhemr_signature_sync": "success",
+        "jhemr_education_title_sync": "success",
+        "jhemr_user_dept_sync": "success",
+        "jhemr_login_sign_sync": "success",
+    }
+
+
+def test_finalize_run_partial_success_with_subtask_failure_records_error_alert():
+    # P2（227 阶段A）：任一子任务 failed > 0 时告警保持 severity="error"。
+    from app.services import identity_sync_audit as audit
+    run = MagicMock(status="running", failed_count=0, skipped_count=0, last_error_class=None)
+    db = MagicMock()
+    db.scalar.return_value = run
+    with patch.object(audit, "record_alert") as alert:
+        assert audit.finalize_run(
+            db,
+            run_id="R-ERR",
+            main_result={"status": "success"},
+            signature_result={"status": "failed", "failed": 3},
+        ) == "partial_success"
+    assert alert.call_count == 1
+    assert alert.call_args.kwargs["severity"] == "error"
+
+
 @pytest.mark.parametrize("category", [
     "source_signature_select", "target_user_lookup_select", "target_picture_lock_select",
     "target_picture_update", "target_picture_insert", "target_commit", "target_readback",

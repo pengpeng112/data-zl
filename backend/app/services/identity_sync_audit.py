@@ -232,8 +232,35 @@ def finalize_run(
         )
         db.commit()
         if overall in {"partial_success", "failed", "misconfigured", "overdue"}:
+            # P2（227 阶段A）：主干软态 partial_success 且全部子任务零失败、
+            # 无错误分类时属"正常软态完成"，告警降级为 warn（避免每夜误报
+            # error 级噪音）；任何子任务失败或带错误分类仍保持 error。
+            total_subtask_failed = (
+                int(main_result.get("failed_count") or main_result.get("failed") or 0)
+                + int(signature_result.get("failed") or 0)
+                + int(title_result.get("failed") or 0)
+                + int(dept_result.get("failed") or 0)
+                + (int(cdms_dept_eff.get("failed") or 0) if cdms_dept_required else 0)
+                + int(login_sign_result.get("failed") or 0)
+            )
+            alert_severity = (
+                "warn"
+                if overall == "partial_success" and total_subtask_failed == 0 and not run.last_error_class
+                else "error"
+            )
+            alert_detail = {
+                "status": overall,
+                "subtask_statuses": {
+                    "main_account_sync": normalize_status(main_result.get("status")),
+                    "jhemr_signature_sync": normalize_status(signature_result.get("status")),
+                    "jhemr_education_title_sync": normalize_status(title_result.get("status")),
+                    "jhemr_user_dept_sync": normalize_status(dept_result.get("status")),
+                    "jhemr_login_sign_sync": normalize_status(login_sign_result.get("status")),
+                    **({"cdms_user_dept_sync": normalize_status(cdms_dept_eff.get("status"))} if cdms_dept_required else {}),
+                },
+            }
             try:
-                record_alert(db, run_id=run_id, alert_type=overall, severity="error", error_class=run.last_error_class, count=int(signature_result.get("failed") or 0) + int(title_result.get("failed") or 0) or 1, detail={"status": overall})
+                record_alert(db, run_id=run_id, alert_type=overall, severity=alert_severity, error_class=run.last_error_class, count=int(signature_result.get("failed") or 0) + int(title_result.get("failed") or 0) or 1, detail=alert_detail)
             except AuditWriteError:
                 # Alert-channel failure must not rewrite the authoritative run
                 # status; operators can query the original run fact.

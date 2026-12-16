@@ -176,7 +176,7 @@ def test_f2_04_snippet_sqlglot_legal_alias_on(db_session, fix2_world):
     assert "R1.EXAM_MASTER t2" in snippet and "R2.EXAM_REPORT t3" in snippet
     assert "ON t1." in snippet and "ON t2." in snippet
     # ON 子句不得再引用全限定表名（旧 Bug：别名不进 ON，Oracle/PG 报列无效）
-    body = "\n".join(l for l in snippet.splitlines() if not l.strip().startswith("--"))
+    body = "\n".join(line for line in snippet.splitlines() if not line.strip().startswith("--"))
     parsed = sqlglot.parse_one("SELECT *\n" + body, read="oracle")
     assert parsed is not None
     joins = [j for j in body.splitlines() if j.strip().upper().startswith("LEFT JOIN")]
