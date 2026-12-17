@@ -45,6 +45,7 @@ _PURE_LOGIC_FILES = (
     "test_repo_architecture_guards.py",
     "test_check_agent_docs.py",
     "test_identity_sync_null_modified_fix.py",
+    "test_dict_medical_direct_sync_fix.py",
 )
 
 

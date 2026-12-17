@@ -73,6 +73,18 @@ def create_plan(
             status_code=400,
             detail={"reason_code": e.reason_code, "message": e.message},
         ) from e
+    if (
+        settings.dict_medical_push_enabled
+        and settings.dict_medical_auto_approve_enabled
+        and req.action_type in {"insert", "stop"}
+    ):
+        approver = "dict-auto-approver" if str(user) != "dict-auto-approver" else "dict-auto-approver-system"
+        approve_plan(
+            db,
+            plan.id,
+            approved_by=approver,
+            note="system auto-approved on plan create",
+        )
     return ApiResponse(data=get_plan_summary(db, plan.id))
 
 

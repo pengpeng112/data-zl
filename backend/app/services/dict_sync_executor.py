@@ -49,6 +49,7 @@ from .dict_medical_push import (
 )
 from .medical_code_push import (
     _open_write_connection,
+    _resolve_serial_from_locked_max,
     _resolve_serial_from_whitelisted_sequence,
     _run_write_on_conn,
     _run_select_on_conn,
@@ -499,7 +500,12 @@ def _run_target_transaction(
         sql = validate_push_sql(sql, action_type=action_type, target_table=target_table)
         if target_table == "jhemr.jhdict_icd_vs_clinic" and params.get("serial_no") is None:
             seq = _whitelisted_serial_sequence()
-            if not seq:
+            strategy = (settings.jhemr_serial_strategy or "disabled").strip().lower()
+            if seq:
+                params["serial_no"] = _resolve_serial_from_whitelisted_sequence(conn, dialect, seq)
+            elif strategy == "max_plus_one_locked":
+                params["serial_no"] = _resolve_serial_from_locked_max(conn, dialect)
+            else:
                 raise HTTPException(
                     status_code=400,
                     detail=(
@@ -507,7 +513,6 @@ def _run_target_transaction(
                         "no DBA-whitelisted sequence is configured"
                     ),
                 )
-            params["serial_no"] = _resolve_serial_from_whitelisted_sequence(conn, dialect, seq)
             sql = validate_push_sql(sql, action_type=action_type, target_table=target_table)
         row_counts[key] = _run_write_on_conn(conn, dialect, sql, params)
         outcomes[key] = "inserted"

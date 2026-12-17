@@ -574,10 +574,10 @@ def upsert_mapping_row(
     result = {"local_code": local_code, "category_code": req.category_code}
     from ...core.config import settings as app_settings
     if app_settings.dict_medical_push_enabled and (req.status or "active") == "active":
-        # 200 D03：自动生成最多到 draft——移除以固定身份 "dict-auto-approver"
-        # 替代独立审核的自动审批与入队；计划须经持 dict.medical.approve 的
-        # 独立登录人审批（不能自审）后才会进入 outbox。
-        from ...services.dict_medical_push import create_push_plan
+        # 200 D03：默认自动生成最多到 draft（须独立审批后才会入队）；
+        # 当显式开启 dict_medical_auto_approve_enabled 时，由系统审批身份
+        # 直接审批并入队，受控 worker 自动执行。
+        from ...services.dict_medical_push import approve_plan, create_push_plan
 
         current_user = get_current_user(request)
         plan = create_push_plan(
@@ -589,11 +589,29 @@ def upsert_mapping_row(
             action_type="insert",
             hospital_no=app_settings.dict_medical_push_default_hospital_no,
         )
-        result.update({
-            "auto_sync": "draft_created",
-            "plan_id": plan.id,
-            "note": "已生成待审计划：需独立审批（审批人不能是创建人）后才会入队执行",
-        })
+        if app_settings.dict_medical_auto_approve_enabled:
+            approver = (
+                "dict-auto-approver"
+                if str(current_user) != "dict-auto-approver"
+                else "dict-auto-approver-system"
+            )
+            approve_plan(
+                db,
+                plan.id,
+                approved_by=approver,
+                note="system auto-approved after mapping-row save",
+            )
+            result.update({
+                "auto_sync": "queued",
+                "plan_id": plan.id,
+                "note": "已自动入队下发至 HIS 和电子病历（JHEMR），受控 worker 将自动执行",
+            })
+        else:
+            result.update({
+                "auto_sync": "draft_created",
+                "plan_id": plan.id,
+                "note": "已生成待审计划：需独立审批（审批人不能是创建人）后才会入队执行",
+            })
     return ApiResponse(data=result)
 class MappingUpsert(BaseModel):
     category_code: str

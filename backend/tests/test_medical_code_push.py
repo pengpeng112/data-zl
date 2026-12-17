@@ -177,8 +177,10 @@ def test_apply_one_dry_run_and_apply_gate(client: TestClient, monkeypatch):
         "limit_flag": "",
     }
     action = build_jhemr_diagnosis_dict_insert(row, "H001").to_dict()
-    assert action["params"]["input_code"] == "JDDMXSXCDJXNGS"
-    assert action["params"]["pym"] == "JDDMXSXCDJXNGS"
+    assert action["params"]["diagnosis_code"] == "I63.001"
+    assert action["params"]["diagnosis_name"] == "基底动脉血栓形成脑梗死"
+    assert action["params"]["input_code"] == "JDDMXSXCNGS"
+    assert action["params"]["pym"] == "JDDMXSXCNGS"
 
     # API dry_run
     resp = client.post("/api/v1/dict-medical/push/apply-one", json={"action": action, "mode": "dry_run"})

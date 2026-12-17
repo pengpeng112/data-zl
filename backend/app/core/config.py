@@ -74,6 +74,11 @@ class Settings(BaseSettings):
     # sequence. MAX+1 allocation is prohibited even when a caller claims to be
     # the sole writer.
     jhemr_serial_whitelisted_sequence: str = ""
+    # serial_no allocation strategy: default "disabled" keeps fail-closed
+    # (whitelisted sequence only). Only when the deployment explicitly sets
+    # APP_JHEMR_SERIAL_STRATEGY=max_plus_one_locked does the platform enable
+    # the transaction-locked MAX(serial_no)+1 path for jhdict_icd_vs_clinic.
+    jhemr_serial_strategy: str = "disabled"
 
     # HIS identity sync to CDMS/JHEMR (plan 103/107): default OFF.
     identity_sync_enabled: bool = False

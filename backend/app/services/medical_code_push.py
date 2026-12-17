@@ -483,13 +483,22 @@ def build_jhemr_diagnosis_dict_insert(row: dict[str, Any], hospital_no: str) -> 
         "%(hospital_no)s, %(pym)s, %(ybhm)s"
         ")"
     )
+    national_code = row.get("national_code") or ""
+    national_name = row.get("national_name") or ""
+    # In-hospital extension rows reuse the national standard name so the main
+    # dictionary entry matches the existing national-code rows by name; a
+    # local-only name would collide with the national main dictionary.
+    if national_code and national_code != row["local_code"] and national_name:
+        dict_name = national_name
+    else:
+        dict_name = row["local_name"]
     params = {
         # The main dictionary is keyed by the national standard code. The
         # local extension is kept in the clinic mapping and contrast rows.
         "diagnosis_code": row["national_code"] or row["local_code"],
-        "diagnosis_name": row["local_name"][:300],
-        "input_code": _pinyin_initials(row["local_name"], max_length=50),
-        "pym": _pinyin_initials(row["local_name"], max_length=50),
+        "diagnosis_name": dict_name[:300],
+        "input_code": _pinyin_initials(dict_name, max_length=50),
+        "pym": _pinyin_initials(dict_name, max_length=50),
         "hospital_no": hospital_no,
         "ybhm": row["ybhm_to_write"],
     }
@@ -1067,6 +1076,26 @@ def _whitelisted_serial_sequence() -> str | None:
     return validate_sequence_identifier(raw)
 
 
+def _resolve_serial_from_locked_max(conn: Any, dialect: str) -> int:
+    """Allocate max(serial_no)+1 while holding a target-table transaction lock.
+
+    Opt-in only when settings.jhemr_serial_strategy == 'max_plus_one_locked'.
+    Commit/rollback is owned by the caller so allocation and insert stay atomic.
+    """
+    if dialect != "postgresql":
+        raise HTTPException(status_code=400, detail="locked max+1 is supported only for JHEMR/Vastbase")
+    with conn.cursor() as cur:
+        cur.execute("LOCK TABLE jhemr.jhdict_icd_vs_clinic IN EXCLUSIVE MODE")
+        cur.execute(
+            "SELECT COALESCE(MAX(serial_no), 0) + 1 "
+            "FROM jhemr.jhdict_icd_vs_clinic"
+        )
+        row = cur.fetchone()
+    if not row or row[0] is None:
+        raise HTTPException(status_code=500, detail="failed to allocate JHEMR serial_no")
+    return int(row[0])
+
+
 def _open_write_connection(source: AssetDataSource):
     """Open ONE write connection to the target; caller owns commit/rollback/close.
 
@@ -1517,20 +1546,26 @@ def apply_one_action(
             detail=f"source {source_code} has no dedicated write credential",
         )
 
-    # fill serial_no if needed (plan 112 A3: whitelisted sequence only, never MAX+1)
+    # fill serial_no if needed: DBA-whitelisted sequence first; the locked
+    # MAX+1 path only applies when the deployment explicitly opts in via
+    # APP_JHEMR_SERIAL_STRATEGY=max_plus_one_locked (default stays fail-closed).
     if (
         target_table == "jhemr.jhdict_icd_vs_clinic"
         and params.get("serial_no") is None
     ):
         sequence_name = _whitelisted_serial_sequence()
-        if not sequence_name:
+        strategy = (settings.jhemr_serial_strategy or "disabled").strip().lower()
+        if not sequence_name and strategy != "max_plus_one_locked":
             raise HTTPException(
                 status_code=400,
                 detail="jhemr.jhdict_icd_vs_clinic needs serial_no but no DBA-whitelisted sequence is configured",
             )
         conn, dialect = _open_write_connection(source)
         try:
-            next_serial = _resolve_serial_from_whitelisted_sequence(conn, dialect, sequence_name)
+            if sequence_name:
+                next_serial = _resolve_serial_from_whitelisted_sequence(conn, dialect, sequence_name)
+            else:
+                next_serial = _resolve_serial_from_locked_max(conn, dialect)
             params = {**params, "serial_no": next_serial}
             sql = validate_push_sql(sql, action_type=action_type, target_table=target_table)
         finally:
