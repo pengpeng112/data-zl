@@ -1144,10 +1144,17 @@ def _open_write_connection(source: AssetDataSource):
     if db_type in {"postgresql", "vastbase"}:
         import psycopg
         # QA ST-011：对齐 Oracle 分支的超时纪律，防 outbox worker 线程永久挂起。
+        # Vastbase/openGauss 不识别 PG 专有参数 lock_timeout，且非超管禁止设
+        # lockwait_timeout，故 vastbase 仅设置 statement_timeout=60000。
+        conn_options = (
+            "-c statement_timeout=60000"
+            if db_type == "vastbase"
+            else "-c statement_timeout=60000 -c lock_timeout=15000"
+        )
         conn = psycopg.connect(
             host=host, port=port, dbname=database, user=user, password=password,
             connect_timeout=15,
-            options="-c statement_timeout=60000 -c lock_timeout=15000",
+            options=conn_options,
         )
         return conn, "postgresql"
 

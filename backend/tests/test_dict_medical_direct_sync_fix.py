@@ -288,3 +288,39 @@ def test_upsert_mapping_row_auto_approves_when_enabled(monkeypatch):
     assert resp.data["plan_id"] == 88
     assert len(approve_calls) == 1
     assert approve_calls[0]["approved_by"] == "dict-auto-approver"
+
+
+def test_open_write_connection_vastbase_omits_pg_lock_timeout(monkeypatch):
+    import psycopg
+    from app.services import medical_code_push
+
+    captured: list[dict] = []
+
+    def fake_connect(**kwargs):
+        captured.append(kwargs)
+        return MagicMock()
+
+    monkeypatch.setattr(medical_code_push, "resolve", lambda ref: ("xtwh", "dummy"))
+    monkeypatch.setattr(psycopg, "connect", fake_connect)
+
+    vb_src = SimpleNamespace(
+        source_code="jhemr_vastbase_test",
+        db_type="vastbase",
+        write_policy="medical_dict_push",
+        write_credential_ref="file:///dummy",
+        target_host="10.10.8.177",
+        host_masked=None,
+        port=5432,
+        service_name=None,
+        database_name="jhemr",
+    )
+    _, dialect_vb = medical_code_push._open_write_connection(vb_src)
+    assert dialect_vb == "postgresql"
+    assert captured[-1]["options"] == "-c statement_timeout=60000"
+    assert "lock_timeout" not in captured[-1]["options"]
+
+    pg_src = SimpleNamespace(**{**vb_src.__dict__, "db_type": "postgresql"})
+    _, dialect_pg = medical_code_push._open_write_connection(pg_src)
+    assert dialect_pg == "postgresql"
+    assert captured[-1]["options"] == "-c statement_timeout=60000 -c lock_timeout=15000"
+
