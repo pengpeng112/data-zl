@@ -238,6 +238,7 @@ class SqlTargetApplyExecutor:
 
             affected = 0
             deleted = 0
+            skipped: list[dict] = []  # S121 Layer2 行级跳过（仅 MERGE 路径填充）
             if request.mode == "REPLACE_MONTH":
                 deleted = conn.delete_rows(
                     cfg.table, cfg.key_columns,
@@ -267,18 +268,49 @@ class SqlTargetApplyExecutor:
                     elif action == UPDATE and key in locked:
                         updates.append(row)
                     # NO_CHANGE / CONFLICT / 重复键错分类：跳过（隔离账在控制面）
+                # S121 Layer2：优先行级跳过写（SAVEPOINT 降级），连接无
+                # _resilient 能力（PG/Fake）时回落原方法保持零破坏
                 if inserts:
-                    affected += conn.insert_rows(
-                        cfg.table, columns,
-                        [_with_system_time(r) for r in inserts],
-                    )
+                    resilient = getattr(conn, "insert_rows_resilient", None)
+                    if callable(resilient):
+                        n, skip = resilient(
+                            cfg.table, columns,
+                            [_with_system_time(r) for r in inserts],
+                            key_columns=cfg.key_columns,
+                        )
+                        affected += n
+                        skipped.extend(skip)
+                    else:
+                        affected += conn.insert_rows(
+                            cfg.table, columns,
+                            [_with_system_time(r) for r in inserts],
+                        )
                 if updates:
-                    affected += conn.update_rows(
-                        cfg.table, columns,
-                        [_with_system_time(r) for r in updates],
-                        key_columns=cfg.key_columns,
+                    resilient = getattr(conn, "update_rows_resilient", None)
+                    if callable(resilient):
+                        n, skip = resilient(
+                            cfg.table, columns,
+                            [_with_system_time(r) for r in updates],
+                            key_columns=cfg.key_columns,
+                        )
+                        affected += n
+                        skipped.extend(skip)
+                    else:
+                        affected += conn.update_rows(
+                            cfg.table, columns,
+                            [_with_system_time(r) for r in updates],
+                            key_columns=cfg.key_columns,
+                        )
+                # 契约 C 熔断：跳行 >=20 且 >20% → 整事务回滚（防雪崩；
+                # 小样本 <20 行不误触发）
+                total_dml = len(inserts) + len(updates)
+                if total_dml > 0 and len(skipped) >= 20 and (
+                        len(skipped) / total_dml) > 0.20:
+                    raise ContractViolation(
+                        f"ROW_SKIP_CIRCUIT_BREAKER: 跳行 {len(skipped)}/{total_dml} "
+                        "超过 20% 阈值，整批回滚"
                     )
-                if affected != len(inserts) + len(updates):
+                if affected + len(skipped) != total_dml:
                     raise ContractViolation("DML_ROWCOUNT_MISMATCH：实际写入行数与计划不符，回滚")
             # 同事务回执：与业务 DML 同一事务持久化（COMMIT 前写入）
             if cfg.receipt_table:
@@ -332,6 +364,7 @@ class SqlTargetApplyExecutor:
             committed=True,
             operation_id=operation_id,
             rows_affected=affected,
+            skipped_rows=tuple(skipped),
             credential=TargetCommitCredential(
                 operation_id=operation_id,
                 batch_id=request.manifest.batch_id,
@@ -354,6 +387,7 @@ class FakeTargetConnection:
         key_columns: Sequence[str] = ("K1",),
         ambiguous_commit: bool = False,
         clock: Callable[[], datetime] | None = None,
+        row_error_injector: Callable[[Mapping, str], None] | None = None,
     ) -> None:
         self.rows: dict[tuple, Mapping] = dict(rows or {})
         self.key_columns = tuple(key_columns)
@@ -366,6 +400,9 @@ class FakeTargetConnection:
         self._clock = clock or datetime.now
         self._snapshot: dict[tuple, Mapping] | None = None
         self._pending_receipts: dict[str, Mapping] = {}
+        # S121 测试钩子：row_error_injector(row, op) 在写每行前调用，
+        # 抛异常即模拟该行 ORA 违规（隔离验收注入专用，真实路径 None）
+        self.row_error_injector = row_error_injector
 
     def begin(self) -> None:
         self.in_transaction = True
@@ -427,6 +464,74 @@ class FakeTargetConnection:
             count += 1
         self.updated_count += count
         return count
+
+    def _inject(self, row: Mapping, op: str) -> None:
+        if self.row_error_injector is not None:
+            self.row_error_injector(row, op)
+
+    def insert_rows_resilient(
+        self,
+        table: str,
+        columns: Sequence[str],
+        rows: Sequence[Mapping],
+        *,
+        key_columns: Sequence[str],
+    ) -> tuple[int, list[dict]]:
+        """S121 测试用行级跳过版：注入器抛白名单形态错误时跳行记 skipped。"""
+        count = 0
+        skipped: list[dict] = []
+        for row in rows:
+            key = tuple(row.get(c) for c in key_columns)
+            try:
+                self._inject(row, "INSERT")
+            except Exception as exc:  # noqa: BLE001 - 注入器专用
+                skipped.append({
+                    "key": key, "op": "INSERT",
+                    "ora_code": getattr(exc, "ora_code", None) or "ORA-02290",
+                    "column": getattr(exc, "column", None),
+                    "reason": str(exc).splitlines()[0][:120],
+                })
+                continue
+            if key in self.rows:
+                raise ContractViolation(f"唯一键冲突（INSERT 撞既有键）: {key}")
+            self.rows[key] = {c: row.get(c) for c in columns}
+            count += 1
+        self.inserted_count += count
+        return count, skipped
+
+    def update_rows_resilient(
+        self,
+        table: str,
+        columns: Sequence[str],
+        rows: Sequence[Mapping],
+        *,
+        key_columns: Sequence[str],
+    ) -> tuple[int, list[dict]]:
+        """S121 测试用行级跳过版：注入器抛白名单形态错误时跳行记 skipped。"""
+        count = 0
+        skipped: list[dict] = []
+        for row in rows:
+            key = tuple(row.get(c) for c in key_columns)
+            try:
+                self._inject(row, "UPDATE")
+            except Exception as exc:  # noqa: BLE001 - 注入器专用
+                skipped.append({
+                    "key": key, "op": "UPDATE",
+                    "ora_code": getattr(exc, "ora_code", None) or "ORA-02290",
+                    "column": getattr(exc, "column", None),
+                    "reason": str(exc).splitlines()[0][:120],
+                })
+                continue
+            if key not in self.rows:
+                raise ContractViolation(f"UPDATE 目标键不存在: {key}")
+            merged = dict(self.rows[key])
+            for c in columns:
+                if c in row:
+                    merged[c] = row.get(c)
+            self.rows[key] = merged
+            count += 1
+        self.updated_count += count
+        return count, skipped
 
     def find_receipt(self, receipt_table: str, operation_id: str) -> Mapping | None:
         return self.receipts.get(operation_id)

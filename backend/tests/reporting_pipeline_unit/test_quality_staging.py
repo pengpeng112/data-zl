@@ -187,13 +187,21 @@ class TestQualityIsolationContinue(unittest.TestCase):
         self.assertTrue(any(i.rule == "BYTE_LENGTH" for i in outcome.issues))
 
     def test_precision_rule(self):
+        # S124 Oracle NUMBER(p,s) 真实语义：超出 scale 的小数位按 ROUND_HALF_UP
+        # 舍入后若 abs < 10**(p-s) 合法（不误杀 1.001）；舍入后 >= 10**(p-s) 拦截。
         service = self._service()
-        rows = [{"PATIENT_ID": "P1", "VISIT_ID": "1", "DIAG": "x", "AMOUNT": Decimal("1.001")}]
+        rows = [
+            {"PATIENT_ID": "P1", "VISIT_ID": "1", "DIAG": "x", "AMOUNT": Decimal("1.001")},
+            {"PATIENT_ID": "P2", "VISIT_ID": "1", "DIAG": "x", "AMOUNT": Decimal("9999999999.995")},
+            {"PATIENT_ID": "P3", "VISIT_ID": "1", "DIAG": "x", "AMOUNT": Decimal("10000000000.00")},
+        ]
         outcome = service.verify(
             rows, rules=[PrecisionRule(column="AMOUNT", precision=12, scale=2)],
-            known_parent_keys={("P1",)},
+            known_parent_keys={("P1",), ("P2",), ("P3",)},
         )
-        self.assertEqual(outcome.classifications[0], QUARANTINED)
+        self.assertEqual(outcome.classifications[0], VALID)
+        self.assertEqual(outcome.classifications[1], QUARANTINED)
+        self.assertEqual(outcome.classifications[2], QUARANTINED)
 
     def test_enum_rule(self):
         service = self._service()

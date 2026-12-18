@@ -162,10 +162,23 @@ def test_lost_fence_before_commit_rolls_back():
 
 def test_short_dml_count_cannot_commit_receipt():
     class ShortWriter(FakeTargetConnection):
+        insert_rows_resilient = None
+
         def insert_rows(self, *args):
             super().insert_rows(*args)
             return 0
     conn = ShortWriter()
+    executor = SqlTargetApplyExecutor(lambda: conn, _EXEC_CONFIG, simulation=True)
+    with pytest.raises(c.ContractViolation, match="DML_ROWCOUNT_MISMATCH"):
+        executor.execute(_apply_request([{"K1": "k", "V1": "new"}]), ApplyPlan([(("k",), "INSERT")], {}))
+    assert conn.rows == {} and conn.receipts == {}
+
+
+def test_short_resilient_dml_count_cannot_commit_receipt():
+    class ShortResilientWriter(FakeTargetConnection):
+        def insert_rows_resilient(self, table, columns, rows, *, key_columns):
+            return 0, []
+    conn = ShortResilientWriter()
     executor = SqlTargetApplyExecutor(lambda: conn, _EXEC_CONFIG, simulation=True)
     with pytest.raises(c.ContractViolation, match="DML_ROWCOUNT_MISMATCH"):
         executor.execute(_apply_request([{"K1": "k", "V1": "new"}]), ApplyPlan([(("k",), "INSERT")], {}))

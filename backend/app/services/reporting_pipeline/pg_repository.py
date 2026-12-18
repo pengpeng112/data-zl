@@ -1116,18 +1116,38 @@ class SqlAlchemyControlRepository:
         rows_quarantined: int = 0,
         detail_ref: str | None = None,
     ) -> None:
+        """幂等 UPSERT / 重开语义（S121 缺陷2修复）。
+
+        旧行为：同 (batch_id, group_key) 已存在（含人工 RESOLVED 的组）即抛
+        ContractViolation——重跑批再次命中未决异常直接崩，曾挡住
+        EMR_EXAM_IMAGE_REP 11-14 的 111 行合法装载。
+        新行为：OPEN 组原位刷新；RESOLVED 组在重跑再次命中未决异常时重新
+        开启（清空 resolved_at/resolution_evidence 留痕）。
+        """
         with self._sessions() as session:
             with session.begin():
-                exists = session.execute(
-                    select(AssetReportingQuarantineGroup.id).where(
+                existing = session.execute(
+                    select(AssetReportingQuarantineGroup).where(
                         AssetReportingQuarantineGroup.batch_id == batch_id,
                         AssetReportingQuarantineGroup.group_key == group_key,
                     )
                 ).scalar_one_or_none()
-                if exists is not None:
-                    raise ContractViolation(
-                        f"隔离组已登记: {batch_id}/{group_key}"
-                    )
+                if existing is not None:
+                    if existing.state == "OPEN":
+                        existing.reason = reason
+                        existing.error_code = error_code
+                        existing.rows_quarantined = rows_quarantined
+                        existing.detail_ref = detail_ref
+                        return
+                    # 原 RESOLVED 组在重跑时再次命中未决异常 -> 重新开启并留痕
+                    existing.state = "OPEN"
+                    existing.reason = reason
+                    existing.error_code = error_code
+                    existing.rows_quarantined = rows_quarantined
+                    existing.detail_ref = detail_ref
+                    existing.resolved_at = None
+                    existing.resolution_evidence = None
+                    return
                 session.add(
                     AssetReportingQuarantineGroup(
                         batch_id=batch_id,

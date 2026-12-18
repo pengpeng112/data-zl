@@ -3,7 +3,11 @@ import datetime as dt
 import unittest
 
 from app.services.reporting_pipeline.readback_types import ColumnMeta, _encode_for_hash
-from app.services.reporting_pipeline.source_factory import PgProjectionQueryBuilder
+from app.services.reporting_pipeline.source_factory import (
+    OracleProjectionQueryBuilder,
+    PgProjectionQueryBuilder,
+    _oracle_outer_name,
+)
 from app.services.reporting_pipeline.target_factory import OracleTargetConnection
 
 
@@ -84,6 +88,31 @@ class TestPgProjection(unittest.TestCase):
         self.assertIn('FROM "public"."v_EMR_BLOOD_DIALY_ORDER"', sql)
         self.assertIn('"USAGE" AS "USAGE_"', sql)
         self.assertIn('"ORDER_DATE" >= %s', sql)
+
+
+class TestOracleOuterName(unittest.TestCase):
+    def test_folds_expression_alias_in_outer_select(self):
+        from app.services.reporting_pipeline.planner import TimeWindow
+
+        self.assertEqual(_oracle_outer_name("DATETIME AS VISIT_DATE"), "VISIT_DATE")
+        self.assertEqual(_oracle_outer_name("NULL as EXTRA_COL"), "EXTRA_COL")
+        self.assertEqual(_oracle_outer_name("ID"), "ID")
+
+        class _OraSpec:
+            canonical_table = "EMR_OUTPATIENT_RECIPE_ITEM"
+            source_object = "ODS.V_EMR_OUTPATIENT_RECIPE_ITEM"
+            projection = [
+                _F("ID", "ID"),
+                _F("DATETIME AS VISIT_DATE", "VISIT_DATE"),
+            ]
+            anchor_column = "DATETIME"
+            stable_key = ["ID"]
+
+        start = dt.datetime(2026, 11, 16, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+        sql, _ = OracleProjectionQueryBuilder(_OraSpec())(
+            TimeWindow(start, start + dt.timedelta(days=1)), None, 100
+        )
+        self.assertTrue(sql.startswith("SELECT ID, VISIT_DATE FROM (SELECT ID, DATETIME AS VISIT_DATE FROM"))
 
 
 if __name__ == "__main__":

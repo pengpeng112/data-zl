@@ -12,7 +12,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Mapping, Sequence
 
 from app.services.reporting_pipeline.contracts import BatchManifest
@@ -55,6 +55,39 @@ class PrecisionRule:
 class EnumRule:
     column: str
     allowed: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class RangeRule:
+    """数值/字符串范围（DBOPER CHECK BETWEEN / >=）。
+
+    lexical=True 按 Python 字符串字典序比较，精准对应 Oracle
+    VARCHAR2 列的 BETWEEN '0' AND '11'（'2' > '11' 字典序陷阱）；
+    lexical=False 先 Decimal(str(value)) 精确数值比较，非数值即违规。
+    """
+
+    column: str
+    min_val: float | str | None = None
+    max_val: float | str | None = None
+    min_inclusive: bool = True
+    max_inclusive: bool = True
+    lexical: bool = False
+
+
+@dataclass(frozen=True)
+class RegexRule:
+    """正则值域（DBOPER CHECK REGEXP_LIKE，如 ^[0-9]{6}$）。"""
+
+    column: str
+    pattern: str
+
+
+@dataclass(frozen=True)
+class ModIntRule:
+    """正整数（DBOPER CHECK SN > 0 AND MOD(SN,1)=0）。"""
+
+    column: str
+    gt: int = 0
 
 
 @dataclass(frozen=True)
@@ -137,7 +170,8 @@ class QualityService:
         quarantined_groups: set[tuple] = set()
         for issue in issues:
             if issue.rule in ("REQUIRED", "TYPE", "BYTE_LENGTH", "PRECISION",
-                              "ENUM", "DUPLICATE_CONFLICT"):
+                              "ENUM", "DUPLICATE_CONFLICT",
+                              "RANGE", "REGEX", "MOD_INT", "DOMAIN_CHECK"):
                 quarantined_groups.add(issue.group_key)
 
         pending_parent_groups: set[tuple] = set()
@@ -210,23 +244,121 @@ class QualityService:
                     try:
                         dec = value if isinstance(value, Decimal) else Decimal(str(value))
                     except InvalidOperation:
+                        # detail 不含原始值（PII 铁律），仅类型摘要
                         out.append(RowIssue(idx, group_key, rule.column, "PRECISION",
-                                            f"非数值 {value!r}"))
+                                            f"非数值（{type(value).__name__}）无法按 "
+                                            f"NUMBER({rule.precision},{rule.scale}) 校验"))
                         continue
-                    digits, exponent = dec.as_tuple()[1:]
-                    significant = len([d for d in digits if d != 0]) or 1
-                    scale = max(-exponent, 0)
-                    if significant > rule.precision or scale > rule.scale:
+                    # Oracle NUMBER(p,s) 真实语义（S124 P0 修复：S121 口径
+                    # 严于 Oracle——把"小数位 > scale"也拒绝，但 Oracle 对
+                    # 超出 scale 的小数位静默四舍五入（ROUND_HALF_UP），
+                    # 仅当舍入后 abs >= 10**(p-s) 才报 ORA-01438。
+                    # 实证：EMR_CONSUMABLES.AMOUNT NUMBER(5,0) 源传
+                    # Decimal('1.0')，S121 口径 1195/1195 全误杀+熔断。
+                    # 对照：122 轨 ext9/oracle_writer.py BLOOD_ML 同款坑
+                    # 同款修正。NUMBER(5,0)：99999.4 过/99999.5 拦；
+                    # NUMBER(5,2)：999.994 过/999.995 拦、1000 拦。
+                    if not dec.is_finite():
                         out.append(RowIssue(
                             idx, group_key, rule.column, "PRECISION",
-                            f"精度超限 significant={significant}>{rule.precision}"
-                            f" 或 scale={scale}>{rule.scale}",
+                            f"非有限数值无法按 NUMBER({rule.precision},{rule.scale}) 校验",
+                        ))
+                        continue
+                    q = Decimal(1) if rule.scale == 0 else Decimal(10) ** (-rule.scale)
+                    rounded = dec.quantize(q, rounding=ROUND_HALF_UP)
+                    limit = Decimal(10) ** (rule.precision - rule.scale)
+                    if abs(rounded) >= limit:
+                        out.append(RowIssue(
+                            idx, group_key, rule.column, "PRECISION",
+                            f"精度超限：舍入后超出 NUMBER({rule.precision},{rule.scale})"
+                            f" 允许范围",
                         ))
             elif isinstance(rule, EnumRule):
                 value = row.get(rule.column)
                 if value is not None and str(value) not in rule.allowed:
-                    out.append(RowIssue(idx, group_key, rule.column, "ENUM",
-                                        f"值 {value!r} 不在值域"))
+                    # detail 禁含原始值（杜绝 PII 进 PG reason/日志），
+                    # 仅保留类型/长度摘要
+                    out.append(RowIssue(
+                        idx, group_key, rule.column, "ENUM",
+                        f"值不在允许值域内（{type(value).__name__}，"
+                        f"len={len(str(value))}，候选 {len(rule.allowed)} 项）",
+                    ))
+            elif isinstance(rule, RangeRule):
+                value = row.get(rule.column)
+                if value is None:
+                    continue  # NOT NULL 独立由 RequiredRule 判定，避免重复错误
+                if rule.lexical:
+                    # Oracle VARCHAR2 字典序 BETWEEN（AGE_MONTH '0'..'11' 陷阱：
+                    # '2' > '11' 按字典序越界，数字比较会放过它）
+                    text = str(value)
+                    lo = None if rule.min_val is None else str(rule.min_val)
+                    hi = None if rule.max_val is None else str(rule.max_val)
+                    below = lo is not None and (
+                        text < lo if rule.min_inclusive else text <= lo
+                    )
+                    above = hi is not None and (
+                        text > hi if rule.max_inclusive else text >= hi
+                    )
+                    if below or above:
+                        out.append(RowIssue(
+                            idx, group_key, rule.column, "DOMAIN_CHECK",
+                            "值超出字符串字典序范围"
+                            f" [{lo!r}, {hi!r}]",
+                        ))
+                else:
+                    try:
+                        dec = value if isinstance(value, Decimal) else Decimal(str(value))
+                    except InvalidOperation:
+                        out.append(RowIssue(idx, group_key, rule.column, "RANGE",
+                                            f"非数值（{type(value).__name__}）无法比较数值范围"))
+                        continue
+                    lo = None if rule.min_val is None else Decimal(str(rule.min_val))
+                    hi = None if rule.max_val is None else Decimal(str(rule.max_val))
+                    below = lo is not None and (
+                        dec < lo if rule.min_inclusive else dec <= lo
+                    )
+                    above = hi is not None and (
+                        dec > hi if rule.max_inclusive else dec >= hi
+                    )
+                    if below or above:
+                        out.append(RowIssue(
+                            idx, group_key, rule.column, "DOMAIN_CHECK",
+                            f"值超出允许范围 [{rule.min_val}, {rule.max_val}]",
+                        ))
+            elif isinstance(rule, RegexRule):
+                value = row.get(rule.column)
+                if value is None:
+                    continue
+                import re as _re
+
+                if not _re.fullmatch(rule.pattern, str(value)):
+                    out.append(RowIssue(
+                        idx, group_key, rule.column, "DOMAIN_CHECK",
+                        f"值不匹配正则 {rule.pattern}",
+                    ))
+            elif isinstance(rule, ModIntRule):
+                value = row.get(rule.column)
+                if value is None:
+                    continue
+                # S124：补 Decimal 分支（Oracle NUMBER 列读回即 Decimal，
+                # 旧口径 isinstance(int) 会把 Decimal('1') 误杀）
+                if isinstance(value, bool):
+                    ok = False
+                elif isinstance(value, int):
+                    ok = value > rule.gt
+                elif isinstance(value, Decimal):
+                    ok = (value.is_finite()
+                          and value == value.to_integral_value()
+                          and value > rule.gt)
+                elif isinstance(value, float):
+                    ok = value.is_integer() and value > rule.gt
+                else:
+                    ok = False
+                if not ok:
+                    out.append(RowIssue(
+                        idx, group_key, rule.column, "DOMAIN_CHECK",
+                        f"值不是 > {rule.gt} 的整数",
+                    ))
             elif isinstance(rule, TypeRule):
                 value = row.get(rule.column)
                 if value is None:

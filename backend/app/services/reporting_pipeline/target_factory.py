@@ -409,6 +409,91 @@ class OracleTargetConnection:
             out.append(bound)
         return out
 
+    # ---- S121 Layer2：行级跳过（共享契约 B 白名单 + SAVEPOINT 降级）----
+
+    # 可跳过的行级数据质量/格式/约束 ORA 错误（单行违规，跳行记死信继续）
+    ROW_SKIP_ORA_CODES = (
+        "ORA-00001", "ORA-01400", "ORA-01407", "ORA-01438",
+        "ORA-01722", "ORA-01830", "ORA-01843", "ORA-01847",
+        "ORA-01858", "ORA-01861", "ORA-02290", "ORA-12899",
+    )
+
+    @staticmethod
+    def _ora_code_of(exc: Exception) -> str | None:
+        import re as _re
+
+        m = _re.search(r"ORA-\d{5}", str(exc))
+        return m.group(0) if m else None
+
+    @staticmethod
+    def _sanitize_skip_reason(err_msg: str) -> str:
+        """脱敏摘要：首行截 120 字符，引号内可能的原值以 <VAL> 遮蔽。"""
+        import re as _re
+
+        first = err_msg.splitlines()[0][:120] if err_msg else ""
+        return _re.sub(r"'[^']*'", "'<VAL>'", first)
+
+    @staticmethod
+    def _skip_column_from_error(err_msg: str) -> str | None:
+        """从 ORA 错误串提取列名（DBOPER.<COL> / "TABLE"."COL" 形态）。"""
+        import re as _re
+
+        m = _re.search(r'(?:DBOPER\.)?"?([A-Za-z_][A-Za-z0-9_#$]*)"?\."?([A-Za-z_][A-Za-z0-9_#$]*)"?', err_msg)
+        if m and m.group(1).upper() != "ORA":
+            return m.group(2).upper()
+        m = _re.search(r'column[:\s]+([A-Za-z_][A-Za-z0-9_#$]*)', err_msg, _re.IGNORECASE)
+        return m.group(1).upper() if m else None
+
+    def _executemany_with_savepoint(
+        self,
+        sql: str,
+        prepared_rows: list[dict],
+        key_columns: Sequence[str],
+        op_name: str,
+    ) -> tuple[int, list[dict]]:
+        """executemany 按 500 行分块 + SAVEPOINT；白名单行级 ORA 逐行降级。
+
+        返回 (affected, skipped)：skipped 每项 {key, op, ora_code, column,
+        reason}（脱敏，绝不含原始值）；非白名单系统级 ORA（列失效/表空间满/
+        断网/死锁等）直接 raise 触发上层整事务回滚（契约 B 红线）。"""
+        conn = self._connection()
+        cursor = conn.cursor()
+        affected = 0
+        skipped: list[dict] = []
+        try:
+            for start in range(0, len(prepared_rows), self.CHUNK):
+                chunk = prepared_rows[start : start + self.CHUNK]
+                cursor.execute("SAVEPOINT sp_r189_chunk")
+                try:
+                    cursor.executemany(sql, chunk)
+                    affected += len(chunk)
+                except Exception as exc:  # noqa: BLE001 - 走白名单判定
+                    code = self._ora_code_of(exc)
+                    if code is None or code not in self.ROW_SKIP_ORA_CODES:
+                        raise  # 系统级错误：整事务回滚
+                    cursor.execute("ROLLBACK TO SAVEPOINT sp_r189_chunk")
+                    for bound_row in chunk:
+                        key = tuple(bound_row.get(c.lower()) for c in key_columns)
+                        cursor.execute("SAVEPOINT sp_r189_row")
+                        try:
+                            cursor.execute(sql, bound_row)
+                            affected += 1
+                        except Exception as row_exc:  # noqa: BLE001
+                            row_code = self._ora_code_of(row_exc)
+                            if row_code is None or row_code not in self.ROW_SKIP_ORA_CODES:
+                                raise  # 单行重试中出现系统级错误：整事务回滚
+                            cursor.execute("ROLLBACK TO SAVEPOINT sp_r189_row")
+                            skipped.append({
+                                "key": key,
+                                "op": op_name,
+                                "ora_code": row_code,
+                                "column": self._skip_column_from_error(str(row_exc)),
+                                "reason": self._sanitize_skip_reason(str(row_exc)),
+                            })
+        finally:
+            cursor.close()
+        return affected, skipped
+
     def insert_rows(self, table, columns, rows) -> int:
         if not rows:
             return 0
@@ -425,6 +510,22 @@ class OracleTargetConnection:
             return len(rows)
         finally:
             cursor.close()
+
+    def insert_rows_resilient(
+        self, table, columns, rows, *, key_columns
+    ) -> tuple[int, list[dict]]:
+        """S121：insert_rows 的行级跳过版（原 insert_rows 签名/语义不变）。"""
+        if not rows:
+            return 0, []
+        table_name = self._ident(table)
+        collist = ", ".join(self._ident(c) for c in columns)
+        ph = ", ".join(f":{c.lower()}" for c in columns)
+        return self._executemany_with_savepoint(
+            f"INSERT INTO {table_name} ({collist}) VALUES ({ph})",
+            self._dml_rows(rows, columns, table),
+            tuple(key_columns),
+            "INSERT",
+        )
 
     def update_rows(self, table, columns, rows, *, key_columns) -> int:
         if not rows:
@@ -443,6 +544,23 @@ class OracleTargetConnection:
             return len(rows)
         finally:
             cursor.close()
+
+    def update_rows_resilient(
+        self, table, columns, rows, *, key_columns
+    ) -> tuple[int, list[dict]]:
+        """S121：update_rows 的行级跳过版（原 update_rows 签名/语义不变）。"""
+        if not rows:
+            return 0, []
+        table_name = self._ident(table)
+        set_cols = [c for c in columns if c not in key_columns]
+        setlist = ", ".join(f"{self._ident(c)} = :{c.lower()}" for c in set_cols)
+        where = " AND ".join(f"{self._ident(c)} = :{c.lower()}" for c in key_columns)
+        return self._executemany_with_savepoint(
+            f"UPDATE {table_name} SET {setlist} WHERE {where}",
+            self._dml_rows(rows, columns, table),
+            tuple(key_columns),
+            "UPDATE",
+        )
 
     def find_receipt(self, receipt_table, operation_id):
         conn = self._connection()

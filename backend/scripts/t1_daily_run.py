@@ -194,7 +194,17 @@ def main(argv: list[str] | None = None) -> int:
                 entry["verify"] = {"state": ver.get("state"), "rows": ver.get("rows")}
                 stats["tables"][table] = entry
                 overall_ok = False
-                continue
+                # S117（2026-11-18）：QUARANTINED 但仍有 VALID 行时继续装载合法行
+                # （ProductionAssembly.apply 原生支持 QUARANTINED 重入：合法组先回
+                # VALIDATED 再 APPLYING，坏行留质量隔离工单）；仅非 QUARANTINED 或
+                # VALID=0（全坏行/零行）才跳过 apply。overall_ok 保持 False 如实
+                # 反映质量异常，不粉饰；quarantined_partial=True 标注部分隔离。
+                v_quality = ver.get("quality") or {}
+                if ver.get("state") == "QUARANTINED" and (
+                        v_quality.get("valid_rows", 0) or 0) > 0:
+                    entry["quarantined_partial"] = True
+                else:
+                    continue
             lease = lease_repo.acquire_lease(
                 f"target:{target_scope}", unique_worker_id("t1-daily"),
                 ttl_seconds=7200)

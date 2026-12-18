@@ -214,11 +214,80 @@ def _coerce_time_like(name, value, time_like: dict):
             continue
     return value
 
+DEFAULT_CHECK_RULES_PATH = "/opt/data-asset/t1-config/dboper_check_rules.json"
+
+# mtime 缓存：同一文件版本只解析一次；文件不存在/损坏安全降级为空规则
+_CHECK_RULES_CACHE: dict = {"path": None, "mtime": None, "data": {}}
+
+
+def _load_dboper_check_rules(path: str | None = None) -> dict:
+    """统一规则加载器（S121）：读 dboper_check_rules.json（含 CHECK 值域与
+    NUMBER(p,s) 精度），按 mtime 自动失效；不存在时降级空字典（隔离测试不崩）。"""
+    import os
+
+    real_path = path or DEFAULT_CHECK_RULES_PATH
+    try:
+        mtime = os.path.getmtime(real_path)
+    except OSError:
+        return {}
+    if (_CHECK_RULES_CACHE["path"] == real_path
+            and _CHECK_RULES_CACHE["mtime"] == mtime):
+        return _CHECK_RULES_CACHE["data"]
+    try:
+        with open(real_path, "r", encoding="utf-8") as fh:
+            data = json.load(fh) or {}
+    except (OSError, ValueError):
+        return {}
+    tables = data.get("tables") if isinstance(data, dict) else None
+    data = {"charset": data.get("charset"), "tables": tables} if isinstance(tables, dict) else {}
+    _CHECK_RULES_CACHE.update({"path": real_path, "mtime": mtime, "data": data})
+    return data
+
+
+def _append_deadletter_rows(entries: list[dict]) -> None:
+    """统一脱敏死信台账追加（共享契约 A）：JSONL + flock 原子写 + chmod 600。
+
+    每条 entry 须含 ts/business_day/pipeline/table/batch_id/key_id/stage/op/
+    code/reason；调用方保证零 PII（reason 只写列名/规则/ORA 码摘要）。
+    目录可用 T1_DEADLETTER_DIR 覆盖（默认 /opt/data-asset/t1-stage/deadletter）。
+    写失败不抛（死信尽力而为，不阻断主管道）。
+    """
+    import fcntl
+    import os
+
+    base = os.environ.get("T1_DEADLETTER_DIR") or "/opt/data-asset/t1-stage/deadletter"
+    if not entries:
+        return
+    try:
+        os.makedirs(base, mode=0o700, exist_ok=True)
+        lock_path = os.path.join(base, ".deadletter.lock")
+        day = str(entries[0].get("business_day") or "unknown")
+        target = os.path.join(base, f"deadletter_{day}.jsonl")
+        with open(lock_path, "a", encoding="utf-8") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            try:
+                with open(target, "a", encoding="utf-8") as fh:
+                    for entry in entries:
+                        fh.write(json.dumps(entry, ensure_ascii=False, default=str) + "\n")
+                    fh.flush()
+                os.chmod(target, 0o600)
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+    except Exception:  # noqa: BLE001 - 死信失败不阻断装载主流程
+        pass
+
+
 def _build_quality_rules(verify_spec, group_key_columns):
     """按冻结规格构建基础质量规则（verify/apply/reconcile 共用，确定性一致）：
-    稳定键必填 + 目标 NOT NULL 列必填 + 字节长度（目标库字符集）。"""
+    稳定键必填 + 目标 NOT NULL 列必填 + 字节长度（目标库字符集）+ DBOPER
+    CHECK 值域 + NUMBER(p,s) 精度（S121 Layer1 预拦截）。"""
     from app.services.reporting_pipeline.quality import (
         ByteLengthRule,
+        EnumRule,
+        ModIntRule,
+        PrecisionRule,
+        RangeRule,
+        RegexRule,
         RequiredRule,
     )
 
@@ -229,33 +298,128 @@ def _build_quality_rules(verify_spec, group_key_columns):
     rules = [RequiredRule(tuple(group_key_columns))]
     if not_null:
         rules.append(RequiredRule(not_null))
-    charset = getattr(verify_spec, "target_charset", None) or "utf-8"
+    # 目标库字符集：冻结件声明优先，其次规则文件 charset（DBOPER=ZHS16GBK），
+    # 最后回退 gbk（前置机实际库字符集；utf-8 会误杀合法中文）
+    check_doc = _load_dboper_check_rules()
+    check_tables = check_doc.get("tables", {})
+    charset = (
+        getattr(verify_spec, "target_charset", None)
+        or check_doc.get("charset") or "gbk"
+    )
+    table_name = (getattr(verify_spec, "canonical_table", None)
+                  or str(getattr(verify_spec, "target_table", "")).rsplit(".", 1)[-1]
+                  or "").upper()
+    table_rules = check_tables.get(table_name) or {}
+    precision_map = table_rules.get("precision") or {}
     for field in verify_spec.projection:
         declared = re.fullmatch(
             r"(?:VAR)?CHAR2?\((\d+)\s*(?:BYTE)?\)", field.target_type.upper()
         )
         if declared:
             rules.append(ByteLengthRule(field.name, int(declared.group(1)), charset))
+        # NUMBER(p,s) / NUMBER(p) 精度：冻结件声明优先，缺失时规则文件补齐
+        num = re.fullmatch(
+            r"NUMBER\(\s*(\d+)\s*(?:,\s*(\d+))?\s*\)", field.target_type.upper()
+        )
+        if num:
+            rules.append(PrecisionRule(
+                field.name, int(num.group(1)), int(num.group(2) or 0)
+            ))
+        else:
+            prec = precision_map.get(field.name.upper())
+            if prec and len(prec) == 2:
+                rules.append(PrecisionRule(field.name, int(prec[0]), int(prec[1])))
+    # DBOPER CHECK 值域规则（enum/num_range/str_range/regex/pos_int）
+    for check in table_rules.get("checks") or []:
+        kind = check.get("kind")
+        column = check.get("column")
+        if not column:
+            continue
+        if kind == "enum":
+            rules.append(EnumRule(column, tuple(str(v) for v in check.get("allowed") or ())))
+        elif kind == "num_range":
+            rules.append(RangeRule(
+                column, check.get("min"), check.get("max"),
+                min_inclusive=True, max_inclusive=True, lexical=False,
+            ))
+        elif kind == "str_range":
+            # Oracle VARCHAR2 字典序（AGE_MONTH BETWEEN '0' AND '11' 陷阱）
+            rules.append(RangeRule(
+                column, check.get("min"), check.get("max"),
+                min_inclusive=True, max_inclusive=True, lexical=True,
+            ))
+        elif kind == "regex":
+            rules.append(RegexRule(column, str(check.get("pattern") or "")))
+        elif kind == "pos_int":
+            rules.append(ModIntRule(column, int(check.get("min_exclusive") or 0)))
     return rules
 
 
+def _build_all_quality_rules(verify_spec, group_key_columns, metas):
+    """verify() 与 _quality_metatable() 共享的完整规则构建（S121）：
+    基础规则（必填/字节长/CHECK 值域/精度）+ TypeRule，保证两处执行
+    100% 同一份规则（此前 metatable 漏 TypeRule，verify 标 QUARANTINED
+    后 apply 放过去会撞 Oracle ORA-01722）。"""
+    from app.services.reporting_pipeline.quality import TypeRule
+
+    rules = _build_quality_rules(verify_spec, group_key_columns)
+    for meta in metas.values():
+        expected = {"NUMBER": "decimal", "DECIMAL": "decimal", "NUMERIC": "decimal",
+                    "INT": "int", "INTEGER": "int", "DATE": "datetime", "TIMESTAMP": "datetime"}.get(meta.logical_type)
+        if meta.logical_type in ("CHAR", "NCHAR", "VARCHAR", "VARCHAR2", "NVARCHAR2", "CLOB", "NCLOB", "TEXT"):
+            expected = "str"
+        if expected:
+            rules.append(TypeRule(meta.name, expected))
+    return rules
+
+
+# 行级质量规则码 -> (隔离组 group_key, 死信错误码)
+_QUALITY_ISSUE_CODE_MAP = {
+    "REQUIRED": ("quality-required-null", "QUALITY_REQUIRED_NULL"),
+    "BYTE_LENGTH": ("quality-byte-length", "QUALITY_BYTE_LENGTH"),
+    "PRECISION": ("quality-precision", "QUALITY_PRECISION"),
+    "ENUM": ("quality-domain-check", "QUALITY_DOMAIN_CHECK"),
+    "DOMAIN_CHECK": ("quality-domain-check", "QUALITY_DOMAIN_CHECK"),
+    "RANGE": ("quality-domain-check", "QUALITY_DOMAIN_CHECK"),
+    "REGEX": ("quality-domain-check", "QUALITY_DOMAIN_CHECK"),
+    "MOD_INT": ("quality-domain-check", "QUALITY_DOMAIN_CHECK"),
+    "TYPE": ("quality-type", "QUALITY_TYPE"),
+}
+
+
 def _quality_metatable(verify_spec, binding, rows):
-    """返回 (合法行, 坏键集, 列型元数据)：与 verify 同规则重放，
-    供生产 apply 合法子集装载与 reconcile 排除。"""
+    """返回 (合法行, 坏键集, 列型元数据, issue_by_code)：与 verify 同规则
+    （含 TypeRule）重放，供生产 apply 合法子集装载、分类隔离组登记与
+    reconcile 排除。issue_by_code 按 QUALITY_* 错误码分组行级违规。"""
     from app.services.reporting_pipeline.quality import QualityService
 
     metas = ProductionAssembly._column_meta(binding, verify_spec)
     service = QualityService(
         group_key_columns=tuple(binding.key_columns), column_meta=dict(metas)
     )
-    rules = _build_quality_rules(verify_spec, binding.key_columns)
+    rules = _build_all_quality_rules(verify_spec, binding.key_columns, metas)
     outcome = service.verify(rows, rules=rules)
     bad_keys = set(outcome.quarantined_group_keys)
     good_rows = [
         row for row in rows
         if tuple(row.get(c) for c in binding.key_columns) not in bad_keys
     ]
-    return good_rows, bad_keys, metas
+    issue_by_code: dict[str, list[dict]] = {}
+    for issue in outcome.issues:
+        mapped = _QUALITY_ISSUE_CODE_MAP.get(issue.rule)
+        if mapped is None:
+            continue
+        _code = mapped[1]
+        bucket = issue_by_code.setdefault(_code, [])
+        key_list = [str(v) for v in issue.group_key][:4]
+        bucket.append({
+            "column": issue.column,
+            "rule": issue.rule,
+            "key": issue.group_key,
+            "detail": issue.detail,
+            "key_id": "|".join(key_list)[:80],
+        })
+    return good_rows, bad_keys, metas, issue_by_code
 
 
 class ProductionAssembly:
@@ -776,22 +940,15 @@ class ProductionAssembly:
                 group_key_columns=group_key_columns,
                 column_meta=column_meta,
             )
-            from app.services.reporting_pipeline.quality import TypeRule
             metas = column_meta or self._column_meta(TargetBindingConfig(
                 "", "", verify_spec.canonical_table if hasattr(verify_spec, "canonical_table") else record.task_id,
                 tuple(group_key_columns),
                 tuple(field.name for field in verify_spec.projection),
             ), verify_spec)
-            # 基础规则（稳定键+目标 NOT NULL 必填+字节长度）走共享构建器，
-            # 与 apply 合法子集重放/ reconcile 排除保持确定性一致
-            rules = _build_quality_rules(verify_spec, group_key_columns)
-            for meta in metas.values():
-                expected = {"NUMBER": "decimal", "DECIMAL": "decimal", "NUMERIC": "decimal",
-                            "INT": "int", "INTEGER": "int", "DATE": "datetime", "TIMESTAMP": "datetime"}.get(meta.logical_type)
-                if meta.logical_type in ("CHAR", "NCHAR", "VARCHAR", "VARCHAR2", "NVARCHAR2", "CLOB", "NCLOB", "TEXT"):
-                    expected = "str"
-                if expected:
-                    rules.append(TypeRule(meta.name, expected))
+            # 完整规则（基础规则+TypeRule）走共享构建器：与 apply 合法子集
+            # 重放/ reconcile 排除保持 100% 确定性一致（S121 前 metatable
+            # 漏 TypeRule，存在 verify 拦了 apply 放过的裂缝）
+            rules = _build_all_quality_rules(verify_spec, group_key_columns, metas)
             service.column_meta = dict(metas)
             outcome = service.verify(rows, rules=rules)
             outcome_summary = outcome.summary()
@@ -904,27 +1061,79 @@ class ProductionAssembly:
         # QUARANTINED 首装与 APPLY_PENDING 重试），坏组留质量工单账
         # （报送未闭合直至工单处置）
         if not self.simulation and spec_rt is not None:
-            good_rows, bad_keys, _ = _quality_metatable(spec_rt, binding, rows)
+            good_rows, bad_keys, _, issue_by_code = _quality_metatable(
+                spec_rt, binding, rows
+            )
+            bad_row_count = sum(
+                1 for row in rows
+                if tuple(row.get(c) for c in binding.key_columns) in bad_keys
+            )
             if bad_keys:
-                exists = any(
-                    g.get("group_key") == "quality-required-null"
-                    for g in repo.open_quarantine_groups(batch_id)
-                )
-                if not exists:
-                    repo.record_quarantine_group(
-                        batch_id=batch_id,
-                        canonical_table=record.task_id,
-                        group_key="quality-required-null",
-                        reason="目标 NOT NULL 列缺失（工单化；合法组继续装载）",
-                        error_code="QUALITY_REQUIRED_NULL",
-                        rows_quarantined=len(bad_keys),
-                        detail_ref=f"keys={len(bad_keys)}",
+                # S121：按实际命中的错误码分类登记隔离组（不再硬编码
+                # quality-required-null 一种），坏行逐条写当日统一死信（契约 A）
+                open_group_keys = {
+                    g.get("group_key") for g in repo.open_quarantine_groups(batch_id)
+                }
+                deadletter_entries = []
+                now_iso = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+                for code, items in sorted(issue_by_code.items()):
+                    group_key = _QUALITY_ISSUE_CODE_MAP.get(
+                        next((i["rule"]) for i in items), ("quality-required-null", code)
+                    )[0]
+                    if group_key not in open_group_keys:
+                        repo.record_quarantine_group(
+                            batch_id=batch_id,
+                            canonical_table=record.task_id,
+                            group_key=group_key,
+                            reason=f"质量预拦截（{code}；工单化，合法组继续装载）",
+                            error_code=code,
+                            rows_quarantined=len(
+                                {tuple(i["key"]) for i in items}
+                            ),
+                            detail_ref=f"keys={len({tuple(i['key']) for i in items})}",
+                        )
+                    ledger_records.append({
+                        "group_key": group_key,
+                        "error_code": code,
+                        "rows": len({tuple(i["key"]) for i in items}),
+                    })
+                    for item in items:
+                        deadletter_entries.append({
+                            "ts": now_iso,
+                            "business_day": record.business_day,
+                            "pipeline": "core68",
+                            "table": record.task_id,
+                            "batch_id": batch_id,
+                            "key_id": item.get("key_id"),
+                            "stage": "verify",
+                            "op": "UNKNOWN",
+                            "code": code,
+                            "column": item.get("column"),
+                            "reason": str(item.get("detail"))[:120],
+                        })
+                if deadletter_entries and not self.simulation:
+                    _append_deadletter_rows(deadletter_entries)
+            # 契约 C Layer1 熔断：质量隔离占比 >20% 且 >=20 行 → 拒绝自动
+            # 部分装载，留待人工核查（防源视图结构漂移整批被跳还自以为成功）
+            if (bad_row_count >= 20 and rows
+                    and bad_row_count / len(rows) > 0.20):
+                if record.state != BatchState.QUARANTINED:
+                    repo.transition_batch(
+                        batch_id, BatchState.QUARANTINED,
+                        reason=(
+                            f"ROW_SKIP_CIRCUIT_BREAKER: 质量隔离 {bad_row_count}/"
+                            f"{len(rows)} 超过 20% 阈值，整批留待人工核查"
+                        ),
                     )
-                ledger_records.append({
-                    "group_key": "quality-required-null",
-                    "error_code": "QUALITY_REQUIRED_NULL",
-                    "rows": len(bad_keys),
-                })
+                return {
+                    "ok": False, "batch_id": batch_id, "state": "QUARANTINED",
+                    "refused": (
+                        f"质量隔离熔断（{bad_row_count}/{len(rows)} > 20%）："
+                        "拒绝自动部分装载，留待人工核查"
+                    ),
+                    "circuit_breaker": "QUALITY_SKIP_CIRCUIT_BREAKER",
+                    "simulation": self.simulation,
+                }
             # 零行批（当日窗无源数据）不是质量隔离：无行可坏，照常空装载
             # 收口（执行计划口径"零行日窗照常 RECONCILED"；批1试点不良表实证）
             if rows and not good_rows:
@@ -963,7 +1172,11 @@ class ProductionAssembly:
                 canonical_table=record.task_id,
                 partition=partition,
             )
-            if not partition.ok_rows and (partition.conflict_keys or partition.missing_parent_keys):
+            # S121 缺陷1修复：no_change 主体（源=目标已一致）不算"无可装载"，
+            # 只有 ok_rows 与 no_change_keys 双空且存在冲突/缺父时才整批隔离；
+            # no_change 主体走 0-DML 空装载收口 APPLIED，隔离组照留账
+            if (not partition.ok_rows and not partition.no_change_keys
+                    and (partition.conflict_keys or partition.missing_parent_keys)):
                 repo.transition_batch(
                     batch_id, BatchState.QUARANTINED,
                     reason="CAS/缺父分组后无合法组可装载",
@@ -1045,6 +1258,68 @@ class ProductionAssembly:
             result = port.apply(request, executor, target_rows=target_rows)
             if not result.committed:
                 raise AssemblyRefused("REFUSED_NOT_COMMITTED：目标已回滚，不能标记APPLIED")
+            apply_skipped = list(getattr(result, "skipped_rows", ()) or ())
+            if apply_skipped:
+                # S121 Layer2 落库跳行：登记 apply-row-skip 隔离组 + 死信 +
+                # 精确键清单落盘（reconcile 按 batch_id 读回，绝不误报 missing）
+                import os as _os
+
+                skipped_keys = [list(item.get("key") or ()) for item in apply_skipped]
+                codes = sorted({str(item.get("ora_code")) for item in apply_skipped if item.get("ora_code")})
+                keys_doc = {
+                    "batch_id": batch_id,
+                    "table": record.task_id,
+                    "skipped_keys": skipped_keys,
+                    "ora_codes": codes,
+                    "count": len(skipped_keys),
+                }
+                dl_base = (_os.environ.get("T1_DEADLETTER_DIR")
+                           or "/opt/data-asset/t1-stage/deadletter")
+                keys_path = None
+                try:
+                    _os.makedirs(dl_base, mode=0o700, exist_ok=True)
+                    keys_path = f"{dl_base}/keys_{batch_id}.json"
+                    with open(keys_path, "w", encoding="utf-8") as _kf:
+                        json.dump(keys_doc, _kf, ensure_ascii=False, default=str)
+                except Exception:  # noqa: BLE001 - 键清单落盘失败不阻断
+                    keys_path = None
+                open_group_keys = {
+                    g.get("group_key") for g in repo.open_quarantine_groups(batch_id)
+                }
+                if "apply-row-skip" not in open_group_keys:
+                    repo.record_quarantine_group(
+                        batch_id=batch_id,
+                        canonical_table=record.task_id,
+                        group_key="apply-row-skip",
+                        reason=(
+                            "Oracle 行级约束跳过（"
+                            + ",".join(codes[:5])
+                            + "）；合法行已入库，跳行留工单"
+                        ),
+                        error_code="APPLY_ROW_ORA_SKIP",
+                        rows_quarantined=len(apply_skipped),
+                        detail_ref=(
+                            f"keys_file={keys_path}"
+                            if keys_path else f"keys={len(apply_skipped)}"
+                        ),
+                    )
+                now_iso = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+                _append_deadletter_rows([
+                    {
+                        "ts": now_iso,
+                        "business_day": record.business_day,
+                        "pipeline": "core68",
+                        "table": record.task_id,
+                        "batch_id": batch_id,
+                        "key_id": "|".join(str(v) for v in (item.get("key") or ())[:4])[:80],
+                        "stage": "apply",
+                        "op": str(item.get("op") or "UNKNOWN"),
+                        "code": "APPLY_ROW_ORA_SKIP",
+                        "column": item.get("column"),
+                        "reason": str(item.get("reason"))[:120],
+                    }
+                    for item in apply_skipped
+                ])
         except CommitUnknownRaised:
             # COMMIT_UNKNOWN：冻结该表（含依赖链）重叠写，先核目标凭据
             repo.transition_batch(
@@ -1093,6 +1368,7 @@ class ProductionAssembly:
             "batch_id": batch_id,
             "operation_id": result.operation_id,
             "rows_affected": result.rows_affected,
+            "apply_skipped_rows": len(apply_skipped),
             "plan_counts": plan.counts,
             "partition": partition.ledger_summary() if partition is not None else None,
             "quarantine_ledger": ledger_records or None,
@@ -1150,13 +1426,30 @@ class ProductionAssembly:
         # 但存在未闭合隔离组时不转 RECONCILED（报送未闭合）。
         quarantined_keys: set[tuple] = set()
         if not self.simulation and spec_rt is not None:
+            open_groups = repo.open_quarantine_groups(batch_id)
             has_quality_ledger = any(
                 str(g.get("group_key", "")).startswith("quality-")
-                for g in repo.open_quarantine_groups(batch_id)
+                for g in open_groups
             )
             if has_quality_ledger:
-                _, quality_bad, _ = _quality_metatable(spec_rt, binding, rows)
+                _, quality_bad, _, _ = _quality_metatable(spec_rt, binding, rows)
                 quarantined_keys |= quality_bad
+            # S121 Layer2 跳行键：apply 阶段登记的 apply-row-skip 组——从
+            # 死信目录读精确键清单（keys_<batch_id>.json），确保被跳键不计入
+            # missing、如实计入 quarantined_pending
+            if any(g.get("group_key") == "apply-row-skip" for g in open_groups):
+                import os as _os
+
+                dl_base = (_os.environ.get("T1_DEADLETTER_DIR")
+                           or "/opt/data-asset/t1-stage/deadletter")
+                keys_path = f"{dl_base}/keys_{batch_id}.json"
+                try:
+                    with open(keys_path, "r", encoding="utf-8") as _kf:
+                        keys_doc = json.load(_kf)
+                    for raw_key in keys_doc.get("skipped_keys") or []:
+                        quarantined_keys.add(tuple(raw_key))
+                except (OSError, ValueError):
+                    pass  # 键清单缺失：退回 open 组行数（不阻塞对账）
             if spec_rt.change_mode == "SNAPSHOT_DIFF":
                 partition = self._compute_partition(spec_rt, binding, rows, target_rows)
                 quarantined_keys |= set(partition.conflict_keys) | set(partition.missing_parent_keys)

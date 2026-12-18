@@ -227,6 +227,10 @@ class ApplyResult:
     operation_id: str
     rows_affected: int
     credential: TargetCommitCredential | None = None  # 同事务提交凭据
+    # S121 Layer2 行级跳过（SAVEPOINT 降级）：白名单行级 ORA 被跳过的行
+    # （每项 {key, op, ora_code, column, reason}，脱敏不含原始值）；
+    # 这些键目标库未写入，绝不能登记版本账（ApplyPort.apply 已排除）。
+    skipped_rows: tuple[dict, ...] = ()
 
 
 class ApplyExecutor(Protocol):
@@ -464,7 +468,14 @@ class ApplyPort:
                 )
             scope = self._version_scope(request)
             evidences = request.row_version_evidences or {}
+            # S121：被跳过的行目标库根本没写进去，绝不能登记版本账
+            skipped_keys = {
+                tuple(item.get("key") or ())
+                for item in (getattr(result, "skipped_rows", ()) or ())
+            }
             for key, action in plan.actions:
+                if key in skipped_keys:
+                    continue
                 if action in (INSERT, UPDATE, NO_CHANGE):
                     self.version_guard.register_applied(
                         key,
