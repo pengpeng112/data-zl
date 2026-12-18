@@ -386,3 +386,120 @@ def test_cdms_create_account_aborts_on_unexpected_orphan_authmapping() -> None:
         )
     assert not any("INSERT " in sql.upper() for sql, _ in cur2.executed)
     assert conn2.committed is False
+
+
+class _FakeAlignCursor(_FakeCursor):
+    def __init__(self, existing_auth_rows: list[tuple[Any, ...]], existing_foffns: set[str] | None = None) -> None:
+        super().__init__(existing_auth_rows)
+        self.foffns: set[str] = set(existing_foffns or set())
+        self._last_params: dict[str, Any] = {}
+
+    def execute(self, sql: str, params: dict[str, Any] | None = None) -> None:
+        self._last_params = dict(params or {})
+        super().execute(sql, params)
+        up = sql.upper()
+        if "INSERT INTO CDMS.T_MSS_HOSPITALFOFFN" in up:
+            dept = self._last_params.get("dept") or self._last_params.get("foffin")
+            if dept:
+                self.foffns.add(str(dept))
+
+    def fetchone(self):
+        up = self._last_sql.upper()
+        if "COUNT(*)" in up and "T_MSS_EMP_DICT" in up:
+            return (1,)
+        if "COUNT(*)" in up and "T_MSS_HOSPITALFOFFN" in up:
+            dept = self._last_params.get("dept")
+            if dept is not None:
+                return (1 if str(dept) in self.foffns else 0,)
+            return (len(self.foffns),)
+        return super().fetchone()
+
+
+def test_align_existing_user_never_adds_second_role_when_other_role_exists() -> None:
+    """000183 regression: existing 科主任质控角色 must NOT get 医疗质控角色 appended."""
+    chief_role = "4b814c646d244a2885d073130491e3f6"
+    doctor_role = "a1c9192fbe31423fab2dce6f81791b88"
+    cur = _FakeAlignCursor(
+        existing_auth_rows=[
+            ("PK1", "000183", "admin", None, "0", chief_role, "0", "0"),
+            ("PK2", "000183", "admin", None, "2", "040458", "2", "0"),
+            ("PK3", "000183", "admin", None, "3", "100005", "3", "0"),
+            ("PK4", "000183", "admin", None, "5", "A00001", "5", "0"),
+            ("PK5", "000183", "admin", None, "10", "1", "10", "0"),
+        ],
+        existing_foffns={"040458"},
+    )
+    adapter, conn = _make_adapter_with_cursor(cur)
+    res = adapter.align_existing_user(
+        emp_no="000183",
+        dept_code="040458",
+        dept_codes=["040458", "040459"],
+        role_mapping={"role_code": doctor_role},
+    )
+    assert res["status"] == "success"
+    assert conn.committed is True
+    role_inserts = [
+        p for sql, p in cur.executed
+        if "INSERT INTO CDMS.T_MSS_AUTHMAPPING" in sql.upper() and p.get("ftype") == "0"
+    ]
+    assert role_inserts == []
+    assert any(a.get("action") == "skip_existing_role" and a.get("ftype") == "0" for a in res["actions"])
+    dept_inserts = [
+        p["fvalue"] for sql, p in cur.executed
+        if "INSERT INTO CDMS.T_MSS_AUTHMAPPING" in sql.upper() and p.get("ftype") == "2"
+    ]
+    assert dept_inserts == ["040459"]
+    assert "040459" in cur.foffns
+
+
+def test_align_existing_user_skips_when_same_role_already_exists() -> None:
+    doctor_role = "a1c9192fbe31423fab2dce6f81791b88"
+    cur = _FakeAlignCursor(
+        existing_auth_rows=[
+            ("PK1", "003970", "admin", None, "0", doctor_role, "0", "0"),
+            ("PK2", "003970", "admin", None, "2", "040430", "2", "0"),
+            ("PK3", "003970", "admin", None, "3", "100005", "3", "0"),
+            ("PK4", "003970", "admin", None, "5", "A00001", "5", "0"),
+            ("PK5", "003970", "admin", None, "10", "1", "10", "0"),
+        ],
+        existing_foffns={"040430"},
+    )
+    adapter, conn = _make_adapter_with_cursor(cur)
+    res = adapter.align_existing_user(
+        emp_no="003970",
+        dept_code="040430",
+        dept_codes=["040430"],
+        role_mapping={"role_code": doctor_role},
+    )
+    assert res["status"] == "success"
+    assert conn.committed is True
+    role_inserts = [
+        p for sql, p in cur.executed
+        if "INSERT INTO CDMS.T_MSS_AUTHMAPPING" in sql.upper() and p.get("ftype") == "0"
+    ]
+    assert role_inserts == []
+
+
+def test_align_existing_user_grants_default_role_when_no_role_exists() -> None:
+    doctor_role = "a1c9192fbe31423fab2dce6f81791b88"
+    cur = _FakeAlignCursor(
+        existing_auth_rows=[
+            ("PK2", "009999", "admin", None, "2", "040430", "2", "0"),
+        ],
+        existing_foffns={"040430"},
+    )
+    adapter, conn = _make_adapter_with_cursor(cur)
+    res = adapter.align_existing_user(
+        emp_no="009999",
+        dept_code="040430",
+        dept_codes=["040430"],
+        role_mapping={"role_code": doctor_role},
+    )
+    assert res["status"] == "success"
+    assert conn.committed is True
+    role_inserts = [
+        p["fvalue"] for sql, p in cur.executed
+        if "INSERT INTO CDMS.T_MSS_AUTHMAPPING" in sql.upper() and p.get("ftype") == "0"
+    ]
+    assert role_inserts == [doctor_role]
+

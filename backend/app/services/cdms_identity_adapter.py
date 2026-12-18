@@ -934,13 +934,26 @@ class CdmsIdentityAdapter:
                 actions.append({"action": "update_ffree3"})
 
             cursor.execute(_SQL_SELECT_AUTH, {"emp_no": emp_no})
-            existing = {(str(r[4]), str(r[5])) for r in cursor.fetchall()}
+            existing = {
+                (str(r[4]).strip(), str(r[5]).strip())
+                for r in (cursor.fetchall() or [])
+                if len(r) > 5 and r[4] is not None and r[5] is not None
+            }
+            has_any_role = any(ft == "0" for ft, _ in existing)
             required = []
             role_code = str(role_mapping.get("role_code") or "").strip()
-            if role_code:
+            # 2026-12-18 无纸化蒋工确认：单人严禁双角色（FTYPE='0'）；存量账号只要
+            # 已有任意角色（如科主任质控/病案归档/翻拍/护理质控等），绝不追加第二
+            # 角色，仅补齐缺失的科室与基础权限。
+            if role_code and not has_any_role:
                 required.append(("0", role_code))
-            required.extend(("2", str(code)) for code in dept_codes if code)
-            required.extend((row["ftype"], row["fvalue"]) for row in CDMS_BASE_AUTH)
+            elif role_code and has_any_role:
+                actions.append({"action": "skip_existing_role", "ftype": "0"})
+            required.extend(("2", str(code).strip()) for code in dept_codes if str(code or "").strip())
+            required.extend(
+                (str(row["ftype"]).strip(), str(row["fvalue"]).strip())
+                for row in CDMS_BASE_AUTH
+            )
             for ftype, value in required:
                 if (ftype, value) in existing:
                     continue
@@ -955,7 +968,11 @@ class CdmsIdentityAdapter:
                 actions.append({"action": "insert_auth", "ftype": ftype})
 
             cursor.execute(_SQL_SELECT_AUTH, {"emp_no": emp_no})
-            verified = {(str(r[4]), str(r[5])) for r in cursor.fetchall()}
+            verified = {
+                (str(r[4]).strip(), str(r[5]).strip())
+                for r in (cursor.fetchall() or [])
+                if len(r) > 5 and r[4] is not None and r[5] is not None
+            }
             missing = [pair for pair in required if pair not in verified]
             if missing:
                 raise RuntimeError("CDMS permission read-back mismatch")
