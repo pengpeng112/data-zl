@@ -679,6 +679,18 @@ async def auth_and_logging_middleware(request: Request, call_next):
                             "request_id": request.state.request_id,
                         },
                     )
+                if auth_user.must_change_password and path not in AUTH_SELF_SERVICE_EXACT:
+                    db.close()
+                    return JSONResponse(
+                        status_code=403,
+                        content={
+                            "code": 403,
+                            "message": "首次登录必须先修改密码",
+                            "data": {"must_change_password": True},
+                            "detail": "首次登录必须先修改密码",
+                            "request_id": request.state.request_id,
+                        },
+                    )
                 current_identifier = auth_user.user_identifier or auth_user.username
                 request.state.user_identifier = current_identifier
                 request.state.auth_user_id = str(auth_user.id)

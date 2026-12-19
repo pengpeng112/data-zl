@@ -1109,7 +1109,16 @@ async function submitCreate() {
   }
   acting.value = true;
   try {
-    await createQualityIssue({ ...createForm });
+    const payload: Record<string, any> = {};
+    for (const [k, v] of Object.entries(createForm)) {
+      if (typeof v === "string") {
+        const trimmed = v.trim();
+        if (trimmed) payload[k] = trimmed;
+      } else if (v !== null && v !== undefined) {
+        payload[k] = v;
+      }
+    }
+    await createQualityIssue(payload as any);
     ElMessage.success("问题已登记（new）");
     createVisible.value = false;
     loadList();

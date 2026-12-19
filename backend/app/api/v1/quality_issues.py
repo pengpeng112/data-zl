@@ -14,7 +14,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
@@ -125,6 +125,13 @@ class IssueCreateRequest(BaseModel):
     reason: str | None = None
     correlation_id: str | None = None
 
+    @field_validator("due_at", mode="before")
+    @classmethod
+    def _empty_due_at_to_none(cls, v: Any) -> Any:
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v
+
 
 class IssuePatchRequest(BaseModel):
     expected_lock_version: int
@@ -153,6 +160,13 @@ class TransitionRequest(BaseModel):
     due_at: date | None = None
     wait_kind: str | None = None
     wait_note: str | None = None
+
+    @field_validator("due_at", mode="before")
+    @classmethod
+    def _empty_due_at_to_none(cls, v: Any) -> Any:
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v
     external_ticket_ref: str | None = None
     duplicate_of_issue_id: int | None = None
     correlation_id: str | None = None
