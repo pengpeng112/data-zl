@@ -354,7 +354,7 @@ def test_cdms_create_account_skips_expected_existing_authmapping() -> None:
 
 
 def test_cdms_create_account_aborts_on_unexpected_orphan_authmapping() -> None:
-    """Fail-closed: abort before ANY INSERT if T_MSS_AUTHMAPPING has unexpected orphan rows (003970/000380)."""
+    """Fail-closed: abort before ANY INSERT if T_MSS_AUTHMAPPING has unexpected orphan rows (003970/000380/9302)."""
     # Case 1: 003970 has orphan ('2', '040468') when only ['040430'] is approved
     cur1 = _FakeCursor(existing_auth_rows=[("PK001", "003970", "admin", None, "2", "040468", "2", "0")])
     adapter1, conn1 = _make_adapter_with_cursor(cur1)
@@ -371,8 +371,17 @@ def test_cdms_create_account_aborts_on_unexpected_orphan_authmapping() -> None:
     assert not any("INSERT " in sql.upper() for sql, _ in cur1.executed)
     assert conn1.committed is False
 
-    # Case 2: 000380 has 2025 orphan ('10', '0') mismatching expected ('10', '1')
-    cur2 = _FakeCursor(existing_auth_rows=[("PK002", "000380", "admin", None, "10", "0", "10", "0")])
+    # Case 2: 000380/9302 (active doctors) hold stale nurse role ('0', nurse_role)
+    # even alongside benign ('10', '0') and ignored FTYPE='8' rows -> MUST remain fail-closed.
+    nurse_role = "e09c6b5410ed4eefbb5bb57cea51ab0a"
+    doctor_role = "a1c9192fbe31423fab2dce6f81791b88"
+    cur2 = _FakeCursor(
+        existing_auth_rows=[
+            ("PK002", "000380", "admin", None, "0", nurse_role, "0", "0"),
+            ("PK003", "000380", "admin", None, "10", "0", "10", "0"),
+            ("PK004", "000380", "admin", None, "8", "030122", "8", "0"),
+        ]
+    )
     adapter2, conn2 = _make_adapter_with_cursor(cur2)
     with pytest.raises(ValueError, match="unexpected existing T_MSS_AUTHMAPPING"):
         adapter2.apply_single_user(
@@ -381,11 +390,107 @@ def test_cdms_create_account_aborts_on_unexpected_orphan_authmapping() -> None:
             dept_code="0309",
             classification="doctor",
             dept_codes=["0309"],
-            role_mapping={"role_code": "904"},
+            role_mapping={"role_code": doctor_role},
             fpwd_template="DUMMY_HASH",
         )
     assert not any("INSERT " in sql.upper() for sql, _ in cur2.executed)
     assert conn2.committed is False
+    assert conn2.rolled_back is True
+
+    # Case 3: unexpected non-legacy FTYPE='10' value ('10', '2') MUST still fail-closed.
+    cur3 = _FakeCursor(existing_auth_rows=[("PK005", "9302", "admin", None, "10", "2", "10", "0")])
+    adapter3, conn3 = _make_adapter_with_cursor(cur3)
+    with pytest.raises(ValueError, match="unexpected existing T_MSS_AUTHMAPPING"):
+        adapter3.apply_single_user(
+            emp_no="9302",
+            person_name="李*",
+            dept_code="0309",
+            classification="doctor",
+            dept_codes=["0309"],
+            role_mapping={"role_code": doctor_role},
+            fpwd_template="DUMMY_HASH",
+        )
+    assert not any("INSERT " in sql.upper() for sql, _ in cur3.executed)
+    assert conn3.committed is False
+
+
+def test_cdms_create_account_allows_legacy_ftype10_zero_and_inserts_ftype10_one() -> None:
+    """001019 regression: benign legacy ('10','0') passes precheck; step (e) inserts ('10','1') without DELETE."""
+    nurse_role = "e09c6b5410ed4eefbb5bb57cea51ab0a"
+    cur = _FakeCursor(
+        existing_auth_rows=[
+            ("PK1", "001019", "admin", None, "0", nurse_role, "0", "0"),
+            ("PK2", "001019", "admin", None, "2", "020303H", "2", "0"),
+            ("PK3", "001019", "admin", None, "3", "100005", "3", "0"),
+            ("PK4", "001019", "admin", None, "5", "A00001", "5", "0"),
+            ("PK5", "001019", "admin", None, "10", "0", "10", "0"),
+        ]
+    )
+    adapter, conn = _make_adapter_with_cursor(cur)
+
+    res = adapter.apply_single_user(
+        emp_no="001019",
+        person_name="王*",
+        dept_code="020303H",
+        classification="nurse",
+        dept_codes=["020303H"],
+        role_mapping={"role_code": nurse_role},
+        fpwd_template="DUMMY_HASH",
+    )
+    assert res["status"] == "success"
+    assert conn.committed is True
+    assert not any("DELETE " in sql.upper() for sql, _ in cur.executed)
+    inserted_auth = [
+        (p["ftype"], p["fvalue"])
+        for sql, p in cur.executed
+        if "INSERT INTO CDMS.T_MSS_AUTHMAPPING" in sql.upper()
+    ]
+    assert inserted_auth == [("10", "1")]
+    auth_pairs = {(r[4], r[5]) for r in cur.auth_rows}
+    assert ("10", "0") in auth_pairs
+    assert ("10", "1") in auth_pairs
+
+
+def test_cdms_create_account_ignores_forbidden_ftypes_in_orphan_precheck() -> None:
+    """002779 regression: existing FTYPE='8'/'32' rows do not abort create_account and are never written/deleted."""
+    doctor_role = "a1c9192fbe31423fab2dce6f81791b88"
+    cur = _FakeCursor(
+        existing_auth_rows=[
+            ("PK1", "002779", "admin", None, "8", "030122", "8", "0"),
+            ("PK2", "002779", "admin", None, "8", "031101", "8", "0"),
+            ("PK3", "002779", "admin", None, "32", "LOG_FLAG", "32", "0"),
+        ]
+    )
+    adapter, conn = _make_adapter_with_cursor(cur)
+
+    res = adapter.apply_single_user(
+        emp_no="002779",
+        person_name="赵*",
+        dept_code="030122",
+        classification="doctor",
+        dept_codes=["030122"],
+        role_mapping={"role_code": doctor_role},
+        fpwd_template="DUMMY_HASH",
+    )
+    assert res["status"] == "success"
+    assert conn.committed is True
+    assert not any("DELETE " in sql.upper() for sql, _ in cur.executed)
+    inserted_auth = [
+        (p["ftype"], p["fvalue"])
+        for sql, p in cur.executed
+        if "INSERT INTO CDMS.T_MSS_AUTHMAPPING" in sql.upper()
+    ]
+    assert all(ftype not in {"8", "32"} for ftype, _ in inserted_auth)
+    assert set(inserted_auth) == {
+        ("0", doctor_role),
+        ("2", "030122"),
+        ("3", "100005"),
+        ("5", "A00001"),
+        ("10", "1"),
+    }
+    # Existing FTYPE='8'/'32' rows remain untouched in cur.auth_rows
+    remaining_forbidden = {(r[4], r[5]) for r in cur.auth_rows if r[4] in {"8", "32"}}
+    assert remaining_forbidden == {("8", "030122"), ("8", "031101"), ("32", "LOG_FLAG")}
 
 
 class _FakeAlignCursor(_FakeCursor):

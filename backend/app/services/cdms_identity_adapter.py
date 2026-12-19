@@ -716,12 +716,23 @@ class CdmsIdentityAdapter:
                 if base_ftype in _FORBIDDEN_FTYPES:
                     continue
                 expected_auth_pairs.add((base_ftype, str(base_auth["fvalue"]).strip()))
+            # 2026-12-20 核实：('10', '0') 为旧版出院病历默认基线（1,706 个活跃
+            # 账号持有，权限严格低于 CDMS_BASE_AUTH 的 ('10', '1')，且 290 个
+            # 活跃账号同时持有两者）。允许其通过预检并在步骤 (e) 补齐 ('10', '1')，
+            # 绝不删除存量行；其余非预期角色/科室/权限一律 fail-closed。
+            if ("10", "1") in expected_auth_pairs:
+                expected_auth_pairs.add(("10", "0"))
             cursor.execute(_SQL_SELECT_AUTH, {"emp_no": emp_no})
             existing_auth_rows = cursor.fetchall() or []
+            # _FORBIDDEN_FTYPES ({'8', '32'}) 为系统接口/日志类行，建户绝不写入
+            # 亦绝不删除，孤儿权限预检时予以忽略以免误拦截正常建户（如 002779）。
             existing_auth_pairs = {
                 (str(r[4]).strip(), str(r[5]).strip())
                 for r in existing_auth_rows
-                if len(r) > 5 and r[4] is not None and r[5] is not None
+                if len(r) > 5
+                and r[4] is not None
+                and r[5] is not None
+                and str(r[4]).strip() not in _FORBIDDEN_FTYPES
             }
             unexpected = sorted(existing_auth_pairs - expected_auth_pairs)
             if unexpected:
